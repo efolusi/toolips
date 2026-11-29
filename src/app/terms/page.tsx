@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteNav, SiteFooter } from "~/components/SiteNav";
+import { CONTACT_EMAIL, EFOLUSI_ADDRESS, SITE_HOST } from "~/lib/addresses";
 import { dictionaries } from "~/lib/i18n";
 import { localeAlternates, localizedPath } from "~/lib/locale-routing";
 import { requestLocale } from "~/lib/request-locale";
@@ -86,10 +87,10 @@ export default async function TermsPage() {
           <p>We won't raise prices on existing subscribers. If you're paying ${PRO_MONTHLY_USD} a month today, you'll keep paying ${PRO_MONTHLY_USD}.</p>
 
           <h2>5. Refunds</h2>
-          <p>Full refund within {REFUND_WINDOW_DAYS} days, no questions. After {REFUND_WINDOW_DAYS} days we'll prorate the unused time if you cancel for a real reason. Email <a href="mailto:hello@toolips.xyz">hello@toolips.xyz</a>.</p>
+          <p>Full refund within {REFUND_WINDOW_DAYS} days, no questions. After {REFUND_WINDOW_DAYS} days we'll prorate the unused time if you cancel for a real reason. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
           <h2>6. Service availability</h2>
-          <p>We aim for 99.5% monthly uptime. We don't currently offer SLA credits. If that matters to you, hold off until we do. Status updates: <a href={localizedPath(locale, "/status")}>toolips.xyz/status</a>.</p>
+          <p>We aim for 99.5% monthly uptime. We don't currently offer SLA credits. If that matters to you, hold off until we do. Status updates: <a href={localizedPath(locale, "/status")}>{SITE_HOST}/status</a>.</p>
 
           <h2>7. Your content</h2>
           <p>You own what you put in. We claim no rights over your files, prompts, or outputs. Server-side tools may temporarily store job outputs in private storage so you can download them, and deleting your account removes account-tied job data.</p>
@@ -107,8 +108,8 @@ export default async function TermsPage() {
           <p>You can delete your account anytime. We can terminate accounts that violate the acceptable-use policy or that have been inactive for 24+ months on the free tier (we'll email first).</p>
 
           <h2>12. Governing law</h2>
-          <p>These terms are governed by the laws of the Republic of Indonesia, the same as the <a href="https://efolusi.com/en/terms">Efolusi Platform Terms</a>.</p>
-          <p>If you have a complaint or a dispute, write to <a href="mailto:hello@toolips.xyz">hello@toolips.xyz</a> first. We will try to resolve it with you within 30 days.</p>
+          <p>These terms are governed by the laws of the Republic of Indonesia, the same as the <a href={`${EFOLUSI_ADDRESS}/en/terms`}>Efolusi Platform Terms</a>.</p>
+          <p>If you have a complaint or a dispute, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> first. We will try to resolve it with you within 30 days.</p>
           <p>Nothing here takes away your right as a consumer to use the dispute channels that Indonesian law gives you, such as the Consumer Dispute Settlement Body (BPSK).</p>
 
           <h2>13. Changes</h2>
@@ -116,7 +117,7 @@ export default async function TermsPage() {
 
           <h2>Contact</h2>
           <p>Toolips is operated by PT Efolusi Dunia Teknologi, Bumi Cikande Indah, Blok D12 No 15, Cikande, Kab. Serang, Banten 42186, Indonesia.</p>
-          <p>Email <a href="mailto:hello@toolips.xyz">hello@toolips.xyz</a>. We reply within 5 business days.</p>
+          <p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We reply within 5 business days.</p>
         </div>
       </article>
       </main>

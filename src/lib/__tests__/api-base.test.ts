@@ -19,7 +19,7 @@ describe("site links", () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "");
     vi.resetModules();
     const { appUrl, apiUrl } = await import("../api");
-    expect(appUrl("/sign-in")).toBe("https://toolips.xyz/sign-in");
+    expect(appUrl("/sign-in")).toBe("https://toolips.efolusi.com/sign-in");
     expect(apiUrl("/api/billing/checkout")).toBe("https://api.toolips.xyz/api/billing/checkout");
   });
 });

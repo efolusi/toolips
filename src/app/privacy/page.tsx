@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteNav, SiteFooter } from "~/components/SiteNav";
+import { CONTACT_EMAIL } from "~/lib/addresses";
 import { dictionaries } from "~/lib/i18n";
 import { localeAlternates } from "~/lib/locale-routing";
 import { requestLocale } from "~/lib/request-locale";
@@ -71,15 +72,14 @@ export default async function PrivacyPage() {
             15, Cikande, Kab. Serang, Banten 42186, Indonesia. We are the controller of the
             personal data described on this page and process it in line with Indonesia&apos;s
             Personal Data Protection Law (Law No. 27 of 2022). Reach us at{" "}
-            <a href="mailto:privacy@toolips.xyz">privacy@toolips.xyz</a> or{" "}
-            <a href="mailto:hi@efolusi.com">hi@efolusi.com</a>.
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </p>
 
           <h2>The honest summary</h2>
           <p>
             Many Toolips tools run entirely in your browser, and for those your file or text stays
             on your device. Other tools need our server, and for those your input is sent to
-            api.toolips.xyz:
+            our server:
           </p>
           <ul>
             <li>
@@ -173,7 +173,7 @@ export default async function PrivacyPage() {
               requests to the model provider.
             </li>
             <li>
-              <strong>Cloudflare</strong>: serves toolips.xyz and api.toolips.xyz as our content
+              <strong>Cloudflare</strong>: serves our site and our API as a content
               delivery network and protects them from attacks, so it sees your IP address and the
               requests you make, including uploads. It also tells us your country, which we use only
               to pick the page language.{" "}
@@ -221,7 +221,7 @@ export default async function PrivacyPage() {
 
           <h2>Contact</h2>
           <p>
-            Email <a href="mailto:privacy@toolips.xyz">privacy@toolips.xyz</a> or open an issue on
+            Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or open an issue on
             GitHub. We reply within 5 business days.
           </p>
 

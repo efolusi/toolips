@@ -11,6 +11,7 @@
 // batch and daily caps are derived the same way, from the limits the API
 // enforces (@toolips/tool-core), so a pricing claim cannot outgrow the code.
 
+import { CONTACT_EMAIL } from "~/lib/addresses";
 import { FILE_PROCESSING_LIMITS } from "~/lib/core/file-capabilities";
 import { PLAN_LIMITS, PRO_PRICES } from "~/lib/core/plan-limits";
 import { RUNNABLE_TOOLS } from "~/lib/tools";
@@ -90,6 +91,7 @@ export const PRICING_FACTS = Object.freeze({
   batch: MAX_BATCH_IMAGES,
   days: REFUND_WINDOW_DAYS,
   pct: ANNUAL_SAVINGS_PERCENT,
+  contact: CONTACT_EMAIL,
 });
 
 /**

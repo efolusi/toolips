@@ -1,4 +1,4 @@
-// Shared site nav. Sign in, account and status live in the Toolips app (APP_URL).
+// Shared site nav. Sign in is Efolusi sign-in (SIGN_IN_URL); account and status live in the Toolips app (APP_URL).
 //
 // Used by: hub, pricing, docs, blog, 404. Tool pages use their own slim nav
 // (back arrow + wordmark + ⌘K + Go Pro) so they're not included here.
@@ -11,6 +11,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { Menu } from "lucide-react";
 import BrandMark from "~/components/BrandMark";
+import { EFOLUSI_ADDRESS, SIGN_IN_URL } from "~/lib/addresses";
 import { appUrl } from "~/lib/api";
 import {
   DEFAULT_LOCALE,
@@ -90,7 +91,7 @@ export async function SiteNav({
           <LocaleSwitchLink locale={other} path={here} aria-label={t.nav.otherLanguageAria} className="lp-iconbtn">
             {t.nav.otherLanguage}
           </LocaleSwitchLink>
-          <a href={appUrl("/sign-in")} className="lp-pill lp-pill--sm lp-pill--outline">
+          <a href={SIGN_IN_URL} className="lp-pill lp-pill--sm lp-pill--outline">
             {t.nav.signIn}
           </a>
           <Link href={`${pricing}#pro`} aria-label={t.nav.goProAria} className="lp-pill lp-pill--sm lp-pill--primary">
@@ -107,7 +108,7 @@ export async function SiteNav({
                   {l.label}
                 </Link>
               ))}
-              <a href={appUrl("/sign-in")} className="lp-menu__only-sm">
+              <a href={SIGN_IN_URL} className="lp-menu__only-sm">
                 {t.nav.signIn}
               </a>
               <Link href={pricing} className="lp-menu__only-sm">
@@ -181,7 +182,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}
           </span>
           <span>
             {t.footer.productBy}{" "}
-            <a href="https://efolusi.com" target="_blank" rel="noopener noreferrer">
+            <a href={EFOLUSI_ADDRESS} target="_blank" rel="noopener noreferrer">
               Efolusi
             </a>
           </span>

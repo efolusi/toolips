@@ -13,7 +13,7 @@ import { config, middleware } from "../middleware";
  * pages, and nothing else in the build would notice.
  */
 
-const ORIGIN = "https://toolips.xyz";
+const ORIGIN = "https://toolips.efolusi.com";
 
 function request(
   path: string,
