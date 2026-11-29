@@ -401,11 +401,11 @@ const en: Dictionary = {
       },
       {
         q: "Is there a refund policy?",
-        a: "Full refund within {days} days, no questions asked. After {days} days we prorate the unused time if you cancel. Just email hello@toolips.xyz.",
+        a: "Full refund within {days} days, no questions asked. After {days} days we prorate the unused time if you cancel. Just email {contact}.",
       },
       {
         q: "Do team plans exist?",
-        a: "Team billing (centralized seats, shared workspace) and SSO are on the roadmap, but not available yet. Email team@toolips.xyz to join the waiting list.",
+        a: "Team billing (centralized seats, shared workspace) and SSO are on the roadmap, but not available yet. Email {contact} to join the waiting list.",
       },
     ],
   },
@@ -673,11 +673,11 @@ const id: Dictionary = {
       },
       {
         q: "Ada kebijakan refund?",
-        a: "Refund penuh dalam {days} hari, tanpa banyak tanya. Lewat {days} hari, sisa waktu yang belum terpakai kami prorata kalau kamu batal. Cukup email hello@toolips.xyz.",
+        a: "Refund penuh dalam {days} hari, tanpa banyak tanya. Lewat {days} hari, sisa waktu yang belum terpakai kami prorata kalau kamu batal. Cukup email {contact}.",
       },
       {
         q: "Ada paket tim?",
-        a: "Tagihan tim (kursi terpusat, workspace bersama) dan SSO ada di roadmap, tapi belum tersedia. Email team@toolips.xyz untuk ikut waiting list.",
+        a: "Tagihan tim (kursi terpusat, workspace bersama) dan SSO ada di roadmap, tapi belum tersedia. Email {contact} untuk ikut waiting list.",
       },
     ],
   },

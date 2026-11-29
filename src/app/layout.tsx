@@ -4,6 +4,7 @@ import type { Viewport } from "next";
 import { headers } from "next/headers";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { EFOLUSI_ADDRESS } from "~/lib/addresses";
 import { SITE_URL } from "~/lib/api";
 import { DEFAULT_LOCALE, dictionaries, isLocale } from "~/lib/i18n";
 import { fill, TOOL_COUNT } from "~/lib/site-facts";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: { default: TITLE, template: "%s · Toolips" },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
-  authors: [{ name: "Efolusi", url: "https://efolusi.com" }],
+  authors: [{ name: "Efolusi", url: EFOLUSI_ADDRESS }],
   creator: "Efolusi",
   publisher: "Efolusi",
   keywords: [

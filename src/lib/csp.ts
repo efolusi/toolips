@@ -17,7 +17,7 @@ export function generateNonce(): string {
   return btoa(bin);
 }
 
-// The API is a sibling origin (api.toolips.xyz) in the split deployment, so it
+// The API is a sibling origin in the split deployment, so it
 // has to be named explicitly in connect-src and form-action — 'self' is only
 // the Worker origin. Empty string when unset (single-origin dev), where 'self'
 // already covers it.

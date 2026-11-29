@@ -11,7 +11,7 @@
 //
 // Auth rate limiting used to live here too. It moved to apps/api alongside the
 // auth endpoints themselves: limiting at this layer would now only see requests
-// to the Worker, while the browser talks to api.toolips.xyz directly.
+// to the Worker, while the browser talks to the API origin directly.
 
 import { NextResponse, type NextRequest } from "next/server";
 import { buildCsp, generateNonce } from "./lib/csp";

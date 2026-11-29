@@ -3,7 +3,7 @@
 The website of Toolips: the home page with the tool list, pricing, docs, the blog, privacy and terms, in English and Indonesian.
 It is a Next.js site built with OpenNext and served by the Cloudflare Worker `toolips` (`wrangler.jsonc`).
 
-The tools themselves, sign-in and the account live in the Toolips app (`NEXT_PUBLIC_APP_URL`, default `https://toolips.xyz`).
+The tools themselves, sign-in and the account live in the Toolips app (`NEXT_PUBLIC_APP_URL`, default `https://toolips.efolusi.com`).
 The pricing page posts checkout to the Toolips API (`NEXT_PUBLIC_API_URL`).
 
 - `src/app/`: the pages.

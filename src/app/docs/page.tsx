@@ -237,7 +237,7 @@ export default async function DocsPage() {
           }}
         >
           <div style={{ color: "var(--butter-400)", marginBottom: 8 }}>$ POST /api/tools/word-counter</div>
-          <div>{"curl -X POST https://toolips.xyz/api/tools/word-counter \\"}</div>
+          <div>{`curl -X POST ${appUrl("/api/tools/word-counter")} \\`}</div>
           <div>{"  -H 'authorization: Bearer tlp_live_…' \\"}</div>
           <div>{"  -H 'content-type: application/json' \\"}</div>
           <div>{"  -d '{\"text\": \"hello world\"}'"}</div>
