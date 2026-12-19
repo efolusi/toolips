@@ -8,7 +8,6 @@ import {
   CHECKED_COMMIT,
   CHECKED_RELEASE,
   INSTALL_LINE,
-  LICENSE_NAME,
   LINUX_ARCHIVE_SHA256,
   SAMPLES,
   TODAY,
@@ -175,11 +174,6 @@ describe("the roadmap's works-today lines", () => {
     expect(TODAY.media).toEqual([]);
     expect(commands.some((c) => /^(video|audio) /.test(c.path))).toBe(false);
   });
-
-  it("name the formats the image commands read and write, as the README of the release says", () => {
-    // README: "Read JPG, PNG, GIF, WebP, BMP, TIFF; write JPG, PNG, GIF". The live test below reads it.
-    expect(dictionaries.en.roadmap.tracks.pictures.today[0]).toMatch(/JPG, PNG, GIF, WebP, BMP and TIFF in; JPG, PNG and GIF out/);
-  });
 });
 
 describe("the inline code of the copy", () => {
@@ -193,9 +187,9 @@ describe("the inline code of the copy", () => {
       if (text.startsWith("toolips ")) {
         expect(problems(text), text).toEqual([]);
       } else if (types.has(text)) {
-        // `document`, `image`, `file` or `network`: a type of the command line.
+        // `document`, `image` or `file`: a type of the command line.
       } else if (commands.some((c) => c.path === text)) {
-        // A path without the program name, such as `network domain list`.
+        // A path without the program name, such as `document pdf page move`.
       } else if (/^--?[a-zA-Z]/.test(text)) {
         const [flag] = text.split(" ");
         const name = (flag ?? "").replace(/^--?/, "");
@@ -211,45 +205,6 @@ describe("the inline code of the copy", () => {
   it("is the same set of commands in both languages", () => {
     const commandsOf = (lang: (typeof LOCALES)[number]) => inlineCode(lang).filter((text) => text.startsWith("toolips ")).sort();
     expect(commandsOf("id")).toEqual(commandsOf("en"));
-  });
-});
-
-describe("what the page says about the network", () => {
-  it("is what the help of the command line says: document, image and file commands never use it", () => {
-    expect(help.replace(/\s+/g, " ")).toMatch(
-      /document, image, file and security commands work on local files only and never use the network\. Only network commands connect, and only to the target you name\./,
-    );
-  });
-
-  it("names the one network command that asks a host other than the one you name: domain list asks crt.sh", () => {
-    const flags = commands.find((c) => c.path === "network domain list")?.flags.map((f) => f.name);
-    // `--api` is the address of the certificate log it asks (README: certificate transparency, crt.sh).
-    expect(flags).toContain("api");
-    for (const lang of LOCALES) {
-      const answer = dictionaries[lang].faq.items.find((item) => item.a.includes("crt.sh"))?.a ?? "";
-      expect(answer, lang).toContain("`network domain list`");
-      expect(answer, lang).toContain("`network`");
-    }
-  });
-
-  // The answer to "Does anything use the network?" is the privacy claim of the page. Both languages
-  // must name the same commands and close with the same "nothing else" sentence: an answer that adds
-  // `image` to the list, or drops the closing sentence, says something the command line does not.
-  const NETWORK_CLOSING: Record<(typeof LOCALES)[number], string> = {
-    en: "Nothing else does.",
-    id: "Perintah lain tidak memakai jaringan.",
-  };
-
-  it.each(LOCALES)("names only `network` and `network domain list` as using the network (%s)", (lang) => {
-    const answer = dictionaries[lang].faq.items.find((item) => item.a.includes("crt.sh"))?.a ?? "";
-    const named = [...answer.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
-    // Both are checked against the schema by the tests above; `image`, `file` and `document` are not in the list.
-    expect(named).toEqual(["network", "network domain list"]);
-  });
-
-  it.each(LOCALES)("closes the network answer with the sentence that nothing else uses it (%s)", (lang) => {
-    const answer = dictionaries[lang].faq.items.find((item) => item.a.includes("crt.sh"))?.a ?? "";
-    expect(answer.endsWith(NETWORK_CLOSING[lang]), `${lang}: ${answer}`).toBe(true);
   });
 });
 
@@ -300,24 +255,5 @@ describe.skipIf(!CLI_DIR)("against the released command line", () => {
 
   it("has the install line of the page in its README", () => {
     expect(run().readme).toContain(INSTALL_LINE);
-  });
-
-  it("backs each sentence about the command line that the schema does not", () => {
-    const readme = run().readme.replace(/\s+/g, " ");
-    // The licence, the agents it teaches, the person-only install and the Windows caveat.
-    expect(readme).toContain(LICENSE_NAME);
-    expect(readme).toMatch(/Claude Code, Codex, Cursor, Gemini CLI/);
-    expect(readme).toMatch(/an AI agent gets `NEEDS_PERSON` \(exit 6\)/);
-    expect(readme).toMatch(/Untested on Windows so far/);
-    expect(readme).toMatch(/It writes the toolips skill to .* and nothing else\. It sends nothing anywhere/);
-    // Formats, metadata, signed PDFs, checksum lists.
-    expect(readme).toMatch(/Read JPG, PNG, GIF, WebP, BMP, TIFF; write JPG, PNG, GIF/);
-    expect(readme).toMatch(/Remove EXIF, GPS and other metadata from JPG and PNG, without re-encoding/);
-    expect(readme).toMatch(/a signed PDF needs `--yes`/);
-    expect(readme).toMatch(/Certificate transparency \(crt\.sh\)/);
-    expect(readme).toMatch(/SHA-256 \(or SHA-512, SHA-1, MD5\) of files/);
-    expect(readme).toMatch(/An existing output stops with exit 8 unless you add `--overwrite`/);
-    // Agents read JSON with -o json (or a pipe).
-    expect(readme).toMatch(/Agents: add `-o json`/);
   });
 });

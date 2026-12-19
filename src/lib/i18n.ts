@@ -18,8 +18,13 @@
  *
  * NUMBERS NEVER LIVE HERE. A version or a licence name arrives as a {version} or
  * {license} token (src/lib/cli.ts), so a translation cannot quietly change what
- * the page claims about the command line.
+ * the page claims about the command line. The same holds for the lists the page
+ * names (platforms, picture formats, AI agents, command types): both languages
+ * build them from src/lib/facts.ts. src/lib/__tests__/claims.test.ts holds every
+ * works-today sentence to the release.
  */
+
+import { AGENTS, CPUS, IMAGE_IN, IMAGE_OUT, LOCAL_TYPES, PLATFORMS, code, list } from "./facts";
 
 export const LOCALES = ["en", "id"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -181,7 +186,7 @@ const en: Dictionary = {
   hero: {
     title: "File tools without the upload",
     lead: "Merging a PDF or shrinking a photo usually means sending it to a website. Toolips does the job where the file already is, and your AI agent can run the same commands.",
-    installLabel: "The open-source command line for macOS and Linux, on Intel and ARM",
+    installLabel: `The open-source command line for ${list("en", PLATFORMS)}, on ${list("en", CPUS)}`,
     copy: "Copy",
     copied: "Copied the install line.",
     copyFailed: "Could not copy. Select the line and copy it.",
@@ -218,7 +223,7 @@ const en: Dictionary = {
     title: "Your AI agent runs the same commands",
     body: "Add `-o json` and every answer is JSON, with an exit code and a hint that names the next command. This is the second run of that move, as an agent reads it.",
     label: "Command and output: the second run, as JSON",
-    skillBody: "One command teaches Claude Code, Codex, Cursor and Gemini CLI to use Toolips, and sends nothing anywhere.",
+    skillBody: `One command teaches ${list("en", AGENTS)} to use Toolips, and sends nothing anywhere.`,
     skillLabel: "Command: teach your AI agent",
     note: "Only a person installs it for the whole computer: an agent that tries gets `NEEDS_PERSON` and is told to ask you. It has not been run on Windows yet.",
     skillLink: "Read the skill file",
@@ -247,7 +252,7 @@ const en: Dictionary = {
       pictures: {
         title: "Pictures",
         today: [
-          "Resize, compress, convert, crop and rotate: JPG, PNG, GIF, WebP, BMP and TIFF in; JPG, PNG and GIF out",
+          `Resize, compress, convert, crop and rotate: ${list("en", IMAGE_IN)} in; ${list("en", IMAGE_OUT)} out`,
           "Remove location and camera details",
           "Add a watermark or turn it grey",
           "Put pictures into one PDF",
@@ -281,7 +286,7 @@ const en: Dictionary = {
       },
       agents: {
         title: "For AI agents",
-        today: ["JSON answers with exit codes and hints", "A skill for Claude Code, Codex, Cursor and Gemini CLI"],
+        today: ["JSON answers with exit codes and hints", `A skill for ${list("en", AGENTS)}`],
         planned: [
           "A local MCP server, so an agent calls Toolips as a tool",
           "Saved chains of commands that run on new files in a folder",
@@ -310,7 +315,7 @@ const en: Dictionary = {
     items: [
       {
         q: "Does anything use the network?",
-        a: "The installer downloads the release from GitHub and checks its checksum. The `network` commands connect to the host you name, and `network domain list` asks crt.sh, a public log of certificates. Nothing else does.",
+        a: `The installer downloads the release from GitHub and checks its checksum. The ${list("en", code(LOCAL_TYPES))} commands work on local files only and never use the network.`,
       },
       {
         q: "Does it cost money?",
@@ -384,7 +389,7 @@ const id: Dictionary = {
   hero: {
     title: "Alat berkas tanpa unggahan",
     lead: "Menggabungkan PDF atau mengecilkan foto biasanya berarti mengirimnya ke situs web. Toolips mengerjakannya di tempat berkas itu berada, dan agen AI bisa menjalankan perintah yang sama.",
-    installLabel: "Baris perintah sumber terbuka untuk macOS dan Linux, pada Intel dan ARM",
+    installLabel: `Baris perintah sumber terbuka untuk ${list("id", PLATFORMS)}, pada ${list("id", CPUS)}`,
     copy: "Salin",
     copied: "Baris instalasi sudah disalin.",
     copyFailed: "Gagal menyalin. Pilih barisnya, lalu salin.",
@@ -421,9 +426,9 @@ const id: Dictionary = {
     title: "Agen AI menjalankan perintah yang sama",
     body: "Tambahkan `-o json`: setiap jawaban berupa JSON, dengan kode keluar dan petunjuk perintah berikutnya. Berikut percobaan kedua tadi, seperti yang dibaca agen.",
     label: "Perintah dan keluaran: percobaan kedua, sebagai JSON",
-    skillBody: "Satu perintah mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai Toolips, tanpa mengirim apa pun.",
+    skillBody: `Satu perintah mengajari ${list("id", AGENTS)} memakai Toolips, tanpa mengirim apa pun.`,
     skillLabel: "Perintah: ajari agen AI",
-    note: "Hanya orang yang memasangnya untuk seluruh komputer: agen yang mencoba mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda. Perintah ini belum dicoba di Windows.",
+    note: "Pemasangan untuk seluruh komputer hanya oleh orang: agen yang mencoba mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda. Perintah ini belum dicoba di Windows.",
     skillLink: "Baca berkas skill",
   },
   roadmap: {
@@ -435,8 +440,8 @@ const id: Dictionary = {
         title: "PDF dan berkas kantor",
         today: [
           "Gabungkan, pecah, kecilkan, dan putar PDF",
-          "Daftar, pindah, ambil, dan hapus halaman",
-          "Pasang atau buka kata sandi",
+          "Tampilkan, pindahkan, ambil, dan hapus halaman",
+          "Pasang atau hapus kata sandi",
           "Nomor halaman, tanda air, dan buklet",
           "Simpan gambar yang ada di dalam PDF",
         ],
@@ -450,9 +455,9 @@ const id: Dictionary = {
       pictures: {
         title: "Gambar",
         today: [
-          "Ubah ukuran, kompres, konversi, potong, dan putar: baca JPG, PNG, GIF, WebP, BMP, TIFF; tulis JPG, PNG, GIF",
+          `Ubah ukuran, kompres, konversi, potong, dan putar: baca ${list("id", IMAGE_IN)}; tulis ${list("id", IMAGE_OUT)}`,
           "Hapus data lokasi dan kamera",
-          "Tanda air atau gambar abu-abu",
+          "Beri tanda air atau jadikan abu-abu",
           "Satukan gambar menjadi satu PDF",
           "Buat kode QR",
         ],
@@ -484,7 +489,7 @@ const id: Dictionary = {
       },
       agents: {
         title: "Untuk agen AI",
-        today: ["Jawaban JSON dengan kode keluar dan petunjuk", "Skill untuk Claude Code, Codex, Cursor, dan Gemini CLI"],
+        today: ["Jawaban JSON dengan kode keluar dan petunjuk", `Skill untuk ${list("id", AGENTS)}`],
         planned: [
           "Server MCP lokal, agar agen memanggil Toolips sebagai alat",
           "Rangkaian perintah tersimpan untuk berkas baru di sebuah folder",
@@ -513,7 +518,7 @@ const id: Dictionary = {
     items: [
       {
         q: "Apakah ada yang memakai jaringan?",
-        a: "Pemasang mengunduh rilis dari GitHub dan memeriksa checksum-nya. Perintah `network` terhubung ke host yang disebutkan, dan `network domain list` bertanya ke crt.sh, catatan publik sertifikat. Perintah lain tidak memakai jaringan.",
+        a: `Pemasang mengunduh rilis dari GitHub dan memeriksa checksum-nya. Perintah ${list("id", code(LOCAL_TYPES))} hanya bekerja pada berkas lokal dan tidak pernah memakai jaringan.`,
       },
       {
         q: "Apakah berbayar?",

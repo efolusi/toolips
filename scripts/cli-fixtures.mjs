@@ -1,5 +1,7 @@
-// The command line as the page sees it: `toolips schema` and `toolips --help` of
-// the release the page names (CHECKED_RELEASE in src/lib/cli.ts).
+// The command line as the page sees it: `toolips schema`, `toolips --help` and
+// the README of the release the page names (CHECKED_RELEASE in src/lib/cli.ts).
+// install.sh is not in a release: src/lib/cli-fixtures/install.txt is
+// `git show <CHECKED_COMMIT>:install.sh` of sgnd/toolips.
 //
 //   node scripts/cli-fixtures.mjs <folder>   writes src/lib/cli-fixtures/ from the
 //                                            binary in <folder> (an unpacked release)
@@ -32,6 +34,16 @@ export function liveCli(dir) {
     help: run(dir, ["--help"]),
     readme: readFileSync(join(dir, "README.md"), "utf8"),
   };
+}
+
+/**
+ * The README as the fixture keeps it: up to its licence section, which names
+ * the author and an address the page has no use for.
+ */
+export function readmeUpToLicense(text) {
+  const end = text.indexOf("\n## License\n");
+  if (end < 0) throw new Error("the README has no License section");
+  return text.slice(0, end + 1);
 }
 
 /**
@@ -95,10 +107,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error("usage: node scripts/cli-fixtures.mjs <folder with an unpacked toolips release>");
     process.exit(2);
   }
-  const { schema, help } = liveCli(dir);
+  const { schema, help, readme } = liveCli(dir);
   mkdirSync(FIXTURES, { recursive: true });
   writeFileSync(join(FIXTURES, "schema.json"), `${JSON.stringify(schema, null, 2)}\n`);
   writeFileSync(join(FIXTURES, "help.txt"), help);
+  writeFileSync(join(FIXTURES, "readme.md"), readmeUpToLicense(readme));
   const { outputs, qr } = liveSamples(dir);
   writeFileSync(join(FIXTURES, "samples.json"), `${JSON.stringify(outputs, null, 2)}\n`);
   mkdirSync(dirname(SAMPLE_QR), { recursive: true });
