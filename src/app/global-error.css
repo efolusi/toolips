@@ -1,0 +1,14 @@
+/* The last-resort error screen (global-error.tsx). It replaces the root layout,
+   so globals.css and its tokens are not loaded: system colours only. A file of
+   its own, because the security policy allows no inline style. */
+.ge-body {
+  font-family: -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: Canvas; color: CanvasText; text-align: center; padding: 32px;
+}
+.ge-title { font-weight: 800; font-size: 48px; text-transform: uppercase; line-height: 0.95; }
+.ge-body p { color: GrayText; max-width: 440px; }
+.ge-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ge-btn { box-sizing: border-box; min-height: 44px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.ge-btn--primary { background: CanvasText; color: Canvas; border: 0; }
+.ge-btn--secondary { background: transparent; color: CanvasText; border: 1.5px solid CanvasText; }

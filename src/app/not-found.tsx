@@ -23,27 +23,19 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NotFound() {
   const locale = await requestLocale();
   const t = dictionaries[locale].notFound;
-
-  const [lead, accent, trail] = t.title;
   return (
-    <div style={{ background: "var(--bg-base)", color: "var(--text-primary)", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <div className="tl-page tl-page--fill">
       <SiteNav locale={locale} notFound />
-      <main id="main" tabIndex={-1} className="lp-404 lp-hero">
-        <div className="lp-wrap">
-          <p className="lp-proof" style={{ marginTop: 0, marginBottom: 16 }}>
-            {fill(t.eyebrow, { code: 404 })}
-          </p>
-          <h1 className="lp-h1">
-            {lead}
-            <span className="lp-script">{accent}</span>
-            {trail}
-          </h1>
-          <p className="lp-hero__sub">{t.lead}</p>
-          <div className="lp-actions-row">
-            <Link href={localizedPath(locale, "/")} className="lp-pill lp-pill--primary">
+      <main id="main" tabIndex={-1} className="tl-404">
+        <div className="tl-wrap">
+          <p className="tl-404__code">{fill(t.eyebrow, { code: 404 })}</p>
+          <h1 className="tl-h1">{t.title}</h1>
+          <p className="tl-hero__lead">{t.lead}</p>
+          <div className="tl-404__actions">
+            <Link href={localizedPath(locale, "/")} className="tl-pill tl-pill--primary">
               {t.backHome}
             </Link>
-            <Link href={localizedPath(locale, "/#install")} className="lp-pill lp-pill--outline">
+            <Link href={localizedPath(locale, "/#install")} className="tl-pill tl-pill--outline">
               {t.install}
             </Link>
           </div>

@@ -12,6 +12,8 @@ const config = {
   eslint: { ignoreDuringBuilds: false },
   experimental: { optimizePackageImports: ["@efolusi/meridian"] },
   poweredByHeader: false,
+  // The commit of the build, for GET /healthz (src/lib/release.ts). GitHub Actions sets GITHUB_SHA.
+  env: { RELEASE_SHA: process.env.GITHUB_SHA ?? "" },
   reactStrictMode: true,
   async redirects() {
     // The pages of the retired web product lead to the landing page.

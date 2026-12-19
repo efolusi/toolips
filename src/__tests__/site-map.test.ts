@@ -38,9 +38,9 @@ describe("the sitemap", () => {
 });
 
 describe("robots", () => {
-  it("allows the whole site and names the sitemap", () => {
+  it("allows the whole site but the framework's error route and the health check, and names the sitemap", () => {
     const r = robots();
-    expect(r.rules).toEqual([{ userAgent: "*", allow: "/", disallow: [] }]);
+    expect(r.rules).toEqual([{ userAgent: "*", allow: "/", disallow: ["/_global-error", "/healthz"] }]);
     expect(r.sitemap).toBe(`${BASE}/sitemap.xml`);
   });
 });

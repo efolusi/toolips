@@ -7,8 +7,10 @@
 // checks every command below against src/lib/cli-fixtures/schema.json, a copy of
 // `toolips schema` of that release, and in CI against the released binary.
 //
-// The commands are the same in both languages, so they live here and not in the
-// dictionary (src/lib/i18n.ts keeps the sentences around them).
+// The commands and the output are the same in both languages, so they live here
+// and not in the dictionary (src/lib/i18n.ts keeps the sentences around them).
+
+import samples from "./cli-fixtures/samples.json";
 
 /** The release whose README, CHANGELOG, `schema` and `--help` the page was checked against. */
 export const CHECKED_RELEASE = "v0.3.0";
@@ -42,38 +44,47 @@ export const VERIFY_LINE = "toolips version";
 /** The command that teaches an AI agent to use toolips. */
 export const AGENT_LINE = "toolips agent skill install";
 
-export type RowId = "join" | "pages" | "resize" | "strip" | "qr" | "checksum";
+/** One run the page shows: the line as typed, its exit code and what it printed at a terminal. */
+export type Sample = { command: string; exit: number; output: string };
 
-/** One command line per entry, as typed. Grouped by the job a person has in mind. */
-export const ROW_COMMANDS: Readonly<Record<RowId, readonly string[]>> = {
-  join: [
-    "toolips document pdf merge cover.pdf report.pdf --to joined.pdf",
-    "toolips image merge page1.jpg page2.jpg --to scan.pdf",
-    "toolips document pdf split joined.pdf --span 5 --to-dir parts",
-    "toolips document pdf compress scan.pdf --to smaller.pdf",
+/**
+ * What the checked release printed for the runs of scripts/cli-fixtures.mjs
+ * (RUNS), on made-up files. The page shows these and nothing else as output;
+ * src/lib/__tests__/samples.test.ts runs them again in CI and compares.
+ */
+export const SAMPLES = samples as Readonly<Record<"qr" | "merge" | "move" | "list" | "again" | "hash" | "jsonError", Sample>>;
+
+/** The QR code the `qr` run wrote, as the release wrote it (public/samples). */
+export const SAMPLE_QR = { src: "/samples/toolips-qr.png", width: 296, height: 296 } as const;
+
+export type TrackId = "documents" | "pictures" | "media" | "files" | "agents";
+
+/**
+ * The roadmap of the page, by the job a person has. Each "works today" line of a
+ * track names the command paths (or global flags) behind it, one entry per line
+ * of `roadmap.tracks[id].today` in the dictionary. A test checks every path in
+ * `toolips schema` of the checked release. Planned lines are goals: they name no
+ * command, because none exists yet.
+ */
+export const TODAY: Readonly<Record<TrackId, readonly (readonly string[])[]>> = {
+  documents: [
+    ["document pdf merge", "document pdf split", "document pdf compress", "document pdf rotate"],
+    ["document pdf page list", "document pdf page move", "document pdf page extract", "document pdf page delete"],
+    ["document pdf encrypt", "document pdf decrypt"],
+    ["document pdf edit"],
+    ["document pdf image extract"],
   ],
-  pages: [
-    "toolips document pdf page list report.pdf",
-    "toolips document pdf page move report.pdf --pages 7 --after 0 --to reordered.pdf",
-    "toolips document pdf page extract report.pdf --pages 2-4 --to excerpt.pdf",
+  pictures: [
+    ["image resize", "image compress", "image convert", "image crop", "image rotate"],
+    ["image strip"],
+    ["image edit"],
+    ["image merge"],
+    ["image qr create"],
   ],
-  resize: [
-    "toolips image resize photo.jpg --width 800 --to small.jpg",
-    'toolips image resize "holiday/*.jpg" --width 1200 --to-dir resized',
-    "toolips image compress photo.jpg --quality 80 --to lighter.jpg",
-    "toolips image convert logo.png --format jpg --to logo.jpg",
-  ],
-  strip: ['toolips image strip "holiday/*.jpg" --to-dir clean'],
-  qr: ["toolips image qr create https://example.com --to site.png"],
-  checksum: [
-    "toolips file hash installer.dmg",
-    "toolips file check --sum-file checksums.txt",
-  ],
+  media: [],
+  files: [["file hash", "file check"]],
+  agents: [["--output"], ["agent skill install"]],
 };
 
-/** The order of the groups and rows on the page: PDFs, pictures, files and codes. */
-export const GROUPS: readonly { id: "pdf" | "pictures" | "files"; rows: readonly RowId[] }[] = [
-  { id: "pdf", rows: ["join", "pages"] },
-  { id: "pictures", rows: ["resize", "strip"] },
-  { id: "files", rows: ["qr", "checksum"] },
-];
+/** The order of the tracks on the page. */
+export const TRACKS: readonly TrackId[] = ["documents", "pictures", "media", "files", "agents"];

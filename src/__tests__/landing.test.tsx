@@ -7,24 +7,24 @@ import {
   AGENT_LINE,
   AGENT_SKILL_URL,
   CHANGELOG_URL,
-  CHECKED_RELEASE,
-  GROUPS,
   INSTALL_LINE,
-  LATEST_RELEASE_URL,
   LICENSE_NAME,
   LICENSE_URL,
   RELEASES_URL,
   REPO_URL,
-  ROW_COMMANDS,
+  SAMPLE_QR,
+  SAMPLES,
+  TRACKS,
 } from "~/lib/cli";
 import { dictionaries, LOCALES, type Locale } from "~/lib/i18n";
 
 const html = (locale: Locale) => renderToStaticMarkup(<LandingMain locale={locale} />);
 const footer = (locale: Locale) => renderToStaticMarkup(<SiteFooter locale={locale} />);
 
-/** The text a reader sees: tags gone, entities decoded. */
+/** The text a reader sees: tags gone (a <wbr> and a <span> add no space), entities decoded. */
 const text = (markup: string) =>
   markup
+    .replace(/<wbr\/?>|<\/?span[^>]*>/g, "")
     .replace(/<[^>]*>/g, " ")
     .replace(/&quot;/g, '"')
     .replace(/&#x27;/g, "'")
@@ -36,8 +36,32 @@ const text = (markup: string) =>
 
 const hrefs = (markup: string) => [...markup.matchAll(/<a\s[^>]*href="([^"]*)"/g)].map((m) => m[1] ?? "");
 const ids = (markup: string) => [...markup.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1] ?? "");
-const headings = (markup: string) =>
-  [...markup.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+const headings = (markup: string) => [...markup.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+
+/** The markup of every element marked planned, and the page with those elements taken out. */
+function split(markup: string): { planned: string; rest: string } {
+  let planned = "";
+  let rest = markup;
+  // Planned blocks are <div data-state="planned">; none holds another <div> that closes early.
+  for (;;) {
+    const start = rest.search(/<div[^>]*data-state="planned"/);
+    if (start < 0) break;
+    let depth = 0;
+    let i = start;
+    const tag = /<(\/?)div\b[^>]*>/g;
+    tag.lastIndex = start;
+    for (let m = tag.exec(rest); m; m = tag.exec(rest)) {
+      depth += m[1] ? -1 : 1;
+      if (depth === 0) {
+        i = m.index + m[0].length;
+        break;
+      }
+    }
+    planned += rest.slice(start, i);
+    rest = rest.slice(0, start) + rest.slice(i);
+  }
+  return { planned, rest };
+}
 
 describe.each(LOCALES)("the landing page (%s)", (lang) => {
   const page = html(lang);
@@ -52,34 +76,61 @@ describe.each(LOCALES)("the landing page (%s)", (lang) => {
     });
   });
 
-  it("leads with the install line, the check that it worked and the release it was checked on", () => {
-    expect(text(page)).toContain(INSTALL_LINE);
-    expect(text(page)).toContain("$ toolips version");
-    expect(page.indexOf('id="install"')).toBeLessThan(page.indexOf('id="commands"'));
-    expect(text(page)).toContain(`Toolips ${CHECKED_RELEASE}`);
-  });
-
-  it("has every section the header and the footer jump to", () => {
-    for (const id of ["install", "commands", "private", "agents", "faq"]) expect(ids(page), id).toContain(id);
-  });
-
-  it("shows every command of every row, as typed", () => {
+  it("leads with the end goal, then the install line marked as working today", () => {
     const body = text(page);
-    for (const group of GROUPS) {
-      for (const id of group.rows) {
-        for (const line of ROW_COMMANDS[id]) expect(body, line).toContain(`$ ${line}`);
-      }
-    }
-    expect(body).toContain(`$ ${AGENT_LINE}`);
+    expect(body.indexOf(t.hero.title)).toBe(0);
+    expect(body).toContain(INSTALL_LINE);
+    expect(body).toContain("$ toolips version");
+    const install = page.slice(page.indexOf('id="install"'));
+    expect(install.indexOf(t.state.today)).toBeLessThan(install.indexOf("<pre"));
+    expect(page.indexOf('id="install"')).toBeLessThan(page.indexOf('id="runs"'));
   });
 
-  it("links only to this language's pages, the toolips repository and efolusi.com", () => {
-    const allowed = [REPO_URL, RELEASES_URL, LATEST_RELEASE_URL, LICENSE_URL, CHANGELOG_URL, AGENT_SKILL_URL];
+  it("has every section the header jumps to, plus the install block", () => {
+    for (const id of ["install", "runs", "agents", "roadmap", "faq"]) expect(ids(page), id).toContain(id);
+  });
+
+  it("shows real output: every recorded run, as typed and as printed", () => {
+    const body = text(page);
+    for (const run of Object.values(SAMPLES)) {
+      expect(body, run.command).toContain(`$ ${run.command}`);
+      // Each printed line is an element of its own (src/__tests__/run-boxes.test.tsx), so compare line by line.
+      for (const line of run.output.split("\n")) expect(body, run.command).toContain(text(line.replace(/&/g, "&amp;").replace(/</g, "&lt;")));
+    }
+    expect(Object.keys(SAMPLES)).toHaveLength(7);
+  });
+
+  it("shows the QR code the release wrote, at its own size, with alt text in this language", () => {
+    expect(page).toContain(`src="${SAMPLE_QR.src}"`);
+    expect(page).toContain(`width="${SAMPLE_QR.width}" height="${SAMPLE_QR.height}"`);
+    expect(page).toContain(`alt="${t.hero.qrAlt}"`);
+  });
+
+  it("lets a keyboard scroll every output box: each one takes focus and sits in a named group", () => {
+    const boxes = [...page.matchAll(/<div class="tl-run" role="group" aria-label="([^"]+)"><pre class="tl-run__pre" tabindex="0">/g)];
+    expect(boxes).toHaveLength(5);
+    expect(new Set(boxes.map((m) => m[1])).size).toBe(5);
+  });
+
+  it("marks every roadmap line: today in a today column, the rest in a planned one", () => {
+    for (const id of TRACKS) {
+      const track = t.roadmap.tracks[id];
+      const start = page.indexOf(`id="tl-track-${id}"`);
+      const block = page.slice(start, page.indexOf("</section>", start));
+      const [today = "", planned = ""] = block.split('data-state="planned"');
+      for (const line of track.today) expect(today, line).toContain(`<li>${line.replace(/&/g, "&amp;")}</li>`);
+      for (const line of track.planned) expect(planned, line).toContain(`<li>${line.replace(/&/g, "&amp;")}</li>`);
+      expect(today).toContain(t.state.today);
+      expect(planned).toContain(t.state.planned);
+    }
+  });
+
+  it("links only to this language's pages and the toolips repository", () => {
+    const allowed = [REPO_URL, RELEASES_URL, LICENSE_URL, CHANGELOG_URL, AGENT_SKILL_URL];
     for (const href of hrefs(page)) {
       const ok = allowed.includes(href) || href === `/${lang}` || href.startsWith(`/${lang}#`);
       expect(ok, `${lang}: ${href}`).toBe(true);
     }
-    // And each of them lands somewhere: a jump goes to a section that exists.
     for (const href of hrefs(page).filter((h) => h.includes("#"))) {
       expect(ids(page), href).toContain(href.split("#")[1]);
     }
@@ -87,40 +138,36 @@ describe.each(LOCALES)("the landing page (%s)", (lang) => {
 
   it("names its commands in a group with a name, and puts no label on a <pre>", () => {
     expect(page).not.toMatch(/<pre[^>]*aria-label/);
-    const groups = [...page.matchAll(/<div class="lp-cmd" role="group" aria-label="([^"]+)"/g)].map((m) => m[1]);
-    // The install block, six rows and the agent block.
-    expect(groups).toHaveLength(1 + GROUPS.flatMap((g) => g.rows).length + 1);
-    expect(new Set(groups).size).toBe(groups.length);
+    const groups = [...page.matchAll(/<div class="tl-cmd" role="group" aria-label="([^"]+)"/g)].map((m) => m[1]);
+    // The install block and the agent block.
+    expect(groups).toHaveLength(2);
+    expect(page).toContain(`$ </span>${AGENT_LINE.split(" ").map((w) => `<span class="tl-word">${w}</span>`).join(" ")}`);
   });
 
   it("hides the prompt of a command from a screen reader", () => {
-    const prompts = [...page.matchAll(/<span class="lp-prompt"([^>]*)>/g)];
-    expect(prompts.length).toBeGreaterThan(10);
+    const prompts = [...page.matchAll(/<span class="tl-prompt"([^>]*)>/g)];
+    // One per recorded run, two in the install block, one in the agent block.
+    expect(prompts.length).toBe(Object.keys(SAMPLES).length + 3);
     for (const [, attrs] of prompts) expect(attrs).toContain('aria-hidden="true"');
   });
 
-  it("breaks a command only at a space: every word is one unbreakable span", () => {
-    const line = ROW_COMMANDS.pages[1] ?? "";
-    for (const word of line.split(" ")) expect(page).toContain(`<span class="lp-word">${word.replace(/&/g, "&amp;")}</span>`);
+  it("has no backtick left in its sentences (the output keeps the ones the command line printed)", () => {
+    expect(text(page.replace(/<pre[\s\S]*?<\/pre>/g, " "))).not.toContain("`");
   });
 
-  it("has no backtick left on the page", () => {
-    expect(text(page)).not.toContain("`");
-  });
-
-  it("says its release and licence from the one place that knows them", () => {
-    expect(text(page)).toContain(`Release ${CHECKED_RELEASE}`.replace("Release", lang === "en" ? "Release" : "Rilis"));
-    expect(text(page)).toContain(LICENSE_NAME);
-  });
-
-  it("has a digit nowhere outside a command, a release, a licence and the checksum name", () => {
+  it("has a digit nowhere outside a command, its output, the licence and the checksum name", () => {
     const prose = text(page.replace(/<pre[\s\S]*?<\/pre>/g, " "))
-      .replace(new RegExp(CHECKED_RELEASE.replace(/\./g, "\\."), "g"), "")
       .replace(LICENSE_NAME, "")
       .replace(/SHA-256/g, "");
-    // The inline code of a sentence is a command or a path, which may carry a digit.
-    const withoutCode = prose.replace(/(--?[a-z][a-z-]*|\bholiday\/\*\.jpg)/g, "");
-    expect(withoutCode).not.toMatch(/\d/);
+    expect(prose).not.toMatch(/\d/);
+  });
+
+  it("reads as the product's page, not a test report", () => {
+    const prose = text(page.replace(/<pre[\s\S]*?<\/pre>/g, " "));
+    // No version in the body, no commit, no "every example runs on", no note about an older site.
+    expect(prose).not.toMatch(/\bv\d|[0-9a-f]{7,}|every example|setiap contoh|what happened to|apa yang terjadi pada/i);
+    // No accent word set in italic colour inside a heading.
+    expect(page).not.toMatch(/<h[1-3][^>]*>[^<]*<(em|i|span class="[^"]*script)/);
   });
 
   it("has the same structure as the other language", () => {
@@ -128,8 +175,6 @@ describe.each(LOCALES)("the landing page (%s)", (lang) => {
     expect(ids(other).sort()).toEqual(ids(page).sort());
     expect(headings(other)).toEqual(headings(page));
     expect(hrefs(other).map((h) => h.replace(/^\/(en|id)/, ""))).toEqual(hrefs(page).map((h) => h.replace(/^\/(en|id)/, "")));
-    const commandSpans = (markup: string) => [...markup.matchAll(/<span class="lp-word">([^<]*)<\/span>/g)].map((m) => m[1]);
-    expect(commandSpans(other).length).toBeGreaterThan(40);
   });
 
   it("writes its accessible names in the language of the page", () => {
@@ -138,10 +183,49 @@ describe.each(LOCALES)("the landing page (%s)", (lang) => {
     expect(mine.length).toBeGreaterThan(5);
     if (lang === "id") {
       const english = new Set(labels(html("en")));
-      // The same word is allowed to be the same in both languages ("GitHub"); a sentence is not.
       for (const label of mine) if (label.includes(" ")) expect(english.has(label), label).toBe(false);
     }
     expect(t.htmlLang).toBe(lang);
+  });
+});
+
+// Where Toolips is going is told on the page, and always as a goal. These words name what does not exist
+// yet; outside an element marked planned (and the one FAQ answer that says the paid plan is planned) none
+// of them may appear. Words that sell something that does not exist may appear nowhere.
+describe.each(LOCALES)("goals on the page (%s)", (lang) => {
+  const GOAL = {
+    en: /\bapps?\b|web app|hosted|\bcloud\b|\bmcp\b|\bapi\b|paid plan|\bteams?\b|iphone|ipad|\bmac\b/i,
+    id: /aplikasi|layanan daring|\bcloud\b|\bmcp\b|\bapi\b|paket berbayar|\btim\b|iphone|ipad|\bmac\b/i,
+  } as const;
+  const SELLING = {
+    en: /sign[ -]?(in|up)|log[ -]?in|checkout|subscri|coming soon|available now|\$\s?\d|per month|\bpro\b|trial|pre-?order|waitlist/i,
+    id: /masuk akun|masuk ke akun|daftar akun|langganan|segera hadir|sudah tersedia|\brp\b|per bulan|\bpro\b|uji coba|pra-?pesan|daftar tunggu/i,
+  } as const;
+  const t = dictionaries[lang];
+  const page = html(lang);
+  const COST = t.faq.items.at(-1);
+
+  it("names apps, the web app and the hosted service only inside a planned block", () => {
+    const { planned, rest } = split(page);
+    expect(text(planned)).toMatch(GOAL[lang]);
+    let outside = text(rest);
+    if (COST) outside = outside.replace(COST.a, "");
+    expect(outside.match(GOAL[lang])).toBeNull();
+  });
+
+  it("says in the cost answer that the paid plan is planned and nothing is for sale", () => {
+    expect(COST?.a).toMatch(lang === "en" ? /planned[\s\S]*nothing is for sale today/ : /direncanakan[\s\S]*belum ada yang dijual/);
+  });
+
+  it("sells nothing that does not exist: no sign-up, price, trial or waiting list anywhere", () => {
+    const everything = [text(page), text(footer(lang)), ...navLinks(t, lang).map((l) => l.label)].join(" ");
+    expect(everything.match(SELLING[lang])).toBeNull();
+  });
+
+  it("marks the block beyond the terminal as planned, and points to the releases to hear when it ships", () => {
+    const { planned } = split(page);
+    for (const item of t.roadmap.beyond.items) expect(text(planned)).toContain(item.title);
+    expect(planned).toContain(`href="${RELEASES_URL}"`);
   });
 });
 
@@ -151,7 +235,7 @@ describe.each(LOCALES)("the header and the footer (%s)", (lang) => {
 
   it("jump to sections the page has, under their own language", () => {
     const links = navLinks(t, lang);
-    expect(links.map((l) => l.key)).toEqual(["commands", "private", "agents", "faq"]);
+    expect(links.map((l) => l.key)).toEqual(["runs", "agents", "roadmap", "faq"]);
     for (const link of links) {
       expect(link.href).toBe(`/${lang}#${link.key}`);
       expect(ids(page), link.key).toContain(link.key);
@@ -159,69 +243,13 @@ describe.each(LOCALES)("the header and the footer (%s)", (lang) => {
     }
   });
 
-  it("has a footer whose links go to this page's sections, the repository and the legal pages", () => {
+  it("has a footer of one named list: the repository, the legal pages, home and efolusi.com", () => {
     const f = footer(lang);
     expect(hrefs(f).sort()).toEqual(
-      [
-        `/${lang}#commands`,
-        `/${lang}#install`,
-        `/${lang}#agents`,
-        REPO_URL,
-        RELEASES_URL,
-        CHANGELOG_URL,
-        LICENSE_URL,
-        `/${lang}/privacy`,
-        `/${lang}/terms`,
-        "https://efolusi.com",
-        `/${lang}`,
-      ].sort(),
+      [REPO_URL, RELEASES_URL, CHANGELOG_URL, LICENSE_URL, `/${lang}/privacy`, `/${lang}/terms`, "https://efolusi.com", `/${lang}`].sort(),
     );
-    for (const href of hrefs(f).filter((h) => h.includes("#"))) expect(ids(page)).toContain(href.split("#")[1]);
-  });
-
-  it("names its columns with headings that follow the page's last heading level", () => {
-    const f = footer(lang);
-    expect(headings(f)).toEqual([2, 2, 2]);
-    expect(f).not.toMatch(/<h4/);
-  });
-});
-
-// The page may promise only what runs. These are the things the earlier hosted site sold or linked to.
-// Only the one FAQ entry that explains what happened to it, and the note on the legal pages, may name them.
-describe.each(LOCALES)("what the page does not say (%s)", (lang) => {
-  const RETIRED = {
-    en: /sign[ -]?(in|up)|log[ -]?in|\baccounts?\b|pricing|\bprices?\b|\bpro\b|subscri|checkout|\bpay(ment)?s?\b|\bapi\b|\bmcp\b|\brest\b|\bcloud\b|hosted|web tools?|free tier|upgrade|toolips\.xyz|my\.efolusi/i,
-    id: /\bmasuk\b|daftar akun|\bakun\b|harga|\bpro\b|langganan|pembayaran|\bapi\b|\bmcp\b|\bcloud\b|layanan daring|dihosting|alat web|paket|toolips\.xyz|my\.efolusi/i,
-  } as const;
-  const NEGATED = { en: /\bno account\b/gi, id: /\btanpa akun\b/gi } as const;
-  const t = dictionaries[lang];
-
-  // The one FAQ entry that explains what happened. It may name the retired things; nothing else may.
-  const ENTRY = { en: /^What happened to the Toolips website/, id: /^Apa yang terjadi pada situs web Toolips/ } as const;
-  const explanation = t.faq.items.filter((item) => ENTRY[lang].test(item.q));
-
-  it("names none of them on the landing page, apart from the one entry that explains them", () => {
-    expect(explanation).toHaveLength(1);
-    let page = text(html(lang)).replace(NEGATED[lang], "");
-    for (const item of explanation) page = page.replace(item.q, "").replace(item.a, "");
-    expect(page.match(RETIRED[lang])).toBeNull();
-  });
-
-  it("names none of them in the footer or the header's labels", () => {
-    const labels = [...navLinks(t, lang).map((l) => l.label), t.nav.github, t.nav.install, text(footer(lang))].join(" ");
-    expect(labels.match(RETIRED[lang])).toBeNull();
-  });
-
-  it("explains what happened to the hosted site in that one entry, and says it is not available", () => {
-    const naming = t.faq.items.filter((item) => RETIRED[lang].test(item.q) || RETIRED[lang].test(item.a));
-    expect(naming).toEqual(explanation);
-    expect(explanation[0]?.a).toMatch(lang === "en" ? /not available/ : /tidak tersedia/);
-  });
-
-  it("has a link, a button or a nav item to none of the retired places", () => {
-    const all = [...hrefs(html(lang)), ...hrefs(footer(lang)), ...navLinks(t, lang).map((l) => l.href)];
-    for (const href of all) {
-      expect(href, href).not.toMatch(/toolips\.xyz|my\.efolusi|\/pricing|\/docs|\/blog|\/status|\/tool\/|\/account|\/sign-in|\/api\b/);
-    }
+    expect(f).toContain(`<nav aria-label="${t.footer.label}">`);
+    // No column headings: six links need none.
+    expect(headings(f)).toEqual([]);
   });
 });

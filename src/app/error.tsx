@@ -17,9 +17,7 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
-  Icon,
 } from "@efolusi/meridian";
 
 export default function Error({
@@ -35,36 +33,19 @@ export default function Error({
   const t = dictionaries[useClientLocale()].error;
 
   return (
-    <main
-      id="main"
-      tabIndex={-1}
-      style={{
-        minHeight: "60vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 32,
-      }}
-    >
+    <main id="main" tabIndex={-1} className="tl-error">
       <Empty>
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Icon name="triangle-alert" />
-          </EmptyMedia>
           <EmptyTitle>{t.title}</EmptyTitle>
           <EmptyDescription>{fill(t.body, { ref: error?.digest ? ` (ref ${error.digest})` : "" })}</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <div style={{ display: "flex", gap: 10 }}>
+          <div className="tl-error__actions">
             <Button type="button" onClick={reset} variant="primary">
               {t.retry}
             </Button>
             {/* Anchor stays an anchor: meridian Button has no href (established FASE 1-3 pattern). */}
-            <Link
-              href="/"
-              className="tlp-btn tlp-btn--secondary"
-              style={{ textDecoration: "none" }}
-            >
+            <Link href="/" className="tlp-btn tlp-btn--secondary tl-error__home">
               {t.home}
             </Link>
           </div>

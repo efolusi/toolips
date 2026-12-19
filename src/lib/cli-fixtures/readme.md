@@ -1,0 +1,134 @@
+# toolips
+
+[![CI](https://github.com/sgnd/toolips/actions/workflows/ci.yml/badge.svg)](https://github.com/sgnd/toolips/actions/workflows/ci.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![efolusi.com](https://img.shields.io/badge/web-efolusi.com-0a7ea4)](https://efolusi.com)
+
+**One local command line for your PDFs, images, QR codes, secret scans and TLS checks. For you and your AI agent.**
+
+To merge two PDFs, shrink a photo or check a certificate, most people
+upload the file to a website. toolips does the same jobs on your own
+machine, with one command that you and an AI agent (Claude Code, Codex,
+Cursor, Gemini CLI, your own bot) can both use:
+
+- **Your files stay on your machine.** `document`, `image`, `file` and
+  `security` commands never use the network. Only `network` commands connect,
+  and only to the host you name.
+- **Nothing is replaced by accident.** `--dry-run` shows what a command
+  would write, and an existing file is kept unless you add `--overwrite`.
+- **Readable text for you, JSON for an agent**, with an exit code and a
+  hint on every error.
+- **One file to install**, with no account and no sign-up.
+
+Web: [efolusi.com](https://efolusi.com).
+
+## Install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh
+```
+
+Or build from source (the Go version in `go.mod`):
+
+```sh
+make build   # → bin/toolips
+```
+
+## First five minutes
+
+```sh
+toolips version
+toolips list
+toolips document pdf merge a.pdf b.pdf --to out.pdf
+toolips image resize photo.jpg --width 800 --to small.jpg
+toolips network tls check example.com
+```
+
+A command is `toolips TYPE [KIND] [AREA] VERB INPUT [flags]`. Add `--help` at
+any level to see what is under it. `toolips schema` prints every command, with
+its flags and tier, as JSON.
+
+Agents: add `-o json` (or pipe stdout). Read `error.hint` on failure.
+The agent skill is [skills/toolips/SKILL.md](skills/toolips/SKILL.md).
+
+## Connect your AI agent
+
+```sh
+toolips agent skill install            # Claude Code, Codex, Cursor, Gemini CLI
+toolips agent skill install --project  # only for the folder you are in
+toolips agent skill install --dry-run  # show where it would write
+```
+
+It writes the toolips skill to `~/.claude/skills/toolips/SKILL.md` (Claude
+Code) and `~/.agents/skills/toolips/SKILL.md` (Codex, Cursor, Gemini CLI and
+others), and nothing else. It sends nothing anywhere. Untested on Windows
+so far: it is built for Windows but has not been run there. It adds no guard
+hook, because toolips holds no secrets to guard. Only a person may install for
+the whole computer: an AI agent gets `NEEDS_PERSON` (exit 6) and should ask you
+to run it; `--project` and `--dry-run` are open to an agent. Run it again after an
+update: a changed file is kept as `.bak`. Agents that read no skills can
+use [AGENTS.md](AGENTS.md).
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `document pdf merge / split / compress / rotate` | PDF editing (pdfcpu) |
+| `document pdf show` | Pages, page size, metadata, encryption |
+| `document pdf encrypt / decrypt` | Add or remove a password (AES-256) |
+| `document pdf edit` | Several changes in one run: `--watermark`, `--number`, then `--nup` (several pages per sheet) or `--booklet` (print and fold) |
+| `document pdf page list` | Number, size in points (as a reader shows it) and rotation of each page (`--pages` to choose; PDFs of up to 10,000 pages) |
+| `document pdf page move` | Move the chosen pages to just after another page, or to the front; bookmarks, links, form and title stay (`--pages`, `--after`; a signed PDF needs `--yes`; PDFs of up to 10,000 pages) |
+| `document pdf page extract / delete` | Write the chosen pages, in the order given, or everything else (`--pages`) |
+| `document pdf image extract` | Save the **embedded** pictures (not page rasterization) |
+| `image compress / resize / convert / crop / rotate / edit` | Read JPG, PNG, GIF, WebP, BMP, TIFF; write JPG, PNG, GIF (many files, a folder, or a glob). `edit` adds `--watermark` and `--grayscale` |
+| `image strip` | Remove EXIF, GPS and other metadata from JPG and PNG, without re-encoding |
+| `image merge` | Put images into one PDF |
+| `image qr create` | A QR code PNG from a text or URL (pure Go; `--level`, `--scale`; image at most 8192 pixels a side) |
+| `network tls check` | Expiry, chain, protocol |
+| `network http check` | Security header grade |
+| `network domain list` | Certificate transparency (crt.sh) |
+| `network dns show` | A, AAAA, MX, SPF and DMARC records |
+| `network email check` | MX, SPF and DMARC records, with mail problems flagged |
+| `security secret check` | Local patterns for keys and tokens |
+| `security jwt show` | A token's header and claims, with readable times; the token is read from a file or stdin |
+| `file hash` | SHA-256 (or SHA-512, SHA-1, MD5) of files |
+| `file check` | Compare files with a `checksums.txt` (`--sum-file`) |
+| `agent skill install` | Teach Claude Code, Codex, Cursor and Gemini CLI to use toolips |
+| `version` / `list` / `schema` / `completion` | About toolips, the command list, the full command table as JSON, shell completion |
+
+Global flags: `-o text\|json\|auto`, `--pretty`, `--dry-run` (writes), `--yes`
+(a person's yes; an agent adds it only after you agreed).
+File output: `--to` (one file, its extension names the format) and
+`--to-dir` (many results). An existing output stops with exit 8 unless you
+add `--overwrite`. Exit codes: 0 ok, 1 local failure, 2 invalid or usage,
+3 not found, 4 unreachable or wrong password, 5 denied, 6 approval needed,
+7 timeout, 8 output exists.
+
+Upgrading from v0.1.0? Every name changed and none is kept as an alias: see
+[CHANGELOG.md](CHANGELOG.md) for the old and the new names.
+
+## Size and memory
+
+Measured on a Mac with Apple silicon, release build (`make build`,
+`-s -w`), `/usr/bin/time -l`. Every CI run measures it again on Linux with
+`scripts/measure.sh`; the numbers are in the run's summary.
+
+| What | Result |
+|---|---|
+| Binary | 13 MB |
+| `document pdf merge` of five PDFs, 53 MB in all | 72 MB peak memory, 0.05 s |
+| `document pdf compress` of that 53 MB PDF | 72 MB peak memory, 0.05 s |
+
+The test PDFs hold random image data, so compress cannot shrink them.
+Your files will differ.
+
+## Build and test
+
+```sh
+CGO_ENABLED=0 go build -o bin/toolips ./cmd/toolips
+go test ./...
+make lint
+make dist    # linux/darwin/windows amd64+arm64 archives + checksums
+```
+

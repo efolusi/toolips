@@ -58,31 +58,33 @@ describe("coarse-pointer touch targets", () => {
     expect(block).not.toMatch(/::after \{ content: "";/);
     // The fine-pointer header overlays are switched off so grown controls never overlap.
     expect(block).toMatch(
-      /\.lp-header \.lp-pill--sm::after, \.lp-header \.lp-iconbtn::after \{ content: none; \}/,
+      /\.tl-header \.tl-pill--sm::after, \.tl-header \.tl-iconbtn::after \{ content: none; \}/,
     );
   });
 
   it("covers every control the 768px touch audit found under 44px", () => {
     for (const rule of [
-      ".lp-header .lp-pill--sm { height: var(--tap-min); }",
-      ".lp-iconbtn, .lp-avatar { width: var(--tap-min); height: var(--tap-min); }",
-      ".lp-brand, .wordmark-lockup, .lp-link { min-height: var(--tap-min); }",
+      ".tl-header .tl-pill--sm { height: var(--tap-min); }",
+      ".tl-iconbtn { width: var(--tap-min); height: var(--tap-min); }",
+      ".wordmark-lockup { min-height: var(--tap-min); }",
       ".chip, .chip--md { min-height: var(--tap-min); }",
       ".tlp-tool-chrome .icon-btn--md { flex: none; width: var(--tap-min); height: var(--tap-min); }",
-      ".lp-footer li a { display: inline-flex; align-items: center; min-width: var(--tap-min); min-height: var(--tap-min); }",
     ]) {
       expect(block).toContain(rule);
     }
     expect(block).toMatch(
       /\.ef-breadcrumb__link \{[^}]*min-width: var\(--tap-min\); min-height: var\(--tap-min\);/,
     );
-    expect(block).toMatch(
-      /\.lp-footer__bottom a \{[^}]*min-width: var\(--tap-min\); min-height: var\(--tap-min\); margin-block: calc\(\(19\.5px - var\(--tap-min\)\) \/ 2\);/,
-    );
+    // At every pointer: footer links, the Efolusi credit, the copy button and the links under a block.
+    expect(css).toMatch(/\.tl-brand \{[^}]*min-height: var\(--tap-min\);/);
+    expect(css).toMatch(/\.tl-footer__links a \{[^}]*min-width: var\(--tap-min\); min-height: var\(--tap-min\);/);
+    expect(css).toMatch(/\.tl-footer__legal a \{[^}]*min-width: var\(--tap-min\); min-height: var\(--tap-min\); margin-block: calc\(\(19\.5px - var\(--tap-min\)\) \/ 2\);/);
+    expect(css).toMatch(/\.tl-copy__btn \{[^}]*min-height: var\(--tap-min\); min-width: var\(--tap-min\);/);
+    expect(css).toMatch(/\.tl-more \{[^}]*min-height: var\(--tap-min\);/);
   });
 
   it("leaves mouse-driven sizes alone", () => {
-    expect(css).toMatch(/\.lp-pill--sm \{ height: 40px;/);
-    expect(css).toMatch(/\.lp-iconbtn \{\s*box-sizing: border-box; width: 36px; height: 36px;/);
+    expect(css).toMatch(/\.tl-pill--sm \{ height: 40px;/);
+    expect(css).toMatch(/\.tl-iconbtn \{\s*box-sizing: border-box; width: 36px; height: 36px;/);
   });
 });

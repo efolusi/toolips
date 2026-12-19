@@ -447,7 +447,7 @@ a:hover { text-decoration: none; }
    (b) `--pro` has no Meridian variant.
    Size roles: default = Meridian lg (--control-h-lg, in-content CTA, meets
    the tap minimum); --sm = Meridian md (--control-h-md, toolbars / dense
-   rows). Header capsules (.lp-pill, --radius-pill) are the site-wide nav
+   rows). Header capsules (.tl-pill, --radius-pill) are the site-wide nav
    pattern and deliberately stay a different shape. */
 .tlp-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1302,27 +1302,50 @@ a.ef-btn--ghost { color: var(--text-secondary); }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Landing, header, footer and 404: Efolusi flagship standard.
-   Container 1200 / 24px gutter, 64px header, pills 52 / 40, icon buttons 36
-   (44 at ≤640 for touch), radius 24 cards, sentence-case display type.
-   Every control height is set with `height` + border-box so <a> and <button>
-   render identically and no height comes from padding + line-height.
+   Landing, header, footer and 404 of toolips (class prefix tl-).
+   Family values (Meridian colours, type, the 64px header, 44px touch
+   targets) stay; the composition is toolips' own: a result beside every
+   claim, a solid mark for what runs today and a dashed one for what is
+   planned. Every control height is set with `height` or `min-height` and
+   border-box, so <a> and <button> render alike.
    ════════════════════════════════════════════════════════════════════════ */
-:root { --nav-h: 64px; }
-
-/* Vertical rhythm: flagship efolusi.com values. Width-only breakpoints and
-   literal px, so a short viewport never compresses a section. */
 :root {
-  --section-y: 96px;
-  --hero-top: 80px; --hero-bottom: 88px;
+  --nav-h: 64px;
+  --section-y: 88px;
+  --hero-top: 72px; --hero-bottom: 88px;
   --page-hero-top: 80px; --page-hero-bottom: 56px;
   --tap-min: 44px;
+  --gutter: 24px;
+  /* The output panels: one ink surface in both themes, so output reads as
+     output whatever the page around it. Measured on --tl-run-bg, light / dark:
+     fg 15.1 / 17.0, out 9.6 / 10.8, prompt 5.6 / 6.4, stop 8.3 / 9.3. */
+  --tl-run-bg: #1E1A14;
+  --tl-run-fg: #F3EFE7;
+  --tl-run-out: #C9C0B2;
+  --tl-run-prompt: #9C9280;
+  --tl-run-stop: #E8A385;
+  --tl-run-edge: rgba(0, 0, 0, .45);
+  /* The band on the edge of an output box that has more to see: at the edge
+     #898580 on the light-theme ink, #817E78 on the dark: 4.7:1 / 4.8:1 (3:1 needed). */
+  --tl-run-more: rgba(243, 239, 231, .5);
+  /* The two marks. Today: green on a soft green. Planned: a dashed edge in the
+     muted text colour, 3:1 or more against the page. */
+  --tl-today-fg: #2F6B3F;
+  --tl-today-bg: #E3F1E5;
+  --tl-plan-edge: #746A55;
+}
+[data-theme="dark"] {
+  --tl-run-bg: #0F0C09;
+  --tl-run-edge: rgba(0, 0, 0, .7);
+  --tl-today-fg: #7CC48D;
+  --tl-today-bg: #1C2B1F;
+  --tl-plan-edge: #9C9280;
 }
 @media (max-width: 1020px) {
-  :root { --section-y: 80px; --hero-top: 64px; --hero-bottom: 72px; --page-hero-top: 64px; --page-hero-bottom: 48px; }
+  :root { --section-y: 72px; --hero-top: 56px; --hero-bottom: 72px; --page-hero-top: 64px; --page-hero-bottom: 48px; }
 }
 @media (max-width: 640px) {
-  :root { --section-y: 64px; --hero-top: 48px; --hero-bottom: 56px; --page-hero-top: 48px; --page-hero-bottom: 40px; }
+  :root { --section-y: 40px; --hero-top: 24px; --hero-bottom: 40px; --page-hero-top: 48px; --page-hero-bottom: 40px; --gutter: 16px; }
 }
 /* Sub-pages: a hero block, stacked sections, or one wrapper that is both. */
 .tlp-page-hero { padding-top: var(--page-hero-top); padding-bottom: var(--page-hero-bottom); }
@@ -1330,272 +1353,333 @@ a.ef-btn--ghost { color: var(--text-secondary); }
 .tlp-page { padding-top: var(--page-hero-top); padding-bottom: var(--section-y); }
 html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 
-.lp-wrap { max-width: 1200px; margin: 0 auto; padding-inline: 24px; width: 100%; min-width: 0; }
+.tl-page { background: var(--bg-base); color: var(--text-primary); }
+.tl-page--fill { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.tl-wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); width: 100%; min-width: 0; }
 
-/* Pills */
-.lp-pill {
+/* Pills: the header buttons and the 404 actions. */
+.tl-pill {
   box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   height: 52px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px;
   font-family: var(--font-body); font-size: 16px; font-weight: 600; line-height: 24px;
   white-space: nowrap; cursor: pointer; text-decoration: none; user-select: none;
-  transition: background-color 100ms var(--ease-out), border-color 100ms var(--ease-out), color 100ms var(--ease-out), transform 100ms var(--ease-out);
+  transition: background-color 100ms var(--ease-out), border-color 100ms var(--ease-out), color 100ms var(--ease-out);
 }
-.lp-pill:hover { text-decoration: none; }
-.lp-pill:active { transform: scale(.985); }
-.lp-pill:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 999px; }
-.lp-pill svg { width: 16px; height: 16px; flex: none; }
-.lp-pill--sm { height: 40px; padding: 0 20px; font-size: 14px; line-height: 21px; }
-/* Touch target: the 40px pill and the 36px icon button keep their drawn size,
-   but an invisible overlay extends the hit area to the 44px minimum. `inset`
-   resolves against the padding box, so each value carries the 1px border:
-   the hit box grows 2px / 4px per side, neighbours on the 8px gap never
-   overlap, and it is switched off at <=640 where controls are drawn at 44px.
-   Scoped to the header: positioning the filter pills re-rasterises their text. */
-.lp-header .lp-pill--sm, .lp-header .lp-iconbtn { position: relative; }
-.lp-header .lp-pill--sm::after { content: ""; position: absolute; inset: -3px -1px; }
-.lp-header .lp-iconbtn::after { content: ""; position: absolute; inset: -5px; }
-.lp-pill--primary, .lp-pill--primary:hover { color: #FFFFFF; }
-.lp-pill--primary { background: #2C1709; }
-.lp-pill--primary:hover { background: #1D0E04; }
-[data-theme="dark"] .lp-pill--primary, [data-theme="dark"] .lp-pill--primary:hover { color: #1E1A14; }
-[data-theme="dark"] .lp-pill--primary { background: #F3EFE7; }
-[data-theme="dark"] .lp-pill--primary:hover { background: #FFFFFF; }
-.lp-pill--outline, .lp-pill--outline:hover { color: var(--text-primary); }
-.lp-pill--outline { background: transparent; border-color: var(--border-strong); }
-.lp-pill--outline:hover { background: var(--bg-sunken); }
-.lp-pill--quiet, .lp-pill--quiet:hover { color: var(--text-secondary); }
-.lp-pill--quiet { background: transparent; border-color: var(--border); }
-.lp-pill--quiet:hover { background: var(--bg-sunken); border-color: var(--border-strong); color: var(--text-primary); }
-.lp-pill--quiet[aria-current="page"], .lp-pill--quiet[aria-pressed="true"] { background: #2C1709; border-color: #2C1709; color: #FFFFFF; }
-[data-theme="dark"] .lp-pill--quiet[aria-current="page"], [data-theme="dark"] .lp-pill--quiet[aria-pressed="true"] { background: #F3EFE7; border-color: #F3EFE7; color: #1E1A14; }
-.lp-pill--cream, .lp-pill--cream:hover { color: #2C1709; }
-.lp-pill--cream { background: #F8F4E6; }
-.lp-pill--cream:hover { background: #FFFFFF; }
-.lp-iconbtn {
+.tl-pill:hover { text-decoration: none; }
+.tl-pill:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 999px; }
+.tl-pill--sm { height: 40px; padding: 0 18px; font-size: 14px; line-height: 21px; }
+/* Touch target on a fine pointer: the 40px pill and the 36px icon button keep
+   their drawn size; an overlay takes the hit area to 44px. Coarse pointers draw
+   them at 44px instead (the pointer block below). */
+.tl-header .tl-pill--sm, .tl-header .tl-iconbtn { position: relative; }
+.tl-header .tl-pill--sm::after { content: ""; position: absolute; inset: -3px -1px; }
+.tl-header .tl-iconbtn::after { content: ""; position: absolute; inset: -5px; }
+.tl-pill--primary, .tl-pill--primary:hover { color: #FFFFFF; }
+.tl-pill--primary { background: #2C1709; }
+[data-theme="dark"] .tl-pill--primary, [data-theme="dark"] .tl-pill--primary:hover { color: #1E1A14; }
+[data-theme="dark"] .tl-pill--primary { background: #F3EFE7; }
+.tl-pill--outline, .tl-pill--outline:hover { color: var(--text-primary); }
+/* The edge is the muted text colour: 5.07:1 on the light page, 5.91:1 on the dark one. */
+.tl-pill--outline { background: transparent; border-color: var(--tl-plan-edge); }
+.tl-pill--quiet, .tl-pill--quiet:hover { color: var(--text-secondary); }
+.tl-pill--quiet { background: transparent; }
+@media (hover: hover) {
+  .tl-pill--primary:hover { background: #1D0E04; }
+  [data-theme="dark"] .tl-pill--primary:hover { background: #FFFFFF; }
+  .tl-pill--outline:hover, .tl-pill--quiet:hover { background: var(--bg-sunken); color: var(--text-primary); }
+}
+.tl-iconbtn {
   box-sizing: border-box; width: 36px; height: 36px; flex: none; display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--text-secondary);
   font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: .04em; line-height: 1;
   text-decoration: none; cursor: pointer; transition: background-color 100ms var(--ease-out), color 100ms var(--ease-out);
 }
-.lp-iconbtn:hover { background: var(--bg-sunken); color: var(--text-primary); text-decoration: none; }
-.lp-iconbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 999px; }
+@media (hover: hover) { .tl-iconbtn:hover { background: var(--bg-sunken); color: var(--text-primary); text-decoration: none; } }
+.tl-iconbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 999px; }
 
 /* Header */
-.lp-header {
+.tl-header {
   position: sticky; top: 0; z-index: 50; box-sizing: border-box; height: var(--nav-h);
-  background: color-mix(in srgb, var(--bg-base) 85%, transparent);
+  background: color-mix(in srgb, var(--bg-base) 88%, transparent);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 -1px 0 var(--border);
 }
-.lp-header__row { height: 100%; display: flex; align-items: center; gap: 24px; }
-.lp-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); flex: none; }
-.lp-brand:hover { text-decoration: none; color: var(--text-primary); }
-.lp-brand:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 12px; }
-.lp-footer__brand .lp-brand { gap: 8px; }
-.lp-brand .wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-.lp-nav { display: flex; gap: 8px; }
-.lp-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.lp-menu { display: none; position: relative; }
-.lp-menu > summary { list-style: none; }
-.lp-menu > summary::-webkit-details-marker { display: none; }
-.lp-menu[open] > summary { background: var(--bg-sunken); color: var(--text-primary); }
-.lp-menu__panel {
+.tl-header__row { height: 100%; display: flex; align-items: center; gap: 20px; }
+.tl-brand { display: inline-flex; align-items: center; min-height: var(--tap-min); gap: 10px; text-decoration: none; color: var(--text-primary); flex: none; }
+.tl-brand:hover { text-decoration: none; color: var(--text-primary); }
+.tl-brand:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 12px; }
+.tl-brand .wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.tl-nav { display: flex; gap: 4px; }
+.tl-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.tl-menu { display: none; position: relative; }
+.tl-menu > summary { list-style: none; }
+.tl-menu > summary::-webkit-details-marker { display: none; }
+.tl-menu[open] > summary { background: var(--bg-sunken); color: var(--text-primary); }
+.tl-menu__panel {
   position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 49;
-  display: flex; flex-direction: column; padding: 8px 24px 16px;
+  display: flex; flex-direction: column; padding: 8px var(--gutter) 16px;
   background: var(--bg-base); box-shadow: inset 0 1px 0 var(--border), var(--shadow-lg);
 }
-/* <details> content cannot transition on display, so the panel animates in
-   with a keyframe when [open] is set. Closing stays instant (no JS here). */
-.lp-menu[open] > .lp-menu__panel { animation: lpMenuIn 140ms var(--ease-out); }
-@keyframes lpMenuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lp-menu[open] > .lp-menu__panel { animation: none; } }
-.lp-menu__panel a {
-  box-sizing: border-box; height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px;
+.tl-menu__panel a {
+  box-sizing: border-box; min-height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px;
   font-size: 16px; font-weight: 500; line-height: 24px; color: var(--text-secondary); text-decoration: none;
 }
-.lp-menu__panel a:hover { background: var(--bg-sunken); color: var(--text-primary); text-decoration: none; }
-.lp-menu__panel a[aria-current="page"] { color: var(--text-primary); font-weight: 600; }
-.lp-menu__panel .lp-menu__only-sm { display: none; }
-.lp-avatar {
-  box-sizing: border-box; width: 36px; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-  background: #2C1709; color: #FFFFFF; font-family: var(--font-display); font-weight: 700; font-size: 14px; text-decoration: none;
-}
-[data-theme="dark"] .lp-avatar { background: #F3EFE7; color: #1E1A14; }
-.lp-avatar:hover { text-decoration: none; color: inherit; }
-
+.tl-menu__panel a:hover { background: var(--bg-sunken); color: var(--text-primary); text-decoration: none; }
+.tl-menu__panel .tl-menu__only-sm { display: none; }
 @media (max-width: 900px) {
-  .lp-nav { display: none; }
-  .lp-menu { display: block; }
+  .tl-nav { display: none; }
+  .tl-menu { display: block; }
 }
 @media (max-width: 640px) {
-  .lp-actions .lp-pill { display: none; }
-  .lp-menu__panel .lp-menu__only-sm { display: flex; }
-  .lp-iconbtn, .lp-avatar { width: 44px; height: 44px; }
-  .lp-header .lp-iconbtn::after { content: none; }
+  .tl-actions .tl-pill { display: none; }
+  .tl-menu__panel .tl-menu__only-sm { display: flex; }
+  .tl-iconbtn { width: 44px; height: 44px; }
+  .tl-header .tl-iconbtn::after { content: none; }
 }
 
+/* Type */
+.tl-h1, .tl-h2 { font-family: var(--font-display); color: var(--text-primary); margin: 0; text-wrap: balance; }
+.tl-h1 { font-size: clamp(34px, 5vw, 62px); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; max-width: 15ch; }
+.tl-h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; max-width: 22ch; }
+.tl-lede { margin: 14px 0 0; max-width: 60ch; font-size: 17px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+.tl-note { font-size: 14px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+.tl-page a:not([class]) { color: var(--text-primary); text-decoration-color: var(--tl-plan-edge); }
+
+/* Marks: what runs today and what is planned. Text in both, so colour is never the only cue. */
+.tl-state {
+  box-sizing: border-box; display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 6px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+}
+.tl-state--today { color: var(--tl-today-fg); background: var(--tl-today-bg); }
+.tl-state--planned { color: var(--text-secondary); border: 1.5px dashed var(--tl-plan-edge); }
+
+/* A link to the next thing to read, under a block. */
+.tl-more {
+  display: inline-flex; align-items: center; min-height: var(--tap-min); margin-top: 20px;
+  font-size: 15px; font-weight: 600; color: var(--brand); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+}
+.tl-more:hover { color: var(--brand-hover); }
+.tl-more:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
+
+/* Commands to type: a line breaks only between words, or after a slash in an
+   address, and a wrapped line hangs under the command, never under the prompt. */
+.tl-cmd { min-width: 0; }
+.tl-word { white-space: nowrap; }
+.tl-code {
+  margin: 0; padding: 14px 18px; box-sizing: border-box;
+  border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-card); color: var(--text-primary);
+  font-family: var(--font-mono); font-size: 14px; line-height: 1.7;
+  white-space: pre-wrap; overflow-wrap: normal; overflow-x: auto;
+}
+.tl-line { display: block; padding-left: 2ch; text-indent: -2ch; }
+.tl-prompt { color: var(--text-muted); user-select: none; }
+.tl-code-inline { font-family: var(--font-mono); font-size: .9em; overflow-wrap: anywhere; padding: .1em .35em; border-radius: 6px; background: var(--bg-sunken); color: var(--text-primary); }
+
+/* Commands with what they printed. A command breaks as in the install block,
+   and an output line between words; a wrapped line of either hangs under its
+   first word (2ch, the width of the prompt), so it never reads as a new line.
+   A word wider than the box (a checksum) scrolls inside it: the edge that has
+   more to see carries a light band, which the covers hide once that edge is
+   reached (they scroll with the text, the bands stay with the box). */
+.tl-run { min-width: 0; }
+.tl-run__pre {
+  margin: 0; padding: 16px 18px; box-sizing: border-box; border-radius: 14px;
+  color: var(--tl-run-fg); font-family: var(--font-mono); font-size: 13.5px; line-height: 1.65;
+  white-space: pre-wrap; overflow-wrap: normal; overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--tl-run-bg) 40%, transparent) left center / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--tl-run-bg) 40%, transparent) right center / 48px 100% no-repeat local,
+    linear-gradient(to right, var(--tl-run-more), transparent) left center / 24px 100% no-repeat scroll,
+    linear-gradient(to left, var(--tl-run-more), transparent) right center / 24px 100% no-repeat scroll,
+    var(--tl-run-bg);
+}
+/* On the dark page the ink box sits close to the page colour: a hairline keeps its edge. */
+[data-theme="dark"] .tl-run__pre { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.tl-run__pre:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.tl-run__cmd, .tl-run__ln { display: block; padding-left: 2ch; text-indent: -2ch; }
+/* An indented line (JSON) hangs 2ch past its own indent, not under a shallower key. */
+.tl-run__ln[data-indent="2"] { padding-left: 4ch; text-indent: -4ch; }
+.tl-run__ln[data-indent="4"] { padding-left: 6ch; text-indent: -6ch; }
+.tl-run__cmd .tl-prompt, .tl-run .tl-prompt { color: var(--tl-run-prompt); }
+.tl-run__out { display: block; color: var(--tl-run-out); margin-bottom: 14px; }
+.tl-run__out:last-child { margin-bottom: 0; }
+.tl-run__out--stop { color: var(--tl-run-stop); }
+
+/* Hero: the promise and the install line on one side, a file toolips made on
+   the other. */
+.tl-hero { padding-top: var(--hero-top); padding-bottom: var(--hero-bottom); }
+.tl-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px 56px; align-items: center; }
+.tl-hero__lead { margin: 20px 0 0; max-width: 50ch; font-size: 18px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+.tl-install { margin-top: 32px; max-width: 720px; }
+.tl-install__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.tl-install__label { margin: 0; flex: 1 1 100%; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+.tl-install__note { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.tl-hero__result { border-radius: 20px; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-lg); }
+.tl-hero__result .tl-run__pre { border-radius: 0; }
+.tl-qr { display: block; width: 222px; height: 222px; margin: 28px auto; image-rendering: pixelated; }
+
+/* Copy button in the install head. Its edge is the muted text colour, 3:1 or
+   more against the card; the status before it is spoken. */
+.tl-copy { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.tl-copy__status { order: -1; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+.tl-copy__btn {
+  box-sizing: border-box; min-height: var(--tap-min); min-width: var(--tap-min); padding: 0 18px; border: 1px solid var(--tl-plan-edge); border-radius: 999px;
+  background: var(--bg-card); color: var(--text-primary); font: 600 14px/1.5 var(--font-body); cursor: pointer;
+  transition: background-color 100ms var(--ease-out);
+}
+@media (hover: hover) { .tl-copy__btn:hover { background: var(--bg-sunken); } }
+.tl-copy__btn:active { background: var(--bg-sunken); }
+.tl-copy__btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
 /* Sections */
-.lp-section { padding-block: var(--section-y); box-shadow: inset 0 1px 0 var(--border); }
-.lp-head { max-width: 720px; margin: 0 auto; text-align: center; }
-.lp-h1, .lp-h2 { font-family: var(--font-display); color: var(--text-primary); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
-.lp-h1 { font-size: clamp(38px, 4.2vw, 60px); font-weight: 700; line-height: 1.12; max-width: 720px; margin-inline: auto; }
-.lp-h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 680; line-height: 1.25; }
-.lp-script { font-family: var(--font-body); font-style: italic; font-weight: 600; font-size: .96em; color: #A0693C; letter-spacing: -0.01em; }
-[data-theme="dark"] .lp-script { color: #CE9C66; }
-.lp-lede { margin: 14px auto 0; max-width: 560px; font-size: 16px; line-height: 1.65; color: var(--text-secondary); text-wrap: pretty; }
+.tl-section { padding-block: var(--section-y); box-shadow: inset 0 1px 0 var(--border); }
+.tl-sechead { max-width: 760px; }
 
-/* Hero */
-.lp-hero { padding-top: var(--hero-top); padding-bottom: var(--hero-bottom); text-align: center; }
-.lp-hero__sub { margin: 22px auto 0; max-width: 560px; font-size: 18px; line-height: 1.65; color: var(--text-secondary); text-wrap: pretty; }
-.lp-proof { margin: 28px auto 0; display: flex; justify-content: center; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 19.5px; color: var(--text-muted); max-width: 560px; }
-.lp-proof__dot { flex: none; width: 8px; height: 8px; margin-top: 5.75px; border-radius: 999px; background: #2F7A40; box-shadow: 0 0 0 3px #EBF5EC; }
-[data-theme="dark"] .lp-proof__dot { background: #5FB86E; box-shadow: 0 0 0 3px #1C2B1F; }
+/* Today: three jobs, the words beside the output; the middle one turned round. */
+.tl-sechead > .tl-state { margin-bottom: 14px; }
+.tl-job { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px 56px; align-items: center; margin-top: 56px; }
+.tl-job--flip { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.tl-job--flip > .tl-job__text { order: 2; }
+.tl-job h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.tl-job p { margin: 10px 0 0; max-width: 52ch; font-size: 16px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
 
-/* Link with an arrow, under a paragraph. */
-.lp-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; line-height: 21px; color: #7A4E2B; text-decoration: none; border-radius: 8px; }
-[data-theme="dark"] .lp-link { color: #CE9C66; }
-.lp-link:hover { text-decoration: none; color: #482818; }
-[data-theme="dark"] .lp-link:hover { color: #DFB585; }
-.lp-link svg { width: 15px; height: 15px; }
+/* AI agents: the JSON first, the words beside it. */
+.tl-agents { background: var(--bg-sunken); }
+.tl-agents__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: center; }
+.tl-agents__text p { margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+.tl-agents__text .tl-cmd { margin-top: 16px; }
+.tl-agents__text .tl-note { margin-top: 12px; font-size: 14px; }
 
-/* Brown band */
-.lp-band { background: #482818; color: #F8F4E6; padding-block: var(--section-y); text-align: center; }
-[data-theme="dark"] .lp-band { background: #2C1709; }
-.lp-band .lp-h2 { color: #F8F4E6; font-size: clamp(30px, 4vw, 46px); max-width: 620px; margin-inline: auto; }
-.lp-band .lp-script { color: #DFB585; }
-.lp-band p { margin: 14px auto 0; max-width: 480px; font-size: 16px; line-height: 1.65; color: rgba(248, 244, 230, .75); }
-.lp-band .lp-pill { margin-top: 30px; }
-.lp-band .lp-pill:focus-visible { box-shadow: 0 0 0 2px #482818, 0 0 0 4px #DFB585; }
+/* Roadmap: one row per job, today beside planned. */
+.tl-tracks { margin-top: 40px; }
+.tl-track { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); gap: 16px 40px; padding-block: 28px; box-shadow: inset 0 1px 0 var(--border); }
+.tl-track h3 { margin: 2px 0 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+.tl-track ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tl-track li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.5; color: var(--text-primary); text-wrap: pretty; }
+.tl-track li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 999px; box-sizing: border-box; }
+[data-state="today"] li::before { background: var(--tl-today-fg); }
+[data-state="planned"] li { color: var(--text-secondary); }
+[data-state="planned"] li::before { border: 1.5px solid var(--tl-plan-edge); }
+.tl-track__none { margin: 12px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--text-secondary); }
+.tl-beyond { margin-top: 40px; padding: 28px; border: 1.5px dashed var(--tl-plan-edge); border-radius: 20px; }
+.tl-beyond__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.tl-beyond__head h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.tl-beyond__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 36px; margin: 20px 0 0; }
+.tl-beyond__list dt { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.tl-beyond__list dd { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
+.tl-beyond .tl-note { margin: 20px 0 0; }
 
-/* Footer */
-.lp-footer { background: #FCFBF9; box-shadow: inset 0 1px 0 var(--border); padding: 56px 0 32px; }
-[data-theme="dark"] .lp-footer { background: #1D1814; }
-.lp-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 24px clamp(40px, 6vw, 88px); }
-.lp-footer__tagline { margin: 16px 0 0; max-width: 320px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
-.lp-footer h2 { margin: 0 0 16px; font-family: var(--font-body); font-size: 12px; font-weight: 600; line-height: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
-.lp-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.lp-footer li a { font-size: 14px; line-height: 21px; color: var(--text-secondary); text-decoration: none; border-radius: 4px; }
-.lp-footer li a:hover { color: var(--text-primary); text-decoration: none; }
-.lp-footer__bottom { margin-top: 48px; padding-top: 24px; box-shadow: inset 0 1px 0 var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; line-height: 19.5px; color: var(--text-muted); }
-.lp-footer__bottom a { color: var(--text-secondary); text-decoration: none; }
-.lp-footer__bottom a:hover { color: var(--text-primary); text-decoration: none; }
+/* Questions: the heading on the left, the answers on the right. */
+.tl-faq__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 56px; align-items: start; }
+.tl-faq__item { padding-block: 22px; box-shadow: inset 0 1px 0 var(--border); }
+.tl-faq__item:first-child { padding-top: 6px; box-shadow: none; }
+.tl-faq__item h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
+.tl-faq__item p { margin: 8px 0 0; max-width: 64ch; font-size: 15.5px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+
+/* Footer: one row of links, then the company line. */
+.tl-footer { background: #FCFBF9; box-shadow: inset 0 1px 0 var(--border); padding: 36px 0 28px; }
+[data-theme="dark"] .tl-footer { background: #1D1814; }
+.tl-footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.tl-footer__tagline { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.tl-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.tl-footer__links a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); font-size: 14px; color: var(--text-secondary); text-decoration: none; }
+.tl-footer__links a:hover { color: var(--text-primary); text-decoration: underline; }
+.tl-footer__legal { margin-top: 20px; padding-top: 16px; box-shadow: inset 0 1px 0 var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.tl-footer__legal a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); margin-block: calc((19.5px - var(--tap-min)) / 2); color: var(--text-secondary); }
+.tl-footer a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
+
+/* 404 */
+.tl-404 { flex: 1; padding-block: var(--page-hero-top) var(--section-y); }
+.tl-404__code { margin: 0 0 16px; font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); }
+.tl-404__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* The brand mark: colour from --mark-ink. */
+.tl-mark { display: block; flex: none; color: var(--mark-ink); }
+
+/* Legal pages, the note above them and the route error screen. */
+.tl-page--tall { min-height: 100vh; }
+.tl-banner { max-width: 960px; margin: 16px auto 0; padding: 0 20px; }
+.tl-legal { padding-inline: 32px; max-width: 760px; margin: 0 auto; }
+.tl-legal__lang { color: var(--text-muted); font-size: 14px; margin: 0 0 16px; }
+.tl-legal__eyebrow { margin-bottom: 12px; }
+.tl-legal__title { font-family: var(--font-display); font-weight: 800; font-size: var(--text-4xl); letter-spacing: 0; text-transform: uppercase; margin: 0 0 18px; line-height: 0.92; }
+.tl-legal__accent { color: var(--brand-700); }
+.tl-legal__lead { color: var(--text-muted); font-size: 17px; margin-bottom: 32px; }
+.tl-legal__body { font-size: 17px; line-height: 1.7; }
+.tl-error { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 32px; }
+.tl-error__actions { display: flex; gap: 10px; }
+.tl-error__home { text-decoration: none; }
 
 /* The legal pages colour their heading accent and their links with --brand-700, which has no dark value
    of its own: the same brown as on the light page is 2.5:1 on the dark one. */
 [data-theme="dark"] { --brand-700: #CE9C66; }
 
-/* 404 */
-.lp-404 { flex: 1; display: flex; align-items: center; }
-
-/* Row of buttons under a hero or a 404 message. */
-.lp-actions-row { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-
-/* Command line page: install block, command rows, points, questions.
-   Commands are real lines a person types. A line breaks only at a space (each
-   word is a .lp-word that cannot break, so a flag is never cut at its hyphen),
-   and a word wider than the box scrolls inside the box and never widens the
-   page. A wrapped line starts under the command, not under the "$ " prompt. */
-.lp-cmd { min-width: 0; text-align: left; }
-.lp-word { white-space: nowrap; }
-.lp-code {
-  margin: 0; padding: 16px 20px; box-sizing: border-box;
-  border: 1px solid var(--border-strong); border-radius: 16px; background: var(--bg-card); color: var(--text-primary);
-  font-family: var(--font-mono); font-size: 14px; line-height: 1.7;
-  white-space: pre-wrap; overflow-wrap: normal; overflow-x: auto;
-}
-.lp-line { display: block; padding-left: 2ch; text-indent: -2ch; }
-.lp-prompt { color: var(--text-muted); user-select: none; }
-.lp-code-inline { font-family: var(--font-mono); font-size: .92em; overflow-wrap: anywhere; padding: .1em .35em; border-radius: 6px; background: var(--bg-sunken); color: var(--text-primary); }
-
-.lp-install { margin: 36px auto 0; max-width: 760px; }
-.lp-install__note { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-secondary); text-align: left; }
-.lp-install__note a, .lp-split a:not(.lp-link), .lp-faq a, .lp-points a { color: var(--text-primary); }
-
-.lp-group { margin-top: 56px; }
-.lp-group__title { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
-.lp-rows { list-style: none; margin: 16px 0 0; padding: 0; }
-.lp-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 48px; align-items: start; padding: 28px 0; box-shadow: inset 0 1px 0 var(--border); }
-.lp-row h4 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
-.lp-row p { margin: 8px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.65; color: var(--text-secondary); text-wrap: pretty; }
-
-.lp-points { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.lp-points li { padding-top: 20px; box-shadow: inset 0 1px 0 var(--border-strong); }
-.lp-points h3 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
-.lp-points p { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--text-secondary); text-wrap: pretty; }
-
-.lp-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
-.lp-split .lp-h2 { text-align: left; }
-.lp-split__body { margin: 16px 0 0; font-size: 16px; line-height: 1.65; color: var(--text-secondary); text-wrap: pretty; }
-.lp-split__note { margin: 12px 0 20px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
-
-.lp-faq { margin: 40px auto 0; max-width: 760px; }
-.lp-faq__item { padding: 24px 0; box-shadow: inset 0 1px 0 var(--border); }
-.lp-faq__item h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
-.lp-faq__item p { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--text-secondary); text-wrap: pretty; }
-
 @media (max-width: 1020px) {
-  .lp-row { grid-template-columns: 1fr; gap: 16px; }
-  .lp-row p { max-width: 60ch; }
-  .lp-points { grid-template-columns: 1fr; gap: 24px; }
-  .lp-split { grid-template-columns: 1fr; }
+  .tl-hero__grid { grid-template-columns: 1fr; }
+  .tl-hero__result { max-width: 560px; }
+  .tl-job, .tl-job--flip, .tl-agents__grid { grid-template-columns: 1fr; }
+  .tl-job--flip > .tl-job__text { order: 0; }
+  .tl-job { margin-top: 44px; }
+  .tl-agents__grid .tl-run { order: 1; }
 }
 @media (max-width: 900px) {
-  .lp-footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lp-footer__brand { grid-column: 1 / -1; }
+  .tl-track { grid-template-columns: 1fr; gap: 12px; }
+  .tl-beyond__list { grid-template-columns: 1fr; }
+  .tl-faq__grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .lp-actions-row { flex-direction: column; align-items: stretch; }
-  /* A button is as wide as its column and its label wraps inside it, so a longer
-     label (Indonesian, or at 320px) is never cut off or pushed out of the page. */
-  .lp-actions-row .lp-pill, .lp-band .lp-pill { height: auto; min-height: 52px; padding-block: 12px; white-space: normal; text-align: center; }
-  .lp-band .lp-pill { width: 100%; }
-  .lp-code { padding: 14px 16px; font-size: 13px; }
-  .lp-footer__top { grid-template-columns: 1fr; gap: 32px; }
-  .lp-footer li a { display: inline-flex; align-items: center; min-height: 44px; }
-  .lp-footer ul { gap: 0; }
-  .lp-link { min-height: 44px; }
-  .lp-brand { min-height: 44px; }
-}
-@media (prefers-reduced-motion: reduce) {
+  .tl-hero__lead { font-size: 17px; margin-top: 14px; }
+  .tl-h2 { font-size: 26px; }
+  .tl-lede { font-size: 16px; }
+  .tl-install { margin-top: 22px; }
+  .tl-code { padding: 12px 14px; font-size: 13px; }
+  .tl-run__pre { padding: 14px; font-size: 12.5px; }
+  .tl-job { margin-top: 28px; gap: 12px; }
+  .tl-job p, .tl-agents__text p { font-size: 15.5px; }
+  /* 111px is three pixels a module: still sharp, and scannable from the screen. */
+  .tl-qr { width: 111px; height: 111px; margin: 14px auto; }
+  /* The next section starts right under the hero on a phone; the jump link is for wide screens. */
+  .tl-hero__grid > div > .tl-more { display: none; }
+  .tl-hero__grid { row-gap: 28px; }
+  /* On a phone the roadmap lines of a column run on as sentences after their
+     mark, instead of a bulleted list: the same words in about half the height. */
+  .tl-tracks { margin-top: 24px; }
+  .tl-track { padding-block: 16px; gap: 8px; }
+  .tl-track ul { display: inline; margin: 0; }
+  .tl-track li { display: inline; padding-left: 0; font-size: 15px; line-height: 1.55; }
+  .tl-track li::before { content: none; }
+  .tl-track li::after { content: ". "; }
+  .tl-track .tl-state { margin-right: 8px; }
+  .tl-track__none { display: inline; margin: 0; font-size: 15px; }
+  .tl-beyond { margin-top: 24px; padding: 18px 16px; }
+  .tl-beyond__list { gap: 10px; margin-top: 14px; }
+  .tl-beyond__list dt { display: inline; font-size: 15.5px; }
+  .tl-beyond__list dt::after { content: ". "; }
+  .tl-beyond__list dd { display: inline; margin: 0; }
+  .tl-faq__item { padding-block: 16px; }
+  .tl-footer { padding: 28px 0 20px; }
+  .tl-footer__links { gap: 0 16px; }
+  .tl-footer__legal { margin-top: 12px; }
+  .tl-404__actions { flex-direction: column; align-items: stretch; }
+  .tl-404__actions .tl-pill { height: auto; min-height: 52px; padding-block: 12px; white-space: normal; text-align: center; }
 }
 
 /* ── Touch targets: coarse pointers only, fine-pointer sizes never change ──
    Every control reaches --tap-min at every width (a coarse-pointer tablet is
    a touch device whatever its width). Each control grows its PAINTED box
    rather than carrying an invisible ::after: overlays get clipped by
-   ancestors, reach into neighbours, and no geometry check can see them. The
-   64px header and 56px tool bar have room for 44px controls. Text links that
-   sit inside sentences (prose, legal pages) are exempt. */
+   ancestors, reach into neighbours, and no geometry check can see them. Text
+   links that sit inside sentences (prose, legal pages) are exempt. */
 @media (pointer: coarse) {
-  /* Drawn at 44 already through the token, kept explicit for the fields and
-     the segmented control that do not read --control-h-*. */
   .ef-input__el, .ef-seg__opt, .tlp-blog-newsletter-row .ef-btn { min-height: var(--tap-min); }
-
-  /* Header: 40px pills, 36px icon buttons and the avatar grow to 44. The
-     fine-pointer overlays are switched off so a grown control never reaches
-     into its neighbour on the 8px gap. */
-  .lp-header .lp-pill--sm { height: var(--tap-min); }
-  .lp-iconbtn, .lp-avatar { width: var(--tap-min); height: var(--tap-min); }
-  .lp-header .lp-pill--sm::after, .lp-header .lp-iconbtn::after { content: none; }
-
-  /* Brand lockups (31px) and arrow links (21px). */
-  .lp-brand, .wordmark-lockup, .lp-link { min-height: var(--tap-min); }
-
-  /* Category chips (36px), breadcrumb links (26px). */
+  .tl-header .tl-pill--sm { height: var(--tap-min); }
+  .tl-iconbtn { width: var(--tap-min); height: var(--tap-min); }
+  .tl-header .tl-pill--sm::after, .tl-header .tl-iconbtn::after { content: none; }
+  .wordmark-lockup { min-height: var(--tap-min); }
   .chip, .chip--md { min-height: var(--tap-min); }
   .ef-breadcrumb__link { display: inline-flex; align-items: center; min-width: var(--tap-min); min-height: var(--tap-min); }
-
-  /* Tool page bar: back button (40px) and the small buttons. */
   .tlp-tool-chrome .icon-btn--md { flex: none; width: var(--tap-min); height: var(--tap-min); }
   .tlp-tool-chrome .tlp-btn--sm { min-height: var(--tap-min); }
-
-  /* Footer link columns sit on a 29px pitch: stack them on the tap pitch, and
-     give short labels ("API", "Blog") the width a fingertip needs. */
-  .lp-footer ul { gap: 0; }
-  .lp-footer li a { display: inline-flex; align-items: center; min-width: var(--tap-min); min-height: var(--tap-min); }
-  /* "Efolusi" credit link: 44px target, negative block margin so the 19.5px
-     footer line does not grow. */
-  .lp-footer__bottom a { display: inline-flex; align-items: center; min-width: var(--tap-min); min-height: var(--tap-min); margin-block: calc((19.5px - var(--tap-min)) / 2); }
 }
 
 /* Skip link (components/SkipLink.tsx). Clipped rather than display:none so it

@@ -10,10 +10,21 @@
  * describes the hosted service that is not available, and rewriting a legal
  * text is a decision for the company. They open with the note `legal.notAvailable`.
  *
+ * TODAY AND GOALS. The landing page tells where Toolips is going as well as
+ * what runs. A sentence about what runs today sits beside real output or under
+ * `state.today`, and is tied to the command line in src/lib/cli.ts; a sentence
+ * about where it is going sits under `state.planned` and names no price, date or
+ * customer.
+ *
  * NUMBERS NEVER LIVE HERE. A version or a licence name arrives as a {version} or
  * {license} token (src/lib/cli.ts), so a translation cannot quietly change what
- * the page claims about the command line.
+ * the page claims about the command line. The same holds for the lists the page
+ * names (platforms, picture formats, AI agents, command types): both languages
+ * build them from src/lib/facts.ts. src/lib/__tests__/claims.test.ts holds every
+ * works-today sentence to the release.
  */
+
+import { AGENTS, CPUS, IMAGE_IN, IMAGE_OUT, LOCAL_TYPES, PLATFORMS, code, list } from "./facts";
 
 export const LOCALES = ["en", "id"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -27,9 +38,10 @@ export function isLocale(value: string | undefined | null): value is Locale {
   return value === "en" || value === "id";
 }
 
-type Row = { title: string; body: string; label: string };
-type Point = { title: string; body: string };
+type Item = { title: string; body: string };
+type Job = { title: string; body: string; label: string };
 type Faq = { q: string; a: string };
+type Track = { title: string; today: string[]; planned: string[] };
 
 export interface Dictionary {
   /** The `lang` attribute on <html>, and the OpenGraph locale beside it. */
@@ -46,9 +58,9 @@ export interface Dictionary {
     homeLabel: string;
     /** The accessible name of the header's list of links. */
     menuLabel: string;
-    commands: string;
-    private: string;
+    runs: string;
     agents: string;
+    roadmap: string;
     faq: string;
     install: string;
     github: string;
@@ -63,60 +75,57 @@ export interface Dictionary {
     otherLanguage: string;
     otherLanguageAria: string;
   };
+  /** The two marks of the page: what runs now, and what is a goal. A goal is never written as a fact. */
+  state: { today: string; planned: string };
   hero: {
-    /** [lead, emphasised words, trail]; the middle part renders in italic accent. */
-    title: string[];
+    title: string;
     lead: string;
     installLabel: string;
+    /** The copy button of the install block, and what it says after a copy or a refusal. */
+    copy: string;
+    copied: string;
+    copyFailed: string;
     installNote: string;
     releasesLabel: string;
-    commands: string;
-    source: string;
-    /** Carries {version} and {license}. */
-    proof: string;
+    /** After the Windows note: how to update. */
+    updateNote: string;
+    more: string;
+    /** The command and output beside the hero, and the alt text of the QR code it wrote. */
+    qrLabel: string;
+    qrAlt: string;
   };
-  commands: {
-    /** [lead, emphasised words, trail]. */
-    title: string[];
-    /** Carries {version}. */
+  /** The section of real runs: three jobs and what the release printed. */
+  runs: {
+    title: string;
     lede: string;
-    groups: { pdf: string; pictures: string; files: string };
-    rows: {
-      join: Row;
-      pages: Row;
-      resize: Row;
-      strip: Row;
-      qr: Row;
-      checksum: Row;
-    };
-  };
-  private: {
-    /** [lead, emphasised word, trail]. */
-    title: string[];
-    points: Point[];
+    jobs: { pdf: Job; refuse: Job; hash: Job };
+    roadmapLink: string;
   };
   agents: {
-    /** [lead, emphasised words, trail]. */
-    title: string[];
+    title: string;
     body: string;
     label: string;
+    skillBody: string;
+    skillLabel: string;
     note: string;
     skillLink: string;
   };
-  faq: { title: string; items: Faq[] };
-  band: {
-    /** [lead, emphasised words, trail]. */
-    title: string[];
-    body: string;
-    cta: string;
+  roadmap: {
+    title: string;
+    lede: string;
+    /** Shown in the "works today" column of a track that has nothing yet. */
+    nothingYet: string;
+    /** One track per job a person has; `today` lines match TODAY in src/lib/cli.ts one to one. */
+    tracks: { documents: Track; pictures: Track; media: Track; files: Track; agents: Track };
+    beyond: { title: string; items: Item[]; note: string; releasesLink: string };
   };
+  faq: { title: string; items: Faq[] };
   notFound: {
     /** document.title of the 404, already carrying the brand. */
     metaTitle: string;
     /** Carries {code}. */
     eyebrow: string;
-    /** Three parts; the middle one is rendered in color. */
-    title: string[];
+    title: string;
     lead: string;
     backHome: string;
     install: string;
@@ -141,12 +150,12 @@ export interface Dictionary {
     englishOnly: string;
   };
   footer: {
+    /** The accessible name of the footer's list of links. */
+    label: string;
     tagline: string;
     productBy: string;
     rights: string;
-    product: { title: string; commands: string; install: string; agents: string };
-    resources: { title: string; source: string; releases: string; changelog: string; license: string };
-    legal: { title: string; privacy: string; terms: string };
+    links: { source: string; releases: string; changelog: string; license: string; privacy: string; terms: string };
   };
 }
 
@@ -154,18 +163,18 @@ const en: Dictionary = {
   htmlLang: "en",
   ogLocale: "en_US",
   meta: {
-    title: "Toolips · Your PDF and image tools, on your own computer",
+    title: "Toolips · PDF, image and QR tools that run on your computer",
     description:
-      "An open-source command line that merges PDFs, resizes images, makes QR codes and checks files on your own computer. Nothing is uploaded. For you and your AI agent.",
-    card: "PDF and image tools on your own computer",
+      "Toolips merges PDFs, resizes pictures and makes QR codes on your own computer, for you and your AI agent. Today it is an open-source command line; apps and a web app are planned.",
+    card: "File tools without the upload",
   },
   nav: {
     homeLabel: "Toolips home",
     menuLabel: "Main menu",
-    commands: "What it does",
-    private: "Privacy",
+    runs: "Examples",
     agents: "AI agents",
-    faq: "Questions",
+    roadmap: "Roadmap",
+    faq: "FAQ",
     install: "Install",
     github: "GitHub",
     openMenu: "Open menu",
@@ -173,107 +182,151 @@ const en: Dictionary = {
     otherLanguage: "ID",
     otherLanguageAria: "Baca dalam Bahasa Indonesia",
   },
+  state: { today: "Works today", planned: "Planned" },
   hero: {
-    title: ["Everyday file jobs, done on ", "your own computer", "."],
-    lead: "Toolips is an open-source command line for PDFs, images, QR codes and checksums. It does what you would open a website for, and nothing is uploaded.",
-    installLabel: "Install on macOS and Linux",
-    installNote: "For macOS and Linux. On Windows, download the zip from",
+    title: "File tools without the upload",
+    lead: "Merging a PDF or shrinking a photo usually means sending it to a website. Toolips does the job where the file already is, and your AI agent can run the same commands.",
+    installLabel: `The open-source command line for ${list("en", PLATFORMS)}, on ${list("en", CPUS)}`,
+    copy: "Copy",
+    copied: "Copied the install line.",
+    copyFailed: "Could not copy. Select the line and copy it.",
+    installNote: "On Windows, download the zip from",
     releasesLabel: "GitHub Releases",
-    commands: "See what it does",
-    source: "Source on GitHub",
-    proof: "Release {version}, {license}. No account.",
+    updateNote: "To update, run the line again.",
+    more: "See it run",
+    qrLabel: "Command and output: a QR code made by Toolips",
+    qrAlt: "The QR code Toolips wrote. It opens toolips.efolusi.com.",
   },
-  commands: {
-    title: ["The jobs you ", "open a website", " for"],
-    lede: "Every example runs on Toolips {version}.",
-    groups: { pdf: "PDF", pictures: "Pictures", files: "Files and codes" },
-    rows: {
-      join: {
-        title: "Join, split and shrink",
-        body: "Put PDFs, or pictures, into one file in the order you list them. Cut a long PDF into shorter parts. Make a heavy one smaller.",
-        label: "Commands: join, split and shrink",
+  runs: {
+    title: "Three jobs, as the terminal printed them",
+    lede: "Run with the released command line, on made-up files.",
+    jobs: {
+      pdf: {
+        title: "Turn scans into one PDF, then fix the order",
+        body: "Pictures become pages, the last page moves to the front, and the list shows the result. A signed PDF stops and asks first, because moving pages breaks a signature.",
+        label: "Commands and output: make a PDF, move a page, list the pages",
       },
-      pages: {
-        title: "Find, move and cut pages",
-        body: "List the pages with their size and rotation, move some to the front, or keep only the ones you need. A signed PDF stops the move and asks you first, because a move makes its signatures invalid.",
-        label: "Commands: list, move and extract pages",
+      refuse: {
+        title: "Run it twice and the first result is still there",
+        body: "The second run stops instead of writing over the result, and names the command that would replace it. Your input file is never changed, and `--dry-run` shows what a command would write.",
+        label: "Command and output: the same move, run a second time",
       },
-      resize: {
-        title: "Resize, compress and convert",
-        body: "Give it one file, many files or a quoted pattern such as `holiday/*.jpg`. Toolips reads JPG, PNG, GIF, WebP, BMP and TIFF, and writes JPG, PNG or GIF.",
-        label: "Commands: resize, compress and convert pictures",
-      },
-      strip: {
-        title: "Remove location and camera details",
-        body: "Take the EXIF and GPS data out of a JPG or PNG before you share it. The picture is copied byte for byte, so it loses no quality, and a phone photo stays upright.",
-        label: "Command: remove details from pictures",
-      },
-      qr: {
-        title: "Make a QR code",
-        body: "Turn a text or a link into a QR code picture. It is made on your computer, and the text goes nowhere else.",
-        label: "Command: make a QR code",
-      },
-      checksum: {
-        title: "Check a download",
-        body: "Print the SHA-256 checksum of a file, or compare files with the `checksums.txt` that comes with a release.",
-        label: "Commands: print and check checksums",
+      hash: {
+        title: "Check a file you downloaded",
+        body: "Print its SHA-256 checksum, or check your downloads against the `checksums.txt` that comes with a release.",
+        label: "Command and output: a checksum",
       },
     },
-  },
-  private: {
-    title: ["Your files ", "stay", " on your computer"],
-    points: [
-      {
-        title: "Nothing is uploaded",
-        body: "The `document`, `image` and `file` commands work on local files and never use the network.",
-      },
-      {
-        title: "No account",
-        body: "You install one file and run it. There is no secret to store.",
-      },
-      {
-        title: "Nothing replaced by accident",
-        body: "Your original file is never overwritten. If the result already exists, the command stops unless you add `--overwrite`, and `--dry-run` shows what would be written.",
-      },
-    ],
+    roadmapLink: "Everything it does today, and what comes next",
   },
   agents: {
-    title: ["Your ", "AI agent", " can use it too"],
-    body: "One command teaches Claude Code, Codex, Cursor and Gemini CLI to use Toolips. It writes a skill file for them and sends nothing anywhere. An agent gets JSON with `-o json`, an exit code, and a hint on every error.",
-    label: "Command: teach your AI agent",
-    note: "Run it yourself. An agent that tries it for the whole computer gets `NEEDS_PERSON` and is told to ask you.",
+    title: "Your AI agent runs the same commands",
+    body: "Add `-o json` and every answer is JSON, with an exit code and a hint that names the next command. This is the second run of that move, as an agent reads it.",
+    label: "Command and output: the second run, as JSON",
+    skillBody: `One command teaches ${list("en", AGENTS)} to use Toolips, and sends nothing anywhere.`,
+    skillLabel: "Command: teach your AI agent",
+    note: "Only a person installs it for the whole computer: an agent that tries gets `NEEDS_PERSON` and is told to ask you. It has not been run on Windows yet.",
     skillLink: "Read the skill file",
   },
+  roadmap: {
+    title: "Where Toolips is going",
+    lede: "The command line grows into the other files people upload today. Planned work has no date yet.",
+    nothingYet: "Nothing yet.",
+    tracks: {
+      documents: {
+        title: "PDFs and office files",
+        today: [
+          "Merge, split, compress and rotate PDFs",
+          "List, move, extract and delete pages",
+          "Add or remove a password",
+          "Page numbers, watermarks and booklets",
+          "Save the pictures inside a PDF",
+        ],
+        planned: [
+          "Read the text of a PDF, Word file or spreadsheet",
+          "Word, Excel and PowerPoint to PDF, and back",
+          "Text from scanned pages",
+          "Sign, compare, fill in forms, remove text for good",
+        ],
+      },
+      pictures: {
+        title: "Pictures",
+        today: [
+          `Resize, compress, convert, crop and rotate: ${list("en", IMAGE_IN)} in; ${list("en", IMAGE_OUT)} out`,
+          "Remove location and camera details",
+          "Add a watermark or turn it grey",
+          "Put pictures into one PDF",
+          "Make a QR code",
+        ],
+        planned: [
+          "Photos from an iPhone (HEIC) and AVIF",
+          "Barcodes and app icons",
+          "Remove a background or enlarge a photo, with a model downloaded on your yes",
+        ],
+      },
+      media: {
+        title: "Video and sound",
+        today: [],
+        planned: [
+          "Convert, compress and trim video and audio",
+          "Take the sound out of a video; subtitles",
+          "Long jobs keep running while you do something else",
+          "The video engine (ffmpeg) installed on your yes",
+        ],
+      },
+      files: {
+        title: "Files, archives and data",
+        today: ["Checksums: print one, or check files against a list"],
+        planned: [
+          "Make and open zip and tar files",
+          "Encrypt a file",
+          "Format, check and convert JSON, CSV and YAML",
+          "Compare two texts",
+        ],
+      },
+      agents: {
+        title: "For AI agents",
+        today: ["JSON answers with exit codes and hints", `A skill for ${list("en", AGENTS)}`],
+        planned: [
+          "A local MCP server, so an agent calls Toolips as a tool",
+          "Saved chains of commands that run on new files in a folder",
+        ],
+      },
+    },
+    beyond: {
+      title: "Beyond the terminal",
+      items: [
+        { title: "A web app", body: "The tools inside your browser; the file stays on your device." },
+        {
+          title: "Apps for Mac, iPhone and iPad",
+          body: "The tools in a window, for big files, batches and offline work. Paid plan.",
+        },
+        {
+          title: "A hosted service",
+          body: "Later: an API, teams, and heavy AI work a device cannot do itself. Paid plan.",
+        },
+      ],
+      note: "The command line stays free and open source ({license}). None of these three is available yet, and none has a price. To hear when one ships,",
+      releasesLink: "watch the releases on GitHub",
+    },
+  },
   faq: {
-    title: "Questions",
+    title: "Before you install",
     items: [
       {
-        q: "Which systems does it run on?",
-        a: "macOS, Linux and Windows, on Intel and ARM processors. The install line is for macOS and Linux. On Windows, download the zip from GitHub Releases. `toolips agent skill install` has not been run on Windows yet.",
-      },
-      {
         q: "Does anything use the network?",
-        a: "The installer downloads the release from GitHub and checks its checksum. The `network` commands connect to the host you name, and `network domain list` asks crt.sh, a public log of certificates. Nothing else does.",
+        a: `The installer downloads the release from GitHub and checks its checksum. The ${list("en", code(LOCAL_TYPES))} commands work on local files only and never use the network.`,
       },
       {
-        q: "How do I update it?",
-        a: "Run the install line again. It installs the latest release.",
-      },
-      {
-        q: "What happened to the Toolips website?",
-        a: "The hosted Toolips service, with its web tools, accounts and paid plan, is not available. Toolips is now this command line.",
+        q: "Does it cost money?",
+        a: "No. The command line is free and open source, and it stays that way. The apps and the hosted service on the roadmap are planned as a paid plan; nothing is for sale today.",
       },
     ],
-  },
-  band: {
-    title: ["Run it on ", "one file", "."],
-    body: "Install it with the line at the top of this page. `toolips list` shows every command, and `toolips schema` prints them all with their flags as JSON.",
-    cta: "Download from GitHub Releases",
   },
   notFound: {
     metaTitle: "Page not found · Toolips",
-    eyebrow: "{code} · not found",
-    title: ["This page ", "isn't", " here."],
+    eyebrow: "Error {code}",
+    title: "This page is not here",
     lead: "It may have moved, or it never existed. The home page shows what Toolips does and how to install it.",
     backHome: "Back to home",
     install: "Install Toolips",
@@ -294,18 +347,18 @@ const en: Dictionary = {
     englishOnly: "",
   },
   footer: {
-    tagline: "PDF and image tools in one command, on your own computer.",
+    label: "Site links",
+    tagline: "File tools without the upload. Open source, for people and AI agents.",
     productBy: "A product by",
     rights: "All rights reserved.",
-    product: { title: "Product", commands: "What it does", install: "Install", agents: "AI agents" },
-    resources: {
-      title: "Resources",
+    links: {
       source: "Source on GitHub",
       releases: "Releases",
       changelog: "Changelog",
       license: "License",
+      privacy: "Privacy",
+      terms: "Terms",
     },
-    legal: { title: "Legal", privacy: "Privacy", terms: "Terms" },
   },
 };
 
@@ -313,18 +366,18 @@ const id: Dictionary = {
   htmlLang: "id",
   ogLocale: "id_ID",
   meta: {
-    title: "Toolips · Alat PDF dan gambar di komputer sendiri",
+    title: "Toolips · Alat PDF, gambar, dan kode QR di komputer sendiri",
     description:
-      "Baris perintah sumber terbuka untuk menggabungkan PDF, mengubah ukuran gambar, membuat kode QR, dan memeriksa berkas di komputer sendiri. Tidak ada yang diunggah. Bisa dipakai orang maupun agen AI.",
-    card: "Alat PDF dan gambar di komputer sendiri",
+      "Toolips menggabungkan PDF, mengubah ukuran gambar, dan membuat kode QR di komputer sendiri, untuk Anda dan agen AI Anda. Hari ini berupa baris perintah sumber terbuka; aplikasi dan aplikasi web sedang direncanakan.",
+    card: "Alat berkas tanpa unggahan",
   },
   nav: {
     homeLabel: "Beranda Toolips",
     menuLabel: "Menu utama",
-    commands: "Fungsinya",
-    private: "Privasi",
+    runs: "Contoh",
     agents: "Agen AI",
-    faq: "Pertanyaan",
+    roadmap: "Peta jalan",
+    faq: "Tanya jawab",
     install: "Pasang",
     github: "GitHub",
     openMenu: "Buka menu",
@@ -332,107 +385,151 @@ const id: Dictionary = {
     otherLanguage: "EN",
     otherLanguageAria: "Read in English",
   },
+  state: { today: "Sudah berjalan", planned: "Direncanakan" },
   hero: {
-    title: ["Urusan berkas sehari-hari, selesai di ", "komputer sendiri", "."],
-    lead: "Toolips adalah baris perintah sumber terbuka untuk PDF, gambar, kode QR, dan checksum. Hal-hal yang biasanya dikerjakan lewat situs web kini selesai di komputer sendiri, tanpa mengunggah apa pun.",
-    installLabel: "Pasang di macOS dan Linux",
-    installNote: "Untuk macOS dan Linux. Di Windows, unduh berkas zip dari",
+    title: "Alat berkas tanpa unggahan",
+    lead: "Menggabungkan PDF atau mengecilkan foto biasanya berarti mengirimnya ke situs web. Toolips mengerjakannya di tempat berkas itu berada, dan agen AI bisa menjalankan perintah yang sama.",
+    installLabel: `Baris perintah sumber terbuka untuk ${list("id", PLATFORMS)}, pada ${list("id", CPUS)}`,
+    copy: "Salin",
+    copied: "Baris instalasi sudah disalin.",
+    copyFailed: "Gagal menyalin. Pilih barisnya, lalu salin.",
+    installNote: "Di Windows, unduh berkas zip dari",
     releasesLabel: "GitHub Releases",
-    commands: "Lihat fungsinya",
-    source: "Kode sumber di GitHub",
-    proof: "Rilis {version}, {license}. Tanpa akun.",
+    updateNote: "Untuk memperbarui, jalankan lagi baris itu.",
+    more: "Lihat contohnya",
+    qrLabel: "Perintah dan keluaran: kode QR buatan Toolips",
+    qrAlt: "Kode QR yang ditulis Toolips. Kode ini membuka toolips.efolusi.com.",
   },
-  commands: {
-    title: ["Pekerjaan yang biasanya dikerjakan lewat ", "situs web", ""],
-    lede: "Setiap contoh dijalankan di Toolips {version}.",
-    groups: { pdf: "PDF", pictures: "Gambar", files: "Berkas dan kode" },
-    rows: {
-      join: {
-        title: "Gabungkan, pecah, dan kecilkan",
-        body: "Gabungkan PDF, atau gambar, menjadi satu berkas sesuai urutan yang ditulis. Pecah PDF yang panjang menjadi beberapa bagian yang lebih pendek. Kecilkan PDF yang berat.",
-        label: "Perintah: gabungkan, pecah, dan kecilkan",
+  runs: {
+    title: "Tiga pekerjaan, seperti yang dicetak terminal",
+    lede: "Dijalankan dengan baris perintah yang sudah rilis, pada berkas contoh.",
+    jobs: {
+      pdf: {
+        title: "Jadikan hasil pindai satu PDF, lalu rapikan urutannya",
+        body: "Gambar menjadi halaman, halaman terakhir pindah ke depan, dan daftar halaman menunjukkan hasilnya. PDF bertanda tangan berhenti dan bertanya dulu, karena pemindahan merusak tanda tangan.",
+        label: "Perintah dan keluaran: buat PDF, pindahkan halaman, tampilkan daftar halaman",
       },
-      pages: {
-        title: "Cari, pindahkan, dan potong halaman",
-        body: "Tampilkan daftar halaman beserta ukuran dan rotasinya, pindahkan sebagian ke depan, atau simpan hanya halaman yang diperlukan. Pada PDF bertanda tangan, pemindahan berhenti dan bertanya dulu, karena pemindahan membuat tanda tangannya tidak valid.",
-        label: "Perintah: daftar, pindahkan, dan ambil halaman",
+      refuse: {
+        title: "Jalankan dua kali, hasil pertama tetap ada",
+        body: "Percobaan kedua berhenti tanpa menimpa hasilnya, lalu menyebutkan perintah untuk menggantinya. Berkas masukan tidak pernah diubah, dan `--dry-run` menampilkan apa yang akan ditulis.",
+        label: "Perintah dan keluaran: pemindahan yang sama, dijalankan kedua kalinya",
       },
-      resize: {
-        title: "Ubah ukuran, kompres, dan konversi",
-        body: "Beri satu berkas, banyak berkas, atau pola dalam tanda kutip seperti `holiday/*.jpg`. Toolips membaca JPG, PNG, GIF, WebP, BMP, dan TIFF, lalu menulis JPG, PNG, atau GIF.",
-        label: "Perintah: ubah ukuran, kompres, dan konversi gambar",
-      },
-      strip: {
-        title: "Hapus data lokasi dan kamera",
-        body: "Buang data EXIF dan GPS dari JPG atau PNG sebelum dibagikan. Gambar disalin byte demi byte, jadi kualitasnya tidak turun dan foto dari ponsel tetap tegak.",
-        label: "Perintah: hapus data dari gambar",
-      },
-      qr: {
-        title: "Buat kode QR",
-        body: "Ubah teks atau tautan menjadi gambar kode QR. Kodenya dibuat di komputer sendiri, dan teksnya tidak dikirim ke tempat lain.",
-        label: "Perintah: buat kode QR",
-      },
-      checksum: {
-        title: "Periksa hasil unduhan",
-        body: "Tampilkan checksum SHA-256 sebuah berkas, atau bandingkan berkas dengan `checksums.txt` yang menyertai sebuah rilis.",
-        label: "Perintah: tampilkan dan periksa checksum",
+      hash: {
+        title: "Periksa berkas yang Anda unduh",
+        body: "Tampilkan checksum SHA-256-nya, atau periksa unduhan dengan `checksums.txt` yang menyertai sebuah rilis.",
+        label: "Perintah dan keluaran: checksum",
       },
     },
-  },
-  private: {
-    title: ["Berkas ", "tetap", " di komputer sendiri"],
-    points: [
-      {
-        title: "Tidak ada yang diunggah",
-        body: "Perintah `document`, `image`, dan `file` bekerja pada berkas lokal dan tidak pernah memakai jaringan.",
-      },
-      {
-        title: "Tanpa akun",
-        body: "Pasang satu berkas, lalu jalankan. Tidak ada rahasia yang perlu disimpan.",
-      },
-      {
-        title: "Tidak ada yang tertimpa tanpa sengaja",
-        body: "Berkas asli tidak pernah ditimpa. Jika hasilnya sudah ada, perintah berhenti kecuali ditambah `--overwrite`, dan `--dry-run` menampilkan apa yang akan ditulis.",
-      },
-    ],
+    roadmapLink: "Semua yang sudah berjalan, dan yang berikutnya",
   },
   agents: {
-    title: ["", "Agen AI", " juga bisa memakainya"],
-    body: "Satu perintah mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai Toolips. Perintah itu menulis berkas skill untuk mereka dan tidak mengirim apa pun ke mana pun. Agen mendapat JSON dengan `-o json`, kode keluar, dan petunjuk pada setiap kesalahan.",
-    label: "Perintah: ajari agen AI",
-    note: "Jalankan sendiri. Agen yang mencobanya untuk seluruh komputer mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda.",
+    title: "Agen AI menjalankan perintah yang sama",
+    body: "Tambahkan `-o json`: setiap jawaban berupa JSON, dengan kode keluar dan petunjuk perintah berikutnya. Berikut percobaan kedua tadi, seperti yang dibaca agen.",
+    label: "Perintah dan keluaran: percobaan kedua, sebagai JSON",
+    skillBody: `Satu perintah mengajari ${list("id", AGENTS)} memakai Toolips, tanpa mengirim apa pun.`,
+    skillLabel: "Perintah: ajari agen AI",
+    note: "Pemasangan untuk seluruh komputer hanya oleh orang: agen yang mencoba mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda. Perintah ini belum dicoba di Windows.",
     skillLink: "Baca berkas skill",
   },
+  roadmap: {
+    title: "Arah Toolips",
+    lede: "Baris perintah ini tumbuh ke berkas lain yang kini masih diunggah orang. Yang direncanakan belum bertanggal.",
+    nothingYet: "Belum ada.",
+    tracks: {
+      documents: {
+        title: "PDF dan berkas kantor",
+        today: [
+          "Gabungkan, pecah, kecilkan, dan putar PDF",
+          "Tampilkan, pindahkan, ambil, dan hapus halaman",
+          "Pasang atau hapus kata sandi",
+          "Nomor halaman, tanda air, dan buklet",
+          "Simpan gambar yang ada di dalam PDF",
+        ],
+        planned: [
+          "Baca teks PDF, berkas Word, atau lembar kerja",
+          "Word, Excel, PowerPoint ke PDF dan sebaliknya",
+          "Teks dari hasil pindai",
+          "Tanda tangani, bandingkan, isi formulir, hapus teks permanen",
+        ],
+      },
+      pictures: {
+        title: "Gambar",
+        today: [
+          `Ubah ukuran, kompres, konversi, potong, dan putar: baca ${list("id", IMAGE_IN)}; tulis ${list("id", IMAGE_OUT)}`,
+          "Hapus data lokasi dan kamera",
+          "Beri tanda air atau jadikan abu-abu",
+          "Satukan gambar menjadi satu PDF",
+          "Buat kode QR",
+        ],
+        planned: [
+          "Foto dari iPhone (HEIC) dan AVIF",
+          "Kode batang dan ikon aplikasi",
+          "Hapus latar atau perbesar foto, dengan model yang diunduh setelah Anda setuju",
+        ],
+      },
+      media: {
+        title: "Video dan suara",
+        today: [],
+        planned: [
+          "Konversi, kompres, dan potong video serta audio",
+          "Ambil suara dari video; subtitel",
+          "Pekerjaan panjang tetap berjalan sambil Anda bekerja",
+          "Mesin video (ffmpeg) dipasang setelah Anda setuju",
+        ],
+      },
+      files: {
+        title: "Berkas, arsip, dan data",
+        today: ["Checksum: tampilkan, atau periksa berkas dengan daftarnya"],
+        planned: [
+          "Buat dan buka berkas zip dan tar",
+          "Enkripsi berkas",
+          "Rapikan, periksa, dan konversi JSON, CSV, YAML",
+          "Bandingkan dua teks",
+        ],
+      },
+      agents: {
+        title: "Untuk agen AI",
+        today: ["Jawaban JSON dengan kode keluar dan petunjuk", `Skill untuk ${list("id", AGENTS)}`],
+        planned: [
+          "Server MCP lokal, agar agen memanggil Toolips sebagai alat",
+          "Rangkaian perintah tersimpan untuk berkas baru di sebuah folder",
+        ],
+      },
+    },
+    beyond: {
+      title: "Di luar terminal",
+      items: [
+        { title: "Aplikasi web", body: "Alat di dalam peramban; berkas tetap di perangkat Anda." },
+        {
+          title: "Aplikasi untuk Mac, iPhone, dan iPad",
+          body: "Alat dalam jendela, untuk berkas besar, banyak berkas, dan kerja tanpa internet. Paket berbayar.",
+        },
+        {
+          title: "Layanan daring",
+          body: "Nanti: API, tim, dan pekerjaan AI berat yang tidak sanggup dikerjakan perangkat. Paket berbayar.",
+        },
+      ],
+      note: "Baris perintah tetap gratis dan sumber terbuka ({license}). Ketiganya belum tersedia dan belum punya harga. Untuk tahu saat salah satunya rilis,",
+      releasesLink: "pantau rilis di GitHub",
+    },
+  },
   faq: {
-    title: "Pertanyaan",
+    title: "Sebelum memasang",
     items: [
       {
-        q: "Di sistem apa Toolips berjalan?",
-        a: "macOS, Linux, dan Windows, pada prosesor Intel maupun ARM. Baris instalasi di atas untuk macOS dan Linux. Di Windows, unduh berkas zip dari GitHub Releases. `toolips agent skill install` belum pernah dijalankan di Windows.",
-      },
-      {
         q: "Apakah ada yang memakai jaringan?",
-        a: "Pemasang mengunduh rilis dari GitHub dan memeriksa checksum-nya. Perintah `network` terhubung ke host yang disebutkan, dan `network domain list` bertanya ke crt.sh, catatan publik sertifikat. Perintah lain tidak memakai jaringan.",
+        a: `Pemasang mengunduh rilis dari GitHub dan memeriksa checksum-nya. Perintah ${list("id", code(LOCAL_TYPES))} hanya bekerja pada berkas lokal dan tidak pernah memakai jaringan.`,
       },
       {
-        q: "Bagaimana cara memperbaruinya?",
-        a: "Jalankan lagi baris instalasi. Baris itu memasang rilis terbaru.",
-      },
-      {
-        q: "Apa yang terjadi pada situs web Toolips?",
-        a: "Layanan daring Toolips, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah ini.",
+        q: "Apakah berbayar?",
+        a: "Tidak. Baris perintah ini gratis dan sumber terbuka, dan tetap begitu. Aplikasi dan layanan daring di peta jalan direncanakan sebagai paket berbayar; hari ini belum ada yang dijual.",
       },
     ],
-  },
-  band: {
-    title: ["Coba pada ", "satu berkas", "."],
-    body: "Pasang dengan baris di bagian atas halaman ini. `toolips list` menampilkan semua perintah, dan `toolips schema` mencetaknya beserta flag-nya sebagai JSON.",
-    cta: "Unduh dari GitHub Releases",
   },
   notFound: {
     metaTitle: "Halaman tidak ditemukan · Toolips",
-    eyebrow: "{code} · tidak ditemukan",
-    title: ["Halaman ini ", "tidak", " ada."],
+    eyebrow: "Kesalahan {code}",
+    title: "Halaman ini tidak ada",
     lead: "Mungkin sudah dipindah, atau memang tidak pernah ada. Beranda menunjukkan fungsi Toolips dan cara memasangnya.",
     backHome: "Kembali ke beranda",
     install: "Pasang Toolips",
@@ -453,18 +550,18 @@ const id: Dictionary = {
     englishOnly: "Halaman ini untuk saat ini hanya tersedia dalam bahasa Inggris.",
   },
   footer: {
-    tagline: "Alat PDF dan gambar dalam satu perintah, di komputer sendiri.",
+    label: "Tautan situs",
+    tagline: "Alat berkas tanpa unggahan. Sumber terbuka, untuk orang dan agen AI.",
     productBy: "Produk dari",
     rights: "Hak cipta dilindungi.",
-    product: { title: "Produk", commands: "Fungsinya", install: "Pasang", agents: "Agen AI" },
-    resources: {
-      title: "Proyek",
+    links: {
       source: "Kode sumber di GitHub",
       releases: "Rilis",
       changelog: "Catatan perubahan",
       license: "Lisensi",
+      privacy: "Privasi",
+      terms: "Ketentuan",
     },
-    legal: { title: "Legal", privacy: "Privasi", terms: "Ketentuan" },
   },
 };
 

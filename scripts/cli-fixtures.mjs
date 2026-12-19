@@ -1,5 +1,7 @@
-// The command line as the page sees it: `toolips schema` and `toolips --help` of
-// the release the page names (CHECKED_RELEASE in src/lib/cli.ts).
+// The command line as the page sees it: `toolips schema`, `toolips --help` and
+// the README of the release the page names (CHECKED_RELEASE in src/lib/cli.ts).
+// install.sh is not in a release: src/lib/cli-fixtures/install.txt is
+// `git show <CHECKED_COMMIT>:install.sh` of sgnd/toolips.
 //
 //   node scripts/cli-fixtures.mjs <folder>   writes src/lib/cli-fixtures/ from the
 //                                            binary in <folder> (an unpacked release)
@@ -8,13 +10,16 @@
 // page against these two files, and, where TOOLIPS_CLI_DIR names an unpacked
 // release (CI does), checks that the files are what that binary prints.
 
-import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const FIXTURES = join(HERE, "..", "src", "lib", "cli-fixtures");
+/** The QR code the page shows, as the release wrote it. */
+export const SAMPLE_QR = join(HERE, "..", "public", "samples", "toolips-qr.png");
 
 function run(dir, args) {
   return execFileSync(join(dir, "toolips"), args, { encoding: "utf8", env: { ...process.env, NO_COLOR: "1" } });
@@ -31,15 +36,85 @@ export function liveCli(dir) {
   };
 }
 
+/**
+ * The README as the fixture keeps it: up to its licence section, which names
+ * the author and an address the page has no use for.
+ */
+export function readmeUpToLicense(text) {
+  const end = text.indexOf("\n## License\n");
+  if (end < 0) throw new Error("the README has no License section");
+  return text.slice(0, end + 1);
+}
+
+/**
+ * The runs the page shows, in order, in one private folder. Each run is
+ * `{ id, args, show }`: `show: false` makes an input the page does not show.
+ * The page prints `toolips <args>` and the output below it, as typed and as printed.
+ */
+export const RUNS = [
+  { id: "receipt1", show: false, args: ["image", "qr", "create", "receipt 1", "--to", "receipt-1.png"] },
+  { id: "receipt2", show: false, args: ["image", "qr", "create", "receipt 2", "--scale", "10", "--to", "receipt-2.png"] },
+  { id: "receipt3", show: false, args: ["image", "qr", "create", "receipt 3", "--scale", "12", "--to", "receipt-3.png"] },
+  { id: "qr", args: ["image", "qr", "create", "https://toolips.efolusi.com", "--to", "toolips.png"] },
+  { id: "merge", args: ["image", "merge", "receipt-1.png", "receipt-2.png", "receipt-3.png", "--to", "receipts.pdf"] },
+  { id: "move", args: ["document", "pdf", "page", "move", "receipts.pdf", "--pages", "3", "--after", "0", "--to", "sorted.pdf"] },
+  { id: "list", args: ["document", "pdf", "page", "list", "sorted.pdf"] },
+  { id: "again", args: ["document", "pdf", "page", "move", "receipts.pdf", "--pages", "3", "--after", "0", "--to", "sorted.pdf"] },
+  { id: "hash", args: ["file", "hash", "toolips.png"] },
+  { id: "jsonError", args: ["document", "pdf", "page", "move", "receipts.pdf", "--pages", "3", "--after", "0", "--to", "sorted.pdf", "-o", "json", "--pretty"] },
+];
+
+/** A run's printed text, with the time it took left out (it differs on every run). */
+function printed(text) {
+  return text
+    .replace(/\r\n/g, "\n")
+    .replace(/\n?\s*"duration_ms": \d+/g, "")
+    .replace(/,(\n\s*\})/g, "$1")
+    .replace(/\s+$/, "");
+}
+
+// A run at a terminal, as a person sees it: `-o auto` prints text to a terminal and JSON to a pipe,
+// so each run gets a pseudo-terminal (Python's pty module, on macOS and Linux). Both streams land on it.
+const AT_A_TERMINAL = "import os, pty, sys; sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:])))";
+
+/**
+ * Run RUNS with the binary in `dir`, at a terminal, in a new private folder.
+ * Returns the outputs and the bytes of the QR code the page shows.
+ */
+export function liveSamples(dir) {
+  const work = mkdtempSync(join(tmpdir(), "toolips-samples-"));
+  try {
+    const outputs = {};
+    for (const run of RUNS) {
+      const result = spawnSync("python3", ["-c", AT_A_TERMINAL, join(resolve(dir), "toolips"), ...run.args], {
+        cwd: work,
+        encoding: "utf8",
+        env: { ...process.env, NO_COLOR: "1", TERM: "dumb" },
+      });
+      if (run.show === false) continue;
+      const command = `toolips ${run.args.map((a) => (a.includes(" ") ? `"${a}"` : a)).join(" ")}`;
+      outputs[run.id] = { command, exit: result.status, output: printed(result.stdout) };
+    }
+    return { outputs, qr: readFileSync(join(work, "toolips.png")) };
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = process.argv[2];
   if (!dir) {
     console.error("usage: node scripts/cli-fixtures.mjs <folder with an unpacked toolips release>");
     process.exit(2);
   }
-  const { schema, help } = liveCli(dir);
+  const { schema, help, readme } = liveCli(dir);
   mkdirSync(FIXTURES, { recursive: true });
   writeFileSync(join(FIXTURES, "schema.json"), `${JSON.stringify(schema, null, 2)}\n`);
   writeFileSync(join(FIXTURES, "help.txt"), help);
+  writeFileSync(join(FIXTURES, "readme.md"), readmeUpToLicense(readme));
+  const { outputs, qr } = liveSamples(dir);
+  writeFileSync(join(FIXTURES, "samples.json"), `${JSON.stringify(outputs, null, 2)}\n`);
+  mkdirSync(dirname(SAMPLE_QR), { recursive: true });
+  writeFileSync(SAMPLE_QR, qr);
   console.log(`wrote ${FIXTURES} for toolips ${schema.meta.version}`);
 }

@@ -1,0 +1,37 @@
+{
+  "qr": {
+    "command": "toolips image qr create https://toolips.efolusi.com --to toolips.png",
+    "exit": 0,
+    "output": "toolips.png"
+  },
+  "merge": {
+    "command": "toolips image merge receipt-1.png receipt-2.png receipt-3.png --to receipts.pdf",
+    "exit": 0,
+    "output": "receipts.pdf"
+  },
+  "move": {
+    "command": "toolips document pdf page move receipts.pdf --pages 3 --after 0 --to sorted.pdf",
+    "exit": 0,
+    "output": "sorted.pdf\nmoved page 3 to the front"
+  },
+  "list": {
+    "command": "toolips document pdf page list sorted.pdf",
+    "exit": 0,
+    "output": "sorted.pdf: 3 pages\npage  width  height  rotation\n1     348    348     0\n2     232    232     0\n3     290    290     0"
+  },
+  "again": {
+    "command": "toolips document pdf page move receipts.pdf --pages 3 --after 0 --to sorted.pdf",
+    "exit": 8,
+    "output": "Error: sorted.pdf already exists\nHint: to replace it, run `toolips document pdf page move receipts.pdf --pages 3 --after 0 --to sorted.pdf --overwrite`\n(code OUTPUT_EXISTS, exit 8)"
+  },
+  "hash": {
+    "command": "toolips file hash toolips.png",
+    "exit": 0,
+    "output": "d0455ddb56fe917c2ee54c85f9ccbb2d77d232e424fe08230b905a0f79ec118e  toolips.png"
+  },
+  "jsonError": {
+    "command": "toolips document pdf page move receipts.pdf --pages 3 --after 0 --to sorted.pdf -o json --pretty",
+    "exit": 8,
+    "output": "{\n  \"ok\": false,\n  \"command\": \"document.pdf.page.move\",\n  \"error\": {\n    \"code\": \"OUTPUT_EXISTS\",\n    \"message\": \"sorted.pdf already exists\",\n    \"hint\": \"to replace it, run `toolips document pdf page move receipts.pdf --pages 3 --after 0 --to sorted.pdf -o json --pretty --overwrite`\"\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v0.3.0\"\n  }\n}"
+  }
+}
