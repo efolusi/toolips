@@ -1,5 +1,5 @@
 import { localeRewrites } from "./locale-rewrites.mjs";
-import { unknownSlugRewrites } from "./unknown-slug-rewrites.mjs";
+import { retiredRedirects } from "./retired-redirects.mjs";
 
 /** @type {import('next').NextConfig} */
 const config = {
@@ -13,12 +13,14 @@ const config = {
   experimental: { optimizePackageImports: ["@efolusi/meridian"] },
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    // The pages of the retired web product lead to the landing page.
+    return retiredRedirects();
+  },
   async rewrites() {
     // beforeFiles: runs after the middleware (which sets x-locale) and before
-    // the filesystem, so /id/pricing resolves to the /pricing route.
-    // Unknown tool ids and blog slugs go first, to a path no route serves, so
-    // they get the server-rendered 404 (unknown-slug-rewrites.mjs says why).
-    return { beforeFiles: [...unknownSlugRewrites(), ...localeRewrites()], afterFiles: [], fallback: [] };
+    // the filesystem, so /id/privacy resolves to the /privacy route.
+    return { beforeFiles: localeRewrites(), afterFiles: [], fallback: [] };
   },
   async headers() {
     // Defense-in-depth security headers on every response. The

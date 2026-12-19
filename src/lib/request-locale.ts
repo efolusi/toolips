@@ -16,7 +16,7 @@ export async function requestLocale(): Promise<Locale> {
   return resolveLocale(cookieStore.get(LANG_COOKIE)?.value, headerStore.get("cf-ipcountry"));
 }
 
-/** The unprefixed path of this request, e.g. `/pricing` on `/id/pricing`. */
+/** The unprefixed path of this request, e.g. `/privacy` on `/id/privacy`. */
 export async function requestPath(): Promise<string> {
   return (await headers()).get(PATH_HEADER) ?? "/";
 }

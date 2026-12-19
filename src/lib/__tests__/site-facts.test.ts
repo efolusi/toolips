@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { RUNNABLE_TOOLS } from "../tools";
-import { fill, FREE_DAILY_EXPORTS, PRO_MONTHLY_USD, TOOL_COUNT } from "../site-facts";
+import { PRO_MONTHLY_USD, TOOL_COUNT } from "../site-facts";
 
 describe("site facts", () => {
   it("derives the tool count from the runnable catalogue", () => {
@@ -12,24 +12,7 @@ describe("site facts", () => {
     expect(TOOL_COUNT).toBeGreaterThan(0);
   });
 
-  it("keeps the advertised limits as numbers, not prose", () => {
-    expect(Number.isInteger(FREE_DAILY_EXPORTS)).toBe(true);
+  it("keeps the price the terms quote as a number, not prose", () => {
     expect(Number.isInteger(PRO_MONTHLY_USD)).toBe(true);
-  });
-});
-
-describe("fill", () => {
-  it("substitutes every token it is given", () => {
-    expect(fill("{count} tools · ${price}/mo", { count: 83, price: 6 })).toBe("83 tools · $6/mo");
-  });
-
-  it("leaves an unknown token visible rather than blanking it", () => {
-    // A silently dropped token reads as a typo in the copy; left in place it
-    // reads as a bug and gets fixed.
-    expect(fill("Search {count} tools", {})).toBe("Search {count} tools");
-  });
-
-  it("substitutes a token that appears more than once", () => {
-    expect(fill("{n} of {n}", { n: 2 })).toBe("2 of 2");
   });
 });

@@ -45,7 +45,7 @@ describe("dictionaries", () => {
     // block most likely to be pasted across while the rest is being worked on.
     const en = dictionaries.en.hero;
     const id = dictionaries.id.hero;
-    for (const key of ["eyebrow", "lead", "searchPlaceholder", "searchAria", "browse"] as const) {
+    for (const key of ["lead", "installLabel", "installNote", "commands", "source", "proof"] as const) {
       expect(id[key], `hero.${key} is still English`).not.toBe(en[key]);
       expect(id[key].trim().length).toBeGreaterThan(0);
     }
@@ -64,14 +64,18 @@ describe("dictionaries", () => {
   });
 
   it("keeps every measured number out of the copy", () => {
-    // Numbers live in lib/site-facts.ts and arrive as {tokens}. A digit that
-    // slipped into a sentence here is a claim about the product that a
-    // translator could change, which is exactly what this separation prevents.
-    // Two-letter locale labels ("EN"/"ID") and currency symbols are not digits,
-    // so nothing legitimate trips this.
+    // A version and a licence name live in lib/cli.ts and arrive as {tokens}. A
+    // digit that slipped into a sentence here is a claim about the command line
+    // that a translator could change, which is exactly what this separation
+    // prevents. One name that carries a digit is allowed, spelled as it is: the
+    // hash the checksum row prints.
+    const NAMES = /SHA-256/g;
     for (const locale of LOCALES) {
       for (const [path, value] of leaves(dictionaries[locale])) {
-        expect(value, `${locale}.${path} contains a literal number: ${value}`).not.toMatch(/\d/);
+        expect(
+          value.replace(NAMES, ""),
+          `${locale}.${path} contains a literal number: ${value}`,
+        ).not.toMatch(/\d/);
       }
     }
   });

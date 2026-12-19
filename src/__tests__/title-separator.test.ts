@@ -17,7 +17,7 @@ describe("document title separator", () => {
 
   it("sub-page titles end with the brand", () => {
     for (const d of Object.values(dictionaries)) {
-      for (const title of [d.pricing.metaTitle, d.docs.metaTitle, d.notFound.metaTitle]) {
+      for (const title of [d.notFound.metaTitle]) {
         expect(title).toMatch(/ · Toolips$/);
       }
     }

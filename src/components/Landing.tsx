@@ -1,74 +1,190 @@
-// The hub landing page, in one language.
+// The landing page, in one language.
 //
-// Extracted from app/page.tsx so /en, /id and the bare / render the identical
-// tree with a different dictionary. Server component: the nav reads the session
-// and the copy has to be in the HTML for search engines, so nothing here is a
-// client-side language swap. Only the searchable catalogue (HubGrid) is client.
+// /en and /id render this same tree with a different dictionary. Server
+// component: the copy has to be in the HTML for search engines, so nothing here
+// is a client-side language swap. The page leads with the open-source command
+// line and says only what the released command line does (src/lib/cli.ts).
 
 import Link from "next/link";
-import { appUrl } from "~/lib/api";
-import { ArrowRight, Code2, Globe, Plug } from "lucide-react";
-import { SiteNav, SiteFooter } from "~/components/SiteNav";
-import { FlashBanner } from "~/components/FlashBanner";
-import { HubGrid } from "~/app/HubGrid";
+import { Commands, Inline } from "~/components/Inline";
+import { SiteFooter, SiteNav } from "~/components/SiteNav";
+import {
+  AGENT_LINE,
+  AGENT_SKILL_URL,
+  CHECKED_RELEASE,
+  GROUPS,
+  INSTALL_LINE,
+  LATEST_RELEASE_URL,
+  LICENSE_NAME,
+  REPO_URL,
+  RELEASES_URL,
+  ROW_COMMANDS,
+  VERIFY_LINE,
+} from "~/lib/cli";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
-import { fill, FREE_DAILY_EXPORTS, PRO_MONTHLY_USD } from "~/lib/site-facts";
+import { fill } from "~/lib/fill";
 
-export function Landing({ locale, deleted }: { locale: Locale; deleted?: boolean }) {
-  const t = dictionaries[locale];
-  const [wLead, wAccent, wTrail] = t.ways.title;
-  const ways = [
-    { key: "web", icon: Globe, href: "#tools", copy: t.ways.web },
-    { key: "api", icon: Code2, href: appUrl("/account/api"), copy: t.ways.api },
-    { key: "mcp", icon: Plug, href: localizedPath(locale, "/docs"), copy: t.ways.mcp },
-  ] as const;
+const FACTS = { version: CHECKED_RELEASE, license: LICENSE_NAME } as const;
+
+/** A heading of three parts; the middle part is the italic accent. */
+function Accented({ parts }: { parts: string[] }) {
+  const [lead, accent, trail] = parts;
+  return (
+    <>
+      {lead}
+      <span className="lp-script">{accent}</span>
+      {trail}
+    </>
+  );
+}
+
+export function Landing({ locale }: { locale: Locale }) {
   return (
     <div style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}>
-      <SiteNav active="tools" locale={locale} />
-      {deleted ? <FlashBanner tone="info">{t.accountDeleted}</FlashBanner> : null}
-      <main id="main" tabIndex={-1}>
-        <HubGrid locale={locale} />
-
-        <section className="lp-section">
-          <div className="lp-wrap">
-            <div className="lp-head">
-              <h2 className="lp-h2">
-                {wLead}
-                <span className="lp-script">{wAccent}</span>
-                {wTrail}
-              </h2>
-              <p className="lp-lede">{t.ways.lede}</p>
-            </div>
-            <div className="lp-ways">
-              {ways.map(({ key, icon: Icon, href, copy }) => (
-                <div key={key} className="lp-way">
-                  <span className="lp-card__icon" aria-hidden="true">
-                    <Icon size={22} strokeWidth={2} />
-                  </span>
-                  <h3>{copy.title}</h3>
-                  <p>{copy.body}</p>
-                  <Link href={href} className="lp-link">
-                    {copy.cta}
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="lp-band">
-          <div className="lp-wrap">
-            <h2 className="lp-h2">{fill(t.upgrade.title, { limit: FREE_DAILY_EXPORTS })}</h2>
-            <p>{t.upgrade.body}</p>
-            <Link href={localizedPath(locale, "/pricing")} className="lp-pill lp-pill--cream">
-              {fill(t.upgrade.cta, { price: PRO_MONTHLY_USD })}
-            </Link>
-          </div>
-        </section>
-      </main>
+      <SiteNav locale={locale} />
+      <LandingMain locale={locale} />
       <SiteFooter locale={locale} />
     </div>
+  );
+}
+
+/** Everything between the header and the footer. A sync component, so a test can render it. */
+export function LandingMain({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale];
+  return (
+    <main id="main" tabIndex={-1}>
+      <section className="lp-hero">
+        <div className="lp-wrap">
+          <h1 className="lp-h1">
+            <Accented parts={t.hero.title} />
+          </h1>
+          <p className="lp-hero__sub">{t.hero.lead}</p>
+          <div id="install" className="lp-install">
+            <Commands lines={[INSTALL_LINE, VERIFY_LINE]} label={t.hero.installLabel} />
+            <p className="lp-install__note">
+              {t.hero.installNote}{" "}
+              <a href={RELEASES_URL}>{t.hero.releasesLabel}</a>.
+            </p>
+          </div>
+          <div className="lp-actions-row">
+            <Link href={localizedPath(locale, "/#commands")} className="lp-pill lp-pill--primary">
+              {t.hero.commands}
+            </Link>
+            <a href={REPO_URL} className="lp-pill lp-pill--outline">
+              {t.hero.source}
+            </a>
+          </div>
+          <p className="lp-proof">
+            <span className="lp-proof__dot" aria-hidden="true" />
+            <span>{fill(t.hero.proof, FACTS)}</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="commands" className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-head">
+            <h2 className="lp-h2">
+              <Accented parts={t.commands.title} />
+            </h2>
+            <p className="lp-lede">{fill(t.commands.lede, FACTS)}</p>
+          </div>
+          {GROUPS.map((group) => (
+            <div key={group.id} className="lp-group">
+              <h3 className="lp-group__title">{t.commands.groups[group.id]}</h3>
+              <ul className="lp-rows">
+                {group.rows.map((id) => {
+                  const row = t.commands.rows[id];
+                  return (
+                    <li key={id} className="lp-row">
+                      <div>
+                        <h4>{row.title}</h4>
+                        <p>
+                          <Inline text={row.body} />
+                        </p>
+                      </div>
+                      <Commands lines={ROW_COMMANDS[id]} label={row.label} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="private" className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-head">
+            <h2 className="lp-h2">
+              <Accented parts={t.private.title} />
+            </h2>
+          </div>
+          <ul className="lp-points">
+            {t.private.points.map((point) => (
+              <li key={point.title}>
+                <h3>{point.title}</h3>
+                <p>
+                  <Inline text={point.body} />
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="agents" className="lp-section">
+        <div className="lp-wrap lp-split">
+          <div>
+            <h2 className="lp-h2">
+              <Accented parts={t.agents.title} />
+            </h2>
+            <p className="lp-split__body">
+              <Inline text={t.agents.body} />
+            </p>
+            <p className="lp-split__note">
+              <Inline text={t.agents.note} />
+            </p>
+            <a href={AGENT_SKILL_URL} className="lp-link">
+              {t.agents.skillLink}
+            </a>
+          </div>
+          <Commands lines={[AGENT_LINE]} label={t.agents.label} />
+        </div>
+      </section>
+
+      <section id="faq" className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-head">
+            <h2 className="lp-h2">{t.faq.title}</h2>
+          </div>
+          <div className="lp-faq">
+            {t.faq.items.map((item) => (
+              <div key={item.q} className="lp-faq__item">
+                <h3>{item.q}</h3>
+                <p>
+                  <Inline text={item.a} />
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-band">
+        <div className="lp-wrap">
+          <h2 className="lp-h2">
+            <Accented parts={t.band.title} />
+          </h2>
+          <p>
+            <Inline text={t.band.body} />
+          </p>
+          <a href={LATEST_RELEASE_URL} className="lp-pill lp-pill--cream">
+            {t.band.cta}
+          </a>
+        </div>
+      </section>
+    </main>
   );
 }

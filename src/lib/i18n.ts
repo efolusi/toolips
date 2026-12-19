@@ -1,17 +1,18 @@
 /**
- * The landing page and the shared chrome, in the two languages Toolips sells in.
+ * The words of the site, in the two languages it is written in.
  *
- * SCOPE IS DELIBERATE. The hub landing page, the chrome around it (nav, footer,
- * hub grid, metadata), pricing, sign-in, the 404, the docs page, and the blog
- * CHROME (index, labels, newsletter, post furniture) are translated. The 83
- * tool pages stay English for now, and so do the written BODIES of blog posts:
- * a post's prose is content, not chrome, and translating it is an editorial
- * decision rather than a dictionary entry. Translating them later costs the
- * same; translating them badly now has to be undone first.
+ * Toolips is an open-source command line (https://github.com/sgnd/toolips). The
+ * landing page, the chrome around it (header, footer, 404) and the notes on the
+ * legal pages are written here. The commands themselves are the same in both
+ * languages and live in src/lib/cli.ts.
  *
- * NUMBERS NEVER LIVE HERE. Every measured figure the copy quotes comes from
- * src/lib/site-facts.ts and arrives as a {count}, {limit} or {price} token, so a
- * translation cannot quietly change what the page claims about the product.
+ * SCOPE IS DELIBERATE. The privacy and terms pages keep their English text: it
+ * describes the hosted service that is not available, and rewriting a legal
+ * text is a decision for the company. They open with the note `legal.notAvailable`.
+ *
+ * NUMBERS NEVER LIVE HERE. A version or a licence name arrives as a {version} or
+ * {license} token (src/lib/cli.ts), so a translation cannot quietly change what
+ * the page claims about the command line.
  */
 
 export const LOCALES = ["en", "id"] as const;
@@ -26,26 +27,31 @@ export function isLocale(value: string | undefined | null): value is Locale {
   return value === "en" || value === "id";
 }
 
+type Row = { title: string; body: string; label: string };
+type Point = { title: string; body: string };
+type Faq = { q: string; a: string };
+
 export interface Dictionary {
   /** The `lang` attribute on <html>, and the OpenGraph locale beside it. */
   htmlLang: string;
   ogLocale: string;
   meta: {
     title: string;
-    /** Carries {count}. */
     description: string;
+    /** The tagline printed on the social card of this language. */
+    card: string;
   };
   nav: {
-    tools: string;
-    pricing: string;
-    api: string;
-    docs: string;
-    blog: string;
-    goPro: string;
-    goProAria: string;
-    signIn: string;
-    /** Carries {email}. */
-    accountAria: string;
+    /** The accessible name of the header and footer logo link. */
+    homeLabel: string;
+    /** The accessible name of the header's list of links. */
+    menuLabel: string;
+    commands: string;
+    private: string;
+    agents: string;
+    faq: string;
+    install: string;
+    github: string;
     openMenu: string;
     /** First Tab stop on every page; jumps past the header to <main id="main">. */
     skipToContent: string;
@@ -58,226 +64,89 @@ export interface Dictionary {
     otherLanguageAria: string;
   };
   hero: {
-    /** Proof line under the search. Carries {free} and {pro}. */
-    eyebrow: string;
-    /** [lead, emphasised word, trail]; the middle part renders in italic accent. */
+    /** [lead, emphasised words, trail]; the middle part renders in italic accent. */
     title: string[];
-    /** Carries {count}. */
     lead: string;
-    /** Carries {count}. */
-    searchPlaceholder: string;
-    searchAria: string;
-    browse: string;
+    installLabel: string;
+    installNote: string;
+    releasesLabel: string;
+    commands: string;
+    source: string;
+    /** Carries {version} and {license}. */
+    proof: string;
   };
-  grid: {
+  commands: {
+    /** [lead, emphasised words, trail]. */
+    title: string[];
+    /** Carries {version}. */
+    lede: string;
+    groups: { pdf: string; pictures: string; files: string };
+    rows: {
+      join: Row;
+      pages: Row;
+      resize: Row;
+      strip: Row;
+      qr: Row;
+      checksum: Row;
+    };
+  };
+  private: {
     /** [lead, emphasised word, trail]. */
     title: string[];
-    lede: string;
-    /** Carries {count} — the number of tools matching the current filter. */
-    resultCount: string;
-    emptyTitle: string;
-    emptyBody: string;
-    emptyFor: string;
-    clearSearch: string;
+    points: Point[];
   };
-  ways: {
-    /** [lead, emphasised word, trail]. */
+  agents: {
+    /** [lead, emphasised words, trail]. */
     title: string[];
-    lede: string;
-    web: { title: string; body: string; cta: string };
-    api: { title: string; body: string; cta: string };
-    mcp: { title: string; body: string; cta: string };
-  };
-  upgrade: {
-    /** Carries {limit}. */
-    title: string;
     body: string;
-    /** Carries {price}. */
-    cta: string;
+    label: string;
+    note: string;
+    skillLink: string;
   };
-  /** Shown once after an account deletion redirects back to the hub. */
-  accountDeleted: string;
-  /**
-   * The small chrome around a tool page: breadcrumb, tier badge, the free-limit
-   * note and the pro gate. The tool's own name and description come from the
-   * catalog via src/lib/tool-copy.ts, not from here.
-   */
-  toolPage: {
-    notFoundTitle: string;
-    backToTools: string;
-    breadcrumbTools: string;
-    goPro: string;
-    badgeFree: string;
-    badgePro: string;
-    /** The free note renders as pre + linked goPro text + post. */
-    freeNotePre: string;
-    freeNoteLink: string;
-    freeNotePost: string;
-    proFeature: string;
-    proRequires: string;
-    /** Carries {price}. */
-    proCta: string;
-    /** A catalog tool that is planned but cannot run yet. */
-    comingSoonBadge: string;
-    comingSoonTitle: string;
-    comingSoonBody: string;
-    /** A catalog tool that is switched off on purpose for now. */
-    suspendedBadge: string;
-    suspendedTitle: string;
-    suspendedBody: string;
-  };
-  pricing: {
-    metaTitle: string;
-    /** Carries {price}. */
-    metaDescription: string;
-    flashCanceled: string;
-    flashCardUnavailable: string;
-    flashCryptoUnavailable: string;
-    flashError: string;
-    eyebrow: string;
-    /** One line per rule; rendered with <br> between them. */
+  faq: { title: string; items: Faq[] };
+  band: {
+    /** [lead, emphasised words, trail]. */
     title: string[];
-    lead: string;
-    monthly: string;
-    yearly: string;
-    /** Carries {pct}. */
-    saveAnnual: string;
-    switchYearly: string;
-    freeBadge: string;
-    freeHeading: string;
-    freeTagline: string;
-    /** Carry {free}, {exports}, {mb}: see PRICING_FACTS. */
-    freeFeatures: string[];
-    browseTools: string;
-    mostPopular: string;
-    proBadge: string;
-    proHeading: string;
-    perMonthYearly: string;
-    perMonthMonthly: string;
-    /** Carry {batch}: see PRICING_FACTS. Only claims the code backs. */
-    proFeatures: string[];
-    /** The paid checkout button. Pay charges the first period immediately. */
-    subscribe: string;
-    payCrypto: string;
-    faqTitle: string;
-    /** Answers may carry {days}, the refund window. */
-    faq: { q: string; a: string }[];
-  };
-  signIn: {
-    /** Carries {count}. */
-    eyebrow: string;
-    /** Three lines; the last one is rendered in gold. */
-    title: string[];
-    heroLead: string;
-    formTitle: string;
-    formLead: string;
+    body: string;
     cta: string;
-    ctaBusy: string;
-    errorFallback: string;
-    footnote: string;
   };
   notFound: {
     /** document.title of the 404, already carrying the brand. */
     metaTitle: string;
     /** Carries {code}. */
     eyebrow: string;
-    /** Two lines; the second one is rendered in color. */
+    /** Three parts; the middle one is rendered in color. */
     title: string[];
     lead: string;
     backHome: string;
-    readDocs: string;
+    install: string;
   };
-  docs: {
-    metaTitle: string;
-    metaDescription: string;
-    eyebrow: string;
-    /** Three lines; the middle one is rendered in color. */
-    title: string[];
-    lead: string;
-    /**
-     * The three entry-point cards. The api body carries a literal `{name}`
-     * placeholder on purpose — it names the URL segment, not a fill token —
-     * so card bodies are rendered without fill().
-     */
-    cards: {
-      web: { eyebrow: string; title: string; body: string };
-      api: { eyebrow: string; title: string; body: string };
-      mcp: { eyebrow: string; title: string; body: string };
-    };
-    open: string;
-    referenceTitle: string;
-    reference: {
-      auth: { title: string; items: { name: string; desc: string }[] };
-      /** Item descs may carry {count} and {status}. */
-      tools: { title: string; items: { name: string; desc: string }[] };
-      /** Item names/descs may carry {limit} and {xpay}. */
-      limits: { title: string; items: { name: string; desc: string }[] };
-    };
-    sampleTitle: string;
-  };
-  blog: {
-    metaTitle: string;
-    metaDescription: string;
-    /** Both carry {count}. */
-    postCount: string;
-    postCountOne: string;
+  /** The two error screens (src/app/error.tsx, src/app/global-error.tsx). */
+  error: {
     title: string;
-    lead: string;
-    /** Display labels only — post data keeps its English category values. */
-    categories: { all: string; engineering: string; design: string; product: string; changelog: string };
-    featured: string;
-    /** Both carry {min}. */
-    minRead: string;
-    minShort: string;
-    emptyCategory: string;
-    newsletter: {
-      title: string;
-      lead: string;
-      emailPlaceholder: string;
-      subscribe: string;
-      subscribed: string;
-      invalid: string;
-      ratelimited: string;
-      toolarge: string;
-      error: string;
-    };
-    post: {
-      notFoundTitle: string;
-      authorBio: string;
-      keepReading: string;
-      share: string;
-      copied: string;
-    };
+    /** Carries {ref}: ` (ref <digest>)` when the error has one, otherwise empty. */
+    body: string;
+    retry: string;
+    home: string;
   };
-  /**
-   * Metadata for the pages whose BODY is still English only (privacy, terms,
-   * status). The title and description follow the URL's language; the body is
-   * marked lang="en" and introduced by `englishOnly` when the page is not.
-   */
+  /** The privacy and terms pages: metadata, and the notes above their English text. */
   legal: {
     privacyTitle: string;
     privacyDescription: string;
     termsTitle: string;
     termsDescription: string;
-    statusTitle: string;
-    statusDescription: string;
+    /** Carries {email}. Opens both pages: the service they describe is not available. */
+    notAvailable: string;
     /** Empty in English: there is nothing to explain. */
     englishOnly: string;
   };
   footer: {
-    blog: string;
-    docs: string;
-    api: string;
-    pricing: string;
-    privacy: string;
-    terms: string;
-    status: string;
-    productBy: string;
     tagline: string;
-    colProduct: string;
-    colResources: string;
-    colLegal: string;
+    productBy: string;
     rights: string;
+    product: { title: string; commands: string; install: string; agents: string };
+    resources: { title: string; source: string; releases: string; changelog: string; license: string };
+    legal: { title: string; privacy: string; terms: string };
   };
 }
 
@@ -285,271 +154,158 @@ const en: Dictionary = {
   htmlLang: "en",
   ogLocale: "en_US",
   meta: {
-    title: "Toolips · Everyday tools for files, text and the web",
+    title: "Toolips · Your PDF and image tools, on your own computer",
     description:
-      "{count} small tools in one place: merge a PDF, resize an image, format JSON, check a domain. Most are free and work without an account.",
+      "An open-source command line that merges PDFs, resizes images, makes QR codes and checks files on your own computer. Nothing is uploaded. For you and your AI agent.",
+    card: "PDF and image tools on your own computer",
   },
   nav: {
-    tools: "Tools",
-    pricing: "Pricing",
-    api: "API",
-    docs: "Docs",
-    blog: "Blog",
-    goPro: "Go Pro",
-    goProAria: "Go Pro",
-    signIn: "Sign in",
-    accountAria: "Account · {email}",
+    homeLabel: "Toolips home",
+    menuLabel: "Main menu",
+    commands: "What it does",
+    private: "Privacy",
+    agents: "AI agents",
+    faq: "Questions",
+    install: "Install",
+    github: "GitHub",
     openMenu: "Open menu",
     skipToContent: "Skip to content",
     otherLanguage: "ID",
     otherLanguageAria: "Baca dalam Bahasa Indonesia",
   },
   hero: {
-    eyebrow: "{free} free tools · {pro} on Pro · most work without an account",
-    title: ["Small tools for ", "everyday", " internet tasks."],
-    lead: "Merge a PDF, resize an image, format JSON or check a domain's TLS. {count} tools in one place, most of them free.",
-    searchPlaceholder: "Search {count} tools…",
-    searchAria: "Search tools (⌘K)",
-    browse: "Browse tools",
+    title: ["Everyday file jobs, done on ", "your own computer", "."],
+    lead: "Toolips is an open-source command line for PDFs, images, QR codes and checksums. It does what you would open a website for, and nothing is uploaded.",
+    installLabel: "Install on macOS and Linux",
+    installNote: "For macOS and Linux. On Windows, download the zip from",
+    releasesLabel: "GitHub Releases",
+    commands: "See what it does",
+    source: "Source on GitHub",
+    proof: "Release {version}, {license}. No account.",
   },
-  grid: {
-    title: ["Every tool, ", "one", " place."],
-    lede: "Filter by category or search by name. Free tools have a daily limit; Pro tools need a subscription.",
-    resultCount: "{count} tools",
-    emptyTitle: "No matches.",
-    emptyBody: "Try a broader search or pick a different category.",
-    emptyFor: "No tool matches “{query}”.",
-    clearSearch: "Clear search",
+  commands: {
+    title: ["The jobs you ", "open a website", " for"],
+    lede: "Every example runs on Toolips {version}.",
+    groups: { pdf: "PDF", pictures: "Pictures", files: "Files and codes" },
+    rows: {
+      join: {
+        title: "Join, split and shrink",
+        body: "Put PDFs, or pictures, into one file in the order you list them. Cut a long PDF into shorter parts. Make a heavy one smaller.",
+        label: "Commands: join, split and shrink",
+      },
+      pages: {
+        title: "Find, move and cut pages",
+        body: "List the pages with their size and rotation, move some to the front, or keep only the ones you need. A signed PDF stops the move and asks you first, because a move makes its signatures invalid.",
+        label: "Commands: list, move and extract pages",
+      },
+      resize: {
+        title: "Resize, compress and convert",
+        body: "Give it one file, many files or a quoted pattern such as `holiday/*.jpg`. Toolips reads JPG, PNG, GIF, WebP, BMP and TIFF, and writes JPG, PNG or GIF.",
+        label: "Commands: resize, compress and convert pictures",
+      },
+      strip: {
+        title: "Remove location and camera details",
+        body: "Take the EXIF and GPS data out of a JPG or PNG before you share it. The picture is copied byte for byte, so it loses no quality, and a phone photo stays upright.",
+        label: "Command: remove details from pictures",
+      },
+      qr: {
+        title: "Make a QR code",
+        body: "Turn a text or a link into a QR code picture. It is made on your computer, and the text goes nowhere else.",
+        label: "Command: make a QR code",
+      },
+      checksum: {
+        title: "Check a download",
+        body: "Print the SHA-256 checksum of a file, or compare files with the `checksums.txt` that comes with a release.",
+        label: "Commands: print and check checksums",
+      },
+    },
   },
-  ways: {
-    title: ["The same tools, ", "three", " ways."],
-    lede: "Use them in the browser, call them over REST, or mount them in an MCP-aware agent. Auth and quotas are shared.",
-    web: { title: "In the browser", body: "Open a tool and run it. Most tools need no account.", cta: "Browse tools" },
-    api: { title: "REST API", body: "POST JSON to the same handlers the web app uses, with your API key.", cta: "Get an API key" },
-    mcp: { title: "MCP server", body: "Mount the toolset in Claude, Cursor or any agent that speaks MCP.", cta: "Read the docs" },
-  },
-  upgrade: {
-    title: "Need more than {limit} exports a day?",
-    body: "Pro removes the daily caps and adds AI tools and batch processing.",
-    cta: "See Pro · ${price}/mo",
-  },
-  accountDeleted:
-    "Your account was deleted. Sorry to see you go. You're always welcome back.",
-  toolPage: {
-    notFoundTitle: "Tool not found · Toolips",
-    backToTools: "Back to Tools",
-    breadcrumbTools: "Tools",
-    goPro: "Go Pro",
-    badgeFree: "Free",
-    badgePro: "Pro",
-    freeNotePre: "Free includes a daily run limit per tool category.",
-    freeNoteLink: "Go Pro",
-    freeNotePost: "for unlimited.",
-    proFeature: "Pro feature",
-    proRequires: "This tool requires a Pro subscription.",
-    proCta: "Go Pro · from ${price}/mo",
-    comingSoonBadge: "Coming soon",
-    comingSoonTitle: "Not available yet",
-    comingSoonBody: "This tool is on the way but does not run yet. Every other tool in the catalog works today.",
-    suspendedBadge: "Paused",
-    suspendedTitle: "Temporarily unavailable",
-    suspendedBody: "Downloaders are paused for now. Every other tool in the catalog works today.",
-  },
-  pricing: {
-    metaTitle: "Pricing · Toolips",
-    metaDescription:
-      "Free for everyone. Pro unlocks AI tools and batch processing, and lifts the daily caps, from ${price}/mo.",
-    flashCanceled: "Checkout canceled. No charge was made.",
-    flashCardUnavailable: "Card payments aren't available right now. Try crypto, or check back shortly.",
-    flashCryptoUnavailable: "Crypto checkout isn't available right now. Try paying by card.",
-    flashError: "Something went wrong starting checkout. Please try again.",
-    eyebrow: "Free, forever · Pro for power moves",
-    title: ["One price.", "No nonsense."],
-    lead: "Toolips is free for everyone. Pro unlocks AI tools and batch processing, and lifts the daily caps, all for less than a coffee.",
-    monthly: "Monthly",
-    yearly: "Yearly",
-    saveAnnual: "Save {pct}% on annual",
-    switchYearly: "Switch to yearly any time",
-    freeBadge: "Free",
-    freeHeading: "Forever free.",
-    freeTagline: "No card. No signup.",
-    freeFeatures: [
-      "{free} free tools",
-      "{exports} PDF/image exports per day",
-      "Files up to {mb} MB each",
-    ],
-    browseTools: "Browse tools",
-    mostPopular: "Most popular",
-    proBadge: "Pro",
-    proHeading: "Power move.",
-    perMonthYearly: "per month · billed yearly",
-    perMonthMonthly: "per month · billed monthly",
-    proFeatures: [
-      "Everything in Free",
-      "Unlimited exports",
-      "Batch resize up to {batch} images at once",
-      "AI tools (Paraphraser, Hooks, …)",
-      "REST API and MCP with no daily cap",
-    ],
-    subscribe: "Get Pro",
-    payCrypto: "Pay with crypto",
-    faqTitle: "Common questions",
-    faq: [
+  private: {
+    title: ["Your files ", "stay", " on your computer"],
+    points: [
       {
-        q: "Can I cancel any time?",
-        a: "Yep. Cancel from your account in two clicks. You keep Pro until the billing period ends.",
+        title: "Nothing is uploaded",
+        body: "The `document`, `image` and `file` commands work on local files and never use the network.",
       },
       {
-        q: "Is there a refund policy?",
-        a: "Full refund within {days} days, no questions asked. After {days} days we prorate the unused time if you cancel. Just email {contact}.",
+        title: "No account",
+        body: "You install one file and run it. There is no secret to store.",
       },
       {
-        q: "Do team plans exist?",
-        a: "Team billing (centralized seats, shared workspace) and SSO are on the roadmap, but not available yet. Email {contact} to join the waiting list.",
+        title: "Nothing replaced by accident",
+        body: "Your original file is never overwritten. If the result already exists, the command stops unless you add `--overwrite`, and `--dry-run` shows what would be written.",
       },
     ],
   },
-  signIn: {
-    eyebrow: "{count} tools · zero installs",
-    title: ["Pick up", "where you", "left off."],
-    heroLead:
-      "Sign in for your API key, billing, and saved account settings. Toolips works without an account too, so it's your call.",
-    formTitle: "Welcome back.",
-    formLead:
-      "Toolips uses your Efolusi account. One sign-in for every Efolusi product, with no separate password to remember here.",
-    cta: "Continue with Efolusi",
-    ctaBusy: "Taking you to Efolusi…",
-    errorFallback: "Could not reach Efolusi sign-in.",
-    footnote:
-      "No account yet? Continuing creates one. Most tools work without signing in at all. An account is for your API key, billing and saved settings.",
+  agents: {
+    title: ["Your ", "AI agent", " can use it too"],
+    body: "One command teaches Claude Code, Codex, Cursor and Gemini CLI to use Toolips. It writes a skill file for them and sends nothing anywhere. An agent gets JSON with `-o json`, an exit code, and a hint on every error.",
+    label: "Command: teach your AI agent",
+    note: "Run it yourself. An agent that tries it for the whole computer gets `NEEDS_PERSON` and is told to ask you.",
+    skillLink: "Read the skill file",
+  },
+  faq: {
+    title: "Questions",
+    items: [
+      {
+        q: "Which systems does it run on?",
+        a: "macOS, Linux and Windows, on Intel and ARM processors. The install line is for macOS and Linux. On Windows, download the zip from GitHub Releases. `toolips agent skill install` has not been run on Windows yet.",
+      },
+      {
+        q: "Does anything use the network?",
+        a: "The installer downloads the release from GitHub and checks its checksum. The `network` commands connect to the host you name, and `network domain list` asks crt.sh, a public log of certificates. Nothing else does.",
+      },
+      {
+        q: "How do I update it?",
+        a: "Run the install line again. It installs the latest release.",
+      },
+      {
+        q: "What happened to the Toolips website?",
+        a: "The hosted Toolips service, with its web tools, accounts and paid plan, is not available. Toolips is now this command line.",
+      },
+    ],
+  },
+  band: {
+    title: ["Run it on ", "one file", "."],
+    body: "Install it with the line at the top of this page. `toolips list` shows every command, and `toolips schema` prints them all with their flags as JSON.",
+    cta: "Download from GitHub Releases",
   },
   notFound: {
     metaTitle: "Page not found · Toolips",
     eyebrow: "{code} · not found",
     title: ["This page ", "isn't", " here."],
-    lead: "It may have moved, or it never existed. The tools are all still on the home page.",
-    backHome: "Back to tools",
-    readDocs: "Read the docs",
+    lead: "It may have moved, or it never existed. The home page shows what Toolips does and how to install it.",
+    backHome: "Back to home",
+    install: "Install Toolips",
   },
-  docs: {
-    metaTitle: "Docs · Toolips",
-    metaDescription: "Use Toolips from the browser, the REST API, or any MCP-compatible AI agent.",
-    eyebrow: "Documentation",
-    title: ["Docs.", "One page.", "No fluff."],
-    lead: "Toolips runs the same tools three ways: a web app, a REST API, and an MCP server. Use whichever fits your workflow; they share auth, quotas, and output shapes.",
-    cards: {
-      web: {
-        eyebrow: "Start here",
-        title: "Quickstart",
-        body: "Run your first tool from the web. Two minutes, no signup.",
-      },
-      api: {
-        eyebrow: "Endpoints",
-        title: "REST API",
-        body: "POST /api/tools/{name} with JSON. Same surface as the web UI.",
-      },
-      mcp: {
-        eyebrow: "Protocol",
-        title: "MCP server",
-        body: "Mount the toolset in Claude, Cursor, or any MCP-aware agent.",
-      },
-    },
-    open: "Open",
-    referenceTitle: "Reference",
-    reference: {
-      auth: {
-        title: "Authentication",
-        items: [
-          { name: "Cookie session", desc: "Browser flow using an Efolusi SSO session." },
-          { name: "API key", desc: "tlp_live_… header for the REST API." },
-          { name: "MCP token", desc: "Same key, scoped to tools:call." },
-        ],
-      },
-      tools: {
-        title: "Tools",
-        items: [
-          { name: "Catalog", desc: "{count} tools across utility, security and AI." },
-          { name: "I/O shape", desc: "JSON in, JSON out. File tools return a signed URL." },
-          {
-            name: "Errors",
-            desc: "JSON error bodies: { error } with the right HTTP status ({status} carries upgradeUrl when over quota).",
-          },
-        ],
-      },
-      limits: {
-        title: "Limits",
-        items: [
-          { name: "Free tier", desc: "Free tools only. {limit} file exports / day per IP; text tools are not metered. Per-day calendar reset." },
-          { name: "Pro tier", desc: "No daily cap. Per-minute rate limits still apply." },
-          {
-            name: "{xpay}",
-            desc: "Optional pay-per-call in USDC (no account) when an {xpay} verifier is configured.",
-          },
-        ],
-      },
-    },
-    sampleTitle: "One request",
-  },
-  blog: {
-    metaTitle: "Blog · Toolips",
-    metaDescription: "Field notes from building Toolips: design, engineering, product, changelog.",
-    postCount: "{count} posts",
-    postCountOne: "{count} post",
-    title: "Field notes.",
-    lead: "Notes from building Toolips: design, engineering, and the occasional ode to a well-shrunk PDF.",
-    categories: {
-      all: "All",
-      engineering: "Engineering",
-      design: "Design",
-      product: "Product",
-      changelog: "Changelog",
-    },
-    featured: "Featured",
-    minRead: "{min} min read",
-    minShort: "{min} min",
-    emptyCategory: "No posts in this category yet.",
-    newsletter: {
-      title: "One email. Monthly.",
-      lead: "Field notes, changelog highlights, the occasional discount. Never more than once a month.",
-      emailPlaceholder: "you@email.com",
-      subscribe: "Subscribe",
-      subscribed: "You're on the list. See you next month.",
-      invalid: "Enter a valid email address.",
-      ratelimited: "Too many attempts. Try again in a minute.",
-      toolarge: "That request was too large. Try again.",
-      error: "We couldn't save that signup. Please try again.",
-    },
-    post: {
-      notFoundTitle: "Post not found · Toolips",
-      authorBio: "Writes about utility software and the people who make it.",
-      keepReading: "Keep reading",
-      share: "Share",
-      copied: "Copied",
-    },
+  error: {
+    title: "Something broke.",
+    body: "An unexpected error hit this page. It's been logged{ref}. You can retry or head back to the home page.",
+    retry: "Try again",
+    home: "Back to home",
   },
   legal: {
     privacyTitle: "Privacy Policy",
-    privacyDescription: "How Toolips handles your data. Short and honest.",
+    privacyDescription: "How the hosted Toolips service handled your data. That service is not available.",
     termsTitle: "Terms of Service",
-    termsDescription: "The terms you agree to when using Toolips.",
-    statusTitle: "Status",
-    statusDescription: "Real-time service status for Toolips.",
+    termsDescription: "The terms of the hosted Toolips service. That service is not available.",
+    notAvailable:
+      "The hosted Toolips service this page describes, with web tools, accounts and a paid plan, is not available. Toolips is now an open-source command line that runs on your computer and has no account. Questions: {email}.",
     englishOnly: "",
   },
   footer: {
-    blog: "Blog",
-    docs: "Docs",
-    api: "API",
-    pricing: "Pricing",
-    privacy: "Privacy",
-    terms: "Terms",
-    status: "Status",
+    tagline: "PDF and image tools in one command, on your own computer.",
     productBy: "A product by",
-    tagline: "Everyday tools for files, text and the web, in one place.",
-    colProduct: "Product",
-    colResources: "Resources",
-    colLegal: "Legal",
     rights: "All rights reserved.",
+    product: { title: "Product", commands: "What it does", install: "Install", agents: "AI agents" },
+    resources: {
+      title: "Resources",
+      source: "Source on GitHub",
+      releases: "Releases",
+      changelog: "Changelog",
+      license: "License",
+    },
+    legal: { title: "Legal", privacy: "Privacy", terms: "Terms" },
   },
 };
 
@@ -557,271 +313,158 @@ const id: Dictionary = {
   htmlLang: "id",
   ogLocale: "id_ID",
   meta: {
-    title: "Toolips · Alat sehari-hari untuk file, teks, dan web",
+    title: "Toolips · Alat PDF dan gambar di komputer sendiri",
     description:
-      "{count} alat kecil di satu tempat: gabungkan PDF, ubah ukuran gambar, rapikan JSON, periksa domain. Sebagian besar gratis dan bisa dipakai tanpa akun.",
+      "Baris perintah sumber terbuka untuk menggabungkan PDF, mengubah ukuran gambar, membuat kode QR, dan memeriksa berkas di komputer sendiri. Tidak ada yang diunggah. Bisa dipakai orang maupun agen AI.",
+    card: "Alat PDF dan gambar di komputer sendiri",
   },
   nav: {
-    tools: "Alat",
-    pricing: "Harga",
-    api: "API",
-    docs: "Dokumen",
-    blog: "Blog",
-    goPro: "Ambil Pro",
-    goProAria: "Ambil paket Pro",
-    signIn: "Masuk",
-    accountAria: "Akun · {email}",
+    homeLabel: "Beranda Toolips",
+    menuLabel: "Menu utama",
+    commands: "Fungsinya",
+    private: "Privasi",
+    agents: "Agen AI",
+    faq: "Pertanyaan",
+    install: "Pasang",
+    github: "GitHub",
     openMenu: "Buka menu",
     skipToContent: "Lewati ke konten",
     otherLanguage: "EN",
     otherLanguageAria: "Read in English",
   },
   hero: {
-    eyebrow: "{free} alat gratis · {pro} di Pro · sebagian besar tanpa akun",
-    title: ["Alat kecil untuk urusan internet ", "sehari-hari", "."],
-    lead: "Gabungkan PDF, ubah ukuran gambar, rapikan JSON, atau periksa TLS sebuah domain. {count} alat di satu tempat, sebagian besar gratis.",
-    searchPlaceholder: "Cari {count} alat…",
-    searchAria: "Cari alat (⌘K)",
-    browse: "Jelajahi alat",
+    title: ["Urusan berkas sehari-hari, selesai di ", "komputer sendiri", "."],
+    lead: "Toolips adalah baris perintah sumber terbuka untuk PDF, gambar, kode QR, dan checksum. Hal-hal yang biasanya dikerjakan lewat situs web kini selesai di komputer sendiri, tanpa mengunggah apa pun.",
+    installLabel: "Pasang di macOS dan Linux",
+    installNote: "Untuk macOS dan Linux. Di Windows, unduh berkas zip dari",
+    releasesLabel: "GitHub Releases",
+    commands: "Lihat fungsinya",
+    source: "Kode sumber di GitHub",
+    proof: "Rilis {version}, {license}. Tanpa akun.",
   },
-  grid: {
-    title: ["Semua alat, ", "satu", " tempat."],
-    lede: "Saring per kategori atau cari berdasarkan nama. Alat gratis punya batas harian; alat Pro memerlukan langganan.",
-    resultCount: "{count} alat",
-    emptyTitle: "Tidak ada yang cocok.",
-    emptyBody: "Coba kata kunci yang lebih luas, atau pilih kategori lain.",
-    emptyFor: "Tidak ada alat yang cocok dengan “{query}”.",
-    clearSearch: "Bersihkan pencarian",
+  commands: {
+    title: ["Pekerjaan yang biasanya dikerjakan lewat ", "situs web", ""],
+    lede: "Setiap contoh dijalankan di Toolips {version}.",
+    groups: { pdf: "PDF", pictures: "Gambar", files: "Berkas dan kode" },
+    rows: {
+      join: {
+        title: "Gabungkan, pecah, dan kecilkan",
+        body: "Gabungkan PDF, atau gambar, menjadi satu berkas sesuai urutan yang ditulis. Pecah PDF yang panjang menjadi beberapa bagian yang lebih pendek. Kecilkan PDF yang berat.",
+        label: "Perintah: gabungkan, pecah, dan kecilkan",
+      },
+      pages: {
+        title: "Cari, pindahkan, dan potong halaman",
+        body: "Tampilkan daftar halaman beserta ukuran dan rotasinya, pindahkan sebagian ke depan, atau simpan hanya halaman yang diperlukan. Pada PDF bertanda tangan, pemindahan berhenti dan bertanya dulu, karena pemindahan membuat tanda tangannya tidak valid.",
+        label: "Perintah: daftar, pindahkan, dan ambil halaman",
+      },
+      resize: {
+        title: "Ubah ukuran, kompres, dan konversi",
+        body: "Beri satu berkas, banyak berkas, atau pola dalam tanda kutip seperti `holiday/*.jpg`. Toolips membaca JPG, PNG, GIF, WebP, BMP, dan TIFF, lalu menulis JPG, PNG, atau GIF.",
+        label: "Perintah: ubah ukuran, kompres, dan konversi gambar",
+      },
+      strip: {
+        title: "Hapus data lokasi dan kamera",
+        body: "Buang data EXIF dan GPS dari JPG atau PNG sebelum dibagikan. Gambar disalin byte demi byte, jadi kualitasnya tidak turun dan foto dari ponsel tetap tegak.",
+        label: "Perintah: hapus data dari gambar",
+      },
+      qr: {
+        title: "Buat kode QR",
+        body: "Ubah teks atau tautan menjadi gambar kode QR. Kodenya dibuat di komputer sendiri, dan teksnya tidak dikirim ke tempat lain.",
+        label: "Perintah: buat kode QR",
+      },
+      checksum: {
+        title: "Periksa hasil unduhan",
+        body: "Tampilkan checksum SHA-256 sebuah berkas, atau bandingkan berkas dengan `checksums.txt` yang menyertai sebuah rilis.",
+        label: "Perintah: tampilkan dan periksa checksum",
+      },
+    },
   },
-  ways: {
-    title: ["Alat yang sama, ", "tiga", " cara."],
-    lede: "Pakai di browser, panggil lewat REST, atau pasang di agen yang mendukung MCP. Autentikasi dan kuotanya sama.",
-    web: { title: "Di browser", body: "Buka alat lalu jalankan. Sebagian besar alat tidak perlu akun.", cta: "Jelajahi alat" },
-    api: { title: "REST API", body: "Kirim JSON ke handler yang sama dengan aplikasi web, memakai kunci API Anda.", cta: "Buat kunci API" },
-    mcp: { title: "Server MCP", body: "Pasang toolset ini di Claude, Cursor, atau agen lain yang mendukung MCP.", cta: "Baca dokumen" },
-  },
-  upgrade: {
-    title: "Butuh lebih dari {limit} ekspor sehari?",
-    body: "Pro menghapus batas harian dan menambah alat AI serta pemrosesan batch.",
-    cta: "Lihat Pro · ${price}/bln",
-  },
-  accountDeleted:
-    "Akun Anda sudah dihapus. Sayang sekali harus berpisah. Anda selalu boleh kembali.",
-  toolPage: {
-    notFoundTitle: "Alat tidak ditemukan · Toolips",
-    backToTools: "Kembali ke Alat",
-    breadcrumbTools: "Alat",
-    goPro: "Ambil Pro",
-    badgeFree: "Gratis",
-    badgePro: "Pro",
-    freeNotePre: "Gratis punya batas pemakaian harian per kategori alat.",
-    freeNoteLink: "Ambil Pro",
-    freeNotePost: "untuk tanpa batas.",
-    proFeature: "Fitur Pro",
-    proRequires: "Alat ini membutuhkan langganan Pro.",
-    proCta: "Ambil Pro · mulai ${price}/bln",
-    comingSoonBadge: "Segera hadir",
-    comingSoonTitle: "Belum tersedia",
-    comingSoonBody: "Alat ini sedang disiapkan dan belum bisa dijalankan. Semua alat lain di katalog sudah bisa dipakai hari ini.",
-    suspendedBadge: "Dijeda",
-    suspendedTitle: "Sementara tidak tersedia",
-    suspendedBody: "Alat pengunduh sedang dijeda untuk saat ini. Semua alat lain di katalog tetap bisa dipakai hari ini.",
-  },
-  pricing: {
-    metaTitle: "Harga · Toolips",
-    metaDescription:
-      "Gratis untuk semua. Pro membuka alat AI dan pemrosesan batch, serta menghapus batas harian, mulai ${price}/bln.",
-    flashCanceled: "Checkout dibatalkan. Tidak ada tagihan yang dibuat.",
-    flashCardUnavailable: "Pembayaran kartu sedang tidak tersedia. Coba kripto, atau cek lagi sebentar lagi.",
-    flashCryptoUnavailable: "Checkout kripto sedang tidak tersedia. Coba bayar pakai kartu.",
-    flashError: "Ada yang salah saat memulai checkout. Silakan coba lagi.",
-    eyebrow: "Gratis, selamanya · Pro buat yang serius",
-    title: ["Satu harga.", "Tanpa ribet."],
-    lead: "Toolips gratis untuk semua. Pro membuka alat AI dan pemrosesan batch, serta menghapus batas harian, semuanya lebih murah dari secangkir kopi.",
-    monthly: "Bulanan",
-    yearly: "Tahunan",
-    saveAnnual: "Hemat {pct}% dengan paket tahunan",
-    switchYearly: "Bisa pindah ke tahunan kapan saja",
-    freeBadge: "Gratis",
-    freeHeading: "Gratis selamanya.",
-    freeTagline: "Tanpa kartu. Tanpa daftar.",
-    freeFeatures: [
-      "{free} alat gratis",
-      "{exports} ekspor PDF/gambar per hari",
-      "File sampai {mb} MB per file",
-    ],
-    browseTools: "Jelajahi alat",
-    mostPopular: "Paling laris",
-    proBadge: "Pro",
-    proHeading: "Naik kelas.",
-    perMonthYearly: "per bulan (USD) · ditagih tahunan",
-    perMonthMonthly: "per bulan (USD) · ditagih bulanan",
-    proFeatures: [
-      "Semua yang ada di Gratis",
-      "Ekspor tanpa batas",
-      "Ubah ukuran sampai {batch} gambar sekaligus",
-      "Alat AI (Paraphraser, Hooks, …)",
-      "REST API dan MCP tanpa batas harian",
-    ],
-    subscribe: "Ambil Pro",
-    payCrypto: "Bayar pakai kripto",
-    faqTitle: "Pertanyaan umum",
-    faq: [
+  private: {
+    title: ["Berkas ", "tetap", " di komputer sendiri"],
+    points: [
       {
-        q: "Bisa batal kapan saja?",
-        a: "Bisa. Batalkan dari akunmu dalam dua klik. Pro tetap aktif sampai periode tagihan berakhir.",
+        title: "Tidak ada yang diunggah",
+        body: "Perintah `document`, `image`, dan `file` bekerja pada berkas lokal dan tidak pernah memakai jaringan.",
       },
       {
-        q: "Ada kebijakan refund?",
-        a: "Refund penuh dalam {days} hari, tanpa banyak tanya. Lewat {days} hari, sisa waktu yang belum terpakai kami prorata kalau kamu batal. Cukup email {contact}.",
+        title: "Tanpa akun",
+        body: "Pasang satu berkas, lalu jalankan. Tidak ada rahasia yang perlu disimpan.",
       },
       {
-        q: "Ada paket tim?",
-        a: "Tagihan tim (kursi terpusat, workspace bersama) dan SSO ada di roadmap, tapi belum tersedia. Email {contact} untuk ikut waiting list.",
+        title: "Tidak ada yang tertimpa tanpa sengaja",
+        body: "Berkas asli tidak pernah ditimpa. Jika hasilnya sudah ada, perintah berhenti kecuali ditambah `--overwrite`, dan `--dry-run` menampilkan apa yang akan ditulis.",
       },
     ],
   },
-  signIn: {
-    eyebrow: "{count} alat · tanpa instal",
-    title: ["Lanjutkan", "dari titik", "terakhir."],
-    heroLead:
-      "Masuk untuk kunci API, tagihan, dan pengaturan akun yang tersimpan. Toolips juga jalan tanpa akun, jadi terserah kamu.",
-    formTitle: "Selamat datang kembali.",
-    formLead:
-      "Toolips memakai akun Efolusi kamu. Sekali masuk untuk semua produk Efolusi, tanpa password terpisah yang perlu diingat.",
-    cta: "Lanjutkan dengan Efolusi",
-    ctaBusy: "Mengantar kamu ke Efolusi…",
-    errorFallback: "Tidak bisa menghubungi halaman masuk Efolusi.",
-    footnote:
-      "Belum punya akun? Melanjutkan akan membuatkannya. Kebanyakan alat jalan tanpa perlu masuk sama sekali. Akun hanya untuk kunci API, tagihan, dan pengaturan tersimpan.",
+  agents: {
+    title: ["", "Agen AI", " juga bisa memakainya"],
+    body: "Satu perintah mengajari Claude Code, Codex, Cursor, dan Gemini CLI memakai Toolips. Perintah itu menulis berkas skill untuk mereka dan tidak mengirim apa pun ke mana pun. Agen mendapat JSON dengan `-o json`, kode keluar, dan petunjuk pada setiap kesalahan.",
+    label: "Perintah: ajari agen AI",
+    note: "Jalankan sendiri. Agen yang mencobanya untuk seluruh komputer mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda.",
+    skillLink: "Baca berkas skill",
+  },
+  faq: {
+    title: "Pertanyaan",
+    items: [
+      {
+        q: "Di sistem apa Toolips berjalan?",
+        a: "macOS, Linux, dan Windows, pada prosesor Intel maupun ARM. Baris instalasi di atas untuk macOS dan Linux. Di Windows, unduh berkas zip dari GitHub Releases. `toolips agent skill install` belum pernah dijalankan di Windows.",
+      },
+      {
+        q: "Apakah ada yang memakai jaringan?",
+        a: "Pemasang mengunduh rilis dari GitHub dan memeriksa checksum-nya. Perintah `network` terhubung ke host yang disebutkan, dan `network domain list` bertanya ke crt.sh, catatan publik sertifikat. Perintah lain tidak memakai jaringan.",
+      },
+      {
+        q: "Bagaimana cara memperbaruinya?",
+        a: "Jalankan lagi baris instalasi. Baris itu memasang rilis terbaru.",
+      },
+      {
+        q: "Apa yang terjadi pada situs web Toolips?",
+        a: "Layanan daring Toolips, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah ini.",
+      },
+    ],
+  },
+  band: {
+    title: ["Coba pada ", "satu berkas", "."],
+    body: "Pasang dengan baris di bagian atas halaman ini. `toolips list` menampilkan semua perintah, dan `toolips schema` mencetaknya beserta flag-nya sebagai JSON.",
+    cta: "Unduh dari GitHub Releases",
   },
   notFound: {
     metaTitle: "Halaman tidak ditemukan · Toolips",
     eyebrow: "{code} · tidak ditemukan",
     title: ["Halaman ini ", "tidak", " ada."],
-    lead: "Mungkin sudah dipindah, atau memang tidak pernah ada. Semua alat masih ada di beranda.",
-    backHome: "Kembali ke alat",
-    readDocs: "Baca dokumen",
+    lead: "Mungkin sudah dipindah, atau memang tidak pernah ada. Beranda menunjukkan fungsi Toolips dan cara memasangnya.",
+    backHome: "Kembali ke beranda",
+    install: "Pasang Toolips",
   },
-  docs: {
-    metaTitle: "Dokumen · Toolips",
-    metaDescription: "Pakai Toolips dari browser, lewat REST API, atau dari agen AI mana pun yang mendukung MCP.",
-    eyebrow: "Dokumentasi",
-    title: ["Dokumen.", "Satu halaman.", "Tanpa basa-basi."],
-    lead: "Toolips menjalankan alat yang sama lewat tiga jalur: aplikasi web, REST API, dan server MCP. Pakai yang paling pas dengan alur kerjamu; ketiganya berbagi auth, kuota, dan bentuk keluaran.",
-    cards: {
-      web: {
-        eyebrow: "Mulai di sini",
-        title: "Mulai cepat",
-        body: "Jalankan alat pertamamu dari web. Dua menit, tanpa daftar.",
-      },
-      api: {
-        eyebrow: "Endpoint",
-        title: "REST API",
-        body: "POST /api/tools/{name} dengan JSON. Permukaan yang sama dengan UI web.",
-      },
-      mcp: {
-        eyebrow: "Protokol",
-        title: "Server MCP",
-        body: "Pasang toolset ini di Claude, Cursor, atau agen mana pun yang paham MCP.",
-      },
-    },
-    open: "Buka",
-    referenceTitle: "Referensi",
-    reference: {
-      auth: {
-        title: "Autentikasi",
-        items: [
-          { name: "Sesi cookie", desc: "Alur browser dengan sesi SSO Efolusi." },
-          { name: "Kunci API", desc: "Header tlp_live_… untuk REST API." },
-          { name: "Token MCP", desc: "Kunci yang sama, dibatasi ke tools:call." },
-        ],
-      },
-      tools: {
-        title: "Alat",
-        items: [
-          { name: "Katalog", desc: "{count} alat mencakup utilitas, keamanan, dan AI." },
-          { name: "Bentuk I/O", desc: "JSON masuk, JSON keluar. Alat file mengembalikan signed URL." },
-          {
-            name: "Error",
-            desc: "Body error JSON: { error } dengan status HTTP yang tepat ({status} membawa upgradeUrl saat kuota terlampaui).",
-          },
-        ],
-      },
-      limits: {
-        title: "Batas",
-        items: [
-          { name: "Tingkat gratis", desc: "Hanya alat gratis. {limit} ekspor file / hari per IP; alat teks tidak dibatasi. Reset per hari kalender." },
-          { name: "Tingkat Pro", desc: "Tanpa batas harian. Batas laju per menit tetap berlaku." },
-          {
-            name: "{xpay}",
-            desc: "Opsi bayar per panggilan dalam USDC (tanpa akun) bila verifier {xpay} sudah dikonfigurasi.",
-          },
-        ],
-      },
-    },
-    sampleTitle: "Satu permintaan",
-  },
-  blog: {
-    metaTitle: "Blog · Toolips",
-    metaDescription: "Catatan lapangan dari membangun Toolips: desain, engineering, produk, changelog.",
-    postCount: "{count} tulisan",
-    postCountOne: "{count} tulisan",
-    title: "Catatan lapangan.",
-    lead: "Catatan dari membangun Toolips: desain, engineering, dan sesekali puja-puji untuk PDF yang menyusut sempurna.",
-    categories: {
-      all: "Semua",
-      engineering: "Engineering",
-      design: "Desain",
-      product: "Produk",
-      changelog: "Changelog",
-    },
-    featured: "Unggulan",
-    minRead: "{min} mnt baca",
-    minShort: "{min} mnt",
-    emptyCategory: "Belum ada tulisan di kategori ini.",
-    newsletter: {
-      title: "Satu email. Sebulan sekali.",
-      lead: "Catatan lapangan, sorotan changelog, sesekali diskon. Tidak pernah lebih dari sekali sebulan.",
-      emailPlaceholder: "kamu@email.com",
-      subscribe: "Langganan",
-      subscribed: "Kamu sudah masuk daftar. Sampai jumpa bulan depan.",
-      invalid: "Masukkan alamat email yang valid.",
-      ratelimited: "Terlalu banyak percobaan. Coba lagi semenit lagi.",
-      toolarge: "Permintaan itu terlalu besar. Coba lagi.",
-      error: "Pendaftaran belum tersimpan. Silakan coba lagi.",
-    },
-    post: {
-      notFoundTitle: "Tulisan tidak ditemukan · Toolips",
-      authorBio: "Menulis tentang software utilitas dan orang-orang di baliknya.",
-      keepReading: "Lanjut membaca",
-      share: "Bagikan",
-      copied: "Tersalin",
-    },
+  error: {
+    title: "Ada yang tidak beres.",
+    body: "Terjadi kesalahan tak terduga pada halaman ini. Kesalahan itu sudah dicatat{ref}. Coba lagi atau kembali ke beranda.",
+    retry: "Coba lagi",
+    home: "Kembali ke beranda",
   },
   legal: {
     privacyTitle: "Kebijakan Privasi",
-    privacyDescription: "Cara Toolips menangani data Anda. Singkat dan jujur.",
+    privacyDescription: "Cara layanan daring Toolips menangani data Anda. Layanan itu tidak tersedia.",
     termsTitle: "Ketentuan Layanan",
-    termsDescription: "Ketentuan yang Anda setujui saat memakai Toolips.",
-    statusTitle: "Status Layanan",
-    statusDescription: "Status layanan Toolips secara langsung.",
+    termsDescription: "Ketentuan layanan daring Toolips. Layanan itu tidak tersedia.",
+    notAvailable:
+      "Layanan daring Toolips yang diuraikan di halaman ini, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah sumber terbuka yang berjalan di komputer sendiri dan tidak memakai akun. Pertanyaan: {email}.",
     englishOnly: "Halaman ini untuk saat ini hanya tersedia dalam bahasa Inggris.",
   },
   footer: {
-    blog: "Blog",
-    docs: "Dokumen",
-    api: "API",
-    pricing: "Harga",
-    privacy: "Privasi",
-    terms: "Ketentuan",
-    status: "Status",
+    tagline: "Alat PDF dan gambar dalam satu perintah, di komputer sendiri.",
     productBy: "Produk dari",
-    tagline: "Alat sehari-hari untuk file, teks, dan web, di satu tempat.",
-    colProduct: "Produk",
-    colResources: "Sumber",
-    colLegal: "Legal",
     rights: "Hak cipta dilindungi.",
+    product: { title: "Produk", commands: "Fungsinya", install: "Pasang", agents: "Agen AI" },
+    resources: {
+      title: "Proyek",
+      source: "Kode sumber di GitHub",
+      releases: "Rilis",
+      changelog: "Catatan perubahan",
+      license: "Lisensi",
+    },
+    legal: { title: "Legal", privacy: "Privasi", terms: "Ketentuan" },
   },
 };
 
@@ -833,7 +476,7 @@ export function dictionaryFor(value: string | undefined | null): Dictionary {
 }
 
 /**
- * The locale for a single-route page (/pricing, /sign-in, the 404), which has
+ * The locale for a single-route page (the legal pages, the 404), which may have
  * no /en//id prefix to say which language it is in.
  *
  * Same order as the middleware's guess for "/": an explicit stored choice wins,

@@ -17,43 +17,29 @@ export function generateNonce(): string {
   return btoa(bin);
 }
 
-// The API is a sibling origin in the split deployment, so it
-// has to be named explicitly in connect-src and form-action — 'self' is only
-// the Worker origin. Empty string when unset (single-origin dev), where 'self'
-// already covers it.
-const API_ORIGIN = (() => {
-  const raw = process.env.NEXT_PUBLIC_API_URL;
-  if (!raw) return "";
-  try {
-    return new URL(raw).origin;
-  } catch {
-    return "";
-  }
-})();
-
 export function buildCsp(opts: { nonce?: string; isProduction: boolean }): string {
   const { nonce, isProduction } = opts;
-  const api = API_ORIGIN ? ` ${API_ORIGIN}` : "";
   const scriptSrc = isProduction
-    ? ["'self'", nonce ? `'nonce-${nonce}'` : "", "'wasm-unsafe-eval'"].filter(Boolean).join(" ")
-    : "'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'";
+    ? ["'self'", nonce ? `'nonce-${nonce}'` : ""].filter(Boolean).join(" ")
+    : "'self' 'unsafe-inline' 'unsafe-eval'";
 
+  // No WebAssembly, no worker and no blob: image: the site is a landing page and two legal
+  // pages. A worker falls back to script-src, so the site's own scripts are all it may load.
   return [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    "worker-src 'self' blob:",
     // style-src keeps 'unsafe-inline': the app uses React inline style objects
     // heavily and style nonces are impractical. Styles are a far weaker XSS
     // vector than scripts, which are now nonce-gated.
     "style-src 'self' 'unsafe-inline'",
     // Fonts are self-hosted via Meridian; data: covers inlined icon fonts.
     "font-src 'self' data:",
-    "img-src 'self' data: blob:",
-    // The site calls nothing but its own origin and the API (pricing checkout).
-    `connect-src 'self'${api}`,
+    "img-src 'self' data:",
+    // The site calls nothing but its own origin: it has no form and no API.
+    "connect-src 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
-    `form-action 'self'${api}`,
+    "form-action 'self'",
     "object-src 'none'",
   ].join("; ");
 }

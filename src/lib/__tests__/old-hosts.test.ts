@@ -3,19 +3,15 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { CONTACT_EMAIL, EFOLUSI_ADDRESS, SIGN_IN_ADDRESS, SITE_ADDRESS } from "../addresses";
+import { CONTACT_EMAIL, EFOLUSI_ADDRESS, SITE_ADDRESS } from "../addresses";
 
 // toolips.xyz and its subdomains are dead (the hosts answer 526). No page,
 // metadata, legal text, README or content file may name them. Tests are not
 // scanned: a test may name an old host to prove it is refused.
-//
-// The one exception is the API base default in src/lib/api.ts. It waits for
-// the API host under efolusi.com (gaps row TL51) and is not a link a reader sees.
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const OLD_HOST = /toolips\.(?:xyz|dev)\b/gi;
 const TEXT_FILE = /\.(?:tsx?|mjs|md|mdx|json|jsonc|txt|html|css|svg|xml)$/;
-const WAITING_FOR_API_HOST: Record<string, string> = { "src/lib/api.ts": "api.toolips.xyz" };
 
 function walk(path: string, out: string[] = []): string[] {
   if (!statSync(path).isDirectory()) {
@@ -31,26 +27,23 @@ function walk(path: string, out: string[] = []): string[] {
 
 const scanned = [
   ...walk(join(ROOT, "src")),
-  ...walk(join(ROOT, "content")),
   ...walk(join(ROOT, "public")),
   join(ROOT, "README.md"),
 ].filter((f) => !/\.test\.tsx?$/.test(f));
 
 describe("no user-facing source names a dead toolips.xyz host", () => {
-  it("scans the pages, the content and the README", () => {
+  it("scans the pages, the config and the README", () => {
     expect(scanned.length).toBeGreaterThan(20);
   });
 
-  it("finds no old host outside the API base default", () => {
+  it("finds no old host anywhere", () => {
     const hits: string[] = [];
     for (const file of scanned) {
       const rel = relative(ROOT, file);
-      const allowed = WAITING_FOR_API_HOST[rel];
       readFileSync(file, "utf8")
         .split("\n")
         .forEach((line, i) => {
-          const rest = allowed ? line.split(allowed).join("") : line;
-          if (OLD_HOST.test(rest)) hits.push(`${rel}:${i + 1}: ${line.trim().slice(0, 100)}`);
+          if (OLD_HOST.test(line)) hits.push(`${rel}:${i + 1}: ${line.trim().slice(0, 100)}`);
           OLD_HOST.lastIndex = 0;
         });
     }
@@ -61,7 +54,6 @@ describe("no user-facing source names a dead toolips.xyz host", () => {
 describe("the product addresses", () => {
   it("name efolusi.com", () => {
     expect(SITE_ADDRESS).toBe("https://toolips.efolusi.com");
-    expect(SIGN_IN_ADDRESS).toBe("https://my.efolusi.com");
     expect(EFOLUSI_ADDRESS).toBe("https://efolusi.com");
     expect(CONTACT_EMAIL.endsWith("@efolusi.com")).toBe(true);
   });

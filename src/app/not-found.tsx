@@ -11,7 +11,7 @@ import { SiteNav, SiteFooter } from "~/components/SiteNav";
 import { dictionaries } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
 import { requestLocale } from "~/lib/request-locale";
-import { fill } from "~/lib/site-facts";
+import { fill } from "~/lib/fill";
 
 // The title follows the request locale like the body does; a static `metadata`
 // export would leave /id/zzz with an English tab title.
@@ -43,8 +43,8 @@ export default async function NotFound() {
             <Link href={localizedPath(locale, "/")} className="lp-pill lp-pill--primary">
               {t.backHome}
             </Link>
-            <Link href={localizedPath(locale, "/docs")} className="lp-pill lp-pill--outline">
-              {t.readDocs}
+            <Link href={localizedPath(locale, "/#install")} className="lp-pill lp-pill--outline">
+              {t.install}
             </Link>
           </div>
         </div>

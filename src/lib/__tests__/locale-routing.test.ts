@@ -9,47 +9,52 @@ import {
 
 describe("splitLocalePath", () => {
   it("separates the prefix from the route it stands for", () => {
-    expect(splitLocalePath("/id/pricing")).toEqual({ locale: "id", path: "/pricing" });
-    expect(splitLocalePath("/en/tool/word-counter")).toEqual({ locale: "en", path: "/tool/word-counter" });
+    expect(splitLocalePath("/id/privacy")).toEqual({ locale: "id", path: "/privacy" });
+    expect(splitLocalePath("/en/terms/deeper")).toEqual({ locale: "en", path: "/terms/deeper" });
     expect(splitLocalePath("/id")).toEqual({ locale: "id", path: "/" });
     expect(splitLocalePath("/id/")).toEqual({ locale: "id", path: "/" });
   });
 
   it("leaves unprefixed paths alone, including ones that merely start like a locale", () => {
-    expect(splitLocalePath("/pricing")).toEqual({ locale: null, path: "/pricing" });
+    expect(splitLocalePath("/privacy")).toEqual({ locale: null, path: "/privacy" });
     expect(splitLocalePath("/")).toEqual({ locale: null, path: "/" });
     expect(splitLocalePath("/ideas")).toEqual({ locale: null, path: "/ideas" });
-    expect(splitLocalePath("/fr/pricing")).toEqual({ locale: null, path: "/fr/pricing" });
+    expect(splitLocalePath("/fr/privacy")).toEqual({ locale: null, path: "/fr/privacy" });
   });
 });
 
 describe("localizedPath", () => {
   it("prefixes public pages and keeps query and hash", () => {
     expect(localizedPath("id", "/")).toBe("/id");
-    expect(localizedPath("id", "/pricing")).toBe("/id/pricing");
-    expect(localizedPath("en", "/tool/word-counter")).toBe("/en/tool/word-counter");
-    expect(localizedPath("id", "/?cat=pdf")).toBe("/id?cat=pdf");
-    expect(localizedPath("id", "/docs#mcp")).toBe("/id/docs#mcp");
+    expect(localizedPath("id", "/privacy")).toBe("/id/privacy");
+    expect(localizedPath("en", "/terms")).toBe("/en/terms");
+    expect(localizedPath("id", "/?ref=a")).toBe("/id?ref=a");
+    expect(localizedPath("id", "/#install")).toBe("/id#install");
+    expect(localizedPath("id", "/privacy#data")).toBe("/id/privacy#data");
   });
 
   it("swaps an existing prefix instead of stacking a second one", () => {
-    expect(localizedPath("en", "/id/pricing")).toBe("/en/pricing");
+    expect(localizedPath("en", "/id/privacy")).toBe("/en/privacy");
     expect(localizedPath("id", "/id")).toBe("/id");
   });
 
-  it("never prefixes the signed-in product, sign-in, the API or external URLs", () => {
-    for (const path of ["/account", "/account/api", "/sign-in", "/api/jobs", "https://efolusi.com", "//x.y", "#tools"]) {
+  it("never prefixes Next's own assets, external URLs or a bare hash", () => {
+    for (const path of ["/_next/static/x.js", "https://efolusi.com", "//x.y", "#install"]) {
       expect(localizedPath("id", path), path).toBe(path);
     }
-    expect(isUnprefixedOnly("/accounting")).toBe(false);
+    expect(isUnprefixedOnly("/_nextish")).toBe(false);
   });
 });
 
 describe("localeAlternates", () => {
   it("canonicalises to the rendered language and offers both plus x-default", () => {
-    expect(localeAlternates("id", "/pricing")).toEqual({
-      canonical: "/id/pricing",
-      languages: { en: "/en/pricing", id: "/id/pricing", "x-default": "/pricing" },
+    expect(localeAlternates("id", "/privacy")).toEqual({
+      canonical: "/id/privacy",
+      languages: { en: "/en/privacy", id: "/id/privacy", "x-default": "/privacy" },
+    });
+    expect(localeAlternates("en", "/")).toEqual({
+      canonical: "/en",
+      languages: { en: "/en", id: "/id", "x-default": "/" },
     });
   });
 });

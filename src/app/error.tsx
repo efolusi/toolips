@@ -8,6 +8,9 @@
 // would duplicate the message.
 import Link from "next/link";
 import { useEffect } from "react";
+import { useClientLocale } from "~/lib/client-locale";
+import { fill } from "~/lib/fill";
+import { dictionaries } from "~/lib/i18n";
 import {
   Button,
   Empty,
@@ -29,6 +32,7 @@ export default function Error({
   useEffect(() => {
     console.error("[route-error]", error);
   }, [error]);
+  const t = dictionaries[useClientLocale()].error;
 
   return (
     <main
@@ -47,17 +51,13 @@ export default function Error({
           <EmptyMedia variant="icon">
             <Icon name="triangle-alert" />
           </EmptyMedia>
-          <EmptyTitle>Something broke.</EmptyTitle>
-          <EmptyDescription>
-            An unexpected error hit this page. It&apos;s been logged
-            {error?.digest ? ` (ref ${error.digest})` : ""}. You can retry or head back to the
-            tools.
-          </EmptyDescription>
+          <EmptyTitle>{t.title}</EmptyTitle>
+          <EmptyDescription>{fill(t.body, { ref: error?.digest ? ` (ref ${error.digest})` : "" })}</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
           <div style={{ display: "flex", gap: 10 }}>
             <Button type="button" onClick={reset} variant="primary">
-              Try again
+              {t.retry}
             </Button>
             {/* Anchor stays an anchor: meridian Button has no href (established FASE 1-3 pattern). */}
             <Link
@@ -65,7 +65,7 @@ export default function Error({
               className="tlp-btn tlp-btn--secondary"
               style={{ textDecoration: "none" }}
             >
-              Back to tools
+              {t.home}
             </Link>
           </div>
         </EmptyContent>

@@ -1,7 +1,5 @@
-import type { Metadata } from "next";
 import { Landing } from "~/components/Landing";
-import { dictionaries } from "~/lib/i18n";
-import { fill, TOOL_COUNT } from "~/lib/site-facts";
+import { landingMetadata } from "~/lib/metadata";
 
 /**
  * The English landing page.
@@ -10,32 +8,10 @@ import { fill, TOOL_COUNT } from "~/lib/site-facts";
  * special case and every canonical and alternate has an obvious shape. A real
  * route rather than a client-side toggle: the copy has to be in the HTML for
  * search engines, and a reader arriving from a shared link must get their
- * language without a flash of the other one first.
+ * language without a flash of the other one first. `/` has no page: the
+ * middleware sends it to /en or /id.
  */
-const t = dictionaries.en;
-
-export const metadata: Metadata = {
-  // Absolute: the root layout template appends " · Toolips" to every other page
-  // title, and the landing title already carries the brand.
-  title: { absolute: t.meta.title },
-  description: fill(t.meta.description, { count: TOOL_COUNT }),
-  alternates: { canonical: "/en", languages: { en: "/en", id: "/id", "x-default": "/" } },
-  openGraph: {
-    title: t.meta.title,
-    description: fill(t.meta.description, { count: TOOL_COUNT }),
-    url: "/en",
-    locale: t.ogLocale,
-    type: "website",
-    siteName: "Toolips",
-    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: t.meta.title }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: t.meta.title,
-    description: fill(t.meta.description, { count: TOOL_COUNT }),
-    images: ["/opengraph-image.png"],
-  },
-};
+export const metadata = landingMetadata("en");
 
 export default function EnglishLandingPage() {
   return <Landing locale="en" />;

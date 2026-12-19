@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
+import { LegalNote } from "~/components/LegalNote";
 import { SiteNav, SiteFooter } from "~/components/SiteNav";
 import { CONTACT_EMAIL } from "~/lib/addresses";
 import { dictionaries } from "~/lib/i18n";
-import { localeAlternates } from "~/lib/locale-routing";
+import { legalMetadata } from "~/lib/metadata";
 import { requestLocale } from "~/lib/request-locale";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await requestLocale();
-  const t = dictionaries[locale].legal;
-  return {
-    title: t.privacyTitle,
-    description: t.privacyDescription,
-    alternates: localeAlternates(locale, "/privacy"),
-  };
+  return legalMetadata(await requestLocale(), "privacy");
 }
 
 const PRIVACY_EFFECTIVE_DATE = "October 16, 2026";
@@ -24,6 +19,7 @@ export default async function PrivacyPage() {
     <div style={{ background: "var(--bg-base)", color: "var(--text-primary)", minHeight: "100vh" }}>
       <SiteNav locale={locale} />
       <main id="main" tabIndex={-1}>
+      <LegalNote locale={locale} />
       <article lang="en" className="tlp-page" style={{ paddingInline: 32, maxWidth: 760, margin: "0 auto" }}>
         {t.englishOnly ? (
           <p lang={locale} style={{ color: "var(--text-muted)", fontSize: 14, margin: "0 0 16px" }}>

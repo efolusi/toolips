@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { LegalNote } from "~/components/LegalNote";
 import { SiteNav, SiteFooter } from "~/components/SiteNav";
 import { CONTACT_EMAIL, EFOLUSI_ADDRESS, SITE_HOST } from "~/lib/addresses";
 import { dictionaries } from "~/lib/i18n";
-import { localeAlternates, localizedPath } from "~/lib/locale-routing";
+import { localizedPath } from "~/lib/locale-routing";
+import { legalMetadata } from "~/lib/metadata";
 import { requestLocale } from "~/lib/request-locale";
 import {
   annualBillingEnabled,
@@ -13,17 +15,11 @@ import {
 } from "~/lib/site-facts";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await requestLocale();
-  const t = dictionaries[locale].legal;
-  return {
-    title: t.termsTitle,
-    description: t.termsDescription,
-    alternates: localeAlternates(locale, "/terms"),
-  };
+  return legalMetadata(await requestLocale(), "terms");
 }
 
-// Rendered per request, like /pricing, so the annual-plan flag is read at run
-// time and the terms never quote a plan the pricing page does not offer.
+// Rendered per request, so the annual-plan flag is read at run
+// time and the terms name the yearly plan only when it is offered.
 export const dynamic = "force-dynamic";
 
 // The date these terms last changed. Bump it in the same commit as any change
@@ -38,6 +34,7 @@ export default async function TermsPage() {
     <div style={{ background: "var(--bg-base)", color: "var(--text-primary)", minHeight: "100vh" }}>
       <SiteNav locale={locale} />
       <main id="main" tabIndex={-1}>
+      <LegalNote locale={locale} />
       <article lang="en" className="tlp-page" style={{ paddingInline: 32, maxWidth: 760, margin: "0 auto" }}>
         {t.englishOnly ? (
           <p lang={locale} style={{ color: "var(--text-muted)", fontSize: 14, margin: "0 0 16px" }}>

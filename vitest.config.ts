@@ -8,6 +8,8 @@ import { defineConfig } from "vitest/config";
  * happen not to.
  */
 export default defineConfig({
+  // tsconfig has `jsx: preserve` for Next; the tests render components, so they need JSX compiled.
+  oxc: { jsx: { runtime: "automatic" } },
   resolve: {
     alias: {
       "~": fileURLToPath(new URL("./src", import.meta.url)),
