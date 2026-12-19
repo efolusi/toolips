@@ -53,7 +53,7 @@ export interface Dictionary {
     homeLabel: string;
     /** The accessible name of the header's list of links. */
     menuLabel: string;
-    today: string;
+    runs: string;
     agents: string;
     roadmap: string;
     faq: string;
@@ -89,7 +89,8 @@ export interface Dictionary {
     qrLabel: string;
     qrAlt: string;
   };
-  today: {
+  /** The section of real runs: three jobs and what the release printed. */
+  runs: {
     title: string;
     lede: string;
     jobs: { pdf: Job; refuse: Job; hash: Job };
@@ -160,12 +161,12 @@ const en: Dictionary = {
     title: "Toolips · PDF, image and QR tools that run on your computer",
     description:
       "Toolips merges PDFs, resizes pictures and makes QR codes on your own computer, for you and your AI agent. Today it is an open-source command line; apps and a web app are planned.",
-    card: "File tools that keep the file on your computer",
+    card: "File tools without the upload",
   },
   nav: {
     homeLabel: "Toolips home",
     menuLabel: "Main menu",
-    today: "Runs today",
+    runs: "Examples",
     agents: "AI agents",
     roadmap: "Roadmap",
     faq: "FAQ",
@@ -178,8 +179,8 @@ const en: Dictionary = {
   },
   state: { today: "Works today", planned: "Planned" },
   hero: {
-    title: "File tools that never ask you to upload the file",
-    lead: "Merging a PDF or shrinking a photo usually means sending it to a website. Toolips does it on your own computer, and your AI agent can run the same commands.",
+    title: "File tools without the upload",
+    lead: "Merging a PDF or shrinking a photo usually means sending it to a website. Toolips does the job where the file already is, and your AI agent can run the same commands.",
     installLabel: "The open-source command line for macOS and Linux, on Intel and ARM",
     copy: "Copy",
     copied: "Copied the install line.",
@@ -187,13 +188,13 @@ const en: Dictionary = {
     installNote: "On Windows, download the zip from",
     releasesLabel: "GitHub Releases",
     updateNote: "To update, run the line again.",
-    more: "See what it does today",
+    more: "See it run",
     qrLabel: "Command and output: a QR code made by Toolips",
     qrAlt: "The QR code Toolips wrote. It opens toolips.efolusi.com.",
   },
-  today: {
-    title: "What it does on your computer today",
-    lede: "Three jobs and what Toolips printed for them, run on made-up files.",
+  runs: {
+    title: "Three jobs, as the terminal printed them",
+    lede: "Run with the released command line, on made-up files.",
     jobs: {
       pdf: {
         title: "Turn scans into one PDF, then fix the order",
@@ -342,7 +343,7 @@ const en: Dictionary = {
   },
   footer: {
     label: "Site links",
-    tagline: "File tools that keep the file on your computer.",
+    tagline: "File tools without the upload. Open source, for people and AI agents.",
     productBy: "A product by",
     rights: "All rights reserved.",
     links: {
@@ -363,12 +364,12 @@ const id: Dictionary = {
     title: "Toolips · Alat PDF, gambar, dan kode QR di komputer sendiri",
     description:
       "Toolips menggabungkan PDF, mengubah ukuran gambar, dan membuat kode QR di komputer sendiri, untuk Anda dan agen AI Anda. Hari ini berupa baris perintah sumber terbuka; aplikasi dan aplikasi web sedang direncanakan.",
-    card: "Alat berkas yang menjaga berkas tetap di komputer sendiri",
+    card: "Alat berkas tanpa unggahan",
   },
   nav: {
     homeLabel: "Beranda Toolips",
     menuLabel: "Menu utama",
-    today: "Sudah berjalan",
+    runs: "Contoh",
     agents: "Agen AI",
     roadmap: "Peta jalan",
     faq: "Tanya jawab",
@@ -381,8 +382,8 @@ const id: Dictionary = {
   },
   state: { today: "Sudah berjalan", planned: "Direncanakan" },
   hero: {
-    title: "Alat berkas tanpa perlu mengunggah berkasnya",
-    lead: "Menggabungkan PDF atau mengecilkan foto biasanya berarti mengirimnya ke situs web. Toolips mengerjakannya di komputer sendiri, dan agen AI bisa menjalankan perintah yang sama.",
+    title: "Alat berkas tanpa unggahan",
+    lead: "Menggabungkan PDF atau mengecilkan foto biasanya berarti mengirimnya ke situs web. Toolips mengerjakannya di tempat berkas itu berada, dan agen AI bisa menjalankan perintah yang sama.",
     installLabel: "Baris perintah sumber terbuka untuk macOS dan Linux, pada Intel dan ARM",
     copy: "Salin",
     copied: "Baris instalasi sudah disalin.",
@@ -390,13 +391,13 @@ const id: Dictionary = {
     installNote: "Di Windows, unduh berkas zip dari",
     releasesLabel: "GitHub Releases",
     updateNote: "Untuk memperbarui, jalankan lagi baris itu.",
-    more: "Lihat yang sudah berjalan",
+    more: "Lihat contohnya",
     qrLabel: "Perintah dan keluaran: kode QR buatan Toolips",
     qrAlt: "Kode QR yang ditulis Toolips. Kode ini membuka toolips.efolusi.com.",
   },
-  today: {
-    title: "Yang sudah dikerjakannya di komputer Anda",
-    lede: "Tiga pekerjaan dan keluarannya, pada berkas contoh.",
+  runs: {
+    title: "Tiga pekerjaan, seperti yang dicetak terminal",
+    lede: "Dijalankan dengan baris perintah yang sudah rilis, pada berkas contoh.",
     jobs: {
       pdf: {
         title: "Jadikan hasil pindai satu PDF, lalu rapikan urutannya",
@@ -545,7 +546,7 @@ const id: Dictionary = {
   },
   footer: {
     label: "Tautan situs",
-    tagline: "Alat berkas yang menjaga berkas tetap di komputer sendiri.",
+    tagline: "Alat berkas tanpa unggahan. Sumber terbuka, untuk orang dan agen AI.",
     productBy: "Produk dari",
     rights: "Hak cipta dilindungi.",
     links: {

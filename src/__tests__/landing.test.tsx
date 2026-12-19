@@ -83,11 +83,11 @@ describe.each(LOCALES)("the landing page (%s)", (lang) => {
     expect(body).toContain("$ toolips version");
     const install = page.slice(page.indexOf('id="install"'));
     expect(install.indexOf(t.state.today)).toBeLessThan(install.indexOf("<pre"));
-    expect(page.indexOf('id="install"')).toBeLessThan(page.indexOf('id="today"'));
+    expect(page.indexOf('id="install"')).toBeLessThan(page.indexOf('id="runs"'));
   });
 
   it("has every section the header jumps to, plus the install block", () => {
-    for (const id of ["install", "today", "agents", "roadmap", "faq"]) expect(ids(page), id).toContain(id);
+    for (const id of ["install", "runs", "agents", "roadmap", "faq"]) expect(ids(page), id).toContain(id);
   });
 
   it("shows real output: every recorded run, as typed and as printed", () => {
@@ -234,7 +234,7 @@ describe.each(LOCALES)("the header and the footer (%s)", (lang) => {
 
   it("jump to sections the page has, under their own language", () => {
     const links = navLinks(t, lang);
-    expect(links.map((l) => l.key)).toEqual(["today", "agents", "roadmap", "faq"]);
+    expect(links.map((l) => l.key)).toEqual(["runs", "agents", "roadmap", "faq"]);
     for (const link of links) {
       expect(link.href).toBe(`/${lang}#${link.key}`);
       expect(ids(page), link.key).toContain(link.key);

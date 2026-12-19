@@ -46,7 +46,7 @@ function State({ kind, children }: { kind: "today" | "planned"; children: string
 /** Everything between the header and the footer. A sync component, so a test can render it. */
 export function LandingMain({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
-  const jobs = t.today.jobs;
+  const jobs = t.runs.jobs;
   return (
     <main id="main" tabIndex={-1}>
       <section className="tl-hero" aria-labelledby="tl-hero-title">
@@ -67,7 +67,7 @@ export function LandingMain({ locale }: { locale: Locale }) {
                 {t.hero.installNote} <a href={RELEASES_URL}>{t.hero.releasesLabel}</a>. {t.hero.updateNote}
               </p>
             </div>
-            <Link href={localizedPath(locale, "/#today")} className="tl-more">
+            <Link href={localizedPath(locale, "/#runs")} className="tl-more">
               {t.hero.more}
             </Link>
           </div>
@@ -88,14 +88,14 @@ export function LandingMain({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section id="today" className="tl-section" aria-labelledby="tl-today-title">
+      <section id="runs" className="tl-section" aria-labelledby="tl-runs-title">
         <div className="tl-wrap">
           <div className="tl-sechead">
             <State kind="today">{t.state.today}</State>
-            <h2 id="tl-today-title" className="tl-h2">
-              {t.today.title}
+            <h2 id="tl-runs-title" className="tl-h2">
+              {t.runs.title}
             </h2>
-            <p className="tl-lede">{t.today.lede}</p>
+            <p className="tl-lede">{t.runs.lede}</p>
           </div>
           <article className="tl-job">
             <div className="tl-job__text">
@@ -125,7 +125,7 @@ export function LandingMain({ locale }: { locale: Locale }) {
             <Runs runs={[SAMPLES.hash]} label={jobs.hash.label} />
           </article>
           <Link href={localizedPath(locale, "/#roadmap")} className="tl-more">
-            {t.today.roadmapLink}
+            {t.runs.roadmapLink}
           </Link>
         </div>
       </section>

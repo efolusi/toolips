@@ -16,11 +16,11 @@ import { DEFAULT_LOCALE, dictionaries, otherLocale, type Dictionary, type Locale
 import { localizedPath, PATH_HEADER } from "~/lib/locale-routing";
 import { LocaleSwitchLink } from "./LocaleSwitchLink";
 
-export type NavKey = "today" | "agents" | "roadmap" | "faq";
+export type NavKey = "runs" | "agents" | "roadmap" | "faq";
 
 export function navLinks(t: Dictionary, locale: Locale): { key: NavKey; href: string; label: string }[] {
   return [
-    { key: "today", href: localizedPath(locale, "/#today"), label: t.nav.today },
+    { key: "runs", href: localizedPath(locale, "/#runs"), label: t.nav.runs },
     { key: "agents", href: localizedPath(locale, "/#agents"), label: t.nav.agents },
     { key: "roadmap", href: localizedPath(locale, "/#roadmap"), label: t.nav.roadmap },
     { key: "faq", href: localizedPath(locale, "/#faq"), label: t.nav.faq },
