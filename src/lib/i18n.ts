@@ -439,7 +439,7 @@ const id: Dictionary = {
   },
   error: {
     title: "Ada yang tidak beres.",
-    body: "Terjadi kesalahan tak terduga pada halaman ini. Kesalahan itu sudah dicatat{ref}. Coba lagi, atau kembali ke beranda.",
+    body: "Terjadi kesalahan tak terduga pada halaman ini. Kesalahan itu sudah dicatat{ref}. Coba lagi atau kembali ke beranda.",
     retry: "Coba lagi",
     home: "Kembali ke beranda",
   },
