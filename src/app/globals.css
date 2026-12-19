@@ -1584,6 +1584,23 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 .tl-404__code { margin: 0 0 16px; font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); }
 .tl-404__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
 
+/* The brand mark: colour from --mark-ink. */
+.tl-mark { display: block; flex: none; color: var(--mark-ink); }
+
+/* Legal pages, the note above them and the route error screen. */
+.tl-page--tall { min-height: 100vh; }
+.tl-banner { max-width: 960px; margin: 16px auto 0; padding: 0 20px; }
+.tl-legal { padding-inline: 32px; max-width: 760px; margin: 0 auto; }
+.tl-legal__lang { color: var(--text-muted); font-size: 14px; margin: 0 0 16px; }
+.tl-legal__eyebrow { margin-bottom: 12px; }
+.tl-legal__title { font-family: var(--font-display); font-weight: 800; font-size: var(--text-4xl); letter-spacing: 0; text-transform: uppercase; margin: 0 0 18px; line-height: 0.92; }
+.tl-legal__accent { color: var(--brand-700); }
+.tl-legal__lead { color: var(--text-muted); font-size: 17px; margin-bottom: 32px; }
+.tl-legal__body { font-size: 17px; line-height: 1.7; }
+.tl-error { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 32px; }
+.tl-error__actions { display: flex; gap: 10px; }
+.tl-error__home { text-decoration: none; }
+
 /* The legal pages colour their heading accent and their links with --brand-700, which has no dark value
    of its own: the same brown as on the light page is 2.5:1 on the dark one. */
 [data-theme="dark"] { --brand-700: #CE9C66; }

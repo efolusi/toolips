@@ -9,38 +9,25 @@ export const BRAND_MARK_PATH =
 
 type Props = {
   /**
-   * Mark box B in px (brand standard: nav 24, footer 20, auth 40). The mark
-   * renders with the same AREA as a B×B square: width = B·√R, height = B/√R.
+   * Mark box B in px (brand standard: nav 24, footer 20). The mark renders with
+   * the same AREA as a B×B square: width = B·√R, height = B/√R.
    */
   size?: number;
-  /** Legacy: wrap the mark in a plain square span. Off by default (bare mark). */
-  tile?: boolean;
-  className?: string;
 };
 
-export default function BrandMark({ size = 24, tile = false, className }: Props) {
+/** The bare mark. Its colour comes from --mark-ink through `.tl-mark` (no inline style: the policy allows none). */
+export default function BrandMark({ size = 24 }: Props) {
   const sqrtR = Math.sqrt(BRAND_MARK_RATIO);
-  const width = size * sqrtR;
-  const height = size / sqrtR;
-  const svg = (
+  return (
     <svg
       aria-hidden="true"
       focusable="false"
       viewBox={BRAND_MARK_VIEWBOX}
-      width={width}
-      height={height}
-      style={{ display: "block", flex: "none", color: "var(--mark-ink)" }}
+      width={size * sqrtR}
+      height={size / sqrtR}
+      className="tl-mark"
     >
       <path d={BRAND_MARK_PATH} fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
     </svg>
-  );
-  if (!tile) return svg;
-  return (
-    <span
-      className={className}
-      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none", width: size, height: size }}
-    >
-      {svg}
-    </span>
   );
 }

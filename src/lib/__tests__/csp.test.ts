@@ -6,14 +6,17 @@ import { buildCsp, generateNonce } from "../csp";
 // to it shows up here and is made on purpose.
 
 describe("the Content-Security-Policy", () => {
-  it("is, in production, the site's own origin plus a nonce for scripts, and nothing more", () => {
+  it("is, in production, the family form: the site's own origin, a nonce for scripts, no inline handler or style", () => {
+    // The family form of the product sites, with the per-request nonce in place of 'unsafe-inline'
+    // while these pages are rendered per request (a nonce is the stricter of the two).
     expect(buildCsp({ nonce: "abc123", isProduction: true })).toBe(
       [
         "default-src 'self'",
         "script-src 'self' 'nonce-abc123'",
-        "style-src 'self' 'unsafe-inline'",
-        "font-src 'self' data:",
-        "img-src 'self' data:",
+        "script-src-attr 'none'",
+        "style-src 'self'",
+        "font-src 'self'",
+        "img-src 'self'",
         "connect-src 'self'",
         "frame-ancestors 'none'",
         "base-uri 'self'",
@@ -38,6 +41,13 @@ describe("the Content-Security-Policy", () => {
     expect(csp).not.toContain("wasm-unsafe-eval");
     expect(csp).not.toContain("worker-src");
     expect(csp).not.toContain("blob:");
+  });
+
+  it("allows no inline style, no data: font or picture, and no inline event handler in production", () => {
+    const csp = buildCsp({ nonce: generateNonce(), isProduction: true });
+    expect(csp).toContain("script-src-attr 'none'");
+    expect(csp).not.toMatch(/style-src[^;]*unsafe-inline/);
+    expect(csp).not.toContain("data:");
   });
 
   it("keeps the development policy loose enough for Next's own tools, and without a nonce", () => {

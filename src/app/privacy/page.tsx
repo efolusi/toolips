@@ -16,39 +16,29 @@ export default async function PrivacyPage() {
   const locale = await requestLocale();
   const t = dictionaries[locale].legal;
   return (
-    <div style={{ background: "var(--bg-base)", color: "var(--text-primary)", minHeight: "100vh" }}>
+    <div className="tl-page tl-page--tall">
       <SiteNav locale={locale} />
       <main id="main" tabIndex={-1}>
       <LegalNote locale={locale} />
-      <article lang="en" className="tlp-page" style={{ paddingInline: 32, maxWidth: 760, margin: "0 auto" }}>
+      <article lang="en" className="tlp-page tl-legal">
         {t.englishOnly ? (
-          <p lang={locale} style={{ color: "var(--text-muted)", fontSize: 14, margin: "0 0 16px" }}>
+          <p lang={locale} className="tl-legal__lang">
             {t.englishOnly}
           </p>
         ) : null}
-        <div className="eyebrow is-brand" style={{ marginBottom: 12 }}>
+        <div className="eyebrow is-brand tl-legal__eyebrow">
           Privacy
         </div>
-        <h1
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 800,
-            fontSize: "var(--text-4xl)",
-            letterSpacing: 0,
-            textTransform: "uppercase",
-            margin: "0 0 18px",
-            lineHeight: 0.92,
-          }}
-        >
+        <h1 className="tl-legal__title">
           Privacy.
           <br />
-          <span style={{ color: "var(--brand-700)" }}>Short version.</span>
+          <span className="tl-legal__accent">Short version.</span>
         </h1>
-        <p style={{ color: "var(--text-muted)", fontSize: 17, marginBottom: 32 }}>
+        <p className="tl-legal__lead">
           Effective {PRIVACY_EFFECTIVE_DATE}. Last reviewed by a human, not auto-generated.
         </p>
 
-        <div className="blog-prose" style={{ fontSize: 17, lineHeight: 1.7 }}>
+        <div className="blog-prose tl-legal__body">
           {/*
             Every claim below is a claim about code. Where it comes from:
               upload tools         packages/tool-core/src/file-capabilities.ts (server(...) entries)

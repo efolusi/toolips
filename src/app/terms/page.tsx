@@ -31,37 +31,27 @@ export default async function TermsPage() {
   const t = dictionaries[locale].legal;
   const annual = annualBillingEnabled();
   return (
-    <div style={{ background: "var(--bg-base)", color: "var(--text-primary)", minHeight: "100vh" }}>
+    <div className="tl-page tl-page--tall">
       <SiteNav locale={locale} />
       <main id="main" tabIndex={-1}>
       <LegalNote locale={locale} />
-      <article lang="en" className="tlp-page" style={{ paddingInline: 32, maxWidth: 760, margin: "0 auto" }}>
+      <article lang="en" className="tlp-page tl-legal">
         {t.englishOnly ? (
-          <p lang={locale} style={{ color: "var(--text-muted)", fontSize: 14, margin: "0 0 16px" }}>
+          <p lang={locale} className="tl-legal__lang">
             {t.englishOnly}
           </p>
         ) : null}
-        <div className="eyebrow is-brand" style={{ marginBottom: 12 }}>Terms</div>
-        <h1
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 800,
-            fontSize: "var(--text-4xl)",
-            letterSpacing: 0,
-            textTransform: "uppercase",
-            margin: "0 0 18px",
-            lineHeight: 0.92,
-          }}
-        >
+        <div className="eyebrow is-brand tl-legal__eyebrow">Terms</div>
+        <h1 className="tl-legal__title">
           Terms.
           <br />
-          <span style={{ color: "var(--brand-700)" }}>Plain English.</span>
+          <span className="tl-legal__accent">Plain English.</span>
         </h1>
-        <p style={{ color: "var(--text-muted)", fontSize: 17, marginBottom: 32 }}>
+        <p className="tl-legal__lead">
           Effective {TERMS_EFFECTIVE_DATE}.
         </p>
 
-        <div className="blog-prose" style={{ fontSize: 17, lineHeight: 1.7 }}>
+        <div className="blog-prose tl-legal__body">
           <h2>1. What this is</h2>
           <p>Toolips is a website with {TOOL_COUNT} utility tools. You can use the free tier without an account; the Pro tier removes the daily limits and adds AI tools, batch processing, and API access with no daily cap.</p>
 
