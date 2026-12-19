@@ -11,8 +11,8 @@ import { CHECKED_RELEASE, LATEST_RELEASE_URL } from "../cli";
 // It needs the network, so it runs in the workflow named CI only (the same name the guard in
 // cli-commands.test.ts is tied to). A local `pnpm test` and the Deploy workflow skip it: a
 // deploy must not depend on a release made elsewhere, and a person without a network is not
-// stopped. ci.yml also runs on a schedule, because a release of the command line is made in
-// another repository and starts no run here.
+// stopped. A release of the command line is made in another repository and starts no run here,
+// so the check speaks at the next push or pull request of this repository.
 
 const CI_WORKFLOW_NAME = "CI";
 
