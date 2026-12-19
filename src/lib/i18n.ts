@@ -68,6 +68,10 @@ export interface Dictionary {
     title: string[];
     lead: string;
     installLabel: string;
+    /** The copy button of the install block, and what it says after a copy or a refusal. */
+    copy: string;
+    copied: string;
+    copyFailed: string;
     installNote: string;
     releasesLabel: string;
     commands: string;
@@ -177,6 +181,9 @@ const en: Dictionary = {
     title: ["Everyday file jobs, done on ", "your own computer", "."],
     lead: "Toolips is an open-source command line for PDFs, images, QR codes and checksums. It does what you would open a website for, and nothing is uploaded.",
     installLabel: "Install on macOS and Linux",
+    copy: "Copy",
+    copied: "Copied the install line.",
+    copyFailed: "Could not copy. Select the line and copy it.",
     installNote: "For macOS and Linux. On Windows, download the zip from",
     releasesLabel: "GitHub Releases",
     commands: "See what it does",
@@ -336,6 +343,9 @@ const id: Dictionary = {
     title: ["Urusan berkas sehari-hari, selesai di ", "komputer sendiri", "."],
     lead: "Toolips adalah baris perintah sumber terbuka untuk PDF, gambar, kode QR, dan checksum. Hal-hal yang biasanya dikerjakan lewat situs web kini selesai di komputer sendiri, tanpa mengunggah apa pun.",
     installLabel: "Pasang di macOS dan Linux",
+    copy: "Salin",
+    copied: "Baris instalasi sudah disalin.",
+    copyFailed: "Gagal menyalin. Pilih barisnya, lalu salin.",
     installNote: "Untuk macOS dan Linux. Di Windows, unduh berkas zip dari",
     releasesLabel: "GitHub Releases",
     commands: "Lihat fungsinya",

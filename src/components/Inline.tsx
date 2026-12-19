@@ -13,7 +13,22 @@ export function Words({ line }: { line: string }) {
   return line.split(" ").map((word, i) => (
     <Fragment key={i}>
       {i > 0 ? " " : null}
-      <span className="lp-word">{word}</span>
+      <Word word={word} />
+    </Fragment>
+  ));
+}
+
+/**
+ * One word. An address may break after each slash (but not inside `//`): it is
+ * the one word in a command that is wider than a phone, and cut at a slash it
+ * still reads as an address. A <wbr> adds no character, so a copy is as typed.
+ */
+function Word({ word }: { word: string }) {
+  if (!word.includes("://")) return <span className="lp-word">{word}</span>;
+  return word.split(/(?<=\/)(?!\/)/).map((piece, i) => (
+    <Fragment key={i}>
+      {i > 0 ? <wbr /> : null}
+      <span className="lp-word">{piece}</span>
     </Fragment>
   ));
 }

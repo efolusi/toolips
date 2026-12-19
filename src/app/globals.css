@@ -1509,6 +1509,17 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 
 .lp-install { margin: 36px auto 0; max-width: 760px; }
 .lp-install__note { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-secondary); text-align: left; }
+/* Copy button under a command block. Its edge is the muted text colour, 3:1 or
+   more against the page in both themes; the status beside it is spoken. */
+.tl-copy { margin-top: 10px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.tl-copy__btn {
+  box-sizing: border-box; min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid var(--text-muted); border-radius: 999px;
+  background: var(--bg-card); color: var(--text-primary); font: 600 14px/1.5 var(--font-body); cursor: pointer;
+  transition: background-color 100ms var(--ease-out);
+}
+@media (hover: hover) { .tl-copy__btn:hover { background: var(--bg-sunken); } }
+.tl-copy__btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.tl-copy__status { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
 .lp-install__note a, .lp-split a:not(.lp-link), .lp-faq a, .lp-points a { color: var(--text-primary); }
 
 .lp-group { margin-top: 56px; }

@@ -6,6 +6,7 @@
 // line and says only what the released command line does (src/lib/cli.ts).
 
 import Link from "next/link";
+import { CopyButton } from "~/components/CopyButton";
 import { Commands, Inline } from "~/components/Inline";
 import { SiteFooter, SiteNav } from "~/components/SiteNav";
 import {
@@ -62,6 +63,7 @@ export function LandingMain({ locale }: { locale: Locale }) {
           <p className="lp-hero__sub">{t.hero.lead}</p>
           <div id="install" className="lp-install">
             <Commands lines={[INSTALL_LINE, VERIFY_LINE]} label={t.hero.installLabel} />
+            <CopyButton text={INSTALL_LINE} label={t.hero.copy} copied={t.hero.copied} failed={t.hero.copyFailed} />
             <p className="lp-install__note">
               {t.hero.installNote}{" "}
               <a href={RELEASES_URL}>{t.hero.releasesLabel}</a>.

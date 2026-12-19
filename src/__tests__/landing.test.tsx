@@ -22,9 +22,10 @@ import { dictionaries, LOCALES, type Locale } from "~/lib/i18n";
 const html = (locale: Locale) => renderToStaticMarkup(<LandingMain locale={locale} />);
 const footer = (locale: Locale) => renderToStaticMarkup(<SiteFooter locale={locale} />);
 
-/** The text a reader sees: tags gone, entities decoded. */
+/** The text a reader sees: tags gone (a <wbr> and a <span> add no space), entities decoded. */
 const text = (markup: string) =>
   markup
+    .replace(/<wbr\/?>|<\/?span[^>]*>/g, "")
     .replace(/<[^>]*>/g, " ")
     .replace(/&quot;/g, '"')
     .replace(/&#x27;/g, "'")
