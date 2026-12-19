@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # A release of the command line is made in another repository and starts no run here. The weekly
+  # run is what notices that the latest release is no longer the one the page was checked against
+  # (src/lib/__tests__/release-is-latest.test.ts). It runs the same job on the default branch.
+  schedule:
+    - cron: "23 5 * * 1"
 
 permissions:
   contents: read

@@ -34,6 +34,8 @@ The page names one release (`CHECKED_RELEASE` and `CHECKED_COMMIT` in `src/lib/c
 3. Run `TOOLIPS_CLI_DIR=<folder> pnpm test`. With that variable the tests also read the release itself.
 4. Change the tag, the commit and the checksum of `toolips_linux_amd64.tar.gz` in the step "Fetch the released command line" of `.github/workflows/ci.yml`.
 
+The install line installs the latest release, so the workflow `CI` also fails when the latest release of `sgnd/toolips` is not `CHECKED_RELEASE` (`src/lib/__tests__/release-is-latest.test.ts`). It runs on every push and pull request, and once a week, because a release is made in another repository and starts no run here. The failure message lists the steps above.
+
 In GitHub Actions the workflow `CI` fails without `TOOLIPS_CLI_DIR`. The `Deploy` workflow also runs `pnpm test`, has no copy of the release, and skips those tests.
 
 ## Deploy
