@@ -37,8 +37,11 @@ describe("the pages of the retired web product", () => {
     }
   });
 
-  it("are permanent, because the pages do not come back under these addresses", () => {
-    for (const rule of rules) expect(rule.permanent).toBe(true);
+  it("are temporary (307), because a browser keeps a permanent redirect for good and a page may return", () => {
+    // `permanent: true` makes Next answer 308, which a browser stores with no expiry: a reader
+    // who opened /docs once would be sent to the landing page after the docs come back.
+    expect(rules.length).toBeGreaterThan(0);
+    for (const rule of rules) expect(rule.permanent, rule.source).toBe(false);
   });
 
   it("leave the pages that exist alone, and anything that only starts like a retired page", () => {
