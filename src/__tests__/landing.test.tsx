@@ -94,7 +94,8 @@ describe.each(LOCALES)("the landing page (%s)", (lang) => {
     const body = text(page);
     for (const run of Object.values(SAMPLES)) {
       expect(body, run.command).toContain(`$ ${run.command}`);
-      expect(body, run.command).toContain(text(run.output.replace(/&/g, "&amp;").replace(/</g, "&lt;")));
+      // Each printed line is an element of its own (src/__tests__/run-boxes.test.tsx), so compare line by line.
+      for (const line of run.output.split("\n")) expect(body, run.command).toContain(text(line.replace(/&/g, "&amp;").replace(/</g, "&lt;")));
     }
     expect(Object.keys(SAMPLES)).toHaveLength(7);
   });

@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { SAMPLES } from "~/lib/cli";
+
 // The rules that keep the page readable on a phone. A browser is not part of the unit tests, so
 // each rule a layout depends on is pinned here by its text; the render itself is looked at by hand.
 const css = readFileSync(fileURLToPath(new URL("../app/globals.css", import.meta.url)), "utf8");
@@ -31,13 +33,25 @@ describe("commands to type", () => {
 });
 
 describe("output", () => {
-  it("never wraps into what reads as more output: a long line scrolls, with a shadow on the edge that has more", () => {
+  it("breaks a long line between words, hanging under its first word, and scrolls only a word wider than the box", () => {
     const pre = rule(".tl-run__pre");
-    expect(pre).toMatch(/white-space: pre;/);
+    expect(pre).toMatch(/white-space: pre-wrap;/);
+    expect(pre).toMatch(/overflow-wrap: normal;/);
     expect(pre).toMatch(/overflow-x: auto;/);
-    // The cover gradients scroll with the content (local); the shadows stay on the box (scroll).
+    // A wrapped command or output line hangs by the width of the prompt, so it never reads as a new line.
+    expect(rule(".tl-run__cmd, .tl-run__ln")).toMatch(/padding-left: 2ch; text-indent: -2ch;/);
+    // The cover gradients scroll with the content (local); the bands stay on the box (scroll).
     expect(pre.match(/no-repeat local/g)).toHaveLength(2);
-    expect(pre.match(/no-repeat scroll/g)).toHaveLength(2);
+    expect(pre.match(/var\(--tl-run-more\), transparent\) (left|right) center \/ 24px 100% no-repeat scroll/g)).toHaveLength(2);
+  });
+
+  it("hangs a wrapped output line under its own first word at every indent the recorded output has", () => {
+    const indents = new Set(Object.values(SAMPLES).flatMap((run) => run.output.split("\n").map((line) => /^ */.exec(line)?.[0].length ?? 0)));
+    indents.delete(0);
+    expect(indents.size).toBeGreaterThan(0);
+    for (const n of indents) {
+      expect(rule(`.tl-run__ln[data-indent="${n}"]`), `indent ${n}`).toMatch(new RegExp(`padding-left: ${n + 2}ch; text-indent: -${n + 2}ch;`));
+    }
   });
 
   it("shows a keyboard where the box is when it takes focus", () => {

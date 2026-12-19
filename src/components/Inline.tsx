@@ -82,10 +82,18 @@ export function Commands({ lines, label }: { lines: readonly string[]; label: st
   );
 }
 
+/** The spaces a printed line starts with. */
+function indentOf(line: string): number {
+  return line.length - line.trimStart().length;
+}
+
 /**
- * Commands with what they printed, as a terminal shows them. Lines do not wrap:
- * a long line scrolls inside the box, and a shadow at the edge says there is
- * more. The box takes focus so a keyboard can scroll it.
+ * Commands with what they printed, as a terminal shows them. A command breaks as
+ * in `Commands`; an output line breaks between words too, and a wrapped line of
+ * either hangs under its first word, so it cannot be read as a new line (an
+ * indented line, such as a JSON key, says its indent in `data-indent`). A word
+ * wider than the box (a checksum) scrolls inside it, and the edge with more to
+ * see shows it. The box takes focus so a keyboard can scroll it.
  */
 export function Runs({ runs, label }: { runs: readonly Sample[]; label: string }) {
   return (
@@ -96,9 +104,15 @@ export function Runs({ runs, label }: { runs: readonly Sample[]; label: string }
             <Fragment key={i}>
               <span className="tl-run__cmd">
                 <Prompt />
-                {run.command}
+                <Words line={run.command} />
               </span>
-              <span className={run.exit === 0 ? "tl-run__out" : "tl-run__out tl-run__out--stop"}>{run.output}</span>
+              <span className={run.exit === 0 ? "tl-run__out" : "tl-run__out tl-run__out--stop"}>
+                {run.output.split("\n").map((line, j) => (
+                  <span key={j} className="tl-run__ln" data-indent={indentOf(line) || undefined}>
+                    <Words line={line} />
+                  </span>
+                ))}
+              </span>
             </Fragment>
           ))}
         </code>

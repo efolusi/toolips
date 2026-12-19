@@ -1325,6 +1325,9 @@ a.ef-btn--ghost { color: var(--text-secondary); }
   --tl-run-prompt: #9C9280;
   --tl-run-stop: #E8A385;
   --tl-run-edge: rgba(0, 0, 0, .45);
+  /* The band on the edge of an output box that has more to see: at the edge
+     #898580 on the light-theme ink, #817E78 on the dark: 4.7:1 / 4.8:1 (3:1 needed). */
+  --tl-run-more: rgba(243, 239, 231, .5);
   /* The two marks. Today: green on a soft green. Planned: a dashed edge in the
      muted text colour, 3:1 or more against the page. */
   --tl-today-fg: #2F6B3F;
@@ -1472,25 +1475,31 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 .tl-prompt { color: var(--text-muted); user-select: none; }
 .tl-code-inline { font-family: var(--font-mono); font-size: .9em; overflow-wrap: anywhere; padding: .1em .35em; border-radius: 6px; background: var(--bg-sunken); color: var(--text-primary); }
 
-/* Commands with what they printed. A line never wraps: it scrolls inside the
-   box, and a shadow on the edge that has more says so (the shadows sit on the
-   scrolling background, so they show only while there is more to see). */
+/* Commands with what they printed. A command breaks as in the install block,
+   and an output line between words; a wrapped line of either hangs under its
+   first word (2ch, the width of the prompt), so it never reads as a new line.
+   A word wider than the box (a checksum) scrolls inside it: the edge that has
+   more to see carries a light band, which the covers hide once that edge is
+   reached (they scroll with the text, the bands stay with the box). */
 .tl-run { min-width: 0; }
 .tl-run__pre {
   margin: 0; padding: 16px 18px; box-sizing: border-box; border-radius: 14px;
   color: var(--tl-run-fg); font-family: var(--font-mono); font-size: 13.5px; line-height: 1.65;
-  white-space: pre; overflow-x: auto;
+  white-space: pre-wrap; overflow-wrap: normal; overflow-x: auto;
   background:
-    linear-gradient(to right, var(--tl-run-bg) 30%, transparent) left center / 40px 100% no-repeat local,
-    linear-gradient(to left, var(--tl-run-bg) 30%, transparent) right center / 40px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, rgba(243, 239, 231, .28), transparent) left center / 14px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgba(243, 239, 231, .28), transparent) right center / 14px 100% no-repeat scroll,
+    linear-gradient(to right, var(--tl-run-bg) 40%, transparent) left center / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--tl-run-bg) 40%, transparent) right center / 48px 100% no-repeat local,
+    linear-gradient(to right, var(--tl-run-more), transparent) left center / 24px 100% no-repeat scroll,
+    linear-gradient(to left, var(--tl-run-more), transparent) right center / 24px 100% no-repeat scroll,
     var(--tl-run-bg);
 }
 /* On the dark page the ink box sits close to the page colour: a hairline keeps its edge. */
 [data-theme="dark"] .tl-run__pre { box-shadow: inset 0 0 0 1px var(--border-strong); }
 .tl-run__pre:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-.tl-run__cmd { display: block; }
+.tl-run__cmd, .tl-run__ln { display: block; padding-left: 2ch; text-indent: -2ch; }
+/* An indented line (JSON) hangs 2ch past its own indent, not under a shallower key. */
+.tl-run__ln[data-indent="2"] { padding-left: 4ch; text-indent: -4ch; }
+.tl-run__ln[data-indent="4"] { padding-left: 6ch; text-indent: -6ch; }
 .tl-run__cmd .tl-prompt, .tl-run .tl-prompt { color: var(--tl-run-prompt); }
 .tl-run__out { display: block; color: var(--tl-run-out); margin-bottom: 14px; }
 .tl-run__out:last-child { margin-bottom: 0; }
