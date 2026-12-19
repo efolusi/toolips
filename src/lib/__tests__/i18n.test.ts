@@ -45,12 +45,10 @@ describe("dictionaries", () => {
     // block most likely to be pasted across while the rest is being worked on.
     const en = dictionaries.en.hero;
     const id = dictionaries.id.hero;
-    for (const key of ["lead", "installLabel", "installNote", "commands", "source", "proof"] as const) {
+    for (const key of ["title", "lead", "installLabel", "installNote", "copy", "more", "qrLabel", "qrAlt"] as const) {
       expect(id[key], `hero.${key} is still English`).not.toBe(en[key]);
       expect(id[key].trim().length).toBeGreaterThan(0);
     }
-    expect(id.title).not.toEqual(en.title);
-    expect(id.title).toHaveLength(en.title.length);
   });
 
   it("leaves almost nothing untranslated overall", () => {

@@ -4,14 +4,15 @@ The website of Toolips, in English and Indonesian: a landing page for the open-s
 [`toolips`](https://github.com/sgnd/toolips), and the privacy and terms pages.
 It is a Next.js site built with OpenNext and served by the Cloudflare Worker `toolips` (`wrangler.jsonc`).
 
-The page says only what the released command line does. There is no sign-in, no checkout and no API: the hosted service
-of the earlier site is not available, and the addresses of its price list, docs and blog lead to the landing page
+The page tells where Toolips is going and shows what runs today. What runs today is shown as real output of the released
+command line, or listed under "works today" with the commands behind it; everything else is marked planned and names no
+price or date. There is no sign-in, no checkout and no API: the hosted service of the earlier site is not available, and the addresses of its price list, docs and blog lead to the landing page
 (`retired-redirects.mjs`). The privacy and terms pages keep the text they were written with and open with a note that says so.
 
 - `src/app/`: the pages. `/en` and `/id` are the landing pages; `/` has no page and the middleware sends it to the language of the reader.
 - `src/lib/i18n.ts`: every sentence, in both languages, typed so both have the same keys.
-- `src/lib/cli.ts`: the commands, the install line and the release the page was checked against.
-- `src/lib/cli-fixtures/`: `toolips schema` and `toolips --help` of that release. Every command and flag on the page is tested against them.
+- `src/lib/cli.ts`: the commands, the install line, the release the page was checked against, and `TODAY`: the commands behind each "works today" line of the roadmap.
+- `src/lib/cli-fixtures/`: `toolips schema`, `toolips --help` and `samples.json` (the output of the runs the page shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote. Every command and flag on the page is tested against them.
 - `src/lib/core/`, `src/lib/site-facts.ts`: the catalog and plan numbers that the terms page still quotes. They go when the terms are rewritten.
 
 ## Develop
@@ -30,7 +31,7 @@ pnpm preview    # builds with OpenNext and serves it with wrangler, the way Clou
 The page names one release (`CHECKED_RELEASE` and `CHECKED_COMMIT` in `src/lib/cli.ts`). To move it:
 
 1. Read the README, the CHANGELOG and `toolips --help` of the new release, and change the page where they differ.
-2. Unpack the release for your system into a folder and run `node scripts/cli-fixtures.mjs <folder>` to rewrite `src/lib/cli-fixtures/`.
+2. Unpack the release for your system into a folder and run `node scripts/cli-fixtures.mjs <folder>` to rewrite `src/lib/cli-fixtures/` and the QR code. It runs the page's commands (`RUNS` in that script) at a terminal through Python's `pty` module, on made-up files in a temporary folder.
 3. Run `TOOLIPS_CLI_DIR=<folder> pnpm test`. With that variable the tests also read the release itself.
 4. Change the tag, the commit and the checksum of `toolips_linux_amd64.tar.gz` in the step "Fetch the released command line" of `.github/workflows/ci.yml`.
 

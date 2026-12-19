@@ -2,16 +2,17 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { liveCli } from "../../../scripts/cli-fixtures.mjs";
+import { liveCli, liveSamples } from "../../../scripts/cli-fixtures.mjs";
 import {
   AGENT_LINE,
   CHECKED_COMMIT,
   CHECKED_RELEASE,
-  GROUPS,
   INSTALL_LINE,
   LICENSE_NAME,
   LINUX_ARCHIVE_SHA256,
-  ROW_COMMANDS,
+  SAMPLES,
+  TODAY,
+  TRACKS,
   VERIFY_LINE,
 } from "../cli";
 import { dictionaries, LOCALES } from "../i18n";
@@ -91,20 +92,13 @@ describe("the fixtures", () => {
     // The page is about PDFs, images and files. The binary has more, and what becomes of those
     // commands is not decided: no example names one, and this test keeps it so.
     expect(commands.some((c) => /^(network|security) /.test(c.path))).toBe(true);
-    const featured = [...Object.values(ROW_COMMANDS).flat(), AGENT_LINE, VERIFY_LINE];
+    const featured = [...Object.values(SAMPLES).map((run) => run.command), AGENT_LINE, VERIFY_LINE];
     for (const line of featured) expect(commandOf(line)?.command.path, line).not.toMatch(/^(network|security)/);
   });
 });
 
 describe("the command lines on the page", () => {
-  const lines = [...Object.values(ROW_COMMANDS).flat(), AGENT_LINE, VERIFY_LINE];
-
-  it("are many, grouped, and every row of a group has commands", () => {
-    expect(lines.length).toBeGreaterThan(10);
-    for (const group of GROUPS) {
-      for (const id of group.rows) expect(ROW_COMMANDS[id].length, id).toBeGreaterThan(0);
-    }
-  });
+  const lines = [...Object.values(SAMPLES).map((run) => run.command), AGENT_LINE, VERIFY_LINE];
 
   it.each(lines)("exist in the command line and use only its flags: %s", (line) => {
     expect(problems(line)).toEqual([]);
@@ -126,32 +120,75 @@ describe("the command lines on the page", () => {
       expect(line, line).toMatch(/ --to(-dir)? /);
     }
   });
+});
 
-  it("show a command that does what its row says", () => {
-    const joined = ROW_COMMANDS.join.join("\n");
-    expect(joined).toContain("document pdf merge");
-    expect(joined).toContain("image merge");
-    expect(joined).toContain("document pdf split");
-    expect(joined).toContain("document pdf compress");
-    expect(ROW_COMMANDS.pages.join("\n")).toMatch(/page list[\s\S]*page move[\s\S]*page extract/);
-    expect(ROW_COMMANDS.strip.join("\n")).toContain("image strip");
-    expect(ROW_COMMANDS.qr.join("\n")).toContain("image qr create");
-    expect(ROW_COMMANDS.checksum.join("\n")).toMatch(/file hash[\s\S]*file check --sum-file/);
+describe("the output on the page", () => {
+  it("shows what each job says: a PDF made, a page moved to the front, the page list", () => {
+    expect(SAMPLES.merge.command).toMatch(/^toolips image merge /);
+    expect(SAMPLES.move.command).toMatch(/page move .*--pages 3 --after 0/);
+    expect(SAMPLES.move.output).toMatch(/moved page 3 to the front/);
+    expect(SAMPLES.list.output).toMatch(/^sorted\.pdf: 3 pages\npage +width +height +rotation/);
+    for (const run of [SAMPLES.qr, SAMPLES.merge, SAMPLES.move, SAMPLES.list, SAMPLES.hash]) expect(run.exit, run.command).toBe(0);
   });
 
-  it("move a page to the front the way the command line counts: --after 0", () => {
-    // `page move --help`: "--after 0 puts them first".
-    expect(ROW_COMMANDS.pages.find((line) => line.includes("page move"))).toContain("--after 0");
+  it("shows the second run stop with exit 8 and name the command that replaces the result", () => {
+    expect(SAMPLES.again.command).toBe(SAMPLES.move.command);
+    expect(SAMPLES.again.exit).toBe(8);
+    expect(SAMPLES.again.output).toMatch(/OUTPUT_EXISTS/);
+    expect(SAMPLES.again.output).toContain(`${SAMPLES.move.command} --overwrite`);
+  });
+
+  it("shows an agent the same stop as JSON, with a code and a hint", () => {
+    expect(SAMPLES.jsonError.command).toContain(" -o json");
+    const answer = JSON.parse(SAMPLES.jsonError.output) as { ok: boolean; error: { code: string; hint: string }; meta: { version: string } };
+    expect(answer.ok).toBe(false);
+    expect(answer.error.code).toBe("OUTPUT_EXISTS");
+    expect(answer.error.hint).toMatch(/--overwrite/);
+    expect(answer.meta.version).toBe(CHECKED_RELEASE);
+  });
+
+  it("prints a SHA-256 checksum for the hash run", () => {
+    expect(SAMPLES.hash.output).toMatch(/^[0-9a-f]{64} {2}toolips\.png$/);
+  });
+});
+
+describe("the roadmap's works-today lines", () => {
+  it.each(TRACKS)("each name commands the release has, one list per line, in both languages (%s)", (id) => {
+    for (const lang of LOCALES) expect(dictionaries[lang].roadmap.tracks[id].today, `${lang} ${id}`).toHaveLength(TODAY[id].length);
+    for (const paths of TODAY[id]) {
+      expect(paths.length).toBeGreaterThan(0);
+      for (const path of paths) {
+        if (path.startsWith("--")) {
+          expect(globalFlags.some((f) => `--${f.name}` === path), path).toBe(true);
+        } else {
+          expect(commands.some((c) => c.path === path), path).toBe(true);
+          expect(path, path).not.toMatch(/^(network|security) /);
+        }
+      }
+    }
+  });
+
+  it("leave a track empty only when nothing in it runs, and every track has planned lines", () => {
+    for (const lang of LOCALES) {
+      for (const id of TRACKS) expect(dictionaries[lang].roadmap.tracks[id].planned.length, `${lang} ${id}`).toBeGreaterThan(0);
+    }
+    expect(TODAY.media).toEqual([]);
+    expect(commands.some((c) => /^(video|audio) /.test(c.path))).toBe(false);
+  });
+
+  it("name the formats the image commands read and write, as the README of the release says", () => {
+    // README: "Read JPG, PNG, GIF, WebP, BMP, TIFF; write JPG, PNG, GIF". The live test below reads it.
+    expect(dictionaries.en.roadmap.tracks.pictures.today[0]).toMatch(/JPG, PNG, GIF, WebP, BMP and TIFF in; JPG, PNG and GIF out/);
   });
 });
 
 describe("the inline code of the copy", () => {
   // Words that are neither a command nor a flag.
-  const NAMES = new Set(["holiday/*.jpg", "checksums.txt", "NEEDS_PERSON"]);
+  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON"]);
 
   it.each(LOCALES)("is a real command, type, command path, flag or a known name (%s)", (lang) => {
     const code = inlineCode(lang);
-    expect(code.length).toBeGreaterThan(8);
+    expect(code.length).toBeGreaterThan(5);
     for (const text of code) {
       if (text.startsWith("toolips ")) {
         expect(problems(text), text).toEqual([]);
@@ -182,11 +219,6 @@ describe("what the page says about the network", () => {
     expect(help.replace(/\s+/g, " ")).toMatch(
       /document, image, file and security commands work on local files only and never use the network\. Only network commands connect, and only to the target you name\./,
     );
-    for (const lang of LOCALES) {
-      const text = dictionaries[lang].private.points[0]?.body ?? "";
-      for (const type of ["document", "image", "file"]) expect(text, lang).toContain(`\`${type}\``);
-      expect(text, lang).not.toContain("`network`");
-    }
   });
 
   it("names the one network command that asks a host other than the one you name: domain list asks crt.sh", () => {
@@ -258,6 +290,12 @@ describe.skipIf(!CLI_DIR)("against the released command line", () => {
     expect(live.schema).toEqual(JSON.parse(read("../cli-fixtures/schema.json")));
     expect(live.help).toBe(help);
     expect(live.schema.meta.version).toBe(CHECKED_RELEASE);
+  });
+
+  it("prints, for the runs the page shows, the output the page shows, and writes the same QR code", () => {
+    const { outputs, qr } = liveSamples(CLI_DIR ?? "");
+    expect(outputs).toEqual(SAMPLES);
+    expect(Buffer.compare(qr, readFileSync(fileURLToPath(new URL("../../../public/samples/toolips-qr.png", import.meta.url))))).toBe(0);
   });
 
   it("has the install line of the page in its README", () => {
