@@ -4,17 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/bundle-blog.mjs && next dev -p 3100",
-    "build": "node scripts/bundle-blog.mjs && next build",
+    "dev": "next dev -p 3100",
+    "build": "next build",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "typecheck": "node scripts/bundle-blog.mjs && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "node scripts/bundle-blog.mjs && vitest run"
+    "test": "vitest run"
   },
   "dependencies": {
     "@efolusi/meridian": "^1.21.7",
-    "gray-matter": "^4.0.3",
     "lucide-react": "^0.469.0",
     "next": "15.5.24",
     "react": "18.3.1",

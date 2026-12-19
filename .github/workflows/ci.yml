@@ -27,6 +27,22 @@ jobs:
       - run: npm install -g pnpm@11.24.0
       - run: test "$(pnpm --version)" = "11.24.0"
       - run: pnpm install --frozen-lockfile
+      # The page is checked against the released command line it names: CHECKED_RELEASE and
+      # CHECKED_COMMIT in src/lib/cli.ts. The tag must still point at that commit, and the
+      # archive must be the one whose checksum is written here, so a moved tag or a changed
+      # release fails this job. src/lib/__tests__/cli-commands.test.ts keeps all three in step.
+      - name: Fetch the released command line
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/toolips"
+          mkdir -p "$dir"
+          test "$(git ls-remote https://github.com/sgnd/toolips 'refs/tags/v0.3.0^{}' | cut -f1)" = "e2acd308ef6e71e7d0712ac9ad5d992071103f52"
+          curl -fsSL -o "$dir/release.tar.gz" https://github.com/sgnd/toolips/releases/download/v0.3.0/toolips_linux_amd64.tar.gz
+          echo "ffe7a9f39232e5daa004f9f234088bbc57eb354ff87e6bb100b4299c7a855603  $dir/release.tar.gz" | sha256sum -c -
+          tar -xzf "$dir/release.tar.gz" -C "$dir"
       - run: pnpm test
+        env:
+          TOOLIPS_CLI_DIR: ${{ runner.temp }}/toolips
+      - run: pnpm lint
       - run: pnpm run build
 

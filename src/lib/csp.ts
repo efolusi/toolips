@@ -17,23 +17,8 @@ export function generateNonce(): string {
   return btoa(bin);
 }
 
-// The API is a sibling origin in the split deployment, so it
-// has to be named explicitly in connect-src and form-action — 'self' is only
-// the Worker origin. Empty string when unset (single-origin dev), where 'self'
-// already covers it.
-const API_ORIGIN = (() => {
-  const raw = process.env.NEXT_PUBLIC_API_URL;
-  if (!raw) return "";
-  try {
-    return new URL(raw).origin;
-  } catch {
-    return "";
-  }
-})();
-
 export function buildCsp(opts: { nonce?: string; isProduction: boolean }): string {
   const { nonce, isProduction } = opts;
-  const api = API_ORIGIN ? ` ${API_ORIGIN}` : "";
   const scriptSrc = isProduction
     ? ["'self'", nonce ? `'nonce-${nonce}'` : "", "'wasm-unsafe-eval'"].filter(Boolean).join(" ")
     : "'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'";
@@ -49,11 +34,11 @@ export function buildCsp(opts: { nonce?: string; isProduction: boolean }): strin
     // Fonts are self-hosted via Meridian; data: covers inlined icon fonts.
     "font-src 'self' data:",
     "img-src 'self' data: blob:",
-    // The site calls nothing but its own origin and the API (pricing checkout).
-    `connect-src 'self'${api}`,
+    // The site calls nothing but its own origin: it has no form and no API.
+    "connect-src 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
-    `form-action 'self'${api}`,
+    "form-action 'self'",
     "object-src 'none'",
   ].join("; ");
 }

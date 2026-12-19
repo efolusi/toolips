@@ -10,12 +10,12 @@
 // the language on the way. A config rewrite is matched on the path alone, after
 // the middleware has already put the language in the x-locale request header.
 //
-// Not rewritten, so they 404: a doubled prefix (/id/en/...) and the sections
-// that only exist unprefixed. Keep this list equal to UNPREFIXED_ONLY in
-// src/lib/locale-routing.ts; src/__tests__/locale-rewrites.test.ts checks it.
+// Not rewritten, so they 404: a doubled prefix (/id/en/...) and Next's own
+// assets. Keep this list equal to UNPREFIXED_ONLY in src/lib/locale-routing.ts;
+// src/__tests__/locale-rewrites.test.ts checks it.
 
 export const LOCALE_REWRITE_SOURCE =
-  "/:locale(en|id)/:path((?!(?:en|id|account|sign-in|api|_next)(?:/|$)).+)";
+  "/:locale(en|id)/:path((?!(?:en|id|_next)(?:/|$)).+)";
 
 export function localeRewrites() {
   return [{ source: LOCALE_REWRITE_SOURCE, destination: "/:path" }];

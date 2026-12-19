@@ -5,48 +5,23 @@ import { headers } from "next/headers";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import { EFOLUSI_ADDRESS } from "~/lib/addresses";
-import { SITE_URL } from "~/lib/api";
 import { DEFAULT_LOCALE, dictionaries, isLocale } from "~/lib/i18n";
-import { fill, TOOL_COUNT } from "~/lib/site-facts";
+import { SITE_NAME } from "~/lib/metadata";
+import { SITE_URL } from "~/lib/site-url";
 import { SkipLink } from "~/components/SkipLink";
 
-const SITE_NAME = "Toolips";
-// The defaults are English because everything outside the two landing routes
-// still is. /en and /id override title, description and og:locale themselves.
-const TITLE = dictionaries.en.meta.title;
-const DESCRIPTION = fill(dictionaries.en.meta.description, { count: TOOL_COUNT });
-const BASE = new URL(SITE_URL);
-
+// What every page shares. It names no Open Graph or Twitter object: each page
+// gives its own (src/lib/metadata.ts), so a page cannot inherit the landing
+// page's title or address. The description is the English one, for a page that
+// gives none of its own.
 export const metadata: Metadata = {
-  metadataBase: BASE,
-  title: { default: TITLE, template: "%s · Toolips" },
-  description: DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: "%s · Toolips" },
+  description: dictionaries.en.meta.description,
   applicationName: SITE_NAME,
   authors: [{ name: "Efolusi", url: EFOLUSI_ADDRESS }],
   creator: "Efolusi",
   publisher: "Efolusi",
-  keywords: [
-    "PDF tools",
-    "image tools",
-    "DNS lookup",
-    "MCP server",
-    "API",
-    "utilities",
-  ],
-  openGraph: {
-    type: "website",
-    siteName: SITE_NAME,
-    title: TITLE,
-    description: DESCRIPTION,
-    url: BASE.toString(),
-    locale: dictionaries.en.ogLocale,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    creator: "@toolips",
-  },
   robots: { index: true, follow: true },
 };
 

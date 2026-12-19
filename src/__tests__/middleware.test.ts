@@ -9,8 +9,8 @@ import { config, middleware } from "../middleware";
  * The matcher here is deliberately broad because the CSP half of this
  * middleware needs every document response. That makes "only the landing routes
  * are redirected" a property of the body rather than of the matcher, so it is
- * asserted directly: a widened redirect would put a 307 in front of all 83 tool
- * pages, and nothing else in the build would notice.
+ * asserted directly: a widened redirect would put a 307 in front of every page,
+ * and nothing else in the build would notice.
  */
 
 const ORIGIN = "https://toolips.efolusi.com";
@@ -67,22 +67,15 @@ describe("landing language routing", () => {
     );
   });
 
-  it("leaves a signed-in visitor where they asked to be", () => {
-    // '/' is a URL the product's own nav links to. Bouncing a customer between
-    // language prefixes is the same bug from the other side.
-    const res = middleware(request("/", { country: "ID", cookies: { "better-auth.session_token": "abc" } }));
-    expect(res.headers.get("location")).toBeNull();
-    // The page still needs to know which language to render.
-    expect(res.status).toBe(200);
-  });
-
-  it("recognises the session cookie under its production name too", () => {
-    // Over HTTPS better-auth prefixes it, so an exact-name check would silently
-    // stop working in production only.
-    const res = middleware(
-      request("/", { country: "ID", cookies: { "__Secure-better-auth.session_token": "abc" } }),
-    );
-    expect(res.headers.get("location")).toBeNull();
+  it("sends a visitor with an old session cookie to the landing page too", () => {
+    // '/' has no page of its own: only this redirect answers it. The hosted
+    // service is gone, but its cookie may still sit in a browser, and a visitor
+    // who carries it must not be left on a 404. Also under the name it had over HTTPS.
+    for (const name of ["better-auth.session_token", "__Secure-better-auth.session_token"]) {
+      const res = middleware(request("/", { country: "ID", cookies: { [name]: "abc" } }));
+      expect(res.status, name).toBe(307);
+      expect(redirectPath(res), name).toBe("/id");
+    }
   });
 
   it("remembers the language page being read, including a manual switch", () => {
@@ -98,14 +91,14 @@ describe("landing language routing", () => {
   });
 
   it("redirects the landing route and nothing else", () => {
-    for (const path of ["/pricing", "/docs", "/blog", "/sign-in", "/account", "/tool/word-counter", "/en", "/id"]) {
+    for (const path of ["/privacy", "/terms", "/en", "/id", "/en/privacy", "/id/terms", "/zzz"]) {
       const res = middleware(request(path, { country: "ID" }));
       expect(res.headers.get("location"), `${path} was redirected`).toBeNull();
     }
   });
 
   it("never writes the language cookie on unprefixed routes", () => {
-    for (const path of ["/pricing", "/docs", "/tool/word-counter"]) {
+    for (const path of ["/privacy", "/terms", "/zzz"]) {
       expect(middleware(request(path, { country: "ID" })).cookies.get("lang"), path).toBeUndefined();
     }
   });
@@ -116,21 +109,14 @@ describe("landing language routing", () => {
     // request the middleware hands to the renderer.
     expect(middleware(request("/id")).headers.get("x-middleware-request-x-locale")).toBe("id");
     expect(middleware(request("/en")).headers.get("x-middleware-request-x-locale")).toBe("en");
-    expect(middleware(request("/pricing")).headers.get("x-middleware-request-x-locale")).toBe("en");
-    // '/' only gets here signed in, and then follows the same stored choice.
-    const signedIn = { "better-auth.session_token": "abc" };
-    expect(
-      middleware(request("/", { country: "ID", cookies: signedIn })).headers.get(
-        "x-middleware-request-x-locale",
-      ),
-    ).toBe("id");
+    expect(middleware(request("/privacy")).headers.get("x-middleware-request-x-locale")).toBe("en");
   });
 
   it("still sets a Content-Security-Policy on every document it touches", () => {
     // The language work shares this middleware with the nonce CSP. An early
     // return in the wrong place would drop the header and nothing user-visible
     // would break until a security review.
-    for (const path of ["/en", "/id", "/pricing"]) {
+    for (const path of ["/en", "/id", "/privacy"]) {
       expect(middleware(request(path)).headers.get("Content-Security-Policy"), path).toBeTruthy();
     }
   });
@@ -149,7 +135,7 @@ describe("locale-prefixed pages", () => {
 
   it("tells the renderer the language and the unprefixed route of every prefixed page", () => {
     for (const locale of ["en", "id"]) {
-      for (const path of ["/pricing", "/docs", "/privacy", "/terms", "/status", "/blog", "/blog/hello", "/tool/word-counter", "/zzz"]) {
+      for (const path of ["/privacy", "/terms", "/zzz", "/zzz/deeper"]) {
         const res = middleware(request(`/${locale}${path}`));
         expect(header(res, "x-locale"), `/${locale}${path}`).toBe(locale);
         expect(header(res, "x-locale-path")).toBe(path);
@@ -164,7 +150,7 @@ describe("locale-prefixed pages", () => {
     // against a plain-http port and answered with a 500. The prefix is mapped
     // by next.config instead (locale-rewrites.mjs); this pins that decision.
     for (const proto of [undefined, "https"]) {
-      for (const path of ["/id/pricing", "/en/tool/word-counter", "/id/zzz", "/id/en", "/pricing"]) {
+      for (const path of ["/id/privacy", "/en/zzz/deeper", "/id/zzz", "/id/en", "/privacy"]) {
         const res = middleware(request(path, { proto }));
         expect(res.headers.get("x-middleware-rewrite"), path).toBeNull();
         expect(res.headers.get("location"), path).toBeNull();
@@ -174,16 +160,16 @@ describe("locale-prefixed pages", () => {
   });
 
   it("lets the prefix beat the stored choice, and remembers it", () => {
-    const res = middleware(request("/id/pricing", { cookies: { lang: "en" }, country: "US" }));
+    const res = middleware(request("/id/privacy", { cookies: { lang: "en" }, country: "US" }));
     expect(header(res, "x-locale")).toBe("id");
     expect(res.cookies.get("lang")?.value).toBe("id");
   });
 
   it("gives unprefixed pages the language their content uses", () => {
     // Pages used to read the cookie themselves while <html lang> said "en".
-    expect(header(middleware(request("/pricing", { cookies: { lang: "id" } })), "x-locale")).toBe("id");
-    expect(header(middleware(request("/pricing", { country: "ID" })), "x-locale")).toBe("id");
-    expect(header(middleware(request("/pricing")), "x-locale")).toBe("en");
-    expect(header(middleware(request("/pricing")), "x-locale-path")).toBe("/pricing");
+    expect(header(middleware(request("/privacy", { cookies: { lang: "id" } })), "x-locale")).toBe("id");
+    expect(header(middleware(request("/privacy", { country: "ID" })), "x-locale")).toBe("id");
+    expect(header(middleware(request("/privacy")), "x-locale")).toBe("en");
+    expect(header(middleware(request("/privacy")), "x-locale-path")).toBe("/privacy");
   });
 });

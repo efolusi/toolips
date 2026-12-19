@@ -1,0 +1,35 @@
+One local command line for your PDFs, images, secret scans and TLS
+checks. For you and your AI agent.
+
+Private: document, image, file and security commands work on local files
+only and never use the network. Only network commands connect, and only to
+the target you name.
+
+Usage:
+  toolips [flags]
+  toolips COMMAND
+
+Built-ins:
+  completion  Generate the autocompletion script for the specified shell
+  list        List the commands
+  schema      Print every command with its flags and tier, as JSON
+  version     Print the toolips version
+
+Types:
+  document    Work with PDFs and other documents
+  file        Work with files and folders
+  image       Work with pictures
+  network     Check hosts, domains and mail setup (connects to the target you name)
+  security    Look for security problems in files and tokens
+
+About toolips:
+  agent       Set up AI agents to use toolips
+
+Flags:
+      --dry-run         show what would change without writing
+  -h, --help            help for toolips
+  -o, --output string   output format: text, json or auto (default "auto")
+      --pretty          pretty-print JSON
+  -y, --yes             a person said yes; an agent never adds it on its own
+
+Start: toolips list

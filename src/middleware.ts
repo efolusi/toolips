@@ -8,10 +8,6 @@
 //    passes the prefix's language along in x-locale, and the rewrite in
 //    locale-rewrites.mjs maps the URL onto the one unprefixed route. The
 //    rewrite is NOT done here on purpose; that file says why.
-//
-// Auth rate limiting used to live here too. It moved to apps/api alongside the
-// auth endpoints themselves: limiting at this layer would now only see requests
-// to the Worker, while the browser talks to the API origin directly.
 
 import { NextResponse, type NextRequest } from "next/server";
 import { buildCsp, generateNonce } from "./lib/csp";
@@ -21,20 +17,6 @@ import { LOCALE_HEADER, PATH_HEADER, splitLocalePath } from "./lib/locale-routin
 const isProduction = process.env.NODE_ENV === "production";
 
 const YEAR_SECONDS = 60 * 60 * 24 * 365;
-
-/**
- * Is this request carrying a session?
- *
- * Matched by suffix rather than by an exact name because better-auth prefixes
- * the cookie with `__Secure-` over HTTPS and scopes it to the shared parent
- * domain in the split deployment, so the literal name differs between local dev
- * and production. Presence only: validity is the API's business, and a second
- * opinion here would be a second thing to keep correct. The cost of getting it
- * wrong is one unnecessary redirect on a marketing page.
- */
-function hasSession(req: NextRequest): boolean {
-  return req.cookies.getAll().some((c) => c.name.endsWith("session_token"));
-}
 
 /**
  * Which landing page a visitor with no explicit choice should get.
@@ -60,25 +42,21 @@ export function middleware(req: NextRequest) {
 
   // Language routing runs before the CSP work: a redirect carries no document,
   // so it needs no nonce. It touches ONLY '/'. Widening it would put a redirect
-  // in front of every tool page; dropping it turns geo-detect off entirely.
+  // in front of every page; dropping it turns geo-detect off entirely.
   if (pathname === "/") {
-    // A signed-in visitor is left alone. They arrived at a URL the product's own
-    // nav links to, and bouncing a customer between language prefixes is a bug
-    // wearing a feature's clothes.
-    if (!hasSession(req)) {
-      // 307: the destination depends on who is asking and must not be cached as
-      // a fact about this URL. The target is built from the PUBLIC host headers:
-      // behind the proxy req.nextUrl is https://localhost:3105, and
-      // NextResponse.redirect() prints its URL into the response body
-      // (and middleware rejects a relative Location).
-      const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-      const proto = req.headers.get("x-forwarded-proto") ?? "https";
-      const target = new URL(
-        `/${guessLocale(req)}${req.nextUrl.search}`,
-        host ? `${proto}://${host}` : req.nextUrl.origin,
-      );
-      return NextResponse.redirect(target, 307);
-    }
+    // 307: the destination depends on who is asking and must not be cached as
+    // a fact about this URL. The target is built from the PUBLIC host headers:
+    // behind the proxy req.nextUrl is https://localhost:3105, and
+    // NextResponse.redirect() prints its URL into the response body
+    // (and middleware rejects a relative Location). '/' has no page of its
+    // own: this redirect is the only thing that answers it.
+    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+    const proto = req.headers.get("x-forwarded-proto") ?? "https";
+    const target = new URL(
+      `/${guessLocale(req)}${req.nextUrl.search}`,
+      host ? `${proto}://${host}` : req.nextUrl.origin,
+    );
+    return NextResponse.redirect(target, 307);
   }
 
   // The language of the document about to be rendered, and the route that
@@ -87,10 +65,7 @@ export function middleware(req: NextRequest) {
   // work out for themselves; now <html lang> gets the same answer they do.
   const { locale: prefix, path } = splitLocalePath(pathname);
   const locale: Locale =
-    prefix ??
-    (pathname === "/"
-      ? guessLocale(req)
-      : resolveLocale(req.cookies.get(LANG_COOKIE)?.value, req.headers.get("cf-ipcountry")));
+    prefix ?? resolveLocale(req.cookies.get(LANG_COOKIE)?.value, req.headers.get("cf-ipcountry"));
   // Generate a nonce and expose it to the App Router via the request CSP header
   // (Next reads it and nonces its own inline scripts); mirror the CSP onto the
   // response so the browser enforces it. In dev buildCsp() omits the nonce and

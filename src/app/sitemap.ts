@@ -1,41 +1,28 @@
-import { getAllPosts } from "~/lib/blog";
-import { SITE_URL } from "~/lib/api";
+import { SITE_URL } from "~/lib/site-url";
 import { LOCALES } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
 import type { MetadataRoute } from "next";
 
-type Entry = MetadataRoute.Sitemap[number];
-
 /**
- * One public route, three URLs: the unprefixed one that picks a language for
- * the reader, and one per locale. Each entry names the other two as hreflang
- * alternates, so a crawler sees a set of translations rather than duplicates.
+ * The pages that exist, one URL per language. `/` is not listed: it has no page
+ * of its own and redirects to the landing page of the reader's language. Each
+ * entry names the other language as an hreflang alternate, so a crawler sees a
+ * set of translations rather than duplicates.
  */
-function localized(base: string, path: string, lastModified: Date): Entry[] {
-  const languages = {
-    ...Object.fromEntries(LOCALES.map((l) => [l, `${base}${localizedPath(l, path)}`])),
-    "x-default": `${base}${path === "/" ? "" : path}`,
-  };
-  return [path, ...LOCALES.map((l) => localizedPath(l, path))].map((p) => ({
-    url: `${base}${p === "/" ? "" : p}`,
-    lastModified,
-    alternates: { languages },
-  }));
-}
+export const SITEMAP_PATHS = ["/", "/privacy", "/terms"] as const;
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
   const now = new Date();
-
-  const pages = ["/", "/pricing", "/docs", "/blog", "/privacy", "/terms"].flatMap((p) =>
-    localized(base, p, now),
-  );
-  const posts = (await getAllPosts()).flatMap((p) =>
-    localized(base, `/blog/${p.slug}`, p.date ? new Date(p.date) : now),
-  );
-
-  return [
-    ...pages,
-    ...posts,
-  ];
+  return SITEMAP_PATHS.flatMap((path) => {
+    const languages = {
+      ...Object.fromEntries(LOCALES.map((l) => [l, `${base}${localizedPath(l, path)}`])),
+      "x-default": `${base}${path === "/" ? "" : path}`,
+    };
+    return LOCALES.map((l) => ({
+      url: `${base}${localizedPath(l, path)}`,
+      lastModified: now,
+      alternates: { languages },
+    }));
+  });
 }

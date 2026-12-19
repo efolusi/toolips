@@ -51,7 +51,7 @@ export default function Error({
           <EmptyDescription>
             An unexpected error hit this page. It&apos;s been logged
             {error?.digest ? ` (ref ${error.digest})` : ""}. You can retry or head back to the
-            tools.
+            home page.
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -65,7 +65,7 @@ export default function Error({
               className="tlp-btn tlp-btn--secondary"
               style={{ textDecoration: "none" }}
             >
-              Back to tools
+              Back to home
             </Link>
           </div>
         </EmptyContent>

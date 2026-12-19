@@ -28,10 +28,6 @@ describe("skip link", () => {
       "components/Landing.tsx",
       "app/not-found.tsx",
       "app/error.tsx",
-      "app/pricing/page.tsx",
-      "app/docs/page.tsx",
-      "app/blog/page.tsx",
-      "app/blog/[slug]/page.tsx",
       "app/terms/page.tsx",
       "app/privacy/page.tsx",
     ];
@@ -71,7 +67,6 @@ describe("coarse-pointer touch targets", () => {
       ".lp-header .lp-pill--sm { height: var(--tap-min); }",
       ".lp-iconbtn, .lp-avatar { width: var(--tap-min); height: var(--tap-min); }",
       ".lp-brand, .wordmark-lockup, .lp-link { min-height: var(--tap-min); }",
-      ".lp-filters .lp-pill--sm { height: var(--tap-min); }",
       ".chip, .chip--md { min-height: var(--tap-min); }",
       ".tlp-tool-chrome .icon-btn--md { flex: none; width: var(--tap-min); height: var(--tap-min); }",
       ".lp-footer li a { display: inline-flex; align-items: center; min-width: var(--tap-min); min-height: var(--tap-min); }",

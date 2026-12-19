@@ -55,4 +55,3 @@ apps/web/eng.traineddata
 .open-next/
 .wrangler/
 .dev.vars
-src/lib/blog-content.generated.ts

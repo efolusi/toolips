@@ -1,12 +1,11 @@
 /**
  * Locale-prefixed URLs: the pure half.
  *
- * Every public page is reachable three ways: `/pricing`, `/en/pricing` and
- * `/id/pricing`. There is ONE page component per route. The middleware strips
+ * Every public page is reachable three ways: `/privacy`, `/en/privacy` and
+ * `/id/privacy`. There is ONE page component per route. The middleware strips
  * the prefix, rewrites to the unprefixed route and tells the renderer which
  * language was asked for through the `x-locale` request header, so nothing is
- * duplicated under app/en and app/id beyond the two landing pages that were
- * already there.
+ * duplicated under app/en and app/id beyond the two landing pages.
  *
  * Nothing here touches next/headers, so middleware (edge), server components,
  * client components and unit tests can all import it.
@@ -20,12 +19,11 @@ export const LOCALE_HEADER = "x-locale";
 export const PATH_HEADER = "x-locale-path";
 
 /**
- * Sections that stay outside the locale prefixes: the signed-in product and the
- * sign-in flow (auth callbacks and emails link to the bare URLs), plus anything
- * that is not a document. `/id/account` is a 404, not a second way in. Keep in
- * step with the pattern in locale-rewrites.mjs.
+ * Sections that stay outside the locale prefixes: anything that is not a
+ * document. `/id/_next/x` is a 404, not a second way in. Keep in step with the
+ * pattern in locale-rewrites.mjs.
  */
-const UNPREFIXED_ONLY = ["/account", "/sign-in", "/api", "/_next"];
+const UNPREFIXED_ONLY = ["/_next"];
 
 export function isUnprefixedOnly(path: string): boolean {
   return UNPREFIXED_ONLY.some((p) => path === p || path.startsWith(`${p}/`));
