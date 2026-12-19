@@ -1,5 +1,5 @@
-// Locale prefixes, the routing half: /en/pricing and /id/pricing are served by
-// the ONE route at /pricing.
+// Locale prefixes, the routing half: /en/privacy and /id/privacy are served by
+// the ONE route at /privacy.
 //
 // This is a next.config rewrite and deliberately NOT a middleware rewrite. A
 // middleware rewrite is only internal when its origin equals the one Next built

@@ -4,7 +4,7 @@
 // the CHANGELOG, `toolips schema` or the `--help` of the released binary
 // (https://github.com/sgnd/toolips, tag CHECKED_RELEASE). A new release is read
 // again before CHECKED_RELEASE moves. src/lib/__tests__/cli-commands.test.ts
-// checks every command below against src/lib/cli-schema.json, a copy of
+// checks every command below against src/lib/cli-fixtures/schema.json, a copy of
 // `toolips schema` of that release, and in CI against the released binary.
 //
 // The commands are the same in both languages, so they live here and not in the

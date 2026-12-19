@@ -15,7 +15,7 @@ import { isLocale, type Locale } from "./i18n";
 
 /** Request headers the middleware sets for the renderer. */
 export const LOCALE_HEADER = "x-locale";
-/** The path WITHOUT its locale prefix, e.g. `/pricing` for `/id/pricing`. */
+/** The path WITHOUT its locale prefix, e.g. `/privacy` for `/id/privacy`. */
 export const PATH_HEADER = "x-locale-path";
 
 /**
@@ -29,7 +29,7 @@ export function isUnprefixedOnly(path: string): boolean {
   return UNPREFIXED_ONLY.some((p) => path === p || path.startsWith(`${p}/`));
 }
 
-/** Split `/id/pricing` into its locale and the route it stands for. */
+/** Split `/id/privacy` into its locale and the route it stands for. */
 export function splitLocalePath(pathname: string): { locale: Locale | null; path: string } {
   const match = /^\/([^/]+)(\/.*)?$/.exec(pathname);
   if (!match || !isLocale(match[1])) return { locale: null, path: pathname };
