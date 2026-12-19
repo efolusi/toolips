@@ -199,6 +199,26 @@ describe("what the page says about the network", () => {
       expect(answer, lang).toContain("`network`");
     }
   });
+
+  // The answer to "Does anything use the network?" is the privacy claim of the page. Both languages
+  // must name the same commands and close with the same "nothing else" sentence: an answer that adds
+  // `image` to the list, or drops the closing sentence, says something the command line does not.
+  const NETWORK_CLOSING: Record<(typeof LOCALES)[number], string> = {
+    en: "Nothing else does.",
+    id: "Perintah lain tidak memakai jaringan.",
+  };
+
+  it.each(LOCALES)("names only `network` and `network domain list` as using the network (%s)", (lang) => {
+    const answer = dictionaries[lang].faq.items.find((item) => item.a.includes("crt.sh"))?.a ?? "";
+    const named = [...answer.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+    // Both are checked against the schema by the tests above; `image`, `file` and `document` are not in the list.
+    expect(named).toEqual(["network", "network domain list"]);
+  });
+
+  it.each(LOCALES)("closes the network answer with the sentence that nothing else uses it (%s)", (lang) => {
+    const answer = dictionaries[lang].faq.items.find((item) => item.a.includes("crt.sh"))?.a ?? "";
+    expect(answer.endsWith(NETWORK_CLOSING[lang]), `${lang}: ${answer}`).toBe(true);
+  });
 });
 
 // In GitHub Actions the workflow named CI checks the page against the released binary. A person who
