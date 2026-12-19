@@ -121,6 +121,14 @@ export interface Dictionary {
     backHome: string;
     install: string;
   };
+  /** The two error screens (src/app/error.tsx, src/app/global-error.tsx). */
+  error: {
+    title: string;
+    /** Carries {ref}: ` (ref <digest>)` when the error has one, otherwise empty. */
+    body: string;
+    retry: string;
+    home: string;
+  };
   /** The privacy and terms pages: metadata, and the notes above their English text. */
   legal: {
     privacyTitle: string;
@@ -270,6 +278,12 @@ const en: Dictionary = {
     backHome: "Back to home",
     install: "Install Toolips",
   },
+  error: {
+    title: "Something broke.",
+    body: "An unexpected error hit this page. It's been logged{ref}. You can retry or head back to the home page.",
+    retry: "Try again",
+    home: "Back to home",
+  },
   legal: {
     privacyTitle: "Privacy Policy",
     privacyDescription: "How the hosted Toolips service handled your data. That service is not available.",
@@ -394,7 +408,7 @@ const id: Dictionary = {
     items: [
       {
         q: "Di sistem apa Toolips berjalan?",
-        a: "macOS, Linux, dan Windows, pada prosesor Intel maupun ARM. Baris pasang di atas untuk macOS dan Linux. Di Windows, unduh berkas zip dari GitHub Releases. `toolips agent skill install` belum pernah dijalankan di Windows.",
+        a: "macOS, Linux, dan Windows, pada prosesor Intel maupun ARM. Baris instalasi di atas untuk macOS dan Linux. Di Windows, unduh berkas zip dari GitHub Releases. `toolips agent skill install` belum pernah dijalankan di Windows.",
       },
       {
         q: "Apakah ada yang memakai jaringan?",
@@ -402,11 +416,11 @@ const id: Dictionary = {
       },
       {
         q: "Bagaimana cara memperbaruinya?",
-        a: "Jalankan lagi baris pasang. Baris itu memasang rilis terbaru.",
+        a: "Jalankan lagi baris instalasi. Baris itu memasang rilis terbaru.",
       },
       {
         q: "Apa yang terjadi pada situs web Toolips?",
-        a: "Layanan Toolips yang dihosting, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah ini.",
+        a: "Layanan daring Toolips, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah ini.",
       },
     ],
   },
@@ -423,13 +437,19 @@ const id: Dictionary = {
     backHome: "Kembali ke beranda",
     install: "Pasang Toolips",
   },
+  error: {
+    title: "Ada yang tidak beres.",
+    body: "Terjadi kesalahan tak terduga pada halaman ini. Kesalahan itu sudah dicatat{ref}. Coba lagi, atau kembali ke beranda.",
+    retry: "Coba lagi",
+    home: "Kembali ke beranda",
+  },
   legal: {
     privacyTitle: "Kebijakan Privasi",
-    privacyDescription: "Cara layanan Toolips yang dihosting menangani data Anda. Layanan itu tidak tersedia.",
+    privacyDescription: "Cara layanan daring Toolips menangani data Anda. Layanan itu tidak tersedia.",
     termsTitle: "Ketentuan Layanan",
-    termsDescription: "Ketentuan layanan Toolips yang dihosting. Layanan itu tidak tersedia.",
+    termsDescription: "Ketentuan layanan daring Toolips. Layanan itu tidak tersedia.",
     notAvailable:
-      "Layanan Toolips yang dihosting dan diuraikan di halaman ini, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah sumber terbuka yang berjalan di komputer sendiri dan tidak memakai akun. Pertanyaan: {email}.",
+      "Layanan daring Toolips yang diuraikan di halaman ini, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah sumber terbuka yang berjalan di komputer sendiri dan tidak memakai akun. Pertanyaan: {email}.",
     englishOnly: "Halaman ini untuk saat ini hanya tersedia dalam bahasa Inggris.",
   },
   footer: {
@@ -438,7 +458,7 @@ const id: Dictionary = {
     rights: "Hak cipta dilindungi.",
     product: { title: "Produk", commands: "Fungsinya", install: "Pasang", agents: "Agen AI" },
     resources: {
-      title: "Sumber",
+      title: "Proyek",
       source: "Kode sumber di GitHub",
       releases: "Rilis",
       changelog: "Catatan perubahan",

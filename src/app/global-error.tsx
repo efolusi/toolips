@@ -8,6 +8,9 @@
 // boundary, so ef-* classes and tokens would render completely unstyled. The
 // inline-literal markup is the only thing guaranteed to look right here.
 import { useEffect } from "react";
+import { useClientLocale } from "~/lib/client-locale";
+import { fill } from "~/lib/fill";
+import { dictionaries } from "~/lib/i18n";
 
 export default function GlobalError({
   error,
@@ -19,9 +22,12 @@ export default function GlobalError({
   useEffect(() => {
     console.error("[global-error]", error);
   }, [error]);
+  // The layout is gone, so the language comes from the address and the stored choice (src/lib/client-locale.ts).
+  const locale = useClientLocale();
+  const t = dictionaries[locale].error;
 
   return (
-    <html lang="en">
+    <html lang={dictionaries[locale].htmlLang}>
       <body
         style={{
           fontFamily: "-apple-system, system-ui, sans-serif",
@@ -47,11 +53,10 @@ export default function GlobalError({
             lineHeight: 0.95,
           }}
         >
-          Something broke.
+          {t.title}
         </div>
         <p style={{ color: "GrayText", maxWidth: 440 }}>
-          An unexpected error occurred{error?.digest ? ` (ref ${error.digest})` : ""}. Try again, or
-          head back to the homepage.
+          {fill(t.body, { ref: error?.digest ? ` (ref ${error.digest})` : "" })}
         </p>
         <div style={{ display: "flex", gap: 10 }}>
           <button
@@ -66,7 +71,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            Try again
+            {t.retry}
           </button>
           {/* global-error replaces the app router, so a plain full-reload anchor is intentional here (next/link would rely on the router we just lost). */}
           <a
@@ -80,7 +85,7 @@ export default function GlobalError({
               textDecoration: "none",
             }}
           >
-            Homepage
+            {t.home}
           </a>
         </div>
       </body>

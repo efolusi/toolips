@@ -191,7 +191,7 @@ describe.each(LOCALES)("the header and the footer (%s)", (lang) => {
 describe.each(LOCALES)("what the page does not say (%s)", (lang) => {
   const RETIRED = {
     en: /sign[ -]?(in|up)|log[ -]?in|\baccounts?\b|pricing|\bprices?\b|\bpro\b|subscri|checkout|\bpay(ment)?s?\b|\bapi\b|\bmcp\b|\brest\b|\bcloud\b|hosted|web tools?|free tier|upgrade|toolips\.xyz|my\.efolusi/i,
-    id: /\bmasuk\b|daftar akun|\bakun\b|harga|\bpro\b|langganan|pembayaran|\bapi\b|\bmcp\b|\bcloud\b|dihosting|alat web|paket|toolips\.xyz|my\.efolusi/i,
+    id: /\bmasuk\b|daftar akun|\bakun\b|harga|\bpro\b|langganan|pembayaran|\bapi\b|\bmcp\b|\bcloud\b|layanan daring|dihosting|alat web|paket|toolips\.xyz|my\.efolusi/i,
   } as const;
   const NEGATED = { en: /\bno account\b/gi, id: /\btanpa akun\b/gi } as const;
   const t = dictionaries[lang];
