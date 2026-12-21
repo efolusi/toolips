@@ -18,7 +18,8 @@ Cursor, Gemini CLI, your own bot) can both use:
   `--server`), and `network domain list` asks crt.sh, a public certificate
   log service. `network http show` and `network domain list` use
   `HTTP_PROXY` or `HTTPS_PROXY` when set. `network http show` does not
-  follow a redirect to a loopback, private, link-local or CGNAT address, or
+  follow a redirect to an internal address (loopback, private, link-local,
+  unique local, CGNAT or 0.0.0.0/8, also carried inside an IPv6 address), or
   to the host and port of a proxy, unless the first request was answered
   from such an address. Through a proxy it refuses a redirect to such an
   address, but any other host name is resolved by the proxy, not by
@@ -35,6 +36,21 @@ Web: [toolips.efolusi.com](https://toolips.efolusi.com).
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh
+```
+
+`install.sh` installs a release only when its `checksums.txt` is signed with
+the toolips release key and names the version asked for, and the archive
+matches it. It needs OpenSSL 3 or perl for that check. Releases up to v0.4.0
+have no signature: one installs only with the `checksums.txt` it was
+released with, and without `TOOLIPS_VERSION` the newest release must not be
+older than v0.4.0. Ask for an older one by version
+(`TOOLIPS_VERSION=v0.3.0`).
+
+To check a download yourself, use the build provenance of the release
+workflow:
+
+```sh
+gh attestation verify toolips_linux_amd64.tar.gz --repo sgnd/toolips
 ```
 
 Or build from source (the Go version in `go.mod`):
@@ -88,7 +104,7 @@ use [AGENTS.md](AGENTS.md).
 | `document pdf edit` | Several changes in one run: `--watermark`, `--number`, then `--nup` (several pages per sheet) or `--booklet` (print and fold) |
 | `document pdf page list` | Number, size in points (as a reader shows it) and rotation of each page (`--pages` to choose; PDFs of up to 10,000 pages) |
 | `document pdf page move` | Move the chosen pages to just after another page, or to the front; bookmarks, links, form and title stay (`--pages`, `--after`; a signed PDF needs `--yes`; PDFs of up to 10,000 pages) |
-| `document pdf page extract / delete` | Write the chosen pages, in the order given, or everything else (`--pages`) |
+| `document pdf page extract / delete` | Write the chosen pages, in the order given, or everything else (`--pages`; PDFs of up to 10,000 pages) |
 | `document pdf image extract` | Save the **embedded** pictures (not page rasterization) |
 | `image compress / resize / convert / crop / rotate / edit` | Read JPG, PNG, GIF, WebP, BMP, TIFF; write JPG, PNG, GIF (many files, a folder, or a glob). `edit` adds `--watermark` and `--grayscale` |
 | `image strip` | Remove EXIF, GPS and other metadata from JPG and PNG, without re-encoding |
@@ -108,8 +124,10 @@ use [AGENTS.md](AGENTS.md).
 Global flags: `-o text\|json\|auto`, `--pretty`, `--dry-run` (writes), `--yes`
 (a person's yes; an agent adds it only after you agreed).
 File output: `--to` (one file, its extension names the format) and
-`--to-dir` (many results). An existing output stops with exit 8 unless you
-add `--overwrite`. Exit codes: 0 ok, 1 local failure, 2 invalid or usage,
+`--to-dir` (many results); `-` is not taken for either. An existing output
+stops with exit 8 unless you add `--overwrite`. A command that takes several
+files gives one result per file (`data.results`): one file that fails does
+not stop the others, and the exit code is that of the first that failed. Exit codes: 0 ok, 1 local failure, 2 invalid or usage,
 3 not found, 4 unreachable or wrong password, 5 denied, 6 approval needed,
 7 timeout, 8 output exists.
 
