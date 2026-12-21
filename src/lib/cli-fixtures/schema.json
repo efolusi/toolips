@@ -969,13 +969,13 @@
         ]
       },
       {
-        "path": "network http check",
-        "id": "network.http.check",
+        "path": "network http show",
+        "id": "network.http.show",
         "type": "network",
         "kind": "http",
-        "verb": "check",
-        "use": "toolips network http check URL",
-        "short": "Grade the security headers of a URL",
+        "verb": "show",
+        "use": "toolips network http show URL",
+        "short": "Show the status, redirects and headers of a URL",
         "tier": "read",
         "batch": 1,
         "field": "network",
@@ -1039,19 +1039,6 @@
         "flags": []
       },
       {
-        "path": "security secret check",
-        "id": "security.secret.check",
-        "type": "security",
-        "kind": "secret",
-        "verb": "check",
-        "use": "toolips security secret check PATH [PATH...]",
-        "short": "Look for keys and tokens in files",
-        "tier": "read",
-        "batch": 1,
-        "field": "security",
-        "flags": []
-      },
-      {
         "path": "version",
         "id": "version",
         "verb": "version",
@@ -1065,6 +1052,6 @@
   },
   "meta": {
     "contract": 2,
-    "version": "v0.3.0"
+    "version": "v0.4.0"
   }
 }

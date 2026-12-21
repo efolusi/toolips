@@ -44,7 +44,8 @@ export default function Error({
             <Button type="button" onClick={reset} variant="primary">
               {t.retry}
             </Button>
-            {/* Anchor stays an anchor: meridian Button has no href (established FASE 1-3 pattern). */}
+            {/* An anchor with the site's button class. Meridian's Button can render a link
+                (`asChild`) since 2.7.0; moving to it changes the look, so it is left for a change of its own. */}
             <Link href="/" className="tlp-btn tlp-btn--secondary tl-error__home">
               {t.home}
             </Link>
