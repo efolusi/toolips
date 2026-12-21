@@ -13,16 +13,16 @@
 import samples from "./cli-fixtures/samples.json";
 
 /** The release whose README, CHANGELOG, `schema` and `--help` the page was checked against. */
-export const CHECKED_RELEASE = "v0.3.0";
+export const CHECKED_RELEASE = "v0.4.0";
 
 /**
  * The commit of that release in sgnd/toolips. CI checks the released binary by
  * its checksum, and a test keeps this in step with the commit named in ci.yml.
  */
-export const CHECKED_COMMIT = "e2acd308ef6e71e7d0712ac9ad5d992071103f52";
+export const CHECKED_COMMIT = "e6b5e9464a1435dad3dd2811e1dadf4ffb0cccf4";
 
 /** The SHA-256 of `toolips_linux_amd64.tar.gz` of that release, from its checksums.txt. CI checks it. */
-export const LINUX_ARCHIVE_SHA256 = "ffe7a9f39232e5daa004f9f234088bbc57eb354ff87e6bb100b4299c7a855603";
+export const LINUX_ARCHIVE_SHA256 = "5fb3e659d1379729553dac02895e77b10b1053fc94627958d29338fd9e984f7a";
 
 /** The licence of the command line (README and LICENSE of the checked release). */
 export const LICENSE_NAME = "AGPL-3.0";
