@@ -459,6 +459,7 @@
         "tier": "read",
         "batch": 1,
         "field": "document",
+        "results": true,
         "flags": []
       },
       {
@@ -523,6 +524,7 @@
         "tier": "read",
         "batch": 1,
         "field": "file",
+        "results": true,
         "flags": [
           {
             "name": "algo",
@@ -542,6 +544,7 @@
         "tier": "change",
         "batch": 1,
         "field": "image",
+        "results": true,
         "flags": [
           {
             "name": "overwrite",
@@ -580,6 +583,7 @@
         "tier": "change",
         "batch": 1,
         "field": "image",
+        "results": true,
         "flags": [
           {
             "name": "format",
@@ -618,6 +622,7 @@
         "tier": "change",
         "batch": 1,
         "field": "image",
+        "results": true,
         "flags": [
           {
             "name": "height",
@@ -674,6 +679,7 @@
         "tier": "change",
         "batch": 1,
         "field": "image",
+        "results": true,
         "flags": [
           {
             "name": "watermark",
@@ -782,6 +788,7 @@
         "tier": "change",
         "batch": 1,
         "field": "image",
+        "results": true,
         "flags": [
           {
             "name": "height",
@@ -826,6 +833,7 @@
         "tier": "change",
         "batch": 1,
         "field": "image",
+        "results": true,
         "flags": [
           {
             "name": "degrees",
@@ -864,6 +872,7 @@
         "tier": "change",
         "batch": 1,
         "field": "image",
+        "results": true,
         "flags": [
           {
             "name": "overwrite",
@@ -1052,6 +1061,6 @@
   },
   "meta": {
     "contract": 2,
-    "version": "v0.4.0"
+    "version": "v0.5.0"
   }
 }

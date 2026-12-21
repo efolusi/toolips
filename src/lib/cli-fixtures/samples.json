@@ -32,6 +32,6 @@
   "jsonError": {
     "command": "toolips document pdf page move receipts.pdf --pages 3 --after 0 --to sorted.pdf -o json --pretty",
     "exit": 8,
-    "output": "{\n  \"ok\": false,\n  \"command\": \"document.pdf.page.move\",\n  \"error\": {\n    \"code\": \"OUTPUT_EXISTS\",\n    \"message\": \"sorted.pdf already exists\",\n    \"hint\": \"to replace it, run `toolips document pdf page move receipts.pdf --pages 3 --after 0 --to sorted.pdf -o json --pretty --overwrite`\"\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v0.4.0\"\n  }\n}"
+    "output": "{\n  \"ok\": false,\n  \"command\": \"document.pdf.page.move\",\n  \"error\": {\n    \"code\": \"OUTPUT_EXISTS\",\n    \"message\": \"sorted.pdf already exists\",\n    \"hint\": \"to replace it, run `toolips document pdf page move receipts.pdf --pages 3 --after 0 --to sorted.pdf -o json --pretty --overwrite`\"\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v0.5.0\"\n  }\n}"
   }
 }
