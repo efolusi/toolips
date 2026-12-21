@@ -47,7 +47,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     // suppressHydrationWarning: /theme-init.js sets data-theme on <html> before
     // hydration (FOUC prevention), so the server HTML (no data-theme) and the
     // client tree intentionally differ on this one element.
-    <html lang={lang} data-density="comfortable" suppressHydrationWarning>
+    // data-page-transition="off": Meridian fades a page change within the site;
+    // toolips changes page without it, as before.
+    <html lang={lang} data-density="comfortable" data-page-transition="off" suppressHydrationWarning>
       <head>
         <Script src="/theme-init.js" strategy="beforeInteractive" nonce={nonce} />
       </head>
