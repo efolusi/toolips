@@ -50,6 +50,7 @@ export default async function PrivacyPage() {
                                    packages/billing/src/rate-limit.ts
               90 day usage log     packages/db/src/maintenance.ts (USAGE_EVENTS_RETENTION_MS)
               account deletion     packages/auth/src/index.ts (user.deleteUser hooks)
+              visit statistics     src/lib/csp.ts (the Cloudflare Web Analytics beacon)
             Change this page in the same commit as any of those.
           */}
           <h2>Who is responsible</h2>
@@ -118,6 +119,9 @@ export default async function PrivacyPage() {
             <li>
               <strong>Newsletter signups.</strong> If you opt in, we store your email address until
               you unsubscribe or ask us to delete it.
+            </li>
+            <li lang={locale}>
+              <strong>{t.visitStats.label}</strong> {t.visitStats.body}
             </li>
             <li>
               <strong>Cookies.</strong> The Efolusi SSO session cookie, a <code>lang</code> cookie
@@ -198,10 +202,6 @@ export default async function PrivacyPage() {
               your API keys, cancels and deletes your download jobs and files, and deletes your
               usage events, quota counters, newsletter signup and Toolips billing rows. Efolusi Pay
               keeps its own record of payments you made.
-            </li>
-            <li>
-              <strong>Opt out of analytics.</strong> There is nothing to opt out of. We don&apos;t run
-              analytics or third-party tracking scripts.
             </li>
           </ul>
 
