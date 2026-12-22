@@ -123,6 +123,8 @@ export interface Dictionary {
   notFound: {
     /** document.title of the 404, already carrying the brand. */
     metaTitle: string;
+    /** The meta description of the 404, taken from its lead. */
+    description: string;
     /** Carries {code}. */
     eyebrow: string;
     title: string;
@@ -148,6 +150,8 @@ export interface Dictionary {
     notAvailable: string;
     /** Empty in English: there is nothing to explain. */
     englishOnly: string;
+    /** The visit statistics item of the privacy page, in the reader's language. Words of efolusi.com's privacy notice. */
+    visitStats: { label: string; body: string };
   };
   footer: {
     /** The accessible name of the footer's list of links. */
@@ -325,6 +329,7 @@ const en: Dictionary = {
   },
   notFound: {
     metaTitle: "Page not found · Toolips",
+    description: "This page is not here. The Toolips home page shows what Toolips does and how to install it.",
     eyebrow: "Error {code}",
     title: "This page is not here",
     lead: "It may have moved, or it never existed. The home page shows what Toolips does and how to install it.",
@@ -345,6 +350,10 @@ const en: Dictionary = {
     notAvailable:
       "The hosted Toolips service this page describes, with web tools, accounts and a paid plan, is not available. Toolips is now an open-source command line that runs on your computer and has no account. Questions: {email}.",
     englishOnly: "",
+    visitStats: {
+      label: "Visit statistics.",
+      body: "Cloudflare Web Analytics runs on the site. It reports page views and page load times to Cloudflare and sets no cookie. Legal basis: legitimate interests, to see how the site is used and how fast it loads.",
+    },
   },
   footer: {
     label: "Site links",
@@ -528,6 +537,7 @@ const id: Dictionary = {
   },
   notFound: {
     metaTitle: "Halaman tidak ditemukan · Toolips",
+    description: "Halaman ini tidak ada. Beranda Toolips menunjukkan fungsi Toolips dan cara memasangnya.",
     eyebrow: "Kesalahan {code}",
     title: "Halaman ini tidak ada",
     lead: "Mungkin sudah dipindah, atau memang tidak pernah ada. Beranda menunjukkan fungsi Toolips dan cara memasangnya.",
@@ -548,6 +558,10 @@ const id: Dictionary = {
     notAvailable:
       "Layanan daring Toolips yang diuraikan di halaman ini, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah sumber terbuka yang berjalan di komputer sendiri dan tidak memakai akun. Pertanyaan: {email}.",
     englishOnly: "Halaman ini untuk saat ini hanya tersedia dalam bahasa Inggris.",
+    visitStats: {
+      label: "Statistik kunjungan.",
+      body: "Web Analytics milik Cloudflare berjalan di situs ini. Web Analytics melaporkan kunjungan halaman dan waktu muat halaman kepada Cloudflare dan tidak memasang cookie. Dasar pemrosesan: kepentingan yang sah, untuk melihat cara situs dipakai dan seberapa cepat situs dimuat.",
+    },
   },
   footer: {
     label: "Tautan situs",

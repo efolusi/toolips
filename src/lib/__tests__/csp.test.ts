@@ -6,18 +6,18 @@ import { buildCsp, generateNonce } from "../csp";
 // to it shows up here and is made on purpose.
 
 describe("the Content-Security-Policy", () => {
-  it("is, in production, the family form: the site's own origin, a nonce for scripts, no inline handler or style", () => {
+  it("is, in production, the family form: the site's own origin, a nonce for scripts, the analytics beacon, no inline handler or style", () => {
     // The family form of the product sites, with the per-request nonce in place of 'unsafe-inline'
     // while these pages are rendered per request (a nonce is the stricter of the two).
     expect(buildCsp({ nonce: "abc123", isProduction: true })).toBe(
       [
         "default-src 'self'",
-        "script-src 'self' 'nonce-abc123'",
+        "script-src 'self' 'nonce-abc123' https://static.cloudflareinsights.com",
         "script-src-attr 'none'",
         "style-src 'self'",
         "font-src 'self'",
         "img-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://cloudflareinsights.com",
         "frame-ancestors 'none'",
         "base-uri 'self'",
         "form-action 'self'",
@@ -53,7 +53,7 @@ describe("the Content-Security-Policy", () => {
   it("keeps the development policy loose enough for Next's own tools, and without a nonce", () => {
     // A nonce would make a browser ignore 'unsafe-inline', which Next's dev tools need.
     const csp = buildCsp({ isProduction: false });
-    expect(csp).toContain("script-src 'self' 'unsafe-inline' 'unsafe-eval'");
+    expect(csp).toContain("script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com");
     expect(csp).not.toContain("nonce-");
   });
 

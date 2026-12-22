@@ -15,6 +15,11 @@ const config = {
   // The commit of the build, for GET /healthz (src/lib/release.ts). GitHub Actions sets GITHUB_SHA.
   env: { RELEASE_SHA: process.env.GITHUB_SHA ?? "" },
   reactStrictMode: true,
+  // Metadata goes in <head> for every reader. Next streams it into <body>
+  // instead for a browser it does not list as a bot. Lighthouse and any reader
+  // outside that list read <head> only, so the audit found no description on a
+  // page that had one.
+  htmlLimitedBots: /.*/,
   async redirects() {
     // The pages of the retired web product lead to the landing page.
     return retiredRedirects();
@@ -37,7 +42,7 @@ const config = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
         ],
       },

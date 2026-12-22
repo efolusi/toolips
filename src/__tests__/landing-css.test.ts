@@ -133,3 +133,21 @@ describe("class names", () => {
     expect(css).not.toMatch(/(^|[^t])\.lp-[a-z]/m);
   });
 });
+
+describe("questions", () => {
+  it("grow and fade an answer in over 180ms and out over 150ms, on the native <details> alone", () => {
+    expect(rule(".tl-faq__item")).toMatch(/interpolate-size: allow-keywords;/);
+    const closed = rule(".tl-faq__item::details-content");
+    expect(closed).toMatch(/block-size: 0; opacity: 0; overflow: clip;/);
+    expect(closed).toMatch(/transition: block-size 150ms var\(--ease-out\), opacity 150ms var\(--ease-out\), content-visibility 150ms allow-discrete;/);
+    const open = rule(".tl-faq__item[open]::details-content");
+    expect(open).toMatch(/block-size: auto; opacity: 1;/);
+    expect(open).toMatch(/transition-duration: 180ms;/);
+  });
+
+  it("just open and close with reduced motion", () => {
+    const reduced = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]).join("\n");
+    expect(reduced).toMatch(/\.tl-faq__item::details-content, \.tl-faq__item\[open\]::details-content \{ transition: none; \}/);
+    expect(reduced).toMatch(/\.tl-faq__icon \{ transition: none; \}/);
+  });
+});

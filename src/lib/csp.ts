@@ -22,11 +22,17 @@ export function generateNonce(): string {
   return btoa(bin);
 }
 
+/** Where Cloudflare Web Analytics loads its beacon from, and where the beacon reports. */
+export const CF_BEACON_SCRIPT = "https://static.cloudflareinsights.com";
+export const CF_BEACON_REPORT = "https://cloudflareinsights.com";
+
 export function buildCsp(opts: { nonce?: string; isProduction: boolean }): string {
   const { nonce, isProduction } = opts;
+  // Cloudflare Web Analytics stays on: Cloudflare adds its beacon script to the page, and the
+  // beacon reports to its own origin. Those two origins are the only ones outside the site.
   const scriptSrc = isProduction
-    ? ["'self'", nonce ? `'nonce-${nonce}'` : ""].filter(Boolean).join(" ")
-    : "'self' 'unsafe-inline' 'unsafe-eval'";
+    ? ["'self'", nonce ? `'nonce-${nonce}'` : "", CF_BEACON_SCRIPT].filter(Boolean).join(" ")
+    : `'self' 'unsafe-inline' 'unsafe-eval' ${CF_BEACON_SCRIPT}`;
 
   // No WebAssembly, no worker and no blob: image: the site is a landing page and two legal
   // pages. A worker falls back to script-src, so the site's own scripts are all it may load.
@@ -40,8 +46,8 @@ export function buildCsp(opts: { nonce?: string; isProduction: boolean }): strin
     isProduction ? "style-src 'self'" : "style-src 'self' 'unsafe-inline'",
     isProduction ? "font-src 'self'" : "font-src 'self' data:",
     isProduction ? "img-src 'self'" : "img-src 'self' data:",
-    // The site calls nothing but its own origin: it has no form and no API.
-    "connect-src 'self'",
+    // The site calls nothing but its own origin and the analytics beacon: it has no form and no API.
+    `connect-src 'self' ${CF_BEACON_REPORT}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
