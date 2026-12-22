@@ -225,7 +225,7 @@ const en: Dictionary = {
     label: "Command and output: the second run, as JSON",
     skillBody: `One command teaches ${list("en", AGENTS)} to use Toolips, and sends nothing anywhere.`,
     skillLabel: "Command: teach your AI agent",
-    note: "Only a person installs it for the whole computer: an agent that tries gets `NEEDS_PERSON` and is told to ask you. It has not been run on Windows yet.",
+    note: "Only a person installs it for the whole computer: an agent that tries gets `NEEDS_PERSON` and is told to ask you.",
     skillLink: "Read the skill file",
   },
   roadmap: {
@@ -428,7 +428,7 @@ const id: Dictionary = {
     label: "Perintah dan keluaran: percobaan kedua, sebagai JSON",
     skillBody: `Satu perintah mengajari ${list("id", AGENTS)} memakai Toolips, tanpa mengirim apa pun.`,
     skillLabel: "Perintah: ajari agen AI",
-    note: "Pemasangan untuk seluruh komputer hanya oleh orang: agen yang mencoba mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda. Perintah ini belum dicoba di Windows.",
+    note: "Pemasangan untuk seluruh komputer hanya oleh orang: agen yang mencoba mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda.",
     skillLink: "Baca berkas skill",
   },
   roadmap: {

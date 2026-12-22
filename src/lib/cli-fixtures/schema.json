@@ -425,7 +425,7 @@
             "name": "degrees",
             "type": "int",
             "default": "90",
-            "usage": "clockwise rotation: 90, 180 or 270"
+            "usage": "clockwise rotation in degrees, a multiple of 90 (90, 180, 270; -90 turns left)"
           },
           {
             "name": "overwrite",
@@ -500,7 +500,7 @@
         "id": "file.check",
         "type": "file",
         "verb": "check",
-        "use": "toolips file check --sum-file FILE",
+        "use": "toolips file check [FILE...] --sum-file FILE",
         "short": "Compare files with a list of checksums",
         "tier": "read",
         "batch": 1,
@@ -839,7 +839,7 @@
             "name": "degrees",
             "type": "int",
             "default": "90",
-            "usage": "clockwise rotation: 90, 180 or 270"
+            "usage": "clockwise rotation in degrees, a multiple of 90 (90, 180, 270; -90 turns left)"
           },
           {
             "name": "overwrite",
@@ -1061,6 +1061,6 @@
   },
   "meta": {
     "contract": 2,
-    "version": "v0.5.1"
+    "version": "v1.0.0"
   }
 }
