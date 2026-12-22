@@ -36,9 +36,9 @@ jobs:
           set -eu
           dir="$RUNNER_TEMP/toolips"
           mkdir -p "$dir"
-          test "$(git ls-remote https://github.com/sgnd/toolips 'refs/tags/v0.5.0^{}' | cut -f1)" = "31a0614b0e2598412f375e6f89922b0e2ee9f04d"
-          curl -fsSL -o "$dir/release.tar.gz" https://github.com/sgnd/toolips/releases/download/v0.5.0/toolips_linux_amd64.tar.gz
-          echo "bcf177a40b18837f851353f7d32e6f7d090beb06927d3b7008f2f213e469e7e8  $dir/release.tar.gz" | sha256sum -c -
+          test "$(git ls-remote https://github.com/sgnd/toolips 'refs/tags/v0.5.1^{}' | cut -f1)" = "7e8da8eaf89f6ab96f52b522f2568d5bc240b0e7"
+          curl -fsSL -o "$dir/release.tar.gz" https://github.com/sgnd/toolips/releases/download/v0.5.1/toolips_linux_amd64.tar.gz
+          echo "3b56d58c4fec91d6515647f1cd5cfe151363528782fb000b020bf1fa2e3b83fd  $dir/release.tar.gz" | sha256sum -c -
           tar -xzf "$dir/release.tar.gz" -C "$dir"
       - run: pnpm test
         env:
