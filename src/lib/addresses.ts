@@ -15,3 +15,6 @@ export const EFOLUSI_ADDRESS = "https://efolusi.com";
 
 /** Where a reader writes to us. The privacy page already named this mailbox. */
 export const CONTACT_EMAIL = "hi@efolusi.com";
+
+/** The security mailbox the shared legal text names (src/lib/legal/base); a test keeps the two equal. */
+export const SECURITY_EMAIL = "security@efolusi.com";

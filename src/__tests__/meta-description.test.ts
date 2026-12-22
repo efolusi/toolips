@@ -25,6 +25,7 @@ type PageModule = { metadata?: Metadata; generateMetadata?: () => Promise<Metada
 
 /** Each page, by its file under src/app. */
 const MODULES: Record<string, () => Promise<PageModule>> = {
+  "data-deletion/page.tsx": () => import("../app/data-deletion/page"),
   "en/page.tsx": () => import("../app/en/page"),
   "id/page.tsx": () => import("../app/id/page"),
   "not-found.tsx": () => import("../app/not-found"),

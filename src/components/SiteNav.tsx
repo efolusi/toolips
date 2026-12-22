@@ -1,5 +1,4 @@
-// Shared site header and footer: the landing page, the privacy and terms pages
-// and the 404.
+// Shared site header and footer: the landing page, the legal pages and the 404.
 //
 // The header's items jump to the sections of the landing page, so every href
 // goes through localizedPath(): a reader on /id stays under /id, also from a
@@ -13,6 +12,7 @@ import BrandMark from "~/components/BrandMark";
 import { EFOLUSI_ADDRESS } from "~/lib/addresses";
 import { CHANGELOG_URL, LICENSE_URL, RELEASES_URL, REPO_URL } from "~/lib/cli";
 import { DEFAULT_LOCALE, dictionaries, otherLocale, type Dictionary, type Locale } from "~/lib/i18n";
+import { LEGAL_PATHS } from "~/lib/legal/part";
 import { localizedPath, PATH_HEADER } from "~/lib/locale-routing";
 import { LocaleSwitchLink } from "./LocaleSwitchLink";
 
@@ -115,10 +115,11 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}
     { label: t.footer.links.releases, href: RELEASES_URL },
     { label: t.footer.links.changelog, href: CHANGELOG_URL },
     { label: t.footer.links.license, href: LICENSE_URL },
-    { label: t.footer.links.privacy, href: localizedPath(locale, "/privacy") },
-    { label: t.footer.links.terms, href: localizedPath(locale, "/terms") },
+    { label: t.footer.links.privacy, href: LEGAL_PATHS.privacy[locale] },
+    { label: t.footer.links.terms, href: LEGAL_PATHS.terms[locale] },
+    { label: t.footer.links.dataDeletion, href: LEGAL_PATHS["data-deletion"][locale] },
   ];
-  // One row, not columns: the site has one page and six links, so a grid of
+  // One row, not columns: the site has one page and seven links, so a grid of
   // titled columns would hold more headings than links.
   return (
     <footer className="tl-footer">

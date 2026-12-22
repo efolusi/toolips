@@ -246,10 +246,10 @@ describe.each(LOCALES)("the header and the footer (%s)", (lang) => {
   it("has a footer of one named list: the repository, the legal pages, home and efolusi.com", () => {
     const f = footer(lang);
     expect(hrefs(f).sort()).toEqual(
-      [REPO_URL, RELEASES_URL, CHANGELOG_URL, LICENSE_URL, `/${lang}/privacy`, `/${lang}/terms`, "https://efolusi.com", `/${lang}`].sort(),
+      [REPO_URL, RELEASES_URL, CHANGELOG_URL, LICENSE_URL, `/${lang}/privacy`, `/${lang}/terms`, `/${lang}/data-deletion`, "https://efolusi.com", `/${lang}`].sort(),
     );
     expect(f).toContain(`<nav aria-label="${t.footer.label}">`);
-    // No column headings: six links need none.
+    // No column headings: seven links need none.
     expect(headings(f)).toEqual([]);
   });
 });

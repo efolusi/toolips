@@ -2,13 +2,9 @@
  * The words of the site, in the two languages it is written in.
  *
  * Toolips is an open-source command line (https://github.com/sgnd/toolips). The
- * landing page, the chrome around it (header, footer, 404) and the notes on the
- * legal pages are written here. The commands themselves are the same in both
- * languages and live in src/lib/cli.ts.
- *
- * SCOPE IS DELIBERATE. The privacy and terms pages keep their English text: it
- * describes the hosted service that is not available, and rewriting a legal
- * text is a decision for the company. They open with the note `legal.notAvailable`.
+ * landing page and the chrome around it (header, footer, 404) are written here.
+ * The commands themselves are the same in both languages and live in
+ * src/lib/cli.ts. The legal pages have their own text in src/lib/legal.
  *
  * TODAY AND COMING SOON. The landing page shows what runs and what is coming
  * soon. A sentence about what runs today sits beside real output or under
@@ -140,26 +136,13 @@ export interface Dictionary {
     retry: string;
     home: string;
   };
-  /** The privacy and terms pages: metadata, and the notes above their English text. */
-  legal: {
-    privacyTitle: string;
-    privacyDescription: string;
-    termsTitle: string;
-    termsDescription: string;
-    /** Carries {email}. Opens both pages: the service they describe is not available. */
-    notAvailable: string;
-    /** Empty in English: there is nothing to explain. */
-    englishOnly: string;
-    /** The visit statistics item of the privacy page, in the reader's language. Words of efolusi.com's privacy notice. */
-    visitStats: { label: string; body: string };
-  };
   footer: {
     /** The accessible name of the footer's list of links. */
     label: string;
     tagline: string;
     productBy: string;
     rights: string;
-    links: { source: string; releases: string; changelog: string; license: string; privacy: string; terms: string };
+    links: { source: string; releases: string; changelog: string; license: string; privacy: string; terms: string; dataDeletion: string };
   };
 }
 
@@ -342,19 +325,6 @@ const en: Dictionary = {
     retry: "Try again",
     home: "Back to home",
   },
-  legal: {
-    privacyTitle: "Privacy Policy",
-    privacyDescription: "How the hosted Toolips service handled your data. That service is not available.",
-    termsTitle: "Terms of Service",
-    termsDescription: "The terms of the hosted Toolips service. That service is not available.",
-    notAvailable:
-      "The hosted Toolips service this page describes, with web tools, accounts and a paid plan, is not available. Toolips is now an open-source command line that runs on your computer and has no account. Questions: {email}.",
-    englishOnly: "",
-    visitStats: {
-      label: "Visit statistics.",
-      body: "Cloudflare Web Analytics runs on the site. It reports page views and page load times to Cloudflare and sets no cookie. Legal basis: legitimate interests, to see how the site is used and how fast it loads.",
-    },
-  },
   footer: {
     label: "Site links",
     tagline: "File tools without the upload. Open source, for people and AI agents.",
@@ -367,6 +337,7 @@ const en: Dictionary = {
       license: "License",
       privacy: "Privacy",
       terms: "Terms",
+      dataDeletion: "Data deletion",
     },
   },
 };
@@ -550,19 +521,6 @@ const id: Dictionary = {
     retry: "Coba lagi",
     home: "Kembali ke beranda",
   },
-  legal: {
-    privacyTitle: "Kebijakan Privasi",
-    privacyDescription: "Cara layanan daring Toolips menangani data Anda. Layanan itu tidak tersedia.",
-    termsTitle: "Ketentuan Layanan",
-    termsDescription: "Ketentuan layanan daring Toolips. Layanan itu tidak tersedia.",
-    notAvailable:
-      "Layanan daring Toolips yang diuraikan di halaman ini, dengan alat web, akun, dan paket berbayar, tidak tersedia. Toolips kini adalah baris perintah sumber terbuka yang berjalan di komputer sendiri dan tidak memakai akun. Pertanyaan: {email}.",
-    englishOnly: "Halaman ini untuk saat ini hanya tersedia dalam bahasa Inggris.",
-    visitStats: {
-      label: "Statistik kunjungan.",
-      body: "Web Analytics milik Cloudflare berjalan di situs ini. Web Analytics melaporkan kunjungan halaman dan waktu muat halaman kepada Cloudflare dan tidak memasang cookie. Dasar pemrosesan: kepentingan yang sah, untuk melihat cara situs dipakai dan seberapa cepat situs dimuat.",
-    },
-  },
   footer: {
     label: "Tautan situs",
     tagline: "Alat berkas tanpa unggahan. Sumber terbuka, untuk orang dan agen AI.",
@@ -575,6 +533,7 @@ const id: Dictionary = {
       license: "Lisensi",
       privacy: "Privasi",
       terms: "Ketentuan",
+      dataDeletion: "Penghapusan data",
     },
   },
 };

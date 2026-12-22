@@ -57,17 +57,3 @@ export function landingMetadata(locale: Locale): Metadata {
     ...socialMetadata(locale, { path: "/", title, description }),
   };
 }
-
-/** The privacy and terms pages. */
-export function legalMetadata(locale: Locale, kind: "privacy" | "terms"): Metadata {
-  const t = dictionaries[locale].legal;
-  const title = kind === "privacy" ? t.privacyTitle : t.termsTitle;
-  const description = kind === "privacy" ? t.privacyDescription : t.termsDescription;
-  const path = `/${kind}`;
-  return {
-    title,
-    description,
-    alternates: localeAlternates(locale, path),
-    ...socialMetadata(locale, { path, title: `${title} · ${SITE_NAME}`, description }),
-  };
-}

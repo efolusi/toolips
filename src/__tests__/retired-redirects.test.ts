@@ -3,7 +3,8 @@ import { pathToRegexp } from "next/dist/compiled/path-to-regexp";
 import { describe, expect, it } from "vitest";
 
 import { localeRewrites } from "../../locale-rewrites.mjs";
-import { PRICING_ANCHOR, retiredRedirects, RETIRED_SECTIONS } from "../../retired-redirects.mjs";
+import { ACCOUNT_DESTINATION, PRICING_ANCHOR, retiredRedirects, RETIRED_SECTIONS } from "../../retired-redirects.mjs";
+import { LEGAL_ROUTES } from "~/lib/legal/part";
 
 type Rule = { source: string; destination: string; permanent: boolean };
 
@@ -23,7 +24,7 @@ function sentTo(path: string): string | null {
 }
 
 describe("the pages of the retired web product", () => {
-  it("are the price list, then the docs and the blog", () => {
+  it("are the price list, the account page, then the docs and the blog", () => {
     expect(RETIRED_SECTIONS).toEqual(["docs", "blog"]);
   });
 
@@ -34,6 +35,14 @@ describe("the pages of the retired web product", () => {
     expect(sentTo("/en/pricing")).toBe("/en#pricing");
     expect(sentTo("/id/pricing")).toBe("/id#pricing");
     expect(sentTo("/id/pricing/a/b")).toBe("/id#pricing");
+  });
+
+  it("send the account page, where data was exported and deleted, to the data deletion page", () => {
+    expect(ACCOUNT_DESTINATION).toBe(LEGAL_ROUTES["data-deletion"]);
+    expect(sentTo("/account")).toBe("/data-deletion");
+    expect(sentTo("/account/api")).toBe("/data-deletion");
+    expect(sentTo("/en/account")).toBe("/en/data-deletion");
+    expect(sentTo("/id/account/api")).toBe("/id/data-deletion");
   });
 
   it("lead the docs and the blog to the landing page: `/` picks the language, a prefixed page keeps its own", () => {
@@ -49,12 +58,12 @@ describe("the pages of the retired web product", () => {
   it("are all temporary (307), because a browser keeps a permanent redirect for good and a page may return", () => {
     // `permanent: true` makes Next answer 308, which a browser stores with no expiry: a reader who
     // opened /pricing or /docs once would be sent on after a page of its own comes back there.
-    expect(rules).toHaveLength(4);
+    expect(rules).toHaveLength(6);
     for (const rule of rules) expect(rule.permanent, rule.source).toBe(false);
   });
 
   it("leave the pages that exist alone, and anything that only starts like a retired page", () => {
-    for (const path of ["/", "/en", "/id", "/privacy", "/terms", "/en/privacy", "/id/terms", "/pricing-list", "/blogger", "/documents", "/en/pricingx", "/fr/pricing"]) {
+    for (const path of ["/", "/en", "/id", "/privacy", "/terms", "/en/privacy", "/id/terms", "/pricing-list", "/blogger", "/documents", "/en/pricingx", "/fr/pricing", "/data-deletion", "/id/data-deletion", "/accounts", "/fr/account"]) {
       expect(sentTo(path), path).toBeNull();
     }
   });
