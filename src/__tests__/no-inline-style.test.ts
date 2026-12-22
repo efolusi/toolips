@@ -26,8 +26,8 @@ describe("inline styles", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("come from no Meridian Icon on a page: it writes one, so the banner and the error screen use none", () => {
-    for (const file of ["components/FlashBanner.tsx", "app/error.tsx"]) {
+  it("come from no Meridian Icon on a page: it writes one, so the error screen uses none", () => {
+    for (const file of ["app/error.tsx"]) {
       const text = readFileSync(join(SRC, file), "utf8");
       expect(text, file).not.toMatch(/<Icon\b|icon=\{/);
     }

@@ -1,20 +1,24 @@
-import { isValidElement, type ReactElement, type ReactNode } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import ErrorScreen from "~/app/error";
 import EnglishLandingPage, { metadata as enMetadata } from "~/app/en/page";
 import IndonesianLandingPage, { metadata as idMetadata } from "~/app/id/page";
 import NotFound, { generateMetadata as notFoundMetadata } from "~/app/not-found";
+import DataDeletionPage, { generateMetadata as dataDeletionMetadata } from "~/app/data-deletion/page";
 import PrivacyPage, { generateMetadata as privacyMetadata } from "~/app/privacy/page";
 import TermsPage, { generateMetadata as termsMetadata } from "~/app/terms/page";
 import { dictionaries, LOCALES, type Locale } from "~/lib/i18n";
+
+import { outsideBase, render } from "./server-render";
 
 // The site shows the product as it will ship: a part not built yet says "Coming soon", and no page
 // reads like a demo of itself. So no rendered page, in either language, holds these words, in its
 // text, its accessible names, its alt texts or its title and description.
 // A part of a word counts too: "direncanakan" holds "rencana", "contohnya" holds "contoh".
 const BANNED = /planned|sample|example|contoh|rencana/i;
+// One exception: the base legal text in src/lib/legal/base is a copy this site may not edit, and
+// it says "for example" in its plain sense, not about the product (server-render.tsx, outsideBase).
+const hits = (text: string) => outsideBase(text, BANNED);
 
 // Code names that must stay, and why. None of them is text a reader sees.
 // - `/samples/toolips-qr.png`: the address of the QR code the release wrote (src/lib/cli.ts,
@@ -31,29 +35,6 @@ vi.mock("next/headers", () => ({
 }));
 vi.mock("~/lib/client-locale", () => ({ useClientLocale: () => request.locale }));
 
-/**
- * Server components are called here, and the async ones awaited, so the tree that reaches
- * renderToStaticMarkup holds no async component. A client component (one that uses hooks) throws
- * when called outside React; it is left as it is for renderToStaticMarkup to render.
- */
-async function resolve(node: ReactNode): Promise<ReactNode> {
-  if (Array.isArray(node)) return Promise.all(node.map(resolve));
-  if (!isValidElement(node)) return node;
-  const element = node as ReactElement<{ children?: ReactNode }>;
-  if (typeof element.type === "function" && !(element.type.prototype && "render" in element.type.prototype)) {
-    const component = element.type as (props: unknown) => ReactNode | Promise<ReactNode>;
-    let rendered: ReactNode | Promise<ReactNode>;
-    try {
-      rendered = component(element.props);
-    } catch {
-      return element;
-    }
-    return resolve(await rendered);
-  }
-  if (element.props.children === undefined) return element;
-  return { ...element, props: { ...element.props, children: await resolve(element.props.children) } } as ReactElement;
-}
-
 /** What a reader or an assistive technology gets: the text, then every name, alt and title. */
 function readable(markup: string): string {
   let rest = markup;
@@ -63,16 +44,13 @@ function readable(markup: string): string {
   return [text, ...attributes].join(" ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 }
 
-async function render(tree: ReactNode): Promise<string> {
-  return renderToStaticMarkup(<>{await resolve(tree)}</>);
-}
-
 const metaText = (meta: { title?: unknown; description?: unknown }) => JSON.stringify([meta.title, meta.description]);
 
 const PAGES: Record<string, (lang: Locale) => Promise<string>> = {
   landing: (lang) => render(lang === "en" ? <EnglishLandingPage /> : <IndonesianLandingPage />),
   privacy: async () => render(await PrivacyPage()),
   terms: async () => render(await TermsPage()),
+  "data deletion": async () => render(await DataDeletionPage()),
   "not found": async () => render(await NotFound()),
   error: (lang) => render(<ErrorScreen error={new Error(lang)} reset={() => {}} />),
 };
@@ -82,12 +60,12 @@ describe.each(LOCALES)("the words of every page (%s)", (lang) => {
     request.locale = lang;
     const words = readable(await PAGES[name]!(lang));
     expect(words.length, name).toBeGreaterThan(100);
-    expect(words.match(BANNED), name).toBeNull();
+    expect(hits(words), name).toEqual([]);
   });
 
   it("the titles and descriptions say none of them either", async () => {
     request.locale = lang;
-    const metas = [lang === "en" ? enMetadata : idMetadata, await privacyMetadata(), await termsMetadata(), await notFoundMetadata()];
+    const metas = [lang === "en" ? enMetadata : idMetadata, await privacyMetadata(), await termsMetadata(), await dataDeletionMetadata(), await notFoundMetadata()];
     for (const meta of metas) expect(metaText(meta).match(BANNED), metaText(meta)).toBeNull();
     expect(JSON.stringify(dictionaries[lang].meta).match(BANNED)).toBeNull();
   });
@@ -105,5 +83,11 @@ describe("the word test itself", () => {
     }
     expect(readable('<img src="/samples/toolips-qr.png" alt="QR"/><div data-state="planned" class="tl-state--planned">Coming soon</div>')).not.toMatch(BANNED);
     expect(readable('<button aria-label="See an example"></button>')).toMatch(BANNED);
+  });
+
+  it("lets a banned word through only inside the copied base legal text", () => {
+    expect(hits("Data you send us yourself, for example when you write to us, is covered by this notice.")).toEqual([]);
+    expect(hits("Toolips, for example, merges PDFs")).toHaveLength(1);
+    expect(hits("Contoh berkas")).toHaveLength(1);
   });
 });

@@ -1,22 +1,25 @@
 # Toolips site
 
 The website of Toolips, in English and Indonesian: a landing page for the open-source command line
-[`toolips`](https://github.com/sgnd/toolips), and the privacy and terms pages.
+[`toolips`](https://github.com/sgnd/toolips), the terms of service, the privacy notice and data deletion.
 It is a Next.js site built with OpenNext and served by the Cloudflare Worker `toolips` (`wrangler.jsonc`).
 
 The page shows what runs today and what is coming soon. What runs today is shown as real output of the released
 command line, or listed under "works today" with the commands behind it; everything else carries a "Coming soon" mark and
 names no price or date. There is no sign-in, no checkout and no API: the hosted service of the earlier site is not available.
-Its price list address (`/pricing`) leads with a temporary redirect to the pricing section of the landing page, and its docs
-and blog addresses lead to the landing page (`retired-redirects.mjs`). The privacy and terms pages keep the text they were
-written with and open with a note that says so. `src/__tests__/production-words.test.tsx` keeps the words "planned",
+Its price list address (`/pricing`) leads with a temporary redirect to the pricing section of the landing page, its account
+address (`/account`) to the data deletion page, and its docs and blog addresses to the landing page (`retired-redirects.mjs`).
+`src/__tests__/production-words.test.tsx` keeps the words "planned",
 "sample", "example", "contoh" and "rencana" off every page, in both languages.
 
 - `src/app/`: the pages. `/en` and `/id` are the landing pages; `/` has no page and the middleware sends it to the language of the reader.
 - `src/lib/i18n.ts`: every sentence, in both languages, typed so both have the same keys.
 - `src/lib/cli.ts`: the commands, the install line, the release the page was checked against, and `TODAY`: the commands behind each "works today" line of the roadmap.
 - `src/lib/cli-fixtures/`: `toolips schema`, `toolips --help` and `samples.json` (the output of the runs the page shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote. Every command and flag on the page is tested against them.
-- `src/lib/core/`, `src/lib/site-facts.ts`: the catalog and plan numbers that the terms page still quotes. They go when the terms are rewritten.
+- `src/lib/legal/`: the legal pages. They are the base text that every Efolusi product shares, with the Toolips part joined
+  into it. The base is copied, unchanged, into `src/lib/legal/base/` from efolusi/efolusi at one commit (named at the top of
+  each copy; how to copy it again: `docs/legal-base.md` of that repository). The Toolips part is `part-en.ts` and
+  `part-id.ts`, and `pages.ts` joins the two. Every claim in the part must be true of the checked release and of this site.
 
 ## Develop
 
@@ -46,3 +49,9 @@ In GitHub Actions the workflow `CI` fails without `TOOLIPS_CLI_DIR`. The `Deploy
 
 `.github/workflows/deploy.yml` deploys from a `v*` tag on `main`, with the `CLOUDFLARE_API_TOKEN` secret and the
 `CLOUDFLARE_ACCOUNT_ID` variable of the `production` environment. Every change reaches `main` through a pull request.
+
+## License
+
+`LICENSE`. The files `src/lib/legal/base/legal-base-en.js`, `legal-base-id.js`, `legal-compose.js` and `legal-inline.js`
+are copied from efolusi/efolusi and stay under the Efolusi Reference License of that repository. They may stay,
+unchanged, in this repository and its forks, and may not be used for another product, site or service.

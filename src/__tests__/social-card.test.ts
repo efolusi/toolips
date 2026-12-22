@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import { GET as cardEn } from "~/app/og/en.png/route";
 import { GET as cardId } from "~/app/og/id.png/route";
 import { dictionaries, LOCALES } from "~/lib/i18n";
-import { landingMetadata, legalMetadata, OG_PATHS, OG_SIZE, socialMetadata } from "~/lib/metadata";
+import { LEGAL_PAGES, LEGAL_ROUTES } from "~/lib/legal/part";
+import { legalMetadata } from "~/lib/legal/pages";
+import { landingMetadata, OG_PATHS, OG_SIZE, socialMetadata } from "~/lib/metadata";
 import { OgCard } from "~/lib/og-card";
 
 // The address of each card is written out here on purpose: a crawler reads it from the page,
@@ -29,8 +31,8 @@ describe("the social card of a page", () => {
   });
 
   it.each(LOCALES)("is the card of its own language on the legal pages too (%s)", (lang) => {
-    for (const kind of ["privacy", "terms"] as const) {
-      const meta = legalMetadata(lang, kind);
+    for (const kind of LEGAL_PAGES) {
+      const meta = legalMetadata(kind, lang);
       expect([meta.openGraph?.images].flat()[0], `${lang} ${kind}`).toMatchObject({ url: CARD[lang] });
       expect(String([meta.twitter?.images].flat()[0]), `${lang} ${kind}`).toBe(CARD[lang]);
     }
@@ -89,10 +91,11 @@ describe("the metadata of each page", () => {
       canonical: `/${lang}`,
       languages: { en: "/en", id: "/id", "x-default": "/" },
     });
-    for (const kind of ["privacy", "terms"] as const) {
-      expect(legalMetadata(lang, kind).alternates).toEqual({
-        canonical: `/${lang}/${kind}`,
-        languages: { en: `/en/${kind}`, id: `/id/${kind}`, "x-default": `/${kind}` },
+    for (const kind of LEGAL_PAGES) {
+      const route = LEGAL_ROUTES[kind];
+      expect(legalMetadata(kind, lang).alternates).toEqual({
+        canonical: `/${lang}${route}`,
+        languages: { en: `/en${route}`, id: `/id${route}`, "x-default": route },
       });
     }
   });
@@ -101,14 +104,5 @@ describe("the metadata of each page", () => {
     const meta = landingMetadata(lang);
     expect(meta.title).toEqual({ absolute: dictionaries[lang].meta.title });
     expect(dictionaries[lang].meta.title.match(/Toolips/g)).toHaveLength(1);
-  });
-
-  it.each(LOCALES)("says in the description of a legal page that the service is not available (%s)", (lang) => {
-    const t = dictionaries[lang].legal;
-    const pattern = lang === "en" ? /not available/ : /tidak tersedia/;
-    expect(t.privacyDescription).toMatch(pattern);
-    expect(t.termsDescription).toMatch(pattern);
-    expect(t.notAvailable).toMatch(pattern);
-    expect(t.notAvailable).toContain("{email}");
   });
 });

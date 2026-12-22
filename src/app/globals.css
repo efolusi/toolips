@@ -1,8 +1,8 @@
 /* Meridian's tokens and element defaults: styles.css without components.css.
    The landing page renders no Meridian component, and components.css is about
-   300 KB that would block its first paint. The two files that render Meridian
-   components (components/FlashBanner.tsx, app/error.tsx) import it themselves,
-   so it loads only on the pages that show them. */
+   300 KB that would block its first paint. The one file that renders Meridian
+   components (app/error.tsx) imports it itself, so it loads only on the page
+   that shows them. */
 @import "@efolusi/meridian/tokens/layers.css";
 @import "@efolusi/meridian/tokens/fonts.css";
 @import "@efolusi/meridian/tokens/colors.css";
@@ -1651,27 +1651,32 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 /* The brand mark: colour from --mark-ink. */
 .tl-mark { display: block; flex: none; color: var(--mark-ink); }
 
-/* Legal pages, the note above them and the route error screen. */
+/* Legal pages and the route error screen. */
 .tl-page--tall { min-height: 100vh; }
-/* The note lines up with the column of the text below it (.tl-legal). */
-.tl-banner { max-width: 760px; margin: 16px auto 0; padding: 0 32px; }
-.tl-legal { padding-inline: 32px; max-width: 760px; margin: 0 auto; }
-.tl-legal__lang { color: var(--text-muted); font-size: 14px; margin: 0 0 16px; }
-.tl-legal__eyebrow { margin-bottom: 12px; }
+.tl-legal { padding: var(--page-hero-top) 32px var(--section-y); max-width: 760px; margin: 0 auto; }
 /* The legal pages set their headings like the landing page (.tl-h1, .tl-h2): sentence case,
    weight 700, tight tracking. They kept the capitals of the retired web product before. */
 .tl-legal__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 5vw, 56px); letter-spacing: -0.03em; margin: 0 0 18px; line-height: 1.06; text-wrap: balance; }
 .tl-legal .blog-prose h2, .tl-legal .blog-prose h3 { text-transform: none; font-weight: 700; line-height: 1.2; }
 .tl-legal .blog-prose h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.025em; }
 .tl-legal .blog-prose h3 { font-size: 20px; letter-spacing: -0.02em; }
-.tl-legal__accent { color: var(--brand-700); }
-.tl-legal__lead { color: var(--text-muted); font-size: 17px; margin-bottom: 32px; }
-.tl-legal__body { font-size: 17px; line-height: 1.7; }
+.tl-legal__lead { color: var(--text-muted); font-size: 15px; margin-bottom: 32px; }
+.tl-legal__body { font-size: 17px; line-height: 1.7; overflow-wrap: anywhere; }
+.tl-legal__body h2, .tl-legal__body h3 { scroll-margin-top: 80px; }
+/* The contents: a numbered list of the sections, each link a full tap target. */
+.tl-legal__contents { margin: 28px 0 8px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 12px; }
+.tl-legal__contents-head { margin: 0 !important; font-size: 15px; font-weight: 700; }
+.tl-legal__contents ol { margin: 8px 0 0; font-size: 15px; }
+.tl-legal__contents li { margin: 0; }
+.tl-legal__contents a { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); }
+.tl-legal__table { overflow-x: auto; }
+.tl-legal__table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tl-legal__table th, .tl-legal__table td { text-align: left; vertical-align: top; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--border); }
 .tl-error { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 32px; }
 .tl-error__actions { display: flex; gap: 10px; }
 .tl-error__home { text-decoration: none; }
 
-/* The legal pages colour their heading accent and their links with --brand-700, which has no dark value
+/* The legal pages colour their links with --brand-700, which has no dark value
    of its own: the same brown as on the light page is 2.5:1 on the dark one. */
 [data-theme="dark"] { --brand-700: #CE9C66; }
 

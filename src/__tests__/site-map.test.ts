@@ -18,6 +18,8 @@ describe("the sitemap", () => {
         `${BASE}/id/privacy`,
         `${BASE}/en/terms`,
         `${BASE}/id/terms`,
+        `${BASE}/en/data-deletion`,
+        `${BASE}/id/data-deletion`,
       ].sort(),
     );
   });

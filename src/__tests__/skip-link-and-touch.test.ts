@@ -28,8 +28,7 @@ describe("skip link", () => {
       "components/Landing.tsx",
       "app/not-found.tsx",
       "app/error.tsx",
-      "app/terms/page.tsx",
-      "app/privacy/page.tsx",
+      "components/LegalDocument.tsx",
     ];
     for (const file of files) {
       const mains =

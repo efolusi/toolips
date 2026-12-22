@@ -31,6 +31,8 @@ export default [
       "**/migrations/**",
       "infra/**",
       "scripts/**",
+      // Copies of the shared legal text of efolusi/efolusi, kept unchanged (their header says so).
+      "src/lib/legal/base/**",
     ],
   },
   js.configs.recommended,
