@@ -34,7 +34,7 @@ export function buildCsp(opts: { nonce?: string; isProduction: boolean }): strin
     ? ["'self'", nonce ? `'nonce-${nonce}'` : "", CF_BEACON_SCRIPT].filter(Boolean).join(" ")
     : `'self' 'unsafe-inline' 'unsafe-eval' ${CF_BEACON_SCRIPT}`;
 
-  // No WebAssembly, no worker and no blob: image: the site is a landing page and two legal
+  // No WebAssembly, no worker and no blob: image: the site is a landing page and three legal
   // pages. A worker falls back to script-src, so the site's own scripts are all it may load.
   // In production this is the family form of the product sites: no inline event handler, no
   // inline style, fonts and pictures from the site only (every page renders with classes, and
