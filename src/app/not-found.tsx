@@ -17,7 +17,8 @@ import { fill } from "~/lib/fill";
 // export would leave /id/zzz with an English tab title.
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requestLocale();
-  return { title: { absolute: dictionaries[locale].notFound.metaTitle }, robots: { index: false } };
+  const { metaTitle, description } = dictionaries[locale].notFound;
+  return { title: { absolute: metaTitle }, description, robots: { index: false } };
 }
 
 export default async function NotFound() {

@@ -123,6 +123,8 @@ export interface Dictionary {
   notFound: {
     /** document.title of the 404, already carrying the brand. */
     metaTitle: string;
+    /** The meta description of the 404, taken from its lead. */
+    description: string;
     /** Carries {code}. */
     eyebrow: string;
     title: string;
@@ -325,6 +327,7 @@ const en: Dictionary = {
   },
   notFound: {
     metaTitle: "Page not found · Toolips",
+    description: "This page is not here. The Toolips home page shows what Toolips does and how to install it.",
     eyebrow: "Error {code}",
     title: "This page is not here",
     lead: "It may have moved, or it never existed. The home page shows what Toolips does and how to install it.",
@@ -528,6 +531,7 @@ const id: Dictionary = {
   },
   notFound: {
     metaTitle: "Halaman tidak ditemukan · Toolips",
+    description: "Halaman ini tidak ada. Beranda Toolips menunjukkan fungsi Toolips dan cara memasangnya.",
     eyebrow: "Kesalahan {code}",
     title: "Halaman ini tidak ada",
     lead: "Mungkin sudah dipindah, atau memang tidak pernah ada. Beranda menunjukkan fungsi Toolips dan cara memasangnya.",
