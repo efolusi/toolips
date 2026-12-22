@@ -141,7 +141,7 @@ const CLAIMS: Claim[] = [
   {
     at: "faq.items.1.a",
     proof: [["readme", new RegExp(`License: ${LICENSE_NAME.replace(".", "\\.")}\\]`)]],
-    says: { en: ["No.", "free and open source", "nothing is for sale today"], id: ["Tidak.", "gratis dan sumber terbuka", "belum ada yang dijual"] },
+    says: { en: ["No.", "free and open source", "paid plan, coming soon"], id: ["Tidak.", "gratis dan sumber terbuka", "paket berbayar, segera hadir"] },
   },
   // The roadmap: one claim per "works today" line, in the order of TODAY (src/lib/cli.ts).
   {

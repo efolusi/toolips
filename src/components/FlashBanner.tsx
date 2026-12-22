@@ -5,6 +5,7 @@
 // fine from both server and client trees; the message still clears naturally
 // on the next navigation.
 
+import "@efolusi/meridian/components.css";
 import type { ReactNode } from "react";
 import { Banner } from "@efolusi/meridian";
 
