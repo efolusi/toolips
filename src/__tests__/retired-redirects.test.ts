@@ -36,12 +36,6 @@ describe("the pages of the retired web product", () => {
     expect(sentTo("/id/pricing/a/b")).toBe("/id#pricing");
   });
 
-  it("send the price list with one permanent redirect (308): the prices have one home now", () => {
-    const pricing = rules.filter((rule) => rule.source.includes("pricing"));
-    expect(pricing).toHaveLength(2);
-    for (const rule of pricing) expect(rule.permanent, rule.source).toBe(true);
-  });
-
   it("lead the docs and the blog to the landing page: `/` picks the language, a prefixed page keeps its own", () => {
     for (const section of RETIRED_SECTIONS) {
       expect(sentTo(`/${section}`), `/${section}`).toBe("/");
@@ -52,12 +46,11 @@ describe("the pages of the retired web product", () => {
     }
   });
 
-  it("keep the docs and the blog temporary (307), because a browser keeps a permanent redirect for good and a page may return", () => {
-    // `permanent: true` makes Next answer 308, which a browser stores with no expiry: a reader
-    // who opened /docs once would be sent to the landing page after the docs come back.
-    const others = rules.filter((rule) => !rule.source.includes("pricing"));
-    expect(others.length).toBeGreaterThan(0);
-    for (const rule of others) expect(rule.permanent, rule.source).toBe(false);
+  it("are all temporary (307), because a browser keeps a permanent redirect for good and a page may return", () => {
+    // `permanent: true` makes Next answer 308, which a browser stores with no expiry: a reader who
+    // opened /pricing or /docs once would be sent on after a page of its own comes back there.
+    expect(rules).toHaveLength(4);
+    for (const rule of rules) expect(rule.permanent, rule.source).toBe(false);
   });
 
   it("leave the pages that exist alone, and anything that only starts like a retired page", () => {

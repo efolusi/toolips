@@ -7,7 +7,7 @@ It is a Next.js site built with OpenNext and served by the Cloudflare Worker `to
 The page shows what runs today and what is coming soon. What runs today is shown as real output of the released
 command line, or listed under "works today" with the commands behind it; everything else carries a "Coming soon" mark and
 names no price or date. There is no sign-in, no checkout and no API: the hosted service of the earlier site is not available.
-Its price list address (`/pricing`) leads with a permanent redirect to the pricing section of the landing page, and its docs
+Its price list address (`/pricing`) leads with a temporary redirect to the pricing section of the landing page, and its docs
 and blog addresses lead to the landing page (`retired-redirects.mjs`). The privacy and terms pages keep the text they were
 written with and open with a note that says so. `src/__tests__/production-words.test.tsx` keeps the words "planned",
 "sample", "example", "contoh" and "rencana" off every page, in both languages.

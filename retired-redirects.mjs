@@ -5,14 +5,13 @@
 // may still be linked from outside, so each one answers with a redirect before
 // any page runs.
 //
-// The price list: one permanent redirect (308) to the section of the landing
+// The price list: a temporary redirect (307) to the section of the landing
 // page that holds the prices, `#pricing` (the block of paid apps and the hosted
 // service, "Paid plan: coming soon"). `/pricing` goes to `/#pricing`, where the
 // middleware picks the language as for every first visit, and the browser
 // keeps the fragment across that second hop; `/en/pricing` and `/id/pricing`
-// keep their language. Permanent on purpose: the prices have one home, the
-// landing page, and a search engine should move the old address there. If a
-// price page of its own ever comes back, it lives at a new address.
+// keep their language. Temporary on purpose, so the address stays free for a
+// pricing page of its own later.
 //
 // The docs and the blog: a temporary redirect (307) to the landing page of the
 // language. A browser keeps a permanent redirect with no expiry and the server
@@ -32,8 +31,8 @@ export const PRICING_ANCHOR = "pricing";
 export function retiredRedirects() {
   const section = `:section(${RETIRED_SECTIONS.join("|")})`;
   return [
-    { source: "/pricing/:rest*", destination: `/#${PRICING_ANCHOR}`, permanent: true },
-    { source: "/:locale(en|id)/pricing/:rest*", destination: `/:locale#${PRICING_ANCHOR}`, permanent: true },
+    { source: "/pricing/:rest*", destination: `/#${PRICING_ANCHOR}`, permanent: false },
+    { source: "/:locale(en|id)/pricing/:rest*", destination: `/:locale#${PRICING_ANCHOR}`, permanent: false },
     { source: `/${section}/:rest*`, destination: "/", permanent: false },
     { source: `/:locale(en|id)/${section}/:rest*`, destination: "/:locale", permanent: false },
   ];
