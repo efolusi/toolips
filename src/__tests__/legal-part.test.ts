@@ -49,7 +49,7 @@ const FACTS = [
 // that loses its "no" in one language fails here.
 const PAIRS: { doc: Doc; section: string; en: string; id: string }[] = [
   { doc: "terms", section: "toolips", en: "We run no Toolips service for you", id: "Kami tidak menjalankan layanan Toolips untuk Anda" },
-  { doc: "terms", section: "toolips", en: "you do not sign up with us", id: "Anda tidak perlu mendaftar di kami" },
+  { doc: "terms", section: "toolips", en: "you do not sign up with us", id: "Anda tidak perlu mendaftar kepada kami" },
   { doc: "terms", section: "toolips", en: "never use the network", id: "tidak pernah memakai jaringan" },
   { doc: "terms", section: "toolips", en: "keeps no settings, cache or log", id: "tidak menyimpan pengaturan, cache, atau log" },
   { doc: "terms", section: "toolips", en: "published by Sugeng Agung Suganda", id: "diterbitkan oleh Sugeng Agung Suganda" },

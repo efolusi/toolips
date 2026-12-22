@@ -107,7 +107,7 @@ export const privacyPart: LegalPart = {
       id: "deletion",
       head: "Deleting your data",
       blocks: [
-        "The Toolips command line gives us no data about you, so there is nothing of it for us to delete. To delete what Toolips wrote, delete the output files where you saved them, the program itself, and the skill folders that `toolips agent skill install` wrote: `~/.claude/skills/toolips` and `~/.agents/skills/toolips`. A run that was stopped can leave a folder named `.toolips-stage-*` beside the file it was writing.",
+        "The Toolips command line gives us no data about you, so there is nothing of it for us to delete. To delete what Toolips wrote, delete the output files where you saved them, the program itself, and the skill folders that `toolips agent skill install` wrote: `~/.claude/skills/toolips` and `~/.agents/skills/toolips`. For an install with `--project`, the same folders sit inside that project folder. A run that was stopped can leave a folder named `.toolips-stage-*` beside the file it was writing.",
         `If you wrote to us, we keep your message for as long as we need it to answer you and to keep a record of the exchange. Legal basis: legitimate interests. You can ask us to delete it: [${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).`,
       ],
     },

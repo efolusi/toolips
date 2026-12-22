@@ -152,7 +152,7 @@ describe("each language shows its own text", () => {
 // The hosted service had an account, credits, API keys and payments, and kept them. None of
 // that exists: no page may name it in either language. The copied base text speaks of "an
 // account with us" in general, for products that have one, so it is let through (outsideBase).
-const RETIRED = /account|akun|credit|kredit|api key|kunci api|payment record|catatan pembayaran|we store/i;
+const RETIRED = /account|akun|credit|kredit|api key|kunci api|payment record|catatan pembayaran|we store|kami menyimpan (?:berkas|file|konten|kunci)/i;
 
 describe("the retired hosted service", () => {
   it.each(CASES)("is not on the %s page in %s", async (name, lang) => {
@@ -164,6 +164,7 @@ describe("the retired hosted service", () => {
 
   it("is caught by that check when the Toolips part names it", () => {
     expect(outsideBase("Toolips keeps your account and your API key.", RETIRED)).toHaveLength(2);
+    expect(outsideBase("Kami menyimpan berkas Anda di server kami.", RETIRED)).toHaveLength(1);
     expect(outsideBase("If you have an account with us and a new version changes your rights or duties", RETIRED)).toEqual([]);
   });
 

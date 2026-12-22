@@ -29,7 +29,7 @@ export const termsPart: LegalPart = {
       id: "toolips",
       head: "Toolips",
       blocks: [
-        "Toolips adalah baris perintah untuk PDF, gambar, kode QR, dan pemeriksaan TLS Anda. Toolips berjalan di komputer Anda sendiri sehingga bagian [Perangkat lunak yang berjalan di perangkat Anda](#device) berlaku untuknya. Kami tidak menjalankan layanan Toolips untuk Anda, dan untuk memakai Toolips, Anda tidak perlu mendaftar di kami.",
+        "Toolips adalah baris perintah untuk PDF, gambar, kode QR, dan pemeriksaan TLS Anda. Toolips berjalan di komputer Anda sendiri sehingga bagian [Perangkat lunak yang berjalan di perangkat Anda](#device) berlaku untuknya. Kami tidak menjalankan layanan Toolips untuk Anda, dan Anda tidak perlu mendaftar kepada kami untuk memakai Toolips.",
         "Perintah `document`, `image`, `file`, dan `security` bekerja pada berkas di perangkat Anda dan tidak pernah memakai jaringan. Perintah `network` terhubung ke host yang Anda sebut. Lihat [Perintah jaringan](#network). Toolips tidak menyimpan pengaturan, cache, atau log.",
         "Kode sumbernya diterbitkan oleh Sugeng Agung Suganda di bawah GNU Affero General Public License versi 3 (AGPL-3.0). Lisensi komersial tersedia untuk pemakaian yang tidak cocok dengan AGPL. Lihat [Lisensi open source](#licences).",
       ],
@@ -102,7 +102,7 @@ export const privacyPart: LegalPart = {
       id: "deletion",
       head: "Menghapus data Anda",
       blocks: [
-        "Baris perintah Toolips tidak memberi kami data tentang Anda sehingga tidak ada yang perlu kami hapus darinya. Untuk menghapus apa yang ditulis Toolips, hapus berkas hasil di tempat Anda menyimpannya, program itu sendiri, dan map skill yang ditulis `toolips agent skill install`: `~/.claude/skills/toolips` dan `~/.agents/skills/toolips`. Perintah yang dihentikan di tengah jalan dapat meninggalkan map bernama `.toolips-stage-*` di samping berkas yang sedang ditulisnya.",
+        "Baris perintah Toolips tidak memberi kami data tentang Anda sehingga tidak ada yang perlu kami hapus darinya. Untuk menghapus apa yang ditulis Toolips, hapus berkas hasil di tempat Anda menyimpannya, program itu sendiri, dan map skill yang ditulis `toolips agent skill install`: `~/.claude/skills/toolips` dan `~/.agents/skills/toolips`. Untuk pemasangan dengan `--project`, map yang sama ada di dalam map proyek itu. Perintah yang dihentikan di tengah jalan dapat meninggalkan map bernama `.toolips-stage-*` di samping berkas yang sedang ditulisnya.",
         `Bila Anda pernah menulis kepada kami, pesan Anda kami simpan selama diperlukan untuk menjawab Anda dan untuk mencatat surat-menyurat itu. Dasar pemrosesan: kepentingan yang sah. Anda dapat meminta kami menghapusnya: [${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).`,
       ],
     },
