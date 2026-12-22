@@ -189,17 +189,17 @@ describe.each(LOCALES)("the landing page (%s)", (lang) => {
   });
 });
 
-// Where Toolips is going is told on the page, and always as a goal. These words name what does not exist
-// yet; outside an element marked planned (and the one FAQ answer that says the paid plan is planned) none
-// of them may appear. Words that sell something that does not exist may appear nowhere.
+// What is not built yet is on the page, and always under its "Coming soon" mark. These words name what
+// does not exist yet; outside an element marked coming soon (and the one FAQ answer that says the paid plan
+// is coming soon) none of them may appear. Words that sell something that does not exist may appear nowhere.
 describe.each(LOCALES)("goals on the page (%s)", (lang) => {
   const GOAL = {
     en: /\bapps?\b|web app|hosted|\bcloud\b|\bmcp\b|\bapi\b|paid plan|\bteams?\b|iphone|ipad|\bmac\b/i,
     id: /aplikasi|layanan daring|\bcloud\b|\bmcp\b|\bapi\b|paket berbayar|\btim\b|iphone|ipad|\bmac\b/i,
   } as const;
   const SELLING = {
-    en: /sign[ -]?(in|up)|log[ -]?in|checkout|subscri|coming soon|available now|\$\s?\d|per month|\bpro\b|trial|pre-?order|waitlist/i,
-    id: /masuk akun|masuk ke akun|daftar akun|langganan|segera hadir|sudah tersedia|\brp\b|per bulan|\bpro\b|uji coba|pra-?pesan|daftar tunggu/i,
+    en: /sign[ -]?(in|up)|log[ -]?in|checkout|subscri|available now|\$\s?\d|per month|\bpro\b|trial|pre-?order|waitlist/i,
+    id: /masuk akun|masuk ke akun|daftar akun|langganan|sudah tersedia|\brp\b|per bulan|\bpro\b|uji coba|pra-?pesan|daftar tunggu/i,
   } as const;
   const t = dictionaries[lang];
   const page = html(lang);
@@ -213,8 +213,8 @@ describe.each(LOCALES)("goals on the page (%s)", (lang) => {
     expect(outside.match(GOAL[lang])).toBeNull();
   });
 
-  it("says in the cost answer that the paid plan is planned and nothing is for sale", () => {
-    expect(COST?.a).toMatch(lang === "en" ? /planned[\s\S]*nothing is for sale today/ : /direncanakan[\s\S]*belum ada yang dijual/);
+  it("says in the cost answer that the command line is free and the paid plan is coming soon", () => {
+    expect(COST?.a).toMatch(lang === "en" ? /free and open source[\s\S]*paid plan, coming soon/ : /gratis dan sumber terbuka[\s\S]*paket berbayar, segera hadir/);
   });
 
   it("sells nothing that does not exist: no sign-up, price, trial or waiting list anywhere", () => {

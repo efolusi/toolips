@@ -1,4 +1,15 @@
-@import "@efolusi/meridian/styles.css";
+/* Meridian's tokens and element defaults: styles.css without components.css.
+   The landing page renders no Meridian component, and components.css is about
+   300 KB that would block its first paint. The two files that render Meridian
+   components (components/FlashBanner.tsx, app/error.tsx) import it themselves,
+   so it loads only on the pages that show them. */
+@import "@efolusi/meridian/tokens/layers.css";
+@import "@efolusi/meridian/tokens/fonts.css";
+@import "@efolusi/meridian/tokens/colors.css";
+@import "@efolusi/meridian/tokens/typography.css";
+@import "@efolusi/meridian/tokens/spacing.css";
+@import "@efolusi/meridian/tokens/effects.css";
+@import "@efolusi/meridian/tokens/base.css";
 /* Bricolage Grotesque, Figtree and JetBrains Mono come self-hosted from
    Meridian (tokens/fonts.css, variable woff2). No request leaves for Google
    on first paint; the CSP below no longer allows one. */
@@ -76,8 +87,10 @@
   --paper-300: #F4F0E7;
   --paper-400: #ECE6D8;
 
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body:    "Figtree", system-ui, sans-serif;
+  /* Each face falls back to Meridian's metric-matched Arial while it loads. The
+     body face is the one next/font preloads (app/layout.tsx sets --tl-font-body). */
+  --font-display: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif;
+  --font-body:    var(--tl-font-body, "Figtree", "Figtree Fallback", system-ui, sans-serif);
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
   --text-2xs:  11px;
@@ -1579,12 +1592,32 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 .tl-beyond__list dd { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
 .tl-beyond .tl-note { margin: 20px 0 0; }
 
-/* Questions: the heading on the left, the answers on the right. */
+/* Questions: the heading on the left, the answers on the right, each one a
+   native <details>. The answer fades in over 180 ms as it opens and the chevron
+   turns; with reduced motion both just change. */
 .tl-faq__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 56px; align-items: start; }
-.tl-faq__item { padding-block: 22px; box-shadow: inset 0 1px 0 var(--border); }
-.tl-faq__item:first-child { padding-top: 6px; box-shadow: none; }
-.tl-faq__item h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
-.tl-faq__item p { margin: 8px 0 0; max-width: 64ch; font-size: 15.5px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+.tl-faq__item { box-shadow: inset 0 1px 0 var(--border); }
+.tl-faq__item:first-child { box-shadow: none; }
+.tl-faq__item:last-child { box-shadow: inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border); }
+.tl-faq__item:only-child { box-shadow: inset 0 -1px 0 var(--border); }
+.tl-faq__q {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--tap-min); padding-block: 14px;
+  list-style: none; cursor: pointer; border-radius: 8px;
+  font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; color: var(--text-primary);
+}
+.tl-faq__item:first-child .tl-faq__q { padding-top: 4px; }
+.tl-faq__q::-webkit-details-marker { display: none; }
+.tl-faq__q:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.tl-faq__icon { flex: none; color: var(--text-secondary); transition: transform 180ms var(--ease-out), color 100ms var(--ease-out); }
+@media (hover: hover) { .tl-faq__q:hover .tl-faq__icon { color: var(--text-primary); } }
+.tl-faq__item[open] .tl-faq__icon { transform: rotate(180deg); }
+.tl-faq__item[open] > .tl-faq__a { animation: tl-faq-open 180ms var(--ease-out); }
+@keyframes tl-faq-open { from { opacity: 0; transform: translateY(-4px); } }
+.tl-faq__a p { margin: 0; padding-bottom: 20px; max-width: 64ch; font-size: 15.5px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) {
+  .tl-faq__icon { transition: none; }
+  .tl-faq__item[open] > .tl-faq__a { animation: none; }
+}
 
 /* Footer: one row of links, then the company line. */
 .tl-footer { background: #FCFBF9; box-shadow: inset 0 1px 0 var(--border); padding: 36px 0 28px; }
@@ -1594,7 +1627,9 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 .tl-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
 .tl-footer__links a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); font-size: 14px; color: var(--text-secondary); text-decoration: none; }
 .tl-footer__links a:hover { color: var(--text-primary); text-decoration: underline; }
-.tl-footer__legal { margin-top: 20px; padding-top: 16px; box-shadow: inset 0 1px 0 var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+/* The rule above the company line spans the content, not the side gutters of the wrap. */
+.tl-footer__legal { position: relative; margin-top: 20px; padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.tl-footer__legal::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--border); }
 .tl-footer__legal a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); margin-block: calc((19.5px - var(--tap-min)) / 2); color: var(--text-secondary); }
 .tl-footer a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
 
@@ -1608,11 +1643,17 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 
 /* Legal pages, the note above them and the route error screen. */
 .tl-page--tall { min-height: 100vh; }
-.tl-banner { max-width: 960px; margin: 16px auto 0; padding: 0 20px; }
+/* The note lines up with the column of the text below it (.tl-legal). */
+.tl-banner { max-width: 760px; margin: 16px auto 0; padding: 0 32px; }
 .tl-legal { padding-inline: 32px; max-width: 760px; margin: 0 auto; }
 .tl-legal__lang { color: var(--text-muted); font-size: 14px; margin: 0 0 16px; }
 .tl-legal__eyebrow { margin-bottom: 12px; }
-.tl-legal__title { font-family: var(--font-display); font-weight: 800; font-size: var(--text-4xl); letter-spacing: 0; text-transform: uppercase; margin: 0 0 18px; line-height: 0.92; }
+/* The legal pages set their headings like the landing page (.tl-h1, .tl-h2): sentence case,
+   weight 700, tight tracking. They kept the capitals of the retired web product before. */
+.tl-legal__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 5vw, 56px); letter-spacing: -0.03em; margin: 0 0 18px; line-height: 1.06; text-wrap: balance; }
+.tl-legal .blog-prose h2, .tl-legal .blog-prose h3 { text-transform: none; font-weight: 700; line-height: 1.2; }
+.tl-legal .blog-prose h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.025em; }
+.tl-legal .blog-prose h3 { font-size: 20px; letter-spacing: -0.02em; }
 .tl-legal__accent { color: var(--brand-700); }
 .tl-legal__lead { color: var(--text-muted); font-size: 17px; margin-bottom: 32px; }
 .tl-legal__body { font-size: 17px; line-height: 1.7; }
@@ -1666,7 +1707,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
   .tl-beyond__list dt { display: inline; font-size: 15.5px; }
   .tl-beyond__list dt::after { content: ". "; }
   .tl-beyond__list dd { display: inline; margin: 0; }
-  .tl-faq__item { padding-block: 16px; }
   .tl-footer { padding: 28px 0 20px; }
   .tl-footer__links { gap: 0 16px; }
   .tl-footer__legal { margin-top: 12px; }

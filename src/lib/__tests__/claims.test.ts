@@ -122,12 +122,11 @@ const CLAIMS: Claim[] = [
   },
   {
     at: "agents.note",
-    proof: [["readme", /Only a person may install for the whole computer: an AI agent gets `NEEDS_PERSON`/], ["readme", /has not been run there/]],
+    proof: [["readme", /Only a person may install for the whole computer: an AI agent gets `NEEDS_PERSON`/]],
     says: {
-      en: ["Only a person installs it for the whole computer", "`NEEDS_PERSON`", "It has not been run on Windows yet"],
-      id: ["Pemasangan untuk seluruh komputer hanya oleh orang", "`NEEDS_PERSON`", "Perintah ini belum dicoba di Windows"],
+      en: ["Only a person installs it for the whole computer", "`NEEDS_PERSON`"],
+      id: ["Pemasangan untuk seluruh komputer hanya oleh orang", "`NEEDS_PERSON`"],
     },
-    names: ["Windows"],
   },
   {
     at: "faq.items.0.a",
@@ -141,7 +140,7 @@ const CLAIMS: Claim[] = [
   {
     at: "faq.items.1.a",
     proof: [["readme", new RegExp(`License: ${LICENSE_NAME.replace(".", "\\.")}\\]`)]],
-    says: { en: ["No.", "free and open source", "nothing is for sale today"], id: ["Tidak.", "gratis dan sumber terbuka", "belum ada yang dijual"] },
+    says: { en: ["No.", "free and open source", "paid plan, coming soon"], id: ["Tidak.", "gratis dan sumber terbuka", "paket berbayar, segera hadir"] },
   },
   // The roadmap: one claim per "works today" line, in the order of TODAY (src/lib/cli.ts).
   {

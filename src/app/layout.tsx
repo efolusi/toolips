@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import type { Viewport } from "next";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import Script from "next/script";
 import type { ReactNode } from "react";
@@ -24,6 +25,23 @@ export const metadata: Metadata = {
   publisher: "Efolusi",
   robots: { index: true, follow: true },
 };
+
+// The body face, preloaded. The largest text of the first screen (the lead of
+// the hero) is set in it, and from Meridian's stylesheet alone the browser finds
+// the file only after the CSS has arrived. next/font adds the preload link and a
+// metric-matched fallback; the file is Meridian's own. The display face
+// (Bricolage, about 200 KB) is not preloaded: on a slow line it would compete
+// with the stylesheet for the first paint, and the heading shows in its
+// metric-matched fallback until it arrives.
+const bodyFont = localFont({
+  src: "../../node_modules/@efolusi/meridian/assets/fonts/Figtree-Variable.woff2",
+  weight: "300 900",
+  style: "normal",
+  display: "swap",
+  variable: "--tl-font-body",
+  fallback: ["system-ui", "sans-serif"],
+  adjustFontFallback: "Arial",
+});
 
 export const viewport: Viewport = {
   themeColor: [
@@ -49,7 +67,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     // client tree intentionally differ on this one element.
     // data-page-transition="off": Meridian fades a page change within the site;
     // toolips changes page without it, as before.
-    <html lang={lang} data-density="comfortable" data-page-transition="off" suppressHydrationWarning>
+    <html lang={lang} className={bodyFont.variable} data-density="comfortable" data-page-transition="off" suppressHydrationWarning>
       <head>
         <Script src="/theme-init.js" strategy="beforeInteractive" nonce={nonce} />
       </head>

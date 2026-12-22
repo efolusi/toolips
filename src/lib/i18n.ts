@@ -10,11 +10,11 @@
  * describes the hosted service that is not available, and rewriting a legal
  * text is a decision for the company. They open with the note `legal.notAvailable`.
  *
- * TODAY AND GOALS. The landing page tells where Toolips is going as well as
- * what runs. A sentence about what runs today sits beside real output or under
- * `state.today`, and is tied to the command line in src/lib/cli.ts; a sentence
- * about where it is going sits under `state.planned` and names no price, date or
- * customer.
+ * TODAY AND COMING SOON. The landing page shows what runs and what is coming
+ * soon. A sentence about what runs today sits beside real output or under
+ * `state.today`, and is tied to the command line in src/lib/cli.ts; a part not
+ * built yet sits under `state.planned` (shown as "Coming soon") and names no
+ * price, date or customer.
  *
  * NUMBERS NEVER LIVE HERE. A version or a licence name arrives as a {version} or
  * {license} token (src/lib/cli.ts), so a translation cannot quietly change what
@@ -165,13 +165,13 @@ const en: Dictionary = {
   meta: {
     title: "Toolips · PDF, image and QR tools that run on your computer",
     description:
-      "Toolips merges PDFs, resizes pictures and makes QR codes on your own computer, for you and your AI agent. Today it is an open-source command line; apps and a web app are planned.",
+      "Toolips merges PDFs, resizes pictures and makes QR codes on your own computer, for you and your AI agent. The command line is open source; apps and a web app are coming soon.",
     card: "File tools without the upload",
   },
   nav: {
     homeLabel: "Toolips home",
     menuLabel: "Main menu",
-    runs: "Examples",
+    runs: "How to use",
     agents: "AI agents",
     roadmap: "Roadmap",
     faq: "FAQ",
@@ -182,7 +182,7 @@ const en: Dictionary = {
     otherLanguage: "ID",
     otherLanguageAria: "Baca dalam Bahasa Indonesia",
   },
-  state: { today: "Works today", planned: "Planned" },
+  state: { today: "Works today", planned: "Coming soon" },
   hero: {
     title: "File tools without the upload",
     lead: "Merging a PDF or shrinking a photo usually means sending it to a website. Toolips does the job where the file already is, and your AI agent can run the same commands.",
@@ -199,7 +199,7 @@ const en: Dictionary = {
   },
   runs: {
     title: "Three jobs, as the terminal printed them",
-    lede: "Run with the released command line, on made-up files.",
+    lede: "Run with the released command line, on demo files.",
     jobs: {
       pdf: {
         title: "Turn scans into one PDF, then fix the order",
@@ -225,12 +225,12 @@ const en: Dictionary = {
     label: "Command and output: the second run, as JSON",
     skillBody: `One command teaches ${list("en", AGENTS)} to use Toolips, and sends nothing anywhere.`,
     skillLabel: "Command: teach your AI agent",
-    note: "Only a person installs it for the whole computer: an agent that tries gets `NEEDS_PERSON` and is told to ask you. It has not been run on Windows yet.",
+    note: "Only a person installs it for the whole computer: an agent that tries gets `NEEDS_PERSON` and is told to ask you.",
     skillLink: "Read the skill file",
   },
   roadmap: {
-    title: "Where Toolips is going",
-    lede: "The command line grows into the other files people upload today. Planned work has no date yet.",
+    title: "What Toolips does, and what comes next",
+    lede: "The command line grows into the other files people upload today. Each line says whether it works today or is coming soon.",
     nothingYet: "Nothing yet.",
     tracks: {
       documents: {
@@ -303,10 +303,10 @@ const en: Dictionary = {
         },
         {
           title: "A hosted service",
-          body: "Later: an API, teams, and heavy AI work a device cannot do itself. Paid plan.",
+          body: "An API, teams, and heavy AI work a device cannot do itself. Paid plan.",
         },
       ],
-      note: "The command line stays free and open source ({license}). None of these three is available yet, and none has a price. To hear when one ships,",
+      note: "The command line stays free and open source ({license}). Paid plan: coming soon. To hear when it ships,",
       releasesLink: "watch the releases on GitHub",
     },
   },
@@ -319,7 +319,7 @@ const en: Dictionary = {
       },
       {
         q: "Does it cost money?",
-        a: "No. The command line is free and open source, and it stays that way. The apps and the hosted service on the roadmap are planned as a paid plan; nothing is for sale today.",
+        a: "No. The command line is free and open source, and it stays that way. For the apps and the hosted service on the roadmap: paid plan, coming soon.",
       },
     ],
   },
@@ -368,13 +368,13 @@ const id: Dictionary = {
   meta: {
     title: "Toolips · Alat PDF, gambar, dan kode QR di komputer sendiri",
     description:
-      "Toolips menggabungkan PDF, mengubah ukuran gambar, dan membuat kode QR di komputer sendiri, untuk Anda dan agen AI Anda. Hari ini berupa baris perintah sumber terbuka; aplikasi dan aplikasi web sedang direncanakan.",
+      "Toolips menggabungkan PDF, mengubah ukuran gambar, dan membuat kode QR di komputer sendiri, untuk Anda dan agen AI Anda. Baris perintahnya sumber terbuka; aplikasi dan aplikasi web segera hadir.",
     card: "Alat berkas tanpa unggahan",
   },
   nav: {
     homeLabel: "Beranda Toolips",
     menuLabel: "Menu utama",
-    runs: "Contoh",
+    runs: "Cara pakai",
     agents: "Agen AI",
     roadmap: "Peta jalan",
     faq: "Tanya jawab",
@@ -385,7 +385,7 @@ const id: Dictionary = {
     otherLanguage: "EN",
     otherLanguageAria: "Read in English",
   },
-  state: { today: "Sudah berjalan", planned: "Direncanakan" },
+  state: { today: "Sudah berjalan", planned: "Segera hadir" },
   hero: {
     title: "Alat berkas tanpa unggahan",
     lead: "Menggabungkan PDF atau mengecilkan foto biasanya berarti mengirimnya ke situs web. Toolips mengerjakannya di tempat berkas itu berada, dan agen AI bisa menjalankan perintah yang sama.",
@@ -396,13 +396,13 @@ const id: Dictionary = {
     installNote: "Di Windows, unduh berkas zip dari",
     releasesLabel: "GitHub Releases",
     updateNote: "Untuk memperbarui, jalankan lagi baris itu.",
-    more: "Lihat contohnya",
+    more: "Lihat cara kerjanya",
     qrLabel: "Perintah dan keluaran: kode QR buatan Toolips",
     qrAlt: "Kode QR yang ditulis Toolips. Kode ini membuka toolips.efolusi.com.",
   },
   runs: {
     title: "Tiga pekerjaan, seperti yang dicetak terminal",
-    lede: "Dijalankan dengan baris perintah yang sudah rilis, pada berkas contoh.",
+    lede: "Dijalankan dengan baris perintah yang sudah rilis, pada berkas demo.",
     jobs: {
       pdf: {
         title: "Jadikan hasil pindai satu PDF, lalu rapikan urutannya",
@@ -428,12 +428,12 @@ const id: Dictionary = {
     label: "Perintah dan keluaran: percobaan kedua, sebagai JSON",
     skillBody: `Satu perintah mengajari ${list("id", AGENTS)} memakai Toolips, tanpa mengirim apa pun.`,
     skillLabel: "Perintah: ajari agen AI",
-    note: "Pemasangan untuk seluruh komputer hanya oleh orang: agen yang mencoba mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda. Perintah ini belum dicoba di Windows.",
+    note: "Pemasangan untuk seluruh komputer hanya oleh orang: agen yang mencoba mendapat `NEEDS_PERSON` dan diminta bertanya kepada Anda.",
     skillLink: "Baca berkas skill",
   },
   roadmap: {
-    title: "Arah Toolips",
-    lede: "Baris perintah ini tumbuh ke berkas lain yang kini masih diunggah orang. Yang direncanakan belum bertanggal.",
+    title: "Yang dikerjakan Toolips, dan yang berikutnya",
+    lede: "Baris perintah ini tumbuh ke berkas lain yang kini masih diunggah orang. Setiap baris menunjukkan apakah sudah berjalan atau segera hadir.",
     nothingYet: "Belum ada.",
     tracks: {
       documents: {
@@ -506,10 +506,10 @@ const id: Dictionary = {
         },
         {
           title: "Layanan daring",
-          body: "Nanti: API, tim, dan pekerjaan AI berat yang tidak sanggup dikerjakan perangkat. Paket berbayar.",
+          body: "API, tim, dan pekerjaan AI berat yang tidak sanggup dikerjakan perangkat. Paket berbayar.",
         },
       ],
-      note: "Baris perintah tetap gratis dan sumber terbuka ({license}). Ketiganya belum tersedia dan belum punya harga. Untuk tahu saat salah satunya rilis,",
+      note: "Baris perintah tetap gratis dan sumber terbuka ({license}). Paket berbayar: segera hadir. Untuk tahu saat paket itu rilis,",
       releasesLink: "pantau rilis di GitHub",
     },
   },
@@ -522,7 +522,7 @@ const id: Dictionary = {
       },
       {
         q: "Apakah berbayar?",
-        a: "Tidak. Baris perintah ini gratis dan sumber terbuka, dan tetap begitu. Aplikasi dan layanan daring di peta jalan direncanakan sebagai paket berbayar; hari ini belum ada yang dijual.",
+        a: "Tidak. Baris perintah ini gratis dan sumber terbuka, dan tetap begitu. Untuk aplikasi dan layanan daring di peta jalan: paket berbayar, segera hadir.",
       },
     ],
   },

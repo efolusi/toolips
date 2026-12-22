@@ -4,12 +4,14 @@
 // component: the copy has to be in the HTML for search engines, so nothing here
 // is a client-side language swap.
 //
-// The page tells where Toolips is going, and shows what runs today. What runs
-// today is shown as real output of the checked release (SAMPLES in
-// src/lib/cli.ts) or listed under "works today" with the commands behind it
-// (TODAY); everything else is marked planned. A goal is never written as a fact.
+// The page shows what runs today and what is coming soon. What runs today is
+// shown as real output of the checked release (SAMPLES in src/lib/cli.ts) or
+// listed under "works today" with the commands behind it (TODAY); everything
+// else carries the "Coming soon" mark. A part not built yet is never written as
+// working.
 
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { CopyButton } from "~/components/CopyButton";
 import { Commands, Inline, Runs } from "~/components/Inline";
 import { SiteFooter, SiteNav } from "~/components/SiteNav";
@@ -27,6 +29,7 @@ import {
 import { fill } from "~/lib/fill";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
+import { PRICING_ANCHOR } from "../../retired-redirects.mjs";
 
 export function Landing({ locale }: { locale: Locale }) {
   return (
@@ -38,7 +41,7 @@ export function Landing({ locale }: { locale: Locale }) {
   );
 }
 
-/** A mark that says whether a line runs today or is a goal. Text, never colour alone. */
+/** A mark that says whether a line runs today or is coming soon. Text, never colour alone. */
 function State({ kind, children }: { kind: "today" | "planned"; children: string }) {
   return <span className={`tl-state tl-state--${kind}`}>{children}</span>;
 }
@@ -192,7 +195,7 @@ export function LandingMain({ locale }: { locale: Locale }) {
               );
             })}
           </div>
-          <div className="tl-beyond" data-state="planned">
+          <div id={PRICING_ANCHOR} className="tl-beyond" data-state="planned">
             <div className="tl-beyond__head">
               <h3>{t.roadmap.beyond.title}</h3>
               <State kind="planned">{t.state.planned}</State>
@@ -218,14 +221,21 @@ export function LandingMain({ locale }: { locale: Locale }) {
           <h2 id="tl-faq-title" className="tl-h2">
             {t.faq.title}
           </h2>
+          {/* Native <details>: Tab reaches each question, Enter or Space opens it, and
+              the answer is in the HTML and opens without JavaScript. */}
           <div>
             {t.faq.items.map((item) => (
-              <div key={item.q} className="tl-faq__item">
-                <h3>{item.q}</h3>
-                <p>
-                  <Inline text={item.a} />
-                </p>
-              </div>
+              <details key={item.q} className="tl-faq__item">
+                <summary className="tl-faq__q">
+                  <span>{item.q}</span>
+                  <ChevronDown className="tl-faq__icon" size={20} strokeWidth={2} aria-hidden="true" />
+                </summary>
+                <div className="tl-faq__a">
+                  <p>
+                    <Inline text={item.a} />
+                  </p>
+                </div>
+              </details>
             ))}
           </div>
         </div>

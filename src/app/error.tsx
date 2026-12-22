@@ -6,6 +6,7 @@
 // The full-page error uses Meridian's composable Empty primitives. An Alert is
 // intentionally omitted because this is already the page state; stacking both
 // would duplicate the message.
+import "@efolusi/meridian/components.css";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useClientLocale } from "~/lib/client-locale";

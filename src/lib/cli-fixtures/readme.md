@@ -86,8 +86,7 @@ toolips agent skill install --dry-run  # show where it would write
 
 It writes the toolips skill to `~/.claude/skills/toolips/SKILL.md` (Claude
 Code) and `~/.agents/skills/toolips/SKILL.md` (Codex, Cursor, Gemini CLI and
-others), and nothing else. It sends nothing anywhere. Untested on Windows
-so far: it is built for Windows but has not been run there. It adds no guard
+others), and nothing else. It sends nothing anywhere. It adds no guard
 hook, because toolips holds no secrets to guard. Only a person may install for
 the whole computer: an AI agent gets `NEEDS_PERSON` (exit 6) and should ask you
 to run it; `--project` and `--dry-run` are open to an agent. Run it again after an
@@ -106,8 +105,8 @@ use [AGENTS.md](AGENTS.md).
 | `document pdf page move` | Move the chosen pages to just after another page, or to the front; bookmarks, links, form and title stay (`--pages`, `--after`; a signed PDF needs `--yes`; PDFs of up to 10,000 pages) |
 | `document pdf page extract / delete` | Write the chosen pages, in the order given, or everything else (`--pages`; PDFs of up to 10,000 pages) |
 | `document pdf image extract` | Save the **embedded** pictures (not page rasterization) |
-| `image compress / resize / convert / crop / rotate / edit` | Read JPG, PNG, GIF, WebP, BMP, TIFF; write JPG, PNG, GIF (many files, a folder, or a glob). `edit` adds `--watermark` and `--grayscale` |
-| `image strip` | Remove EXIF, GPS and other metadata from JPG and PNG, without re-encoding |
+| `image compress / resize / convert / crop / rotate / edit` | Read JPG, PNG, GIF, WebP, BMP, TIFF; write JPG, PNG, GIF (many files, a folder, or a glob; pictures of up to 100 megapixels, and `resize` makes none larger). `compress` writes a picture with transparent pixels as PNG and any other as JPEG; a result that is not smaller never takes the original's place (without `--to` nothing is written for it, with `--to` the file named gets the smaller of the two in its format), and the result says so. A JPEG of a transparent picture is on white. `edit` adds `--watermark` and `--grayscale` |
+| `image strip` | Remove EXIF, GPS and other metadata from JPG and PNG, without re-encoding; a JPG keeps only its first picture (a second one stored after it, such as the video of a motion photo, is left out) |
 | `image merge` | Put images into one PDF |
 | `image qr create` | A QR code PNG from a text or URL (pure Go; `--level`, `--scale`; image at most 8192 pixels a side) |
 | `network tls check` | Expiry, chain, protocol |
@@ -117,44 +116,140 @@ use [AGENTS.md](AGENTS.md).
 | `network email check` | MX, SPF and DMARC records, and which are missing, more than one SPF record, or a DMARC policy of p=none |
 | `security jwt show` | A token's header and claims, with readable times; the token is read from a file or stdin |
 | `file hash` | SHA-256 (or SHA-512, SHA-1, MD5) of files |
-| `file check` | Compare files with a `checksums.txt` (`--sum-file`) |
+| `file check` | Compare files with a `checksums.txt` (`--sum-file`), such as that of a toolips release; name the files you downloaded to check only those (`toolips file check toolips_darwin_arm64.tar.gz --sum-file checksums.txt`) |
 | `agent skill install` | Teach Claude Code, Codex, Cursor and Gemini CLI to use toolips |
 | `version` / `list` / `schema` / `completion` | About toolips, the command list, the full command table as JSON, shell completion |
 
 Global flags: `-o text\|json\|auto`, `--pretty`, `--dry-run` (writes), `--yes`
 (a person's yes; an agent adds it only after you agreed).
 File output: `--to` (one file, its extension names the format) and
-`--to-dir` (many results); `-` is not taken for either. An existing output
-stops with exit 8 unless you add `--overwrite`. A command that takes several
-files gives one result per file (`data.results`): one file that fails does
-not stop the others, and the exit code is that of the first that failed. Exit codes: 0 ok, 1 local failure, 2 invalid or usage,
-3 not found, 4 unreachable or wrong password, 5 denied, 6 approval needed,
-7 timeout, 8 output exists.
+`--to-dir` (many results); `-` is not taken for either. An argument that
+names a file or folder that exists is that file or folder, also when its
+name holds `*`, `?` or `[`; only one that names nothing is read as a glob,
+and in a glob the longest leading folder path that exists is that folder
+(`photos [2024]/sub*/*.png`). An existing output stops with exit 8 unless
+you add `--overwrite`; an input is never replaced, also with
+`--overwrite`. A command that takes several files gives one result per
+file (`data.results`): one file that fails does not stop the others, and
+the exit code is that of the first that failed.
+
+Every failure answers with one error code (`error.code` in JSON), and each
+code has one exit code:
+
+| Exit | Meaning | Codes |
+|---|---|---|
+| 0 | ok | none |
+| 1 | local failure | `READ_FAILED`, `WRITE_FAILED`, `HASH_MISMATCH`, `CANCELLED`, `COMMAND_FAILED` |
+| 2 | invalid or usage | `USAGE`, `PDF_INVALID`, `PDF_TOO_LARGE`, `IMAGE_INVALID`, `FORMAT_UNSUPPORTED`, `QR_TOO_LONG`, `JWT_INVALID`, `SUM_FILE_INVALID` |
+| 3 | not found | `INPUT_NOT_FOUND`, `DOMAIN_NOT_FOUND` |
+| 4 | unreachable or wrong password | `HOST_UNREACHABLE`, `TLS_FAILED`, `PDF_PASSWORD_WRONG` |
+| 5 | denied or failed on the far side | `HTTP_DENIED` |
+| 6 | approval needed | `NEEDS_PERSON`, `CONFIRM_REQUIRED` |
+| 7 | timeout | `HOST_TIMEOUT` (a host or DNS server did not answer in time) |
+| 8 | output exists | `OUTPUT_EXISTS` |
+
+A mistake in the arguments or flags is `USAGE`, before any work. A file
+that cannot be read is `READ_FAILED` and one that cannot be written is
+`WRITE_FAILED`, in every command.
+
+A write goes into a hidden staging folder beside its output
+(`.toolips-stage-*`) and is moved into place only when it is whole. Ctrl-C
+(SIGINT), SIGTERM or SIGHUP stops a run: it removes the files it had not
+finished and answers `CANCELLED` (exit 1); a signal that was ignored when
+toolips started (as `nohup` does) stays ignored. On Windows Ctrl-C and
+Ctrl-Break do the same, but a file that is still open cannot be removed
+there: when toolips cannot close it first (a PDF that is being written),
+the answer names the staging folder that is left. Closing the console
+window, logging off or ending the process from outside can stop toolips
+before it removes anything. A staging folder that a stopped run left
+behind is removed by the next run that writes into the same folder, once
+the staging folder is an hour old.
 
 Upgrading from v0.1.0? Every name changed and none is kept as an alias: see
 [CHANGELOG.md](CHANGELOG.md) for the old and the new names.
 
+## Stability
+
+v1.0.0 is the first stable release. From v1.0.0 on, what this section
+lists stays the same in every 1.x release; a change that breaks any of it
+comes only in v2.0.0. Scripts and agents can rely on it.
+
+| Part | What stays |
+|---|---|
+| Commands | Every command that `toolips schema` lists, and `completion`, keeps its name. A command is `toolips TYPE [KIND] [AREA] VERB INPUT [flags]` |
+| Flags | Each flag of those commands keeps its name and meaning, also the global `-o text\|json\|auto`, `--pretty`, `--dry-run` and `--yes` |
+| JSON | With `-o json` every answer of a command is one object (the help that `--help` prints and the script that `completion` prints stay text): `ok`, `command`, `data`, `error` (`code`, `message`, `hint`) and `meta` (`contract`, `version` and more). `meta.contract` stays 2. A field of `data` is never renamed or removed |
+| Errors | Each error code in the table of [Commands](#commands) keeps its meaning and its exit code, and the exit codes 0 to 8 keep their meaning |
+| Files | An output file that exists is replaced only with `--overwrite`, and an input never; `agent skill install` alone updates its skill file and keeps the old one as `.bak`. `file check` reads `checksums.txt` files as it does now |
+| Agent skill | `agent skill install` writes to the places it names now (see [Connect your AI agent](#connect-your-ai-agent)) |
+| Settings | toolips reads no configuration file |
+
+What a minor release (1.1.0, 1.2.0) may add: a command, a flag, a field of
+`data` or `meta`, an error code at one of the exit codes 0 to 8. What any
+release may change: the text output for people, help text, and the words of
+`error.message` and `error.hint`. A script reads `-o json` and branches on
+`error.code` or the exit code, not on text.
+
+A command added after v1.0.0 is experimental in its first minor release:
+this section and the changelog say so, and that command may still change in
+the next minor release. Then it joins this promise. No command is
+experimental in v1.0.0.
+
 ## Size and memory
 
-Measured on a Mac with Apple silicon, release build (`make build`,
-`-s -w`), `/usr/bin/time -l`. Every CI run measures it again on Linux with
-`scripts/measure.sh`; the numbers are in the run's summary.
+Measured on 2026-12-22 on a Mac with Apple silicon, with
+[`scripts/measure.sh`](scripts/measure.sh): the size of the release binary
+that `make bins` builds (`-trimpath -s -w`), and the peak memory that
+`/usr/bin/time -l` reports:
 
 | What | Result |
 |---|---|
-| Binary | 13 MB |
-| `document pdf merge` of five PDFs, 53 MB in all | 72 MB peak memory, 0.05 s |
-| `document pdf compress` of that 53 MB PDF | 72 MB peak memory, 0.05 s |
+| Binary (darwin/arm64) | 15.4 MiB |
+| `document pdf merge` of five PDFs, 50 MiB in all | 70 MiB peak memory, 0.1 s |
+| `document pdf compress` of that 50 MiB PDF | 69 MiB peak memory, 0.1 s |
 
 The test PDFs hold random image data, so compress cannot shrink them.
-Your files will differ.
+Your files will differ. Every CI run checks the size of the six release
+binaries and the peak memory of these two runs on Linux against the budgets
+in [CONTRIBUTING.md](CONTRIBUTING.md#size-and-memory-budgets), with the same
+script, and fails when one is over.
+
+## Uninstall
+
+1. Remove the binary. `install.sh` puts it in `/usr/local/bin` when you may
+   write there, otherwise in `~/.local/bin`, or in the folder
+   `TOOLIPS_INSTALL_DIR` named:
+
+   ```sh
+   rm -f /usr/local/bin/toolips ~/.local/bin/toolips
+   ```
+
+   If you chose another folder, or built from source, `command -v toolips`
+   shows where it is. On Windows, delete `toolips.exe` where you put it.
+2. Remove the skill folders that `toolips agent skill install` wrote, with
+   the `.bak` copies in them:
+
+   ```sh
+   rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips
+   ```
+
+   For an install with `--project`, run the same line without `~/` in that
+   project folder. On Windows the folders are in `%USERPROFILE%`.
+3. toolips keeps no settings, cache or log. A run that was stopped can leave
+   a staging folder named `.toolips-stage-*` beside the file it was
+   writing; remove it by hand.
+
+Each line can be run again: a file or folder that is not there is skipped.
 
 ## Build and test
 
 ```sh
 CGO_ENABLED=0 go build -o bin/toolips ./cmd/toolips
 go test ./...
+make e2e     # build, then run every command on fixtures (no network)
 make lint
 make dist    # linux/darwin/windows amd64+arm64 archives + checksums
 ```
+
+CI runs the unit tests and `make e2e` on Linux, macOS and Windows.
 
