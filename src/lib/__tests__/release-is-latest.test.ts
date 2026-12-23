@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { CHECKED_RELEASE, LATEST_RELEASE_URL } from "../cli";
+import { RELEASES_URL } from "../addresses";
+import { CHECKED_RELEASE } from "../cli";
+
+const LATEST_RELEASE_URL = `${RELEASES_URL}/latest`;
 
 // The install line installs the LATEST release, and the page says "Every example runs on
 // Toolips {CHECKED_RELEASE}". The other tests check the page against that one release only, so a

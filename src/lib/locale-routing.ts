@@ -11,7 +11,7 @@
  * client components and unit tests can all import it.
  */
 
-import { isLocale, type Locale } from "./i18n";
+import { isLocale, type Locale } from "./locales";
 
 /** Request headers the middleware sets for the renderer. */
 export const LOCALE_HEADER = "x-locale";

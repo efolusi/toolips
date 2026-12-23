@@ -9,7 +9,7 @@
  */
 
 import { useSyncExternalStore } from "react";
-import { DEFAULT_LOCALE, isLocale, LANG_COOKIE, type Locale } from "./i18n";
+import { DEFAULT_LOCALE, isLocale, LANG_COOKIE, type Locale } from "./locales";
 import { splitLocalePath } from "./locale-routing";
 
 export function pickLocale(input: { pathname: string; cookie: string; htmlLang: string }): Locale {

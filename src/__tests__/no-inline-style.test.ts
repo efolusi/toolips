@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-// The production policy has `style-src 'self'`: a browser refuses an inline style attribute. So no
-// page or component may set one. The social card is the one exception: it is drawn into a PNG on
-// the server and never reaches a browser as HTML.
+// The production policy has `style-src 'self'`: a browser refuses an inline style attribute. So no page or component
+// may set one. The social card is the one exception: it is drawn into a PNG on the server and never reaches a
+// browser as HTML. src/__tests__/pages.test.tsx checks the rendered pages too, Meridian's parts among them.
 const SRC = fileURLToPath(new URL("..", import.meta.url));
 const ALLOWED = new Set(["lib/og-card.tsx"]);
 
@@ -26,10 +26,7 @@ describe("inline styles", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("come from no Meridian Icon on a page: it writes one, so the error screen uses none", () => {
-    for (const file of ["app/error.tsx"]) {
-      const text = readFileSync(join(SRC, file), "utf8");
-      expect(text, file).not.toMatch(/<Icon\b|icon=\{/);
-    }
+  it("are dropped from Meridian's Thread, which writes one on every message", () => {
+    expect(readFileSync(join(SRC, "components/HeroThread.tsx"), "utf8")).toMatch(/function Message\(\{ style: _style, \.\.\.props \}/);
   });
 });

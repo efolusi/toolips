@@ -1,0 +1,533 @@
+{
+ "_about": "The toolips catalog: the pages read it, so a tool joins without a redesign. Eight kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or owner-scope (a kind the owner named). No tool name is invented: a kind's road ahead is one row, 'And many more'. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
+ "kinds": [
+  {
+   "id": "documents",
+   "icon": "file-text",
+   "name": {
+    "en": "Documents and PDFs",
+    "id": "Dokumen dan PDF"
+   },
+   "line": {
+    "en": "Merge, split, lock and rework PDFs page by page.",
+    "id": "Gabungkan, pecah, kunci, dan olah PDF halaman demi halaman."
+   },
+   "tools": [
+    {
+     "id": "pdf-merge",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf merge",
+     "name": {
+      "en": "Merge PDFs into one",
+      "id": "Gabungkan PDF jadi satu"
+     }
+    },
+    {
+     "id": "pdf-split",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf split",
+     "name": {
+      "en": "Split a PDF into parts",
+      "id": "Pecah PDF jadi beberapa bagian"
+     }
+    },
+    {
+     "id": "pdf-compress",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf compress",
+     "name": {
+      "en": "Make a PDF smaller",
+      "id": "Kecilkan PDF"
+     }
+    },
+    {
+     "id": "pdf-rotate",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf rotate",
+     "name": {
+      "en": "Rotate PDF pages",
+      "id": "Putar halaman PDF"
+     }
+    },
+    {
+     "id": "pdf-show",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf show",
+     "name": {
+      "en": "Show pages, size and details",
+      "id": "Lihat halaman, ukuran, dan detail"
+     }
+    },
+    {
+     "id": "pdf-edit",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf edit",
+     "name": {
+      "en": "Watermark, page numbers, booklets",
+      "id": "Watermark, nomor halaman, buklet"
+     }
+    },
+    {
+     "id": "pdf-encrypt",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf encrypt",
+     "name": {
+      "en": "Lock a PDF with a password",
+      "id": "Kunci PDF dengan kata sandi"
+     }
+    },
+    {
+     "id": "pdf-decrypt",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf decrypt",
+     "name": {
+      "en": "Remove a PDF's password",
+      "id": "Lepas kata sandi PDF"
+     }
+    },
+    {
+     "id": "pdf-page-list",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf page list",
+     "name": {
+      "en": "List the pages",
+      "id": "Daftar halaman"
+     }
+    },
+    {
+     "id": "pdf-page-move",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf page move",
+     "name": {
+      "en": "Move pages",
+      "id": "Pindahkan halaman"
+     }
+    },
+    {
+     "id": "pdf-page-extract",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf page extract",
+     "name": {
+      "en": "Pull out pages",
+      "id": "Ambil halaman"
+     }
+    },
+    {
+     "id": "pdf-page-delete",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf page delete",
+     "name": {
+      "en": "Delete pages",
+      "id": "Hapus halaman"
+     }
+    },
+    {
+     "id": "pdf-image-extract",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "document pdf image extract",
+     "name": {
+      "en": "Save the pictures inside a PDF",
+      "id": "Simpan gambar di dalam PDF"
+     }
+    },
+    {
+     "id": "office-to-pdf",
+     "status": "soon",
+     "source": "owner-scope",
+     "name": {
+      "en": "Word, Excel and PowerPoint to PDF",
+      "id": "Word, Excel, dan PowerPoint ke PDF"
+     }
+    },
+    {
+     "status": "soon",
+     "source": "owner-scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "documents-more"
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "icon": "image",
+   "name": {
+    "en": "Images",
+    "id": "Gambar"
+   },
+   "line": {
+    "en": "Resize, shrink and clean photos, a whole folder at a time.",
+    "id": "Ubah ukuran, kecilkan, dan bersihkan foto, satu folder sekaligus."
+   },
+   "tools": [
+    {
+     "id": "img-compress",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image compress",
+     "name": {
+      "en": "Make images smaller",
+      "id": "Kecilkan gambar"
+     }
+    },
+    {
+     "id": "img-resize",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image resize",
+     "name": {
+      "en": "Resize images",
+      "id": "Ubah ukuran gambar"
+     }
+    },
+    {
+     "id": "img-convert",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image convert",
+     "name": {
+      "en": "Convert to JPG, PNG or GIF",
+      "id": "Konversi ke JPG, PNG, atau GIF"
+     }
+    },
+    {
+     "id": "img-crop",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image crop",
+     "name": {
+      "en": "Crop to a rectangle",
+      "id": "Potong jadi persegi panjang"
+     }
+    },
+    {
+     "id": "img-rotate",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image rotate",
+     "name": {
+      "en": "Turn images 90, 180 or 270 degrees",
+      "id": "Putar gambar 90, 180, atau 270 derajat"
+     }
+    },
+    {
+     "id": "img-edit",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image edit",
+     "name": {
+      "en": "Watermark or grayscale",
+      "id": "Watermark atau abu-abu"
+     }
+    },
+    {
+     "id": "img-strip",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image strip",
+     "name": {
+      "en": "Remove location and camera data",
+      "id": "Hapus data lokasi dan kamera"
+     }
+    },
+    {
+     "id": "img-merge",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image merge",
+     "name": {
+      "en": "Put images into one PDF",
+      "id": "Jadikan gambar satu PDF"
+     }
+    },
+    {
+     "status": "soon",
+     "source": "owner-scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "images-more"
+    }
+   ]
+  },
+  {
+   "id": "qr",
+   "icon": "qr-code",
+   "name": {
+    "en": "QR codes",
+    "id": "Kode QR"
+   },
+   "line": {
+    "en": "Make a code from a link or a line of text.",
+    "id": "Buat kode dari tautan atau sebaris teks."
+   },
+   "tools": [
+    {
+     "id": "qr-create",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image qr create",
+     "name": {
+      "en": "Make a QR code",
+      "id": "Buat kode QR"
+     }
+    },
+    {
+     "status": "soon",
+     "source": "owner-scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "qr-more"
+    }
+   ]
+  },
+  {
+   "id": "checksums",
+   "icon": "file-check",
+   "name": {
+    "en": "Checksums",
+    "id": "Checksum"
+   },
+   "line": {
+    "en": "Prove a download is the file it says it is.",
+    "id": "Pastikan unduhan memang berkas yang dimaksud."
+   },
+   "tools": [
+    {
+     "id": "file-hash",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "file hash",
+     "name": {
+      "en": "Checksum of files",
+      "id": "Checksum berkas"
+     }
+    },
+    {
+     "id": "file-check",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "file check",
+     "name": {
+      "en": "Check files against checksums.txt",
+      "id": "Cocokkan berkas dengan checksums.txt"
+     }
+    },
+    {
+     "status": "soon",
+     "source": "owner-scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "checksums-more"
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "icon": "globe",
+   "name": {
+    "en": "Network checks",
+    "id": "Pemeriksaan jaringan"
+   },
+   "line": {
+    "en": "Look at a certificate, a site's headers, DNS and mail records.",
+    "id": "Periksa sertifikat, header situs, DNS, dan catatan email."
+   },
+   "tools": [
+    {
+     "id": "net-tls",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network tls check",
+     "name": {
+      "en": "Check a TLS certificate",
+      "id": "Periksa sertifikat TLS"
+     }
+    },
+    {
+     "id": "net-http",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network http show",
+     "name": {
+      "en": "Status, redirects and headers",
+      "id": "Status, redirect, dan header"
+     }
+    },
+    {
+     "id": "net-dns",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network dns show",
+     "name": {
+      "en": "DNS records",
+      "id": "Catatan DNS"
+     }
+    },
+    {
+     "id": "net-email",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network email check",
+     "name": {
+      "en": "MX, SPF and DMARC",
+      "id": "MX, SPF, dan DMARC"
+     }
+    },
+    {
+     "id": "net-domain",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network domain list",
+     "name": {
+      "en": "Certificate transparency",
+      "id": "Transparansi sertifikat"
+     }
+    },
+    {
+     "status": "soon",
+     "source": "owner-scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "network-more"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "icon": "key-round",
+   "name": {
+    "en": "Security tokens",
+    "id": "Token keamanan"
+   },
+   "line": {
+    "en": "Read what a token says, without sending it anywhere.",
+    "id": "Baca isi token tanpa mengirimnya ke mana pun."
+   },
+   "tools": [
+    {
+     "id": "jwt-show",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "security jwt show",
+     "name": {
+      "en": "Read a JWT",
+      "id": "Baca JWT"
+     }
+    },
+    {
+     "status": "soon",
+     "source": "owner-scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "security-more"
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "icon": "table",
+   "name": {
+    "en": "Data files",
+    "id": "Berkas data"
+   },
+   "line": {
+    "en": "Tidy, check and convert JSON, CSV and YAML.",
+    "id": "Rapikan, periksa, dan konversi JSON, CSV, dan YAML."
+   },
+   "tools": [
+    {
+     "id": "data-json",
+     "status": "soon",
+     "source": "owner-scope",
+     "name": {
+      "en": "JSON",
+      "id": "JSON"
+     }
+    },
+    {
+     "id": "data-csv",
+     "status": "soon",
+     "source": "owner-scope",
+     "name": {
+      "en": "CSV",
+      "id": "CSV"
+     }
+    },
+    {
+     "id": "data-yaml",
+     "status": "soon",
+     "source": "owner-scope",
+     "name": {
+      "en": "YAML",
+      "id": "YAML"
+     }
+    },
+    {
+     "status": "soon",
+     "source": "owner-scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "data-more"
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "icon": "video",
+   "name": {
+    "en": "Media",
+    "id": "Media"
+   },
+   "line": {
+    "en": "Video and sound files.",
+    "id": "Berkas video dan suara."
+   },
+   "tools": [
+    {
+     "status": "soon",
+     "source": "owner-scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "media-more"
+    }
+   ]
+  }
+ ]
+}

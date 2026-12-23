@@ -1,5 +1,4 @@
-import { CONTACT_EMAIL, SITE_HOST } from "../addresses";
-import { REPO_URL } from "../cli";
+import { CONTACT_EMAIL, REPO_URL, SITE_HOST } from "../addresses";
 import { SECURITY_EMAIL } from "./base/legal-base-en.js";
 import { webAnalytics } from "./base/legal-base-id.js";
 import { LEGAL_PATHS, type DeletionPage, type LegalPart } from "./part";

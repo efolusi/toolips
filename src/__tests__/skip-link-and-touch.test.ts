@@ -4,86 +4,62 @@ import { describe, expect, it } from "vitest";
 
 import { dictionaries } from "~/lib/i18n";
 
-const read = (path: string) =>
-  readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8");
-const css = read("app/globals.css");
+const read = (path: string) => readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8");
+const css = read("app/site.css");
+/** The declarations of the first rule whose selector is exactly `selector`. */
+const rule = (selector: string) => {
+  const at = css.indexOf(`${selector}{`);
+  return at < 0 ? "" : css.slice(at, css.indexOf("}", at));
+};
 
 describe("skip link", () => {
   it("is the first element in <body> and targets #main", () => {
-    expect(read("app/layout.tsx")).toMatch(
-      /<body>\s*<SkipLink label=\{dict\.nav\.skipToContent\} \/>\s*\{children\}/,
-    );
-    expect(read("components/SkipLink.tsx")).toMatch(/className="tlp-skip" href="#main"/);
+    expect(read("app/[lang]/layout.tsx")).toMatch(/<body>\s*<SkipLink label=\{dictionaries\[lang\]\.chrome\.skip\} \/>/);
+    expect(read("components/SkipLink.tsx")).toMatch(/className="tl-skip" href="#main"/);
   });
 
   it("is labelled in both languages", () => {
-    expect(dictionaries.en.nav.skipToContent).toBe("Skip to content");
-    expect(dictionaries.id.nav.skipToContent).toBe("Lewati ke konten");
+    expect(dictionaries.en.chrome.skip).toBe("Skip to content");
+    expect(dictionaries.id.chrome.skip).toBe("Lewati ke konten");
   });
 
-  it('lands on a focusable <main id="main"> on every page', () => {
-    // Every page (or the component it renders) under the root layout. global-error
-    // replaces the layout, so it carries no skip link and needs no target.
-    const files = [
-      "components/Landing.tsx",
-      "app/not-found.tsx",
-      "app/error.tsx",
-      "components/LegalDocument.tsx",
-    ];
-    for (const file of files) {
-      const mains =
-        read(file)
-          .replace(/\s+/g, " ")
-          .match(/<main\b[^>]*>/g) ?? [];
-      expect(mains, file).toHaveLength(1);
-      expect(mains[0], file).toMatch(/id="main" tabIndex=\{-1\}/);
-    }
+  it("stays in the focus order while hidden, is 44 px tall, and paints above the sticky header", () => {
+    const skip = rule(".tl-skip");
+    expect(skip).toMatch(/transform:translateY\(-200%\)/);
+    expect(skip).toMatch(/z-index:var\(--z-tooltip\)/);
+    expect(skip).toMatch(/min-height:var\(--tap-min\)/);
+    expect(skip).not.toMatch(/display:none|visibility:hidden/);
+    expect(css).toContain(".tl-skip:focus-visible{transform:none}");
   });
 
-  it("stays in the focus order while hidden and paints above the sticky header", () => {
-    const rule = css.match(/\.tlp-skip \{[^}]*\}/)?.[0] ?? "";
-    expect(rule).toMatch(/clip-path: inset\(50%\)/);
-    expect(rule).toMatch(/z-index: var\(--z-modal, 1300\)/);
-    expect(rule).not.toMatch(/display: none|visibility: hidden/);
-    expect(css).toMatch(/\.tlp-skip:focus \{ clip-path: none;/);
+  it("lands on one focusable <main id=\"main\"> on every page", () => {
+    expect(read("components/Page.tsx")).toMatch(/<main id="main" tabIndex=\{-1\}>/);
+    expect(read("app/[lang]/error.tsx")).toMatch(/<main id="main" tabIndex=\{-1\}/);
   });
 });
 
-describe("coarse-pointer touch targets", () => {
-  const block = css.slice(css.indexOf("@media (pointer: coarse) {"), css.indexOf("/* Skip link"));
-
-  it("grow the painted control instead of adding invisible overlays", () => {
-    expect(block.length).toBeGreaterThan(100);
-    expect(block).not.toMatch(/::after \{ content: "";/);
-    // The fine-pointer header overlays are switched off so grown controls never overlap.
-    expect(block).toMatch(
-      /\.tl-header \.tl-pill--sm::after, \.tl-header \.tl-iconbtn::after \{ content: none; \}/,
-    );
+describe("touch targets on a phone", () => {
+  it("give the copy button of the install line 44 px", () => {
+    expect(css).toMatch(/@media \(max-width:760px\)\{\.ef-copyfield__box\{height:auto;min-height:var\(--tap-min\)\}\.ef-copyfield \.ef-iconbtn\{min-width:var\(--tap-min\);min-height:var\(--tap-min\)\}\}/);
   });
 
-  it("covers every control the 768px touch audit found under 44px", () => {
-    for (const rule of [
-      ".tl-header .tl-pill--sm { height: var(--tap-min); }",
-      ".tl-iconbtn { width: var(--tap-min); height: var(--tap-min); }",
-      ".wordmark-lockup { min-height: var(--tap-min); }",
-      ".chip, .chip--md { min-height: var(--tap-min); }",
-      ".tlp-tool-chrome .icon-btn--md { flex: none; width: var(--tap-min); height: var(--tap-min); }",
-    ]) {
-      expect(block).toContain(rule);
-    }
-    expect(block).toMatch(
-      /\.ef-breadcrumb__link \{[^}]*min-width: var\(--tap-min\); min-height: var\(--tap-min\);/,
-    );
-    // At every pointer: footer links, the Efolusi credit, the copy button and the links under a block.
-    expect(css).toMatch(/\.tl-brand \{[^}]*min-height: var\(--tap-min\);/);
-    expect(css).toMatch(/\.tl-footer__links a \{[^}]*min-width: var\(--tap-min\); min-height: var\(--tap-min\);/);
-    expect(css).toMatch(/\.tl-footer__legal a \{[^}]*min-width: var\(--tap-min\); min-height: var\(--tap-min\); margin-block: calc\(\(19\.5px - var\(--tap-min\)\) \/ 2\);/);
-    expect(css).toMatch(/\.tl-copy__btn \{[^}]*min-height: var\(--tap-min\); min-width: var\(--tap-min\);/);
-    expect(css).toMatch(/\.tl-more \{[^}]*min-height: var\(--tap-min\);/);
+  it("give the header buttons, the chips, the catalog rows and the footer links 44 px", () => {
+    expect(css).toMatch(/@media \(pointer:coarse\),\(max-width:760px\)\{\.icon-btn,\.lang-btn,\.menu-btn\{min-width:var\(--tap-min\);height:var\(--tap-min\)\}\}/);
+    expect(css).toMatch(/\.cat-chip\{min-height:var\(--tap-min\)\}/);
+    expect(rule(".cat-item a,.cat-row")).toMatch(/min-height:var\(--tap-min\)/);
+    expect(css).toMatch(/@media \(max-width:760px\)\{\.foot-col a\{min-height:var\(--tap-min\)\}\}/);
   });
+});
 
-  it("leaves mouse-driven sizes alone", () => {
-    expect(css).toMatch(/\.tl-pill--sm \{ height: 40px;/);
-    expect(css).toMatch(/\.tl-iconbtn \{\s*box-sizing: border-box; width: 36px; height: 36px;/);
+describe("the side list of a legal page", () => {
+  it("has the same padding on every row, and rounded corners on all four in hover and when current", () => {
+    const row = rule(".legal-toc a");
+    expect(row).toMatch(/padding:var\(--space-2\) var\(--space-3\)/);
+    expect(row).toMatch(/border-radius:var\(--radius-sm\)/);
+    expect(rule(".legal-toc p")).toMatch(/padding:var\(--space-2\) var\(--space-3\)/);
+    expect(css).toMatch(/\.legal-toc a\[aria-current="true"\]\{background:var\(--accent-subtle\)/);
+    expect(css).toMatch(/@media \(hover:hover\)\{\.legal-toc a:hover\{background:var\(--surface-sunken\)/);
+    // No rule rounds only some corners of a row.
+    expect(css).not.toMatch(/\.legal-toc[^{]*\{[^}]*border-(?:top|bottom|start|end)-(?:left|right|start|end)-radius/);
   });
 });

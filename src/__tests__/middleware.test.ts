@@ -1,175 +1,118 @@
 import { NextRequest } from "next/server";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { config, middleware } from "../middleware";
+import nextConfig from "../../next.config.mjs";
 
-/**
- * Landing language routing, and the promise that it touches nothing else.
- *
- * The matcher here is deliberately broad because the CSP half of this
- * middleware needs every document response. That makes "only the landing routes
- * are redirected" a property of the body rather than of the matcher, so it is
- * asserted directly: a widened redirect would put a 307 in front of every page,
- * and nothing else in the build would notice.
- */
+// next.config.mjs lists the pages and the public files at build time and hands them to the middleware through env.
+process.env.TOOLIPS_PAGE_PATHS = nextConfig.env!.TOOLIPS_PAGE_PATHS;
+process.env.TOOLIPS_PUBLIC_FILES = nextConfig.env!.TOOLIPS_PUBLIC_FILES;
 
-const ORIGIN = "https://toolips.efolusi.com";
+/* The CSP of a prerendered page, as the built middleware has it once scripts/csp-hashes.mjs has filled the map: the
+   page's own inline scripts by hash, no nonce, every other directive as on a page rendered per request. */
+const TOOLS = ["'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='", "'sha256-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB='"];
+const NOT_FOUND = ["'sha256-CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC='"];
+vi.mock("../lib/script-hashes.js", async (original) => ({
+  ...(await original()),
+  PAGE_SCRIPT_HASHES: { "/en/tools": TOOLS, "/id/tools": TOOLS, "/en/not-found": NOT_FOUND, "/id/not-found": NOT_FOUND },
+}));
 
-function request(
-  path: string,
-  init: { cookies?: Record<string, string>; country?: string; proto?: string } = {},
-) {
-  const headers = new Headers();
-  if (init.proto) headers.set("x-forwarded-proto", init.proto);
-  if (init.country) headers.set("cf-ipcountry", init.country);
-  const cookie = Object.entries(init.cookies ?? {})
-    .map(([k, v]) => `${k}=${v}`)
-    .join("; ");
-  if (cookie) headers.set("cookie", cookie);
-  return new NextRequest(new URL(path, ORIGIN), { headers });
-}
+let middleware: (req: NextRequest) => Response;
+let pagePolicy: (path: string) => { nonce: string | null; policy: string };
+beforeAll(async () => {
+  vi.stubEnv("NODE_ENV", "production");
+  ({ middleware, pagePolicy } = (await import("../middleware")) as never);
+});
 
-/** The path a response redirects to, failing the test if it does not redirect. */
-function redirectPath(res: { headers: Headers }): string {
-  const location = res.headers.get("location");
-  expect(location, "expected a redirect").not.toBeNull();
-  return new URL(location ?? "", ORIGIN).pathname;
-}
+const get = (path: string, headers: Record<string, string> = {}) => middleware(new NextRequest(new URL(`https://toolips.efolusi.com${path}`), { headers }));
+const csp = (res: Response) => res.headers.get("content-security-policy") ?? "";
+const scriptSrc = (policy: string) => /script-src ([^;]*)/.exec(policy)?.[1] ?? "";
+const rewrite = (res: Response) => res.headers.get("x-middleware-rewrite");
 
-describe("landing language routing", () => {
-  it("sends a first-time Indonesian visitor to the Indonesian page", () => {
-    const res = middleware(request("/", { country: "ID" }));
-    expect(res.status).toBe(307);
-    expect(redirectPath(res)).toBe("/id");
+describe("the landing route `/`", () => {
+  it("sends a first-time Indonesian visitor to /id and everyone else to /en (307)", () => {
+    expect(get("/", { "cf-ipcountry": "ID" }).headers.get("location")).toBe("https://toolips.efolusi.com/id");
+    expect(get("/", { "cf-ipcountry": "US" }).headers.get("location")).toBe("https://toolips.efolusi.com/en");
+    expect(get("/").status).toBe(307);
   });
 
-  it("sends everyone else to English", () => {
-    expect(redirectPath(middleware(request("/", { country: "SG" })))).toBe("/en");
-    expect(redirectPath(middleware(request("/", { country: "US" })))).toBe("/en");
-    // No country header at all: a direct hit that never passed Cloudflare.
-    expect(redirectPath(middleware(request("/")))).toBe("/en");
-  });
-
-  it("lets a stored choice beat the country guess, in both directions", () => {
-    // The failure this prevents: an Indonesian reader who switched to English is
-    // thrown back to Indonesian on every later visit, and the reverse.
-    expect(redirectPath(middleware(request("/", { country: "ID", cookies: { lang: "en" } })))).toBe(
-      "/en",
-    );
-    expect(redirectPath(middleware(request("/", { country: "US", cookies: { lang: "id" } })))).toBe(
-      "/id",
-    );
-  });
-
-  it("ignores a cookie value that is not a locale", () => {
-    expect(redirectPath(middleware(request("/", { country: "ID", cookies: { lang: "xx" } })))).toBe(
-      "/id",
-    );
-  });
-
-  it("sends a visitor with an old session cookie to the landing page too", () => {
-    // '/' has no page of its own: only this redirect answers it. The hosted
-    // service is gone, but its cookie may still sit in a browser, and a visitor
-    // who carries it must not be left on a 404. Also under the name it had over HTTPS.
-    for (const name of ["better-auth.session_token", "__Secure-better-auth.session_token"]) {
-      const res = middleware(request("/", { country: "ID", cookies: { [name]: "abc" } }));
-      expect(res.status, name).toBe(307);
-      expect(redirectPath(res), name).toBe("/id");
-    }
-  });
-
-  it("remembers the language page being read, including a manual switch", () => {
-    const res = middleware(request("/id", { cookies: { lang: "en" } }));
-    expect(res.cookies.get("lang")?.value).toBe("id");
-    expect(middleware(request("/en", { cookies: { lang: "id" } })).cookies.get("lang")?.value).toBe(
-      "en",
-    );
-  });
-
-  it("does not rewrite the cookie when it already matches", () => {
-    expect(middleware(request("/id", { cookies: { lang: "id" } })).cookies.get("lang")).toBeUndefined();
-  });
-
-  it("redirects the landing route and nothing else", () => {
-    for (const path of ["/privacy", "/terms", "/en", "/id", "/en/privacy", "/id/terms", "/zzz"]) {
-      const res = middleware(request(path, { country: "ID" }));
-      expect(res.headers.get("location"), `${path} was redirected`).toBeNull();
-    }
-  });
-
-  it("never writes the language cookie on unprefixed routes", () => {
-    for (const path of ["/privacy", "/terms", "/zzz"]) {
-      expect(middleware(request(path, { country: "ID" })).cookies.get("lang"), path).toBeUndefined();
-    }
-  });
-
-  it("tells the layout which language the document is", () => {
-    // This is what puts the right value in <html lang>. It is a request header
-    // rather than a response header, so it is read back off the outgoing
-    // request the middleware hands to the renderer.
-    expect(middleware(request("/id")).headers.get("x-middleware-request-x-locale")).toBe("id");
-    expect(middleware(request("/en")).headers.get("x-middleware-request-x-locale")).toBe("en");
-    expect(middleware(request("/privacy")).headers.get("x-middleware-request-x-locale")).toBe("en");
-  });
-
-  it("still sets a Content-Security-Policy on every document it touches", () => {
-    // The language work shares this middleware with the nonce CSP. An early
-    // return in the wrong place would drop the header and nothing user-visible
-    // would break until a security review.
-    for (const path of ["/en", "/id", "/privacy"]) {
-      expect(middleware(request(path)).headers.get("Content-Security-Policy"), path).toBeTruthy();
-    }
-  });
-
-  it("keeps the matcher on all document routes", () => {
-    // Narrowing it to the landing pages would silently disable the CSP half.
-    expect(config.matcher).toEqual([
-      "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
-    ]);
+  it("lets a stored choice beat the country, and the country beat the browser", () => {
+    expect(get("/", { cookie: "lang=en", "cf-ipcountry": "ID" }).headers.get("location")).toMatch(/\/en$/);
+    expect(get("/", { cookie: "lang=id", "cf-ipcountry": "US" }).headers.get("location")).toMatch(/\/id$/);
+    expect(get("/", { "accept-language": "id-ID,id;q=0.9" }).headers.get("location")).toMatch(/\/id$/);
+    expect(get("/", { "accept-language": "en-US" }).headers.get("location")).toMatch(/\/en$/);
+    expect(get("/", { cookie: "lang=fr" }).headers.get("location")).toMatch(/\/en$/);
   });
 });
 
-describe("locale-prefixed pages", () => {
-  const header = (res: { headers: Headers }, name: string) =>
-    res.headers.get(`x-middleware-request-${name}`);
-
-  it("tells the renderer the language and the unprefixed route of every prefixed page", () => {
-    for (const locale of ["en", "id"]) {
-      for (const path of ["/privacy", "/terms", "/zzz", "/zzz/deeper"]) {
-        const res = middleware(request(`/${locale}${path}`));
-        expect(header(res, "x-locale"), `/${locale}${path}`).toBe(locale);
-        expect(header(res, "x-locale-path")).toBe(path);
-        expect(res.headers.get("Content-Security-Policy")).toBeTruthy();
-      }
-    }
+describe("a page under a language", () => {
+  it("is served as built, with the policy of its own inline scripts and no nonce", () => {
+    const res = get("/en/tools", { cookie: "lang=en" });
+    expect(rewrite(res)).toBeNull();
+    expect(scriptSrc(csp(res))).toBe(`'self' ${TOOLS.join(" ")} https://static.cloudflareinsights.com`);
+    expect(csp(res)).not.toContain("'nonce-");
+    expect(res.headers.get("cache-control")).toBe("private, no-cache, no-store, max-age=0, must-revalidate");
   });
 
-  it("never rewrites or redirects from middleware, with or without a TLS proxy in front", () => {
-    // The trap: behind nginx (X-Forwarded-Proto: https) with the server bound to
-    // 127.0.0.1, a middleware rewrite is treated as EXTERNAL, fetched over TLS
-    // against a plain-http port and answered with a 500. The prefix is mapped
-    // by next.config instead (locale-rewrites.mjs); this pins that decision.
-    for (const proto of [undefined, "https"]) {
-      for (const path of ["/id/privacy", "/en/zzz/deeper", "/id/zzz", "/id/en", "/privacy"]) {
-        const res = middleware(request(path, { proto }));
-        expect(res.headers.get("x-middleware-rewrite"), path).toBeNull();
-        expect(res.headers.get("location"), path).toBeNull();
-        expect(res.headers.get("x-middleware-next")).toBe("1");
-      }
-    }
+  it("hands the render no nonce, also when the client sent one", () => {
+    const res = get("/en/tools", { "x-nonce": "from-the-client" });
+    expect(res.headers.get("x-middleware-request-x-nonce")).toBeNull();
+    expect(res.headers.get("x-middleware-request-content-security-policy")).toBe(csp(res));
   });
 
-  it("lets the prefix beat the stored choice, and remembers it", () => {
-    const res = middleware(request("/id/privacy", { cookies: { lang: "en" }, country: "US" }));
-    expect(header(res, "x-locale")).toBe("id");
-    expect(res.cookies.get("lang")?.value).toBe("id");
+  it("remembers the language being read, only when it changed, and then keeps no shared copy", () => {
+    const first = get("/id/tools");
+    expect(first.headers.get("set-cookie")).toMatch(/^lang=id; Path=\/; .*Max-Age=31536000; SameSite=lax/i);
+    expect(first.headers.get("cache-control")).toBe("private, no-store");
+    expect(get("/id/tools", { cookie: "lang=id" }).headers.get("set-cookie")).toBeNull();
   });
 
-  it("gives unprefixed pages the language their content uses", () => {
-    // Pages used to read the cookie themselves while <html lang> said "en".
-    expect(header(middleware(request("/privacy", { cookies: { lang: "id" } })), "x-locale")).toBe("id");
-    expect(header(middleware(request("/privacy", { country: "ID" })), "x-locale")).toBe("id");
-    expect(header(middleware(request("/privacy")), "x-locale")).toBe("en");
-    expect(header(middleware(request("/privacy")), "x-locale-path")).toBe("/privacy");
+  it("that does not exist gets the 404 of that language, with status 404 and that page's policy", () => {
+    const res = get("/id/nope");
+    expect(rewrite(res)).toBe("https://toolips.efolusi.com/id/not-found");
+    expect(res.status).toBe(404);
+    expect(scriptSrc(csp(res))).toContain(NOT_FOUND[0]);
+    // The 404 page itself is no page to visit.
+    expect(rewrite(get("/en/not-found"))).toBe("https://toolips.efolusi.com/en/not-found");
+    expect(get("/en/not-found").status).toBe(404);
+  });
+});
+
+describe("a path without a language", () => {
+  it("is the page in the reader's language, from that language's build, under the address typed", () => {
+    expect(rewrite(get("/tools", { cookie: "lang=id" }))).toBe("https://toolips.efolusi.com/id/tools");
+    expect(rewrite(get("/privacy", { "cf-ipcountry": "US" }))).toBe("https://toolips.efolusi.com/en/privacy");
+    expect(scriptSrc(csp(get("/tools", { cookie: "lang=en" })))).toContain(TOOLS[0]);
+  });
+
+  it("that no page has gets the 404 of the reader's language", () => {
+    const res = get("/nope.php", { cookie: "lang=id" });
+    expect(rewrite(res)).toBe("https://toolips.efolusi.com/id/not-found");
+    expect(res.status).toBe(404);
+  });
+
+  it("never writes the language cookie", () => {
+    expect(get("/tools").headers.get("set-cookie")).toBeNull();
+  });
+});
+
+describe("files and routes that are not pages", () => {
+  it.each(["/robots.txt", "/sitemap.xml", "/healthz", "/og/en.png", "/samples/toolips-qr.png", "/brand/apple.svg", "/favicon.ico"])("%s passes through untouched", (path) => {
+    const res = get(path);
+    expect(rewrite(res)).toBeNull();
+    expect(res.headers.get("location")).toBeNull();
+    expect(res.status).toBe(200);
+  });
+});
+
+describe("pagePolicy", () => {
+  it("gives a path no prerendered page has a fresh nonce and the site's own script hash", () => {
+    const { nonce, policy } = pagePolicy("/en/whatever");
+    expect(nonce).toMatch(/^[A-Za-z0-9+/=]{24}$/);
+    expect(scriptSrc(policy)).toMatch(/^'self' 'nonce-[^']+' 'sha256-[^']+' https:\/\/static\.cloudflareinsights\.com$/);
+    expect(pagePolicy("/en/whatever").nonce).not.toBe(nonce);
+  });
+
+  it("gives a path that only names a property every object has the nonce policy", () => {
+    for (const path of ["__proto__", "constructor", "toString", "hasOwnProperty"]) expect(pagePolicy(path).nonce, path).toMatch(/^[A-Za-z0-9+/=]{24}$/);
   });
 });

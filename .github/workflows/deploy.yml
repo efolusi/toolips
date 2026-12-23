@@ -36,6 +36,9 @@ jobs:
       - run: pnpm test
       # Build before any secret is on disk or in the environment.
       - run: pnpm exec opennextjs-cloudflare build
+      # Every page is prerendered; its CSP allows its inline scripts by hash. This writes each page's hashes into the
+      # built middleware, and stops the deploy when a page was not prerendered.
+      - run: node scripts/csp-hashes.mjs
       - run: pnpm exec opennextjs-cloudflare deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

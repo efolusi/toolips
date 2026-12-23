@@ -47,21 +47,25 @@ export function readmeUpToLicense(text) {
 }
 
 /**
- * The runs the page shows, in order, in one private folder. Each run is
- * `{ id, args, show }`: `show: false` makes an input the page does not show.
- * The page prints `toolips <args>` and the output below it, as typed and as printed.
+ * The runs the site shows whose text is the same on every computer, in order, in one private folder. Each run is
+ * `{ id, args, show, env }`: `show: false` makes an input the site does not show; `env` adds to the environment
+ * (the skill install's dry run names the home folder, so it runs with HOME=/Users/you, as the site shows it).
+ * The site prints `toolips <args>` and the output below it, as typed and as printed (src/lib/cli.ts, RUNS).
  */
 export const RUNS = [
-  { id: "receipt1", show: false, args: ["image", "qr", "create", "receipt 1", "--to", "receipt-1.png"] },
-  { id: "receipt2", show: false, args: ["image", "qr", "create", "receipt 2", "--scale", "10", "--to", "receipt-2.png"] },
-  { id: "receipt3", show: false, args: ["image", "qr", "create", "receipt 3", "--scale", "12", "--to", "receipt-3.png"] },
+  { id: "pageA", show: false, args: ["image", "qr", "create", "page a", "--to", "a.png"] },
+  { id: "pageB", show: false, args: ["image", "qr", "create", "page b", "--to", "b.png"] },
+  { id: "pdfA", show: false, args: ["image", "merge", "a.png", "--to", "a.pdf"] },
+  { id: "pdfB", show: false, args: ["image", "merge", "b.png", "--to", "b.pdf"] },
+  { id: "photo", show: false, args: ["image", "convert", "a.png", "--to", "photo.jpg"] },
   { id: "qr", args: ["image", "qr", "create", "https://toolips.efolusi.com", "--to", "toolips.png"] },
-  { id: "merge", args: ["image", "merge", "receipt-1.png", "receipt-2.png", "receipt-3.png", "--to", "receipts.pdf"] },
-  { id: "move", args: ["document", "pdf", "page", "move", "receipts.pdf", "--pages", "3", "--after", "0", "--to", "sorted.pdf"] },
-  { id: "list", args: ["document", "pdf", "page", "list", "sorted.pdf"] },
-  { id: "again", args: ["document", "pdf", "page", "move", "receipts.pdf", "--pages", "3", "--after", "0", "--to", "sorted.pdf"] },
-  { id: "hash", args: ["file", "hash", "toolips.png"] },
-  { id: "jsonError", args: ["document", "pdf", "page", "move", "receipts.pdf", "--pages", "3", "--after", "0", "--to", "sorted.pdf", "-o", "json", "--pretty"] },
+  { id: "merge", args: ["document", "pdf", "merge", "a.pdf", "b.pdf", "--to", "out.pdf"] },
+  { id: "again", args: ["document", "pdf", "merge", "a.pdf", "b.pdf", "--to", "out.pdf"] },
+  { id: "dry", args: ["document", "pdf", "merge", "a.pdf", "b.pdf", "--to", "merged.pdf", "--dry-run"] },
+  { id: "strip", args: ["image", "strip", "photo.jpg", "--to", "clean.jpg"] },
+  { id: "stripAgain", args: ["image", "strip", "photo.jpg", "--to", "clean.jpg"] },
+  { id: "stripJson", args: ["image", "strip", "photo.jpg", "--to", "clean.jpg", "-o", "json", "--pretty"] },
+  { id: "skill", args: ["agent", "skill", "install", "--dry-run"], env: { HOME: "/Users/you" } },
 ];
 
 /** A run's printed text, with the time it took left out (it differs on every run). */
@@ -89,7 +93,7 @@ export function liveSamples(dir) {
       const result = spawnSync("python3", ["-c", AT_A_TERMINAL, join(resolve(dir), "toolips"), ...run.args], {
         cwd: work,
         encoding: "utf8",
-        env: { ...process.env, NO_COLOR: "1", TERM: "dumb" },
+        env: { ...process.env, NO_COLOR: "1", TERM: "dumb", ...(run.env ?? {}) },
       });
       if (run.show === false) continue;
       const command = `toolips ${run.args.map((a) => (a.includes(" ") ? `"${a}"` : a)).join(" ")}`;

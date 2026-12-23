@@ -7,12 +7,15 @@ import { GET as cardId } from "~/app/og/id.png/route";
 import { dictionaries, LOCALES } from "~/lib/i18n";
 import { LEGAL_PAGES, LEGAL_ROUTES } from "~/lib/legal/part";
 import { legalMetadata } from "~/lib/legal/pages";
-import { landingMetadata, OG_PATHS, OG_SIZE, socialMetadata } from "~/lib/metadata";
+import { OG_PATHS, OG_SIZE, pageMetadata, socialMetadata } from "~/lib/metadata";
+import { say } from "~/lib/facts";
 import { OgCard } from "~/lib/og-card";
 
 // The address of each card is written out here on purpose: a crawler reads it from the page,
 // so a rename must be a decision and not a side effect.
 const CARD = { en: "/og/en.png", id: "/og/id.png" } as const;
+
+const landingMetadata = (lang: (typeof LOCALES)[number]) => pageMetadata(lang, "/", dictionaries[lang].home);
 
 describe("the social card of a page", () => {
   it("has the address and the size every network accepts", () => {
@@ -26,7 +29,7 @@ describe("the social card of a page", () => {
     const twitter = [meta.twitter?.images].flat();
     expect(open).toHaveLength(1);
     expect(twitter).toHaveLength(1);
-    expect(open[0]).toMatchObject({ url: CARD[lang], width: 1200, height: 630, alt: dictionaries[lang].meta.card });
+    expect(open[0]).toMatchObject({ url: CARD[lang], width: 1200, height: 630, alt: dictionaries[lang].home.card });
     expect(String(twitter[0])).toBe(CARD[lang]);
   });
 
@@ -41,13 +44,13 @@ describe("the social card of a page", () => {
   it("is not the card of a page that names none: the layout names no Open Graph and no Twitter object", async () => {
     // Next replaces `openGraph` as a whole, so a layout that named a title or an address would
     // show on every page that gives none of its own.
-    const layout = (await import("node:fs")).readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+    const layout = (await import("node:fs")).readFileSync(new URL("../app/[lang]/layout.tsx", import.meta.url), "utf8");
     expect(layout).not.toMatch(/openGraph|twitter:/);
   });
 
   it.each(LOCALES)("says the tagline of its own language (%s)", (lang) => {
-    const markup = renderToStaticMarkup(createElement(OgCard, { lang }));
-    expect(markup).toContain(dictionaries[lang].meta.card);
+    const markup = renderToStaticMarkup(createElement(OgCard, { lang, logoSrc: "data:," }));
+    expect(markup).toContain(dictionaries[lang].home.card);
     expect(markup).toContain("toolips");
     expect(markup).toContain("toolips.efolusi.com");
   });
@@ -55,13 +58,13 @@ describe("the social card of a page", () => {
   it("says no retired claim on either card", () => {
     for (const lang of LOCALES) {
       // The words on the card, without the path of the mark.
-      const words = renderToStaticMarkup(createElement(OgCard, { lang })).replace(/<svg[\s\S]*?<\/svg>/g, "");
+      const words = renderToStaticMarkup(createElement(OgCard, { lang, logoSrc: "data:," }));
       expect(words).not.toMatch(/84|browser tools|MCP|REST|\bPro\b|toolips\.xyz|Drop\. Fix\. Download/i);
     }
   });
 
   it("is not the same text in both languages", () => {
-    expect(dictionaries.id.meta.card).not.toBe(dictionaries.en.meta.card);
+    expect(dictionaries.id.home.card).not.toBe(dictionaries.en.home.card);
   });
 
   it("serves a different picture for each language", async () => {
@@ -79,7 +82,7 @@ describe("the social card of a page", () => {
 
   it("gives a page its own title, address and description, never the landing page's", () => {
     const page = socialMetadata("id", { path: "/privacy", title: "Kebijakan Privasi · Toolips", description: "x" });
-    expect(page.openGraph).toMatchObject({ url: "/id/privacy", title: "Kebijakan Privasi · Toolips", locale: "id_ID" });
+    expect(page.openGraph).toMatchObject({ url: "/id/privacy", title: "Kebijakan Privasi · Toolips", locale: "id_ID", siteName: "toolips" });
     const landing = landingMetadata("id");
     expect(landing.openGraph).toMatchObject({ url: "/id", locale: "id_ID" });
   });
@@ -102,7 +105,7 @@ describe("the metadata of each page", () => {
 
   it.each(LOCALES)("gives the landing page the title of its language, without the brand twice (%s)", (lang) => {
     const meta = landingMetadata(lang);
-    expect(meta.title).toEqual({ absolute: dictionaries[lang].meta.title });
-    expect(dictionaries[lang].meta.title.match(/Toolips/g)).toHaveLength(1);
+    expect(meta.title).toEqual({ absolute: say(lang, dictionaries[lang].home.title) });
+    expect(dictionaries[lang].home.title.match(/toolips/gi)).toHaveLength(1);
   });
 });

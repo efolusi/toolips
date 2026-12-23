@@ -26,6 +26,6 @@ describe("GET /healthz", () => {
 
   it("gets the commit from the build: next.config.mjs bakes GITHUB_SHA into RELEASE_SHA", () => {
     const config = readFileSync(fileURLToPath(new URL("../../next.config.mjs", import.meta.url)), "utf8");
-    expect(config).toMatch(/env: \{ RELEASE_SHA: process\.env\.GITHUB_SHA \?\? "" \}/);
+    expect(config).toMatch(/RELEASE_SHA: process\.env\.GITHUB_SHA \?\? "",/);
   });
 });

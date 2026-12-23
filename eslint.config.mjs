@@ -78,7 +78,8 @@ export default [
       "react/display-name": "off",
       "react/no-unescaped-entities": "off",
       "@next/next/no-html-link-for-pages": "off",
-      "@next/next/no-img-element": "warn",
+      // The site's pictures are a few small files served as they are; Next's image optimizer does not run on the Worker.
+      "@next/next/no-img-element": "off",
 
       // ── Correctness stays ERROR (real bug classes) ──
       "react-hooks/rules-of-hooks": "error",

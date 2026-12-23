@@ -1,24 +1,28 @@
-// One legal page: the base text every Efolusi product shares and the Toolips
-// part, joined in lib/legal/pages.ts, between the site's header and footer.
-// A server component; the page has no state and no script of its own.
+// One legal page: the base text every Efolusi product shares and the toolips part, joined in src/lib/legal/pages.ts,
+// in the site's frame. The text is the shared base as it is; only the frame around it is the site's.
 
+import { Icon } from "@efolusi/meridian/icons/Icon.js";
+import { Section } from "@efolusi/meridian/marketing/Section.js";
 import { Fragment } from "react";
-import { SiteFooter, SiteNav } from "~/components/SiteNav";
+
+import { icon } from "~/components/icons/names";
+import { LegalToc } from "~/components/LegalToc";
+import { Page } from "~/components/Page";
 import type { Locale } from "~/lib/i18n";
 import { parseInline } from "~/lib/legal/base/legal-inline.js";
-import type { LegalBlock, LegalPage } from "~/lib/legal/part";
 import { LEGAL_DOCS } from "~/lib/legal/pages";
+import { LEGAL_ROUTES, type LegalBlock, type LegalPage } from "~/lib/legal/part";
 
-/** Text with `code` spans: the Toolips part names commands and folders that way. */
-function Text({ text }: { text: string }) {
+/** Text with `code` spans: the toolips part names commands and folders that way. */
+function Code({ text }: { text: string }) {
   return text.split(/`([^`]+)`/).map((piece, i) => (i % 2 === 1 ? <code key={i}>{piece}</code> : <Fragment key={i}>{piece}</Fragment>));
 }
 
 function Inline({ text, lang }: { text: string; lang: Locale }) {
-  return parseInline(text, lang).map((part, i) => {
+  return parseInline(text, lang).map((part: { type: string; text: string; href?: string }, i: number) => {
     if (part.type === "strong") return <strong key={i}>{part.text}</strong>;
     if (part.type === "link") return <a key={i} href={part.href}>{part.text}</a>;
-    return <Text key={i} text={part.text} />;
+    return <Code key={i} text={part.text} />;
   });
 }
 
@@ -39,7 +43,7 @@ function Block({ block, lang }: { block: LegalBlock; lang: Locale }) {
   }
   if ("table" in block) {
     return (
-      <div className="tl-legal__table">
+      <div className="legal-table">
         <table>
           <thead>
             <tr>
@@ -76,32 +80,26 @@ function Block({ block, lang }: { block: LegalBlock; lang: Locale }) {
   );
 }
 
-export async function LegalDocument({ page, lang }: { page: LegalPage; lang: Locale }) {
+export function LegalDocument({ page, lang }: { page: LegalPage; lang: Locale }) {
   const doc = LEGAL_DOCS[page][lang];
   return (
-    <div className="tl-page tl-page--tall">
-      <SiteNav locale={lang} />
-      <main id="main" tabIndex={-1}>
-        <article className="tl-legal">
-          <h1 className="tl-legal__title">{doc.title}</h1>
-          <p className="tl-legal__lead">{doc.metaLine}</p>
-
-          <div className="blog-prose tl-legal__body">
+    <Page lang={lang} path={LEGAL_ROUTES[page]}>
+      <Section tone="band" className="legal-band">
+        <div className="legal-top">
+          <h1 className="legal-h1">{doc.title}</h1>
+          <p className="t-small legal-lead">
+            <Icon name={icon("scroll-text")} size={16} />
+            {doc.metaLine}
+          </p>
+        </div>
+      </Section>
+      <section className="legal-body">
+        <div className="wrap legal">
+          <LegalToc head={doc.contentsHead} sections={doc.sections.map((s) => ({ id: s.id, head: s.head }))} />
+          <article className="prose">
             {doc.intro.map((block, i) => (
               <Block key={i} block={block} lang={lang} />
             ))}
-
-            <nav aria-label={doc.contentsHead} className="tl-legal__contents">
-              <p className="tl-legal__contents-head">{doc.contentsHead}</p>
-              <ol>
-                {doc.sections.map((section) => (
-                  <li key={section.id}>
-                    <a href={`#${section.id}`}>{section.head}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-
             {doc.sections.map((section) => (
               <section key={section.id} aria-labelledby={section.id}>
                 <h2 id={section.id}>{section.head}</h2>
@@ -110,10 +108,9 @@ export async function LegalDocument({ page, lang }: { page: LegalPage; lang: Loc
                 ))}
               </section>
             ))}
-          </div>
-        </article>
-      </main>
-      <SiteFooter locale={lang} />
-    </div>
+          </article>
+        </div>
+      </section>
+    </Page>
   );
 }
