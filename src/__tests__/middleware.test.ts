@@ -96,7 +96,7 @@ describe("a path without a language", () => {
 });
 
 describe("files and routes that are not pages", () => {
-  it.each(["/robots.txt", "/sitemap.xml", "/healthz", "/og/en.png", "/samples/toolips-qr.png", "/brand/apple.svg", "/favicon.ico"])("%s passes through untouched", (path) => {
+  it.each(["/robots.txt", "/sitemap.xml", "/healthz", "/og/en.png", "/samples/toolips-qr.png", "/brand/apple.svg", "/favicon.ico", "/icon.svg", "/apple-icon.png"])("%s passes through untouched", (path) => {
     const res = get(path);
     expect(rewrite(res)).toBeNull();
     expect(res.headers.get("location")).toBeNull();

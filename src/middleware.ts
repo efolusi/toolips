@@ -26,7 +26,7 @@ const YEAR_SECONDS = 60 * 60 * 24 * 365;
 const PAGE_CACHE_CONTROL = "private, no-cache, no-store, max-age=0, must-revalidate";
 
 /** The paths that are not pages: the files in public/ and the routes of src/app outside [lang]. */
-const OWN_ROUTES = new Set(["/robots.txt", "/sitemap.xml", "/healthz", "/og/en.png", "/og/id.png", "/icon.png", "/apple-icon.png", "/favicon.ico"]);
+const OWN_ROUTES = new Set(["/robots.txt", "/sitemap.xml", "/healthz", "/og/en.png", "/og/id.png", "/icon.svg", "/apple-icon.png", "/favicon.ico"]);
 let publicFileSet: Set<string> | undefined;
 function isFile(path: string): boolean {
   publicFileSet ??= new Set(JSON.parse(process.env.TOOLIPS_PUBLIC_FILES ?? "[]") as string[]);

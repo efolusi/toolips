@@ -49,7 +49,7 @@ describe("the social card of a page", () => {
   });
 
   it.each(LOCALES)("says the tagline of its own language (%s)", (lang) => {
-    const markup = renderToStaticMarkup(createElement(OgCard, { lang, logoSrc: "data:," }));
+    const markup = renderToStaticMarkup(createElement(OgCard, { lang }));
     expect(markup).toContain(dictionaries[lang].home.card);
     expect(markup).toContain("toolips");
     expect(markup).toContain("toolips.efolusi.com");
@@ -58,7 +58,7 @@ describe("the social card of a page", () => {
   it("says no retired claim on either card", () => {
     for (const lang of LOCALES) {
       // The words on the card, without the path of the mark.
-      const words = renderToStaticMarkup(createElement(OgCard, { lang, logoSrc: "data:," }));
+      const words = renderToStaticMarkup(createElement(OgCard, { lang })).replace(/<svg[\s\S]*?<\/svg>/g, "");
       expect(words).not.toMatch(/84|browser tools|MCP|REST|\bPro\b|toolips\.xyz|Drop\. Fix\. Download/i);
     }
   });
@@ -107,5 +107,19 @@ describe("the metadata of each page", () => {
     const meta = landingMetadata(lang);
     expect(meta.title).toEqual({ absolute: say(lang, dictionaries[lang].home.title) });
     expect(dictionaries[lang].home.title.match(/toolips/gi)).toHaveLength(1);
+  });
+});
+
+describe("the toolips mark", () => {
+  it("is the shape of brand/logos/toolips.svg in toolips teal, boxed in the header, the tab icon and the share picture, bare in the footer", async () => {
+    const { readFileSync } = await import("node:fs");
+    const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    const { TOOLIPS_MARK_PATH } = await import("~/components/ToolipsMark");
+    expect(read("app/icon.svg")).toContain(TOOLIPS_MARK_PATH);
+    expect(read("app/icon.svg")).toMatch(/rect \{ fill: #0A7686; \}[\s\S]*prefers-color-scheme: dark\) \{ rect \{ fill: #4FD1E0; \}/);
+    expect(read("components/SiteHeader.tsx")).toContain("<ToolipsMark boxed />");
+    expect(read("components/SiteFooter.tsx")).toContain("<ToolipsMark />");
+    expect(renderToStaticMarkup(createElement(OgCard, { lang: "en" }))).toContain(TOOLIPS_MARK_PATH);
+    expect(read("app/site.css")).toContain(".tl-logo__box,.tl-logo__mark{fill:var(--terminal-cyan)}");
   });
 });

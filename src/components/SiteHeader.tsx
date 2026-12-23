@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { icon } from "~/components/icons/names";
 import { LocaleSwitchLink } from "~/components/LocaleSwitchLink";
+import { ToolipsMark } from "~/components/ToolipsMark";
 import { REPO_URL } from "~/lib/addresses";
 import type { Dictionary } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
@@ -71,7 +72,7 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
     <header className="site-header">
       <div className="wrap bar">
         <a className="logo" href={localizedPath(lang, "/")} aria-label={t.home}>
-          <img src="/brand/efolusi-owl-240.png" width={32} height={32} alt="" />
+          <ToolipsMark boxed />
           <span>toolips</span>
         </a>
         <nav className="nav-links" aria-label={t.mainNav}>

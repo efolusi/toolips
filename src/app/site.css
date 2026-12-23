@@ -21,6 +21,7 @@
   --text-link-hover:color-mix(in oklab,var(--tl-teal) 70%,var(--sand-950));
   --focus-ring-color:var(--tl-teal);
   --band:var(--surface-subtle);
+  --tl-logo-ink:var(--sand-25);
   /* the pictures: toolips' accent object in every picture takes Meridian's illustration accent tokens, set to the teal */
   --art-ac-top:var(--illustration-accent-top);--art-ac-left:var(--illustration-accent-left);--art-ac-right:var(--illustration-accent-right);
   --art-ink:var(--illustration-ink);
@@ -43,6 +44,7 @@
   --art-glyph:var(--illustration-ink);
 }
 [data-theme="dark"]{
+  --tl-logo-ink:var(--surface-page);
   --accent-subtle-border:color-mix(in oklab,var(--tl-teal) 32%,var(--surface-card));
   --accent-hover:color-mix(in oklab,var(--tl-teal) 82%,var(--sand-25));
   --accent-active:color-mix(in oklab,var(--tl-teal) 82%,var(--sand-950));
@@ -59,6 +61,7 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
+    --tl-logo-ink:var(--surface-page);
     --accent-subtle-border:color-mix(in oklab,var(--tl-teal) 32%,var(--surface-card));
     --accent-hover:color-mix(in oklab,var(--tl-teal) 82%,var(--sand-25));
     --accent-active:color-mix(in oklab,var(--tl-teal) 82%,var(--sand-950));
@@ -147,7 +150,11 @@ button:disabled{cursor:not-allowed}
 .bar{display:flex;align-items:center;gap:var(--space-6);min-height:var(--space-16)}
 .logo{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--text-primary);text-decoration:none;font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--text-2xl);letter-spacing:var(--tracking-tight);min-height:var(--tap-min)}
 @media (hover:hover){.logo:hover{color:var(--text-primary)}}
-.logo img{width:var(--space-8);height:var(--space-8);border-radius:var(--radius-full)}
+.logo .tl-logo{width:var(--space-8);height:var(--space-8);flex-shrink:0}
+/* the toolips mark in toolips teal (src/components/ToolipsMark.tsx): the box and the bare mark take the teal of the
+   theme, the mark in the box the light ink */
+.tl-logo__box,.tl-logo__mark{fill:var(--terminal-cyan)}
+.tl-logo__ink{fill:var(--tl-logo-ink)}
 .nav-links{display:flex;gap:var(--space-1);margin-inline-start:var(--space-4)}
 .nav-links a{color:var(--text-secondary);text-decoration:none;font-size:var(--text-md);font-weight:var(--weight-medium);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);min-height:var(--control-h-md);display:inline-flex;align-items:center;transition-property:color,background-color;transition-duration:var(--dur-fast)}
 @media (hover:hover){.nav-links a:hover{color:var(--text-primary);background:var(--surface-sunken)}}

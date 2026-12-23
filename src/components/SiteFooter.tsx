@@ -1,5 +1,6 @@
 // The footer of every page: the brand line, four columns of links and the company line.
 
+import { ToolipsMark } from "~/components/ToolipsMark";
 import { CHANGELOG_URL, LICENSE_URL, README_URL, RELEASES_URL, REPO_URL } from "~/lib/addresses";
 import { say } from "~/lib/facts";
 import { dictionaries, type Locale } from "~/lib/i18n";
@@ -21,7 +22,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
         <div className="foot-top">
           <div className="foot-brand">
             <a className="logo" href={page("/")} aria-label={t.chrome.home}>
-              <img src="/brand/efolusi-owl-240.png" width={32} height={32} alt="" />
+              <ToolipsMark />
               <span>toolips</span>
             </a>
             <p className="t-small">{f.tag}</p>

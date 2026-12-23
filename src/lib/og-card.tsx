@@ -1,20 +1,18 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { BOX, TOOLIPS_MARK_PATH } from "~/components/ToolipsMark";
 import { SITE_HOST } from "~/lib/addresses";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { OG_SIZE } from "~/lib/metadata";
 
-/** The logo of the header (public/brand), as the card embeds it. Read when the card is built, at build time. */
-function logo(): string {
-  return `data:image/png;base64,${readFileSync(join(process.cwd(), "public", "brand", "efolusi-owl-240.png")).toString("base64")}`;
-}
+/** toolips teal and the light ink of the boxed mark (Meridian's --terminal-cyan and --sand-25 of the light theme). */
+const TEAL = "#0A7686";
+const INK = "#FCFBF9";
 
 /**
- * The social card of one language: the logo and the name of the header, and the heading of the home page
- * (dictionaries[lang].home.card).
+ * The social card of one language: the boxed toolips mark and the name, as the header shows them, and the heading of
+ * the home page (dictionaries[lang].home.card). A picture drawn by the card itself: nothing is read from disk.
  */
-export function OgCard({ lang, logoSrc = logo() }: { lang: Locale; logoSrc?: string }) {
+export function OgCard({ lang }: { lang: Locale }) {
   return (
     <div
       style={{
@@ -39,7 +37,10 @@ export function OgCard({ lang, logoSrc = logo() }: { lang: Locale; logoSrc?: str
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
-          <img src={logoSrc} width={140} height={140} alt="" style={{ borderRadius: 70 }} />
+          <svg viewBox="0 0 64 64" width={140} height={140}>
+            <rect width="64" height="64" rx={BOX.radius} fill={TEAL} />
+            <path transform={`translate(${BOX.offset} ${BOX.offset}) scale(${BOX.scale})`} d={TOOLIPS_MARK_PATH} fill={INK} />
+          </svg>
           <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -6, lineHeight: 1 }}>toolips</div>
         </div>
         <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.15, maxWidth: 940 }}>

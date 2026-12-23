@@ -1,5 +1,5 @@
 {
- "_about": "The toolips catalog: the pages read it, so a tool joins without a redesign. Eight kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or owner-scope (a kind the owner named). No tool name is invented: a kind's road ahead is one row, 'And many more'. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
+ "_about": "The toolips catalog: the pages read it, so a tool joins without a redesign. Eight kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or scope (a kind of file the product covers, not built yet). No tool name is invented: a kind's road ahead is one row, 'And many more'. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
  "kinds": [
   {
    "id": "documents",
@@ -146,7 +146,7 @@
     {
      "id": "office-to-pdf",
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "name": {
       "en": "Word, Excel and PowerPoint to PDF",
       "id": "Word, Excel, dan PowerPoint ke PDF"
@@ -154,7 +154,7 @@
     },
     {
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "more": true,
      "name": {
       "en": "And many more",
@@ -258,7 +258,7 @@
     },
     {
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "more": true,
      "name": {
       "en": "And many more",
@@ -292,7 +292,7 @@
     },
     {
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "more": true,
      "name": {
       "en": "And many more",
@@ -336,7 +336,7 @@
     },
     {
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "more": true,
      "name": {
       "en": "And many more",
@@ -410,7 +410,7 @@
     },
     {
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "more": true,
      "name": {
       "en": "And many more",
@@ -444,7 +444,7 @@
     },
     {
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "more": true,
      "name": {
       "en": "And many more",
@@ -469,7 +469,7 @@
     {
      "id": "data-json",
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "name": {
       "en": "JSON",
       "id": "JSON"
@@ -478,7 +478,7 @@
     {
      "id": "data-csv",
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "name": {
       "en": "CSV",
       "id": "CSV"
@@ -487,7 +487,7 @@
     {
      "id": "data-yaml",
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "name": {
       "en": "YAML",
       "id": "YAML"
@@ -495,7 +495,7 @@
     },
     {
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "more": true,
      "name": {
       "en": "And many more",
@@ -519,7 +519,7 @@
    "tools": [
     {
      "status": "soon",
-     "source": "owner-scope",
+     "source": "scope",
      "more": true,
      "name": {
       "en": "And many more",
