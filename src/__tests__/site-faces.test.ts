@@ -7,15 +7,16 @@ import { LOCALES } from "~/lib/i18n";
 import { codePoints, woff2ToSfnt } from "../../scripts/font/woff2.mjs";
 import { PAGES, readable, renderPage } from "./site-pages";
 
-// The heading face and the code face are cuts of Bricolage Grotesque and JetBrains Mono (scripts/font/subset.mjs). A
-// line of copy with a character a cut lacks would show that one character in the fallback face, so every character of
-// every page, in both languages, must be in both files, and the unicode-range the layout declares must be the range the
+// The three faces are cuts of Bricolage Grotesque, JetBrains Mono and Figtree (scripts/font/subset.mjs). A line of
+// copy with a character a cut lacks would show that one character in the fallback face, so every character of every
+// page, in both languages, must be in each file, and the unicode-range the layout declares must be the range the
 // script cut. Reading each file also holds it to what a browser accepts (scripts/font/woff2.mjs).
 const file = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const layout = readFileSync(file("../app/[lang]/layout.tsx"), "utf8");
 const FACES = [
   { name: "BricolageGrotesque-Latin.woff2", under: 45_000 },
   { name: "JetBrainsMono-Latin.woff2", under: 30_000 },
+  { name: "Figtree-Latin.woff2", under: 15_000 },
 ].map((face) => {
   const bytes = readFileSync(file(`../fonts/${face.name}`));
   return { ...face, bytes, mapped: codePoints(woff2ToSfnt(bytes)) as Set<number> };
@@ -45,13 +46,13 @@ describe.each(FACES)("the face $name", (face) => {
     const script = readFileSync(file("../../scripts/font/subset.mjs"), "utf8");
     const cut = range(/const CHARACTERS = "([^"]+)"/.exec(script)![1]!);
     const declared = [...layout.matchAll(/prop: "unicode-range",\s*value: "([^"]+)"/g)].map((m) => range(m[1]!));
-    expect(declared).toHaveLength(2);
+    expect(declared).toHaveLength(3);
     for (const one of declared) expect(one).toEqual(cut);
     expect([...face.mapped].sort((a, b) => a - b)).toEqual(cut);
   });
 });
 
-describe("the two cut faces", () => {
+describe("the three cut faces", () => {
   it("have every character of every page in English and Indonesian", { timeout: 60_000 }, async () => {
     const missing = new Set<string>();
     const check = (ch: string, where: string) => {

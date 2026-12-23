@@ -60,16 +60,22 @@ const monoFont = localFont({
 });
 
 // The body face, preloaded: the lead of a hero can be the largest paint, and from Meridian's stylesheet alone the
-// browser finds the file only after the CSS has arrived. next/font adds the preload and a metric-matched fallback; the
-// file is Meridian's own.
+// browser finds the file only after the CSS has arrived. A 12 KB cut of Meridian's Figtree (scripts/font/subset.mjs)
+// with its whole weight axis; next/font adds the preload and a fallback fitted to it.
 const bodyFont = localFont({
-  src: "../../../node_modules/@efolusi/meridian/assets/fonts/Figtree-Variable.woff2",
+  src: "../../fonts/Figtree-Latin.woff2",
   weight: "300 900",
   style: "normal",
   display: "swap",
   variable: "--tl-font-body",
   fallback: ["system-ui", "sans-serif"],
   adjustFontFallback: "Arial",
+  declarations: [
+    {
+      prop: "unicode-range",
+      value: "U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2192",
+    },
+  ],
 });
 
 export const metadata: Metadata = {

@@ -21,10 +21,10 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
 - `src/lib/cli-fixtures/`: `toolips schema`, `toolips --help`, the README and `samples.json` (the output of the runs the
   site shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote.
 - `src/lib/art.json`: the isometric pictures, drawn by `scripts/art/art.mjs` (`node scripts/art/art.mjs`).
-- `src/fonts/`: the heading face and the code face, cuts of Meridian's Bricolage Grotesque (41 KB) and JetBrains Mono
-  (26 KB) with the characters and weights the pages use, each beside its licence (`OFL-*.txt`). Cut again with
-  `node scripts/font/subset.mjs` (needs `hb-subset` from HarfBuzz) after a Meridian release changes a face;
-  `src/__tests__/site-faces.test.ts` fails when a page needs a character a cut lacks.
+- `src/fonts/`: the three faces, cuts of Meridian's Bricolage Grotesque (headings, 41 KB), JetBrains Mono (commands,
+  26 KB) and Figtree (body, 12 KB) with the characters and weights the pages use, each beside its licence
+  (`OFL-*.txt`). Cut again with `node scripts/font/subset.mjs` (needs `hb-subset` from HarfBuzz) after a Meridian
+  release changes a face; `src/__tests__/site-faces.test.ts` fails when a page needs a character a cut lacks.
 - `src/lib/legal/`: the legal pages: the base text every Efolusi product shares, copied unchanged into
   `src/lib/legal/base/` from efolusi/efolusi at one commit, with the toolips part (`part-en.ts`, `part-id.ts`) joined in
   by `pages.ts`.
