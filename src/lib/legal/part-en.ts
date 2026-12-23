@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL, SITE_HOST } from "../addresses";
 import { REPO_URL } from "../cli";
-import { SECURITY_EMAIL } from "./base/legal-base-en.js";
+import { SECURITY_EMAIL, webAnalytics } from "./base/legal-base-en.js";
 import { LEGAL_PATHS, type DeletionPage, type LegalPart } from "./part";
 
 /**
@@ -16,6 +16,7 @@ const links = { terms: LEGAL_PATHS.terms.en, privacy: LEGAL_PATHS.privacy.en };
 
 export const termsPart: LegalPart = {
   links,
+  updated: "2026-12-23",
   meta: {
     title: "Terms of service · Toolips",
     description: "The terms for the Toolips command line and this website.",
@@ -73,6 +74,7 @@ export const termsPart: LegalPart = {
 
 export const privacyPart: LegalPart = {
   links,
+  updated: "2026-12-23",
   meta: {
     title: "Privacy notice · Toolips",
     description: "What personal data the Toolips command line and this website handle.",
@@ -117,7 +119,7 @@ export const privacyPart: LegalPart = {
       blocks: [
         "This website sets one cookie of its own, `lang`, which remembers the language you read it in, for one year. Legal basis: legitimate interests.",
         "Cloudflare serves the website for us and runs its visit statistics. As with any website, it processes the IP address of your device and the request it makes, to deliver the page and to keep the website secure. It also tells the website the country of the request, which the website uses only to choose the language of the first page you see. To protect the website, Cloudflare can set cookies of its own. Legal basis: legitimate interests. Cloudflare keeps request logs for us for at most 7 days, and we keep no other copy. See [How long we keep data](#retention).",
-        "**Visit statistics:** Cloudflare Web Analytics runs on this website. It reports page views and page load times to Cloudflare and sets no cookie. Legal basis: legitimate interests, to see how the website is used and how fast it loads.",
+        webAnalytics,
       ],
     },
   ],

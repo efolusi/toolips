@@ -6,20 +6,15 @@
 // The full-page error uses Meridian's composable Empty primitives. An Alert is
 // intentionally omitted because this is already the page state; stacking both
 // would duplicate the message.
-import "@efolusi/meridian/components.css";
+import "@efolusi/meridian/data/EmptyState.css";
+import "@efolusi/meridian/forms/Button.css";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useClientLocale } from "~/lib/client-locale";
 import { fill } from "~/lib/fill";
 import { dictionaries } from "~/lib/i18n";
-import {
-  Button,
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@efolusi/meridian";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@efolusi/meridian/data/EmptyState.js";
+import { Button } from "@efolusi/meridian/forms/Button.js";
 
 export default function Error({
   error,

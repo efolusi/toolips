@@ -1,6 +1,7 @@
 import { CONTACT_EMAIL, SITE_HOST } from "../addresses";
 import { REPO_URL } from "../cli";
 import { SECURITY_EMAIL } from "./base/legal-base-en.js";
+import { webAnalytics } from "./base/legal-base-id.js";
 import { LEGAL_PATHS, type DeletionPage, type LegalPart } from "./part";
 
 /**
@@ -11,6 +12,7 @@ const links = { terms: LEGAL_PATHS.terms.id, privacy: LEGAL_PATHS.privacy.id };
 
 export const termsPart: LegalPart = {
   links,
+  updated: "2026-12-23",
   meta: {
     title: "Ketentuan layanan · Toolips",
     description: "Ketentuan untuk baris perintah Toolips dan situs web ini.",
@@ -68,6 +70,7 @@ export const termsPart: LegalPart = {
 
 export const privacyPart: LegalPart = {
   links,
+  updated: "2026-12-23",
   meta: {
     title: "Pemberitahuan privasi · Toolips",
     description: "Data pribadi yang ditangani baris perintah Toolips dan situs web ini.",
@@ -112,7 +115,7 @@ export const privacyPart: LegalPart = {
       blocks: [
         "Situs web ini memasang satu cookie sendiri, `lang`, yang mengingat bahasa yang Anda pakai untuk membacanya, selama satu tahun. Dasar pemrosesan: kepentingan yang sah.",
         "Cloudflare menyajikan situs web ini untuk kami dan menjalankan statistik kunjungannya. Seperti pada situs web mana pun, Cloudflare memproses alamat IP perangkat Anda dan permintaan yang dibuatnya, untuk mengirim halaman dan menjaga keamanan situs. Cloudflare juga memberi tahu situs negara asal permintaan, yang dipakai situs hanya untuk memilih bahasa halaman pertama yang Anda lihat. Untuk melindungi situs, Cloudflare dapat memasang cookie miliknya sendiri. Dasar pemrosesan: kepentingan yang sah. Cloudflare menyimpan log permintaan untuk kami paling lama 7 hari, dan kami tidak menyimpan salinan lain. Lihat [Berapa lama kami menyimpan data](#retention).",
-        "**Statistik kunjungan:** Web Analytics milik Cloudflare berjalan di situs web ini. Web Analytics melaporkan kunjungan halaman dan waktu muat halaman kepada Cloudflare dan tidak memasang cookie. Dasar pemrosesan: kepentingan yang sah, untuk melihat cara situs web dipakai dan seberapa cepat situs web dimuat.",
+        webAnalytics,
       ],
     },
   ],

@@ -1,15 +1,8 @@
-/* Meridian's tokens and element defaults: styles.css without components.css.
-   The landing page renders no Meridian component, and components.css is about
-   300 KB that would block its first paint. The one file that renders Meridian
-   components (app/error.tsx) imports it itself, so it loads only on the page
-   that shows them. */
-@import "@efolusi/meridian/tokens/layers.css";
-@import "@efolusi/meridian/tokens/fonts.css";
-@import "@efolusi/meridian/tokens/colors.css";
-@import "@efolusi/meridian/tokens/typography.css";
-@import "@efolusi/meridian/tokens/spacing.css";
-@import "@efolusi/meridian/tokens/effects.css";
-@import "@efolusi/meridian/tokens/base.css";
+/* Meridian's tokens and element defaults: base.css, which is styles.css without
+   the component CSS. The landing page renders no Meridian component. The one
+   file that does (app/error.tsx) imports the stylesheet beside each component
+   it uses, so no page carries CSS for components it does not show. */
+@import "@efolusi/meridian/base.css";
 /* Bricolage Grotesque, Figtree and JetBrains Mono come self-hosted from
    Meridian (tokens/fonts.css, variable woff2). No request leaves for Google
    on first paint; the CSP below no longer allows one. */
@@ -372,17 +365,6 @@ a:hover { text-decoration: none; }
 .eyebrow.is-block-2::before { background: var(--block-2); }
 .eyebrow.is-block-3::before { background: var(--block-3); }
 .eyebrow.is-pro::before { background: var(--gold-500); }
-
-:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: inherit;
-}
-:where(button, a, [role="button"], [role="link"], [role="switch"], [role="tab"],
-       input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
 
 .tlp-shell {
   max-width: 1280px;
@@ -989,8 +971,6 @@ a.ef-btn--ghost { color: var(--text-secondary); }
    the sidebar look; the tlp rules above win on layout, this kills the hover. */
 .tlp-tabs--vertical .ef-tabs__tab:hover { background: transparent; }
 
-[role="tabpanel"]:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-
 /* HERO */
 .hero { position: relative; padding: var(--space-24) 0 var(--space-16); overflow: hidden; }
 .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-5xl); line-height: 0.88; letter-spacing: 0; margin: 0; text-transform: uppercase; }
@@ -1389,7 +1369,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
   transition: background-color 100ms var(--ease-out), border-color 100ms var(--ease-out), color 100ms var(--ease-out);
 }
 .tl-pill:hover { text-decoration: none; }
-.tl-pill:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 999px; }
 .tl-pill--sm { height: 40px; padding: 0 18px; font-size: 14px; line-height: 21px; }
 /* Touch target on a fine pointer: the 40px pill and the 36px icon button keep
    their drawn size; an overlay takes the hit area to 44px. Coarse pointers draw
@@ -1418,7 +1397,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
   text-decoration: none; cursor: pointer; transition: background-color 100ms var(--ease-out), color 100ms var(--ease-out);
 }
 @media (hover: hover) { .tl-iconbtn:hover { background: var(--bg-sunken); color: var(--text-primary); text-decoration: none; } }
-.tl-iconbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 999px; }
 
 /* Header */
 .tl-header {
@@ -1430,7 +1408,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 .tl-header__row { height: 100%; display: flex; align-items: center; gap: 20px; }
 .tl-brand { display: inline-flex; align-items: center; min-height: var(--tap-min); gap: 10px; text-decoration: none; color: var(--text-primary); flex: none; }
 .tl-brand:hover { text-decoration: none; color: var(--text-primary); }
-.tl-brand:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 12px; }
 .tl-brand .wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .tl-nav { display: flex; gap: 4px; }
 .tl-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
@@ -1482,7 +1459,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
   font-size: 15px; font-weight: 600; color: var(--brand); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
 }
 .tl-more:hover { color: var(--brand-hover); }
-.tl-more:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
 
 /* Commands to type: a line breaks only between words, or after a slash in an
    address, and a wrapped line hangs under the command, never under the prompt. */
@@ -1518,7 +1494,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 }
 /* On the dark page the ink box sits close to the page colour: a hairline keeps its edge. */
 [data-theme="dark"] .tl-run__pre { box-shadow: inset 0 0 0 1px var(--border-strong); }
-.tl-run__pre:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .tl-run__cmd, .tl-run__ln { display: block; padding-left: 2ch; text-indent: -2ch; }
 /* An indented line (JSON) hangs 2ch past its own indent, not under a shallower key. */
 .tl-run__ln[data-indent="2"] { padding-left: 4ch; text-indent: -4ch; }
@@ -1552,7 +1527,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 }
 @media (hover: hover) { .tl-copy__btn:hover { background: var(--bg-sunken); } }
 .tl-copy__btn:active { background: var(--bg-sunken); }
-.tl-copy__btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* Sections */
 .tl-section { padding-block: var(--section-y); box-shadow: inset 0 1px 0 var(--border); }
@@ -1611,7 +1585,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 }
 .tl-faq__item:first-child .tl-faq__q { padding-top: 4px; }
 .tl-faq__q::-webkit-details-marker { display: none; }
-.tl-faq__q:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .tl-faq__icon { flex: none; color: var(--text-secondary); transition: transform 180ms var(--ease-out), color 100ms var(--ease-out); }
 @media (hover: hover) { .tl-faq__q:hover .tl-faq__icon { color: var(--text-primary); } }
 .tl-faq__item[open] .tl-faq__icon { transform: rotate(180deg); }
@@ -1641,7 +1614,6 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 .tl-footer__legal { position: relative; margin-top: 20px; padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
 .tl-footer__legal::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--border); }
 .tl-footer__legal a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); margin-block: calc((19.5px - var(--tap-min)) / 2); color: var(--text-secondary); }
-.tl-footer a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
 
 /* 404 */
 .tl-404 { flex: 1; padding-block: var(--page-hero-top) var(--section-y); }

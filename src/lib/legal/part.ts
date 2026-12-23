@@ -7,7 +7,7 @@ import * as baseId from "./base/legal-base-id.js";
  * The shape of a product part of the shared Efolusi legal text: what one
  * product site adds to the base Terms of service and Privacy notice. The base
  * and the function that joins the two are copies in ./base (efolusi/efolusi at
- * 1f9b9f8, legal version 2026-12-21; docs/legal-base.md of that repository).
+ * dbab859, legal version 2026-12-21; docs/legal-base.md of that repository).
  */
 export type LegalBlock =
   | string
@@ -24,6 +24,8 @@ export interface LegalSection {
 export interface LegalPart {
   /** Where this site serves the two documents. */
   links: { terms: string; privacy: string };
+  /** The day this part last changed, YYYY-MM-DD. The page shows the later of it and the base's date. */
+  updated: string;
   meta: { title: string; description: string };
   title: string;
   /** Added to the end of the base section "scope". */

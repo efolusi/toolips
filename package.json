@@ -13,7 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@efolusi/meridian": "2.14.0",
+    "@efolusi/meridian": "2.18.0",
     "lucide-react": "^0.469.0",
     "next": "15.5.24",
     "react": "18.3.1",
