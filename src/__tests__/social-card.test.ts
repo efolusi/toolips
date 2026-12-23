@@ -111,15 +111,12 @@ describe("the metadata of each page", () => {
 });
 
 describe("the toolips mark", () => {
-  it("is the shape of brand/logos/toolips.svg in toolips teal, boxed in the header, the tab icon and the share picture, bare in the footer", async () => {
+  it("is boxed in the header and the share picture and bare in the footer (brand-files.test.ts holds it to the logo files)", async () => {
     const { readFileSync } = await import("node:fs");
     const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
     const { TOOLIPS_MARK_PATH } = await import("~/components/ToolipsMark");
-    expect(read("app/icon.svg")).toContain(TOOLIPS_MARK_PATH);
-    expect(read("app/icon.svg")).toMatch(/rect \{ fill: #0A7686; \}[\s\S]*prefers-color-scheme: dark\) \{ rect \{ fill: #4FD1E0; \}/);
     expect(read("components/SiteHeader.tsx")).toContain("<ToolipsMark boxed />");
     expect(read("components/SiteFooter.tsx")).toContain("<ToolipsMark />");
     expect(renderToStaticMarkup(createElement(OgCard, { lang: "en" }))).toContain(TOOLIPS_MARK_PATH);
-    expect(read("app/site.css")).toContain(".tl-logo__box,.tl-logo__mark{fill:var(--terminal-cyan)}");
   });
 });

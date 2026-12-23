@@ -4,7 +4,7 @@ import { SITE_HOST } from "~/lib/addresses";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { OG_SIZE } from "~/lib/metadata";
 
-/** toolips teal and the light ink of the boxed mark (Meridian's --terminal-cyan and --sand-25 of the light theme). */
+/** The light box of src/brand/forms.json: toolips teal and the light ink (Meridian's --terminal-cyan and --sand-25). */
 const TEAL = "#0A7686";
 const INK = "#FCFBF9";
 

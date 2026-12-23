@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/brand/toolips-dark.svg">
+  <img src="src/brand/toolips-light.svg" alt="toolips" width="64" height="64">
+</picture>
+
 # toolips site
 
 The website of toolips, in English and Indonesian: the product page of the open-source command line
@@ -21,6 +26,11 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
 - `src/lib/cli-fixtures/`: `toolips schema`, `toolips --help`, the README and `samples.json` (the output of the runs the
   site shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote.
 - `src/lib/art.json`: the isometric pictures, drawn by `scripts/art/art.mjs` (`node scripts/art/art.mjs`).
+- `src/brand/`: the toolips logo files of efolusi/efolusi `brand/logos` at commit 2c55a3e, byte for byte: the bare
+  mark and the boxed mark, light and dark, and `forms.json` with their colours and box. The tab icons
+  (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) and the manifest icons (`public/icon-*.png`) are its favicon
+  set. The header, the footer and the share picture draw the mark inline, so it follows the theme;
+  `src/__tests__/brand-files.test.ts` pins every copy by SHA-256 and holds the drawing to the files.
 - `src/fonts/`: the three faces, cuts of Meridian's Bricolage Grotesque (headings, 41 KB), JetBrains Mono (commands,
   26 KB) and Figtree (body, 12 KB) with the characters and weights the pages use, each beside its licence
   (`OFL-*.txt`). Cut again with `node scripts/font/subset.mjs` (needs `hb-subset` from HarfBuzz) after a Meridian
