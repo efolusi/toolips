@@ -406,6 +406,9 @@ td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
 .faq .ef-acc__trigger{padding:var(--space-4) var(--space-5);min-height:var(--space-16);font-family:var(--font-sans);font-weight:var(--weight-semibold);font-size:var(--text-lg);letter-spacing:0;text-align:start;color:var(--text-primary);border-radius:var(--radius-md)}
 @media (hover:hover){.faq .ef-acc__trigger:hover{background:var(--surface-subtle);color:var(--text-primary)}}
 .faq .ef-acc__chev{transition:rotate 180ms var(--ease-enter)}
+/* the arrow of round 2: 20 px with a 2 px stroke (Meridian's Accordion draws 16 px at 1.5) */
+.faq .ef-acc__chev [data-slot="icon"]{width:var(--icon-lg);height:var(--icon-lg)}
+.faq .ef-acc__chev svg{width:100%;height:100%;stroke-width:2}
 .faq .ef-acc__content-inner{padding:0 var(--space-5) var(--space-5);color:var(--text-secondary);max-width:68ch}
 @media (prefers-reduced-motion:no-preference){.faq .ef-acc__content[data-state="open"]{animation:ans 180ms var(--ease-enter)}}
 @keyframes ans{from{opacity:0;translate:0 -4px}}

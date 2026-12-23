@@ -41,6 +41,11 @@ describe("the stylesheet", () => {
     expect(code).toContain(':lang(id) .ef-toolcall__state--success::after{content:"Selesai";visibility:visible;');
   });
 
+  it("draws the arrow of a question at the size and stroke of round 2, not Meridian's smaller one", () => {
+    expect(code).toContain('.faq .ef-acc__chev [data-slot="icon"]{width:var(--icon-lg);height:var(--icon-lg)}');
+    expect(code).toContain(".faq .ef-acc__chev svg{width:100%;height:100%;stroke-width:2}");
+  });
+
   it("keeps the dark teal steps of the run cards and the bands in the dark theme", () => {
     expect(code).toMatch(/\[data-theme="dark"\]\{[^}]*--tone-copper-fill:color-mix\(in oklab,var\(--terminal-cyan\) 42%,var\(--sand-950\)\)/);
     expect(code).toMatch(/\[data-theme="dark"\]\{[^}]*--tone-sand-fill:color-mix\(in oklab,var\(--terminal-cyan\) 16%,var\(--surface-card\)\)/);
