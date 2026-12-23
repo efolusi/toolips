@@ -31,10 +31,11 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
   (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) and the manifest icons (`public/icon-*.png`) are its favicon
   set. The header, the footer and the share picture draw the mark inline, so it follows the theme;
   `src/__tests__/brand-files.test.ts` pins every copy by SHA-256 and holds the drawing to the files.
-- `src/fonts/`: the three faces, cuts of Meridian's Bricolage Grotesque (headings, 41 KB), JetBrains Mono (commands,
-  26 KB) and Figtree (body, 12 KB) with the characters and weights the pages use, each beside its licence
-  (`OFL-*.txt`). Cut again with `node scripts/font/subset.mjs` (needs `hb-subset` from HarfBuzz) after a Meridian
-  release changes a face; `src/__tests__/site-faces.test.ts` fails when a page needs a character a cut lacks.
+- `public/fonts/`: the three faces, cuts of Meridian's Bricolage Grotesque (headings, 41 KB), JetBrains Mono (commands,
+  26 KB) and Figtree (body, 13 KB) with the characters and weights the pages use, each served beside its licence
+  (`OFL-*.txt`, at `/fonts/`); next/font serves the faces themselves. Cut again with `node scripts/font/subset.mjs`
+  (needs `hb-subset` from HarfBuzz) after a Meridian release changes a face; `src/__tests__/site-faces.test.ts` fails
+  when a page needs a character a cut lacks.
 - `src/lib/legal/`: the legal pages: the base text every Efolusi product shares, copied unchanged into
   `src/lib/legal/base/` from efolusi/efolusi at one commit, with the toolips part (`part-en.ts`, `part-id.ts`) joined in
   by `pages.ts`.

@@ -1,10 +1,11 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { LOCALES } from "~/lib/i18n";
 
-import { codePoints, woff2ToSfnt } from "../../scripts/font/woff2.mjs";
+import { codePoints, nameIds, woff2ToSfnt } from "../../scripts/font/woff2.mjs";
 import { PAGES, readable, renderPage } from "./site-pages";
 
 // The three faces are cuts of Bricolage Grotesque, JetBrains Mono and Figtree (scripts/font/subset.mjs). A line of
@@ -13,14 +14,19 @@ import { PAGES, readable, renderPage } from "./site-pages";
 // script cut. Reading each file also holds it to what a browser accepts (scripts/font/woff2.mjs).
 const file = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const layout = readFileSync(file("../app/[lang]/layout.tsx"), "utf8");
+// Each cut as `node scripts/font/subset.mjs` writes it from Meridian 2.18.0 (pinned by SHA-256), served from
+// public/fonts/ beside its licence.
 const FACES = [
-  { name: "BricolageGrotesque-Latin.woff2", under: 45_000 },
-  { name: "JetBrainsMono-Latin.woff2", under: 30_000 },
-  { name: "Figtree-Latin.woff2", under: 15_000 },
+  { name: "BricolageGrotesque", under: 45_000, sha: "e78ee06b6f164df9c65d6bb8a69cbd852b3e6b6ea32c0ea1084d7a793946d35a" },
+  { name: "JetBrainsMono", under: 30_000, sha: "3c49991cb657bc09b53a70fd0a778b59253d65ece27e5272c8ed921561054070" },
+  { name: "Figtree", under: 15_000, sha: "18e957b372715c00760f5793a55736af8e6540f0870100c98a0d4f1a65359783" },
 ].map((face) => {
-  const bytes = readFileSync(file(`../fonts/${face.name}`));
-  return { ...face, bytes, mapped: codePoints(woff2ToSfnt(bytes)) as Set<number> };
+  const bytes = readFileSync(file(`../../public/fonts/${face.name}-Latin.woff2`));
+  const font = woff2ToSfnt(bytes);
+  return { ...face, bytes, font, mapped: codePoints(font) as Set<number> };
 });
+const meridianFont = (name: string) => readFileSync(file(`../../node_modules/@efolusi/meridian/assets/fonts/${name}`));
+const sorted = (ids: Set<number>) => [...ids].sort((a, b) => a - b);
 
 const range = (text: string) =>
   text
@@ -36,10 +42,18 @@ const range = (text: string) =>
 const entities = (text: string) =>
   text.replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16))).replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)));
 
-describe.each(FACES)("the face $name", (face) => {
-  it("is a small WOFF2 file a browser accepts", () => {
+describe.each(FACES)("the cut of $name", (face) => {
+  it("is a small WOFF2 file a browser accepts, the one the subset script writes", () => {
     expect(face.bytes.subarray(0, 4).toString("latin1")).toBe("wOF2");
     expect(face.bytes.length).toBeLessThan(face.under);
+    expect(createHash("sha256").update(face.bytes).digest("hex")).toBe(face.sha);
+  });
+
+  it("keeps every name record of the whole face, its copyright and licence among them, and is served beside the licence", () => {
+    const ids = nameIds(face.font) as Set<number>;
+    expect(sorted(ids)).toEqual(sorted(nameIds(woff2ToSfnt(meridianFont(`${face.name}-Variable.woff2`))) as Set<number>));
+    for (const id of [0, 13, 14]) expect(ids.has(id)).toBe(true);
+    expect(readFileSync(file(`../../public/fonts/OFL-${face.name}.txt`)).equals(meridianFont(`OFL-${face.name}.txt`))).toBe(true);
   });
 
   it("maps exactly the characters the layout's unicode-range and the subset script name", () => {

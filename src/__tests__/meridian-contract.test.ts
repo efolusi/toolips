@@ -59,7 +59,7 @@ describe("the body face", () => {
 
   it("the heading face is the preloaded cut with swap, and Meridian's fitted fallback comes next", () => {
     const layout = read("../app/[lang]/layout.tsx");
-    expect(layout).toMatch(/src: "..\/..\/fonts\/BricolageGrotesque-Latin.woff2"/);
+    expect(layout).toMatch(/src: "..\/..\/..\/public\/fonts\/BricolageGrotesque-Latin.woff2"/);
     expect(layout).toMatch(/display: "swap",\s*preload: true,\s*variable: "--tl-font-display"/);
     expect(layout).not.toMatch(/display: "optional"/);
     expect(css).toMatch(/--font-display:var\(--tl-font-display,'Bricolage Grotesque'\),'Bricolage Grotesque Fallback'/);
@@ -67,7 +67,7 @@ describe("the body face", () => {
 
   it("the code face is the cut of JetBrains Mono, ahead of Meridian's monospace stack", () => {
     const layout = read("../app/[lang]/layout.tsx");
-    expect(layout).toMatch(/src: "..\/..\/fonts\/JetBrainsMono-Latin.woff2"/);
+    expect(layout).toMatch(/src: "..\/..\/..\/public\/fonts\/JetBrainsMono-Latin.woff2"/);
     expect(layout).toMatch(/\$\{monoFont.variable\}/);
     expect(css).toMatch(/--font-mono:var\(--tl-font-mono,'JetBrains Mono'\),ui-monospace,'SF Mono',Menlo,monospace/);
   });

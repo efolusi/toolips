@@ -25,7 +25,7 @@ import { THEME_SCRIPT } from "~/lib/theme-script";
 // arrives the heading shows Meridian's fallback, Arial Bold fitted to the face with size-adjust and ascent, descent and
 // line-gap overrides (src/app/site.css names it next), so the swap moves nothing.
 const displayFont = localFont({
-  src: "../../fonts/BricolageGrotesque-Latin.woff2",
+  src: "../../../public/fonts/BricolageGrotesque-Latin.woff2",
   weight: "560 700",
   style: "normal",
   display: "swap",
@@ -44,7 +44,7 @@ const displayFont = localFont({
 // instead of its 70 KB file. Not preloaded: the heading and the lead come first; until it arrives the commands show the
 // system's monospace face, which has the same advance, so the swap moves nothing.
 const monoFont = localFont({
-  src: "../../fonts/JetBrainsMono-Latin.woff2",
+  src: "../../../public/fonts/JetBrainsMono-Latin.woff2",
   weight: "400 700",
   style: "normal",
   display: "swap",
@@ -60,10 +60,10 @@ const monoFont = localFont({
 });
 
 // The body face, preloaded: the lead of a hero can be the largest paint, and from Meridian's stylesheet alone the
-// browser finds the file only after the CSS has arrived. A 12 KB cut of Meridian's Figtree (scripts/font/subset.mjs)
+// browser finds the file only after the CSS has arrived. A 13 KB cut of Meridian's Figtree (scripts/font/subset.mjs)
 // with its whole weight axis; next/font adds the preload and a fallback fitted to it.
 const bodyFont = localFont({
-  src: "../../fonts/Figtree-Latin.woff2",
+  src: "../../../public/fonts/Figtree-Latin.woff2",
   weight: "300 900",
   style: "normal",
   display: "swap",

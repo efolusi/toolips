@@ -310,3 +310,17 @@ export function codePoints(font) {
   }
   return out;
 }
+
+// The name IDs a TrueType font's name table holds (0 the copyright, 13 the licence, 14 its address).
+export function nameIds(font) {
+  const n = font.readUInt16BE(4);
+  for (let i = 0; i < n; i++) {
+    if (font.toString("latin1", 12 + 16 * i, 16 + 16 * i) !== "name") continue;
+    const at = font.readUInt32BE(20 + 16 * i);
+    const count = font.readUInt16BE(at + 2);
+    const ids = new Set();
+    for (let r = 0; r < count; r++) ids.add(font.readUInt16BE(at + 6 + 12 * r + 6));
+    return ids;
+  }
+  throw new Error("no name table");
+}
