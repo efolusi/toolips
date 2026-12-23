@@ -3,32 +3,20 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { liveCli, liveSamples } from "../../../scripts/cli-fixtures.mjs";
-import {
-  AGENT_LINE,
-  CHECKED_COMMIT,
-  CHECKED_RELEASE,
-  INSTALL_LINE,
-  LINUX_ARCHIVE_SHA256,
-  SAMPLES,
-  TODAY,
-  TRACKS,
-  VERIFY_LINE,
-} from "../cli";
+import { CHECKED_COMMIT, CHECKED_RELEASE, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, RUNS, type RunLine } from "../cli";
+import { AVAILABLE_TOOLS, groupCommands } from "../facts";
 import { dictionaries, LOCALES } from "../i18n";
+import samples from "../cli-fixtures/samples.json";
 
-// What the landing page may say about the command line, checked against the
-// command line itself: `toolips schema` and `toolips --help` of the release the
-// page names (src/lib/cli-fixtures, written by scripts/cli-fixtures.mjs), and,
+// What the site may say about the command line, checked against the command line itself: `toolips schema` and
+// `toolips --help` of the release the site names (src/lib/cli-fixtures, written by scripts/cli-fixtures.mjs), and,
 // where TOOLIPS_CLI_DIR names an unpacked release, the release itself.
 
 const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
 
 type Flag = { name: string; shorthand?: string };
 type Command = { path: string; type?: string; use: string; flags: Flag[] };
-const schema = JSON.parse(read("../cli-fixtures/schema.json")) as {
-  data: { global_flags: Flag[]; commands: Command[] };
-  meta: { version: string };
-};
+const schema = JSON.parse(read("../cli-fixtures/schema.json")) as { data: { global_flags: Flag[]; commands: Command[] }; meta: { version: string } };
 const help = read("../cli-fixtures/help.txt");
 const commands = schema.data.commands;
 const globalFlags = schema.data.global_flags;
@@ -42,163 +30,123 @@ function leaves(value: unknown): string[] {
   return [];
 }
 
-/** Every `inline code` of the dictionary of one language. */
-function inlineCode(lang: (typeof LOCALES)[number]): string[] {
-  return leaves(dictionaries[lang]).flatMap((text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? ""));
-}
-
 /** The command of a line `toolips ...`, found by its longest path. */
 function commandOf(line: string): { command: Command; rest: string[] } | null {
   const words = line.trim().split(/\s+/);
   if (words[0] !== "toolips") return null;
   const rest = words.slice(1);
-  const matches = commands
-    .filter((c) => c.path.split(" ").every((word, i) => rest[i] === word))
-    .sort((a, b) => b.path.length - a.path.length);
+  const matches = commands.filter((c) => c.path.split(" ").every((word, i) => rest[i] === word)).sort((a, b) => b.path.length - a.path.length);
   const command = matches[0];
   return command ? { command, rest: rest.slice(command.path.split(" ").length) } : null;
 }
 
-/** What is wrong with one line of the page, as a list of sentences. Empty when nothing is. */
+/** What is wrong with one command line of the site, as a list of sentences. Empty when nothing is. */
 function problems(line: string): string[] {
   const found = commandOf(line);
   if (!found) return [`no such command: ${line}`];
   const { command, rest } = found;
   const known = [...command.flags, ...globalFlags];
-  const out: string[] = [];
   const used = rest.filter((word) => /^--?[a-zA-Z]/.test(word));
-  for (const word of used) {
-    const name = word.replace(/^--?/, "");
-    if (!known.some((f) => f.name === name || f.shorthand === name)) {
-      out.push(`${command.path} has no flag ${word}`);
-    }
-  }
+  const out = used.filter((word) => !known.some((f) => f.name === word.replace(/^--?/, "") || f.shorthand === word.replace(/^--?/, ""))).map((word) => `${command.path} has no flag ${word}`);
   // A flag in the usage line of a command is one the command needs: the example must name it.
-  for (const needed of command.use.match(/--[a-z][a-z-]*/g) ?? []) {
-    if (!used.includes(needed)) out.push(`${command.path} needs ${needed}`);
-  }
+  for (const needed of command.use.match(/--[a-z][a-z-]*/g) ?? []) if (!used.includes(needed)) out.push(`${command.path} needs ${needed}`);
   return out;
 }
 
+/** Every command line the site shows in a terminal, or names in the hero's thread. */
+const LINES = [
+  ...Object.values(RUNS).flatMap((run) => (run as readonly RunLine[]).filter(([type]) => type === "c").map(([, text]) => text)),
+  ...HERO_CALLS.map((call) => `toolips ${call.summary}`),
+];
+
 describe("the fixtures", () => {
-  it("are those of the release the page names", () => {
+  it("are those of the release the site names", () => {
     expect(schema.meta.version).toBe(CHECKED_RELEASE);
     expect(CHECKED_RELEASE).toMatch(/^v\d+\.\d+\.\d+$/);
     expect(CHECKED_COMMIT).toMatch(/^[0-9a-f]{40}$/);
-  });
-
-  it("hold the network and security commands, which the page does not feature", () => {
-    // The page is about PDFs, images and files. The binary has more, and what becomes of those
-    // commands is not decided: no example names one, and this test keeps it so.
-    expect(commands.some((c) => /^(network|security) /.test(c.path))).toBe(true);
-    const featured = [...Object.values(SAMPLES).map((run) => run.command), AGENT_LINE, VERIFY_LINE];
-    for (const line of featured) expect(commandOf(line)?.command.path, line).not.toMatch(/^(network|security)/);
+    expect(COMMANDS).toHaveLength(commands.length);
   });
 });
 
-describe("the command lines on the page", () => {
-  const lines = [...Object.values(SAMPLES).map((run) => run.command), AGENT_LINE, VERIFY_LINE];
-
-  it.each(lines)("exist in the command line and use only its flags: %s", (line) => {
+describe("the command lines on the site", () => {
+  it.each(LINES)("exist in the command line and use only its flags: %s", (line) => {
     expect(problems(line)).toEqual([]);
   });
 
   it("start with the program name and have no prompt, redirect or pipe", () => {
-    for (const line of lines) {
+    for (const line of LINES) {
       expect(line.startsWith("toolips "), line).toBe(true);
       expect(line, line).not.toMatch(/[|>]|^\$/);
     }
   });
 
-  it("name the option each example needs: --to or --to-dir for every command that writes", () => {
-    // A command without one writes next to its input under a name of its own; every example
-    // on the page names where the result goes, so a reader sees where to look.
-    for (const line of lines) {
+  it("name where the result goes: --to or --to-dir for every command that writes", () => {
+    for (const line of LINES) {
       const found = commandOf(line);
       if (!found || found.command.flags.every((f) => f.name !== "to" && f.name !== "to-dir")) continue;
       expect(line, line).toMatch(/ --to(-dir)? /);
     }
   });
+
+  it("in the catalog and the docs groups are commands of the release", () => {
+    for (const tool of AVAILABLE_TOOLS) expect(commands.some((c) => c.path === tool.cmd), tool.cmd).toBe(true);
+    for (const type of ["document", "image", "file", "network", "security", "agent"] as const) {
+      expect(groupCommands(type).map((sub) => `${type} ${sub}`).sort(), type).toEqual(commands.filter((c) => c.type === type).map((c) => c.path).sort());
+    }
+  });
 });
 
-describe("the output on the page", () => {
-  it("shows what each job says: a PDF made, a page moved to the front, the page list", () => {
-    expect(SAMPLES.merge.command).toMatch(/^toolips image merge /);
-    expect(SAMPLES.move.command).toMatch(/page move .*--pages 3 --after 0/);
-    expect(SAMPLES.move.output).toMatch(/moved page 3 to the front/);
-    expect(SAMPLES.list.output).toMatch(/^sorted\.pdf: 3 pages\npage +width +height +rotation/);
-    for (const run of [SAMPLES.qr, SAMPLES.merge, SAMPLES.move, SAMPLES.list, SAMPLES.hash]) expect(run.exit, run.command).toBe(0);
+describe("the output on the site", () => {
+  /** The site's lines of a run as the release prints them: the command, then the output. */
+  const shown = (run: readonly RunLine[]) => run.map(([, text]) => text);
+  /** What the release printed for a run, as samples.json holds it (the time a run took left out). */
+  const printed = (id: keyof typeof samples) => [samples[id].command, ...samples[id].output.split("\n")];
+  const withoutTime = (lines: string[]) => lines.filter((l) => !/"duration_ms"/.test(l)).map((l) => l.replace(/^(\s*"version": "[^"]+"),$/, "$1"));
+
+  it("is what the release printed, for every run whose text is the same on every computer", () => {
+    expect(shown(RUNS.qr)).toEqual(printed("qr"));
+    expect(shown(RUNS.merge).slice(0, 2)).toEqual(printed("merge"));
+    expect(shown(RUNS.again)).toEqual(printed("again"));
+    expect(shown(RUNS.dry)).toEqual(printed("dry"));
+    expect(shown(RUNS.strip)).toEqual([...printed("strip"), ...printed("stripAgain")]);
+    expect(withoutTime(shown(RUNS.stripJson))).toEqual(printed("stripJson"));
+    expect(shown(RUNS.skill)).toEqual(printed("skill"));
+    expect(HERO_CALLS.map((call) => call.result)).toEqual([samples.merge.output, samples.strip.output]);
   });
 
-  it("shows the second run stop with exit 8 and name the command that replaces the result", () => {
-    expect(SAMPLES.again.command).toBe(SAMPLES.move.command);
-    expect(SAMPLES.again.exit).toBe(8);
-    expect(SAMPLES.again.output).toMatch(/OUTPUT_EXISTS/);
-    expect(SAMPLES.again.output).toContain(`${SAMPLES.move.command} --overwrite`);
-  });
-
-  it("shows an agent the same stop as JSON, with a code and a hint", () => {
-    expect(SAMPLES.jsonError.command).toContain(" -o json");
-    const answer = JSON.parse(SAMPLES.jsonError.output) as { ok: boolean; error: { code: string; hint: string }; meta: { version: string } };
-    expect(answer.ok).toBe(false);
+  it("stops a second run with exit 8 and names the command that replaces the result", () => {
+    expect(samples.again.exit).toBe(8);
+    expect(samples.again.output).toContain(`${samples.merge.command} --overwrite`);
+    const answer = JSON.parse(samples.stripJson.output) as { ok: boolean; error: { code: string; hint: string }; meta: { version: string } };
     expect(answer.error.code).toBe("OUTPUT_EXISTS");
-    expect(answer.error.hint).toMatch(/--overwrite/);
     expect(answer.meta.version).toBe(CHECKED_RELEASE);
   });
 
-  it("prints a SHA-256 checksum for the hash run", () => {
-    expect(SAMPLES.hash.output).toMatch(/^[0-9a-f]{64} {2}toolips\.png$/);
+  it("prints a SHA-256 checksum for the hash run, and real lines for the runs of a computer and a network", () => {
+    expect(RUNS.merge[3][1]).toMatch(/^[0-9a-f]{64} {2}out\.pdf$/);
+    expect(RUNS.tls[1][1]).toMatch(/^toolips\.efolusi\.com:443 {2}OK {2}TLS1\.3 {2}expires \d{4}-\d\d-\d\dT[\d:]+Z \(\d+ days\) {2}CN=efolusi\.com$/);
+    expect(RUNS.pages[1][1]).toBe("out.pdf: 5 pages");
+    expect(RUNS.fileCheck[2][1]).toBe("1 ok, 0 failed");
   });
 });
 
-describe("the roadmap's works-today lines", () => {
-  it.each(TRACKS)("each name commands the release has, one list per line, in both languages (%s)", (id) => {
-    for (const lang of LOCALES) expect(dictionaries[lang].roadmap.tracks[id].today, `${lang} ${id}`).toHaveLength(TODAY[id].length);
-    for (const paths of TODAY[id]) {
-      expect(paths.length).toBeGreaterThan(0);
-      for (const path of paths) {
-        if (path.startsWith("--")) {
-          expect(globalFlags.some((f) => `--${f.name}` === path), path).toBe(true);
-        } else {
-          expect(commands.some((c) => c.path === path), path).toBe(true);
-          expect(path, path).not.toMatch(/^(network|security) /);
-        }
-      }
-    }
-  });
-
-  it("leave a track empty only when nothing in it runs, and every track has planned lines", () => {
-    for (const lang of LOCALES) {
-      for (const id of TRACKS) expect(dictionaries[lang].roadmap.tracks[id].planned.length, `${lang} ${id}`).toBeGreaterThan(0);
-    }
-    expect(TODAY.media).toEqual([]);
-    expect(commands.some((c) => /^(video|audio) /.test(c.path))).toBe(false);
-  });
-});
-
-describe("the inline code of the copy", () => {
+describe("the inline code of the words", () => {
   // Words that are neither a command nor a flag.
-  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON"]);
+  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips"]);
+  const inlineCode = (lang: (typeof LOCALES)[number]) => leaves(dictionaries[lang]).flatMap((text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? ""));
 
   it.each(LOCALES)("is a real command, type, command path, flag or a known name (%s)", (lang) => {
     const code = inlineCode(lang);
     expect(code.length).toBeGreaterThan(5);
     for (const text of code) {
-      if (text.startsWith("toolips ")) {
-        expect(problems(text), text).toEqual([]);
-      } else if (types.has(text)) {
-        // `document`, `image` or `file`: a type of the command line.
-      } else if (commands.some((c) => c.path === text)) {
-        // A path without the program name, such as `document pdf page move`.
-      } else if (/^--?[a-zA-Z]/.test(text)) {
-        const [flag] = text.split(" ");
-        const name = (flag ?? "").replace(/^--?/, "");
+      if (text.startsWith("toolips ")) expect(problems(text), text).toEqual([]);
+      else if (types.has(text) || commands.some((c) => c.path === text)) continue;
+      else if (/^--?[a-zA-Z]/.test(text)) {
+        const name = (text.split(" ")[0] ?? "").replace(/^--?/, "");
         const everyFlag = [...globalFlags, ...commands.flatMap((c) => c.flags)];
         expect(everyFlag.some((f) => f.name === name || f.shorthand === name), text).toBe(true);
         if (text.startsWith("-o ")) expect(text.split(" ")[1]).toMatch(/^(text|json|auto)$/);
-      } else {
-        expect(NAMES.has(text), `unknown inline code: ${text}`).toBe(true);
-      }
+      } else expect(NAMES.has(text), `unknown inline code: ${text}`).toBe(true);
     }
   });
 
@@ -208,9 +156,9 @@ describe("the inline code of the copy", () => {
   });
 });
 
-// In GitHub Actions the workflow named CI checks the page against the released binary. A person who
-// runs `pnpm test` without it skips these tests. The Deploy workflow also runs `pnpm test` and has
-// no checkout of the release, so the guard keys on the name of ci.yml and not on GITHUB_ACTIONS.
+// In GitHub Actions the workflow named CI checks the site against the released binary. A person who runs
+// `pnpm test` without it skips these tests. The Deploy workflow also runs `pnpm test` and has no checkout of the
+// release, so the guard keys on the name of ci.yml and not on GITHUB_ACTIONS.
 const CI_WORKFLOW_NAME = "CI";
 const CLI_DIR = process.env.TOOLIPS_CLI_DIR;
 
@@ -226,7 +174,7 @@ describe("the guard that makes CI check the released binary", () => {
     expect(CLI_DIR, "ci.yml must set TOOLIPS_CLI_DIR to the unpacked release").toBeTruthy();
   });
 
-  it("makes ci.yml fetch the release the page names, by commit and by checksum", () => {
+  it("makes ci.yml fetch the release the site names, by commit and by checksum", () => {
     const ci = read("../../../.github/workflows/ci.yml");
     expect(ci).toContain(`releases/download/${CHECKED_RELEASE}/toolips_linux_amd64.tar.gz`);
     expect(ci).toContain(CHECKED_COMMIT);
@@ -237,23 +185,21 @@ describe("the guard that makes CI check the released binary", () => {
 });
 
 describe.skipIf(!CLI_DIR)("against the released command line", () => {
-  // Read when a test runs: describe.skipIf still runs this body when it skips.
   const run = () => liveCli(CLI_DIR ?? "");
 
   it("has the schema and the help the fixtures hold", () => {
     const live = run();
-    expect(live.schema).toEqual(JSON.parse(read("../cli-fixtures/schema.json")));
+    expect(live.schema).toEqual(schema);
     expect(live.help).toBe(help);
-    expect(live.schema.meta.version).toBe(CHECKED_RELEASE);
   });
 
-  it("prints, for the runs the page shows, the output the page shows, and writes the same QR code", () => {
+  it("prints, for the runs the site shows, the output the site shows, and writes the same QR code", () => {
     const { outputs, qr } = liveSamples(CLI_DIR ?? "");
-    expect(outputs).toEqual(SAMPLES);
+    expect(outputs).toEqual(samples);
     expect(Buffer.compare(qr, readFileSync(fileURLToPath(new URL("../../../public/samples/toolips-qr.png", import.meta.url))))).toBe(0);
   });
 
-  it("has the install line of the page in its README", () => {
+  it("has the install line of the site in its README", () => {
     expect(run().readme).toContain(INSTALL_LINE);
   });
 });

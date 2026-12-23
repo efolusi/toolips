@@ -1,38 +1,43 @@
-// The lists the landing page states about the command line, in one place for
-// both languages.
+// The facts the sentences of the site name, in one place for both languages.
 //
-// A sentence that names platforms, picture formats, AI agents or the commands
-// that stay offline takes the list from here (src/lib/i18n.ts builds the text
-// with `list`), so the two languages cannot name different ones.
-// src/lib/__tests__/claims.test.ts checks each list against the release the page
-// names: the README and `--help` of that release, and install.sh at its commit
-// (src/lib/cli-fixtures).
+// A sentence in src/lib/words.ts names a count, the version, the licence or a list (platforms, AI agents) only as a
+// token; `say` fills it from here. So the two languages, and every page, show the same count.
+// src/lib/__tests__/claims.test.ts checks each fact against the release the site names: its README, `--help`,
+// `toolips schema` and install.sh at its commit (src/lib/cli-fixtures).
+
+import { AVAILABLE_TOOLS } from "./catalog";
+import { AGENT_COMMAND, CHECKED_RELEASE, COMMANDS, LICENSE_NAME, type COMMAND_TYPES } from "./cli";
+import { fill } from "./fill";
+import type { Locale } from "./locales";
+
+export { AVAILABLE_TOOLS, KINDS, type CatalogKind, type CatalogTool } from "./catalog";
 
 /** The systems the install line installs on (install.sh: `linux | darwin`). */
-export const PLATFORMS = ["macOS", "Linux"] as const;
+export const PLATFORMS = ["macOS (darwin)", "Linux"] as const;
 
 /** The processors it installs for (install.sh: `amd64`, `arm64`). */
-export const CPUS = ["Intel", "ARM"] as const;
+export const CPUS = ["amd64", "arm64"] as const;
 
-/** What the image commands read and write (README: "Read ...; write ..."). */
-export const IMAGE_IN = ["JPG", "PNG", "GIF", "WebP", "BMP", "TIFF"] as const;
-export const IMAGE_OUT = ["JPG", "PNG", "GIF"] as const;
+/** The systems the release has archives for (the release's files). */
+export const SYSTEMS = ["darwin (macOS)", "linux", "windows"] as const;
 
 /** The agents `toolips agent skill install` teaches (README, Commands table). */
 export const AGENTS = ["Claude Code", "Codex", "Cursor", "Gemini CLI"] as const;
 
-/**
- * The command types that work on local files only and never use the network
- * (`toolips --help`). The page names only these three: the others are not part
- * of what the page features.
- */
-export const LOCAL_TYPES = ["document", "image", "file"] as const;
+/** The exit codes of the release, 0 to the last (README, "Exit codes"). */
+export const EXIT_CODES = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const;
+
+/** The commands of one type, in the catalog's order, without the type: `pdf merge` for `document pdf merge`. */
+export function groupCommands(type: (typeof COMMAND_TYPES)[number]): string[] {
+  const paths = type === "agent" ? [AGENT_COMMAND] : AVAILABLE_TOOLS.map((tool) => tool.cmd!).filter((cmd) => cmd.startsWith(`${type} `));
+  return paths.map((path) => path.slice(type.length + 1));
+}
 
 /**
- * A list as a sentence writes it: "a, b and c" in English, "a, b, dan c" in
- * Indonesian (EYD V puts a comma before `dan` in a list of three or more).
+ * A list as a sentence writes it: "a, b and c" in English, "a, b, dan c" in Indonesian (EYD V puts a comma before
+ * `dan` in a list of three or more).
  */
-export function list(lang: "en" | "id", items: readonly string[]): string {
+export function list(lang: Locale, items: readonly string[]): string {
   if (items.length < 2) return items.join("");
   const head = items.slice(0, -1).join(", ");
   const last = items[items.length - 1];
@@ -40,7 +45,23 @@ export function list(lang: "en" | "id", items: readonly string[]): string {
   return items.length === 2 ? `${head} dan ${last}` : `${head}, dan ${last}`;
 }
 
-/** Each item as inline code, for the command types. */
-export function code(items: readonly string[]): string[] {
-  return items.map((item) => `\`${item}\``);
+/** The value of every token a sentence may hold, in one language. */
+export function facts(lang: Locale): Record<string, string | number> {
+  return {
+    n: AVAILABLE_TOOLS.length,
+    commands: COMMANDS.length,
+    lastExit: EXIT_CODES[EXIT_CODES.length - 1]!,
+    version: CHECKED_RELEASE,
+    plainVersion: CHECKED_RELEASE.replace(/^v/, ""),
+    license: LICENSE_NAME,
+    agents: list(lang, AGENTS),
+    platforms: list(lang, PLATFORMS),
+    cpus: list(lang, CPUS),
+    systems: list(lang, SYSTEMS),
+  };
+}
+
+/** A sentence of the site with its facts filled in. */
+export function say(lang: Locale, text: string, extra: Record<string, string | number> = {}): string {
+  return fill(text, { ...facts(lang), ...extra });
 }

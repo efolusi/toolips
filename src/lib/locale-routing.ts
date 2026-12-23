@@ -2,26 +2,19 @@
  * Locale-prefixed URLs: the pure half.
  *
  * Every public page is reachable three ways: `/privacy`, `/en/privacy` and
- * `/id/privacy`. There is ONE page component per route. The middleware strips
- * the prefix, rewrites to the unprefixed route and tells the renderer which
- * language was asked for through the `x-locale` request header, so nothing is
- * duplicated under app/en and app/id beyond the two landing pages.
+ * `/id/privacy`. Each page lives once under src/app/[lang] and is prerendered
+ * in both languages; the middleware (src/middleware.ts) serves `/privacy` from
+ * the built page of the reader's language without a redirect.
  *
  * Nothing here touches next/headers, so middleware (edge), server components,
  * client components and unit tests can all import it.
  */
 
-import { isLocale, type Locale } from "./i18n";
-
-/** Request headers the middleware sets for the renderer. */
-export const LOCALE_HEADER = "x-locale";
-/** The path WITHOUT its locale prefix, e.g. `/privacy` for `/id/privacy`. */
-export const PATH_HEADER = "x-locale-path";
+import { isLocale, type Locale } from "./locales";
 
 /**
  * Sections that stay outside the locale prefixes: anything that is not a
- * document. `/id/_next/x` is a 404, not a second way in. Keep in step with the
- * pattern in locale-rewrites.mjs.
+ * document. `/id/_next/x` is a 404, not a second way in.
  */
 const UNPREFIXED_ONLY = ["/_next"];
 

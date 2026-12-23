@@ -1,25 +1,19 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { dictionaries } from "~/lib/i18n";
+import { dictionaries, LOCALES } from "~/lib/i18n";
+import { LEGAL_DOCS } from "~/lib/legal/pages";
 
 // House convention: "Page · Brand", middle dot, brand last. Never a pipe.
-describe("document title separator", () => {
-  it("the root layout template uses the middle dot", () => {
-    const src = readFileSync(fileURLToPath(new URL("../app/layout.tsx", import.meta.url)), "utf8");
-    expect(src).toContain('template: "%s · Toolips"');
-  });
-
-  it("no dictionary string joins the brand with a pipe", () => {
-    expect(JSON.stringify(dictionaries)).not.toMatch(/\| Toolips|Toolips \|/);
-  });
-
-  it("sub-page titles end with the brand", () => {
-    for (const d of Object.values(dictionaries)) {
-      for (const title of [d.notFound.metaTitle]) {
-        expect(title).toMatch(/ · Toolips$/);
-      }
+describe("document titles", () => {
+  it.each(LOCALES)("of every page end with the brand after a middle dot (%s)", (lang) => {
+    const d = dictionaries[lang];
+    for (const title of [d.home.title, d.tools.title, d.pricing.title, d.compare.title, d.docs.title, d.download.title, d.notFound.title]) {
+      expect(title).toMatch(/ · toolips$/);
     }
+    for (const doc of Object.values(LEGAL_DOCS)) expect(doc[lang].meta.title).toMatch(/ · Toolips$/);
+  });
+
+  it("never join the brand with a pipe", () => {
+    expect(JSON.stringify(dictionaries)).not.toMatch(/\| ?toolips|toolips ?\|/i);
   });
 });

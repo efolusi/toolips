@@ -1,11 +1,11 @@
 // The ONLY way to link from one language to the other.
 //
-// `/en/x` and `/id/x` are rewritten to the same route, so a client-side
-// next/link navigation between them reuses the router cache and keeps the old
-// language on screen; and <html lang> lives in the root layout, which never
-// re-renders on a client navigation. A cross-locale link therefore has to be a
-// full document load: a plain <a>, never next/link. Same-locale links stay
-// <Link>. Guarded by src/__tests__/locale-switch-link.test.ts.
+// `/en/x` and `/id/x` are two prerendered pages under the root layout of
+// src/app/[lang], which writes <html lang>. A cross-locale link is a full
+// document load, so the reader gets the other language's built page whole, with
+// its own <html lang> and policy, and the middleware stores the new choice: a
+// plain <a>, never next/link. Same-locale links stay <Link>. Guarded by
+// src/__tests__/locale-switch-link.test.ts.
 import type { AnchorHTMLAttributes } from "react";
 
 import type { Locale } from "~/lib/i18n";

@@ -1,11 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import DataDeletionPage from "~/app/data-deletion/page";
-import PrivacyPage from "~/app/privacy/page";
-import TermsPage from "~/app/terms/page";
 import { SECURITY_EMAIL } from "~/lib/addresses";
 import { buildCsp } from "~/lib/csp";
 import { LOCALES, type Locale } from "~/lib/i18n";
@@ -16,7 +13,8 @@ import { LEGAL_DOCS, legalMetadata } from "~/lib/legal/pages";
 import * as partEn from "~/lib/legal/part-en";
 import * as partId from "~/lib/legal/part-id";
 
-import { outsideBase, render, strings } from "./server-render";
+import { outsideBase, strings } from "./server-render";
+import { renderPage } from "./site-pages";
 
 const COMMIT = "dbab8599a17146f9ec6ff49d80ab1f8d98e04681";
 
@@ -34,24 +32,15 @@ const COPIES: Record<string, string> = {
 
 const copy = (file: string) => readFileSync(fileURLToPath(new URL(`../lib/legal/base/${file}`, import.meta.url)), "utf8");
 
-// The language of the request, which the pages read from the middleware's x-locale header.
-const request = vi.hoisted(() => ({ locale: "en" as Locale, path: "/" }));
-vi.mock("next/headers", () => ({
-  headers: async () => new Headers({ "x-locale": request.locale, "x-locale-path": request.path }),
-  cookies: async () => ({ get: () => undefined }),
-}));
-vi.mock("~/lib/client-locale", () => ({ useClientLocale: () => request.locale }));
-
-const ROUTES = { terms: TermsPage, privacy: PrivacyPage, "data-deletion": DataDeletionPage } as const;
-
-/** The page as the route renders it for a request in `lang`. */
+/** The page as the build prerenders it in `lang`. */
 async function page(name: LegalPage, lang: Locale): Promise<string> {
-  request.locale = lang;
-  request.path = LEGAL_ROUTES[name];
-  return render(await ROUTES[name]());
+  return renderPage(LEGAL_ROUTES[name], lang);
 }
 
-/** The legal text of a page: its <article>, without the site's header and footer. */
+/** The page without the site's header and footer: its <main>, the title band and the legal text. */
+const main = (html: string) => /<main[\s\S]*<\/main>/.exec(html)?.[0] ?? "";
+
+/** The legal text of a page: its <article>. */
 const article = (html: string) => /<article[\s\S]*<\/article>/.exec(html)?.[0] ?? "";
 
 /** The words a reader gets from some HTML. */
@@ -146,7 +135,7 @@ describe.each(LEGAL_PAGES)("the %s page", (name) => {
 
 describe("each language shows its own text", () => {
   it.each(CASES)("the %s page in %s holds its own part and not the other language's", async (name, lang) => {
-    const text = words(article(await page(name, lang)));
+    const text = words(main(await page(name, lang)));
     const own = lang === "en" ? partEn : partId;
     const other = lang === "en" ? partId : partEn;
     const doc = LEGAL_DOCS[name][lang];
@@ -209,7 +198,7 @@ describe("visit statistics", () => {
   });
 
   it("are let in by the security policy, and nothing else from outside the site", () => {
-    const csp = buildCsp({ nonce: "n", isProduction: true });
+    const csp = buildCsp({ sources: ["'nonce-n'"], isProduction: true });
     expect(csp).toMatch(/script-src [^;]*https:\/\/static\.cloudflareinsights\.com/);
     expect(csp).toMatch(/connect-src 'self' https:\/\/cloudflareinsights\.com;/);
   });

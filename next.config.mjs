@@ -1,40 +1,47 @@
-import { localeRewrites } from "./locale-rewrites.mjs";
+import { readdirSync } from "node:fs";
+import { relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { pagePaths } from "./src/lib/page-paths.mjs";
 import { retiredRedirects } from "./retired-redirects.mjs";
+
+// The pages under src/app/[lang] and the files in public/, listed at build time and handed to the middleware, which
+// tells a page from a file and from a missing URL without reading the disk (src/middleware.ts).
+const pages = pagePaths(fileURLToPath(new URL("./src/app", import.meta.url)));
+const publicDir = fileURLToPath(new URL("./public", import.meta.url));
+const publicFiles = readdirSync(publicDir, { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile() && !entry.name.startsWith("_") && !entry.name.startsWith("."))
+  .map((entry) => `/${relative(publicDir, `${entry.parentPath}/${entry.name}`)}`);
 
 /** @type {import('next').NextConfig} */
 const config = {
-  // Gate the build on type AND lint correctness. The whole tree typechecks
-  // clean (the defineTool generic fix cleared the old 3rd-party-generic noise)
-  // and `eslint .` reports 0 errors, so these no longer need to be suppressed —
-  // a regression that breaks types or trips a bug-class lint rule now fails the
-  // build instead of shipping.
+  // Gate the build on type and lint correctness.
   typescript: { ignoreBuildErrors: false },
   eslint: { ignoreDuringBuilds: false },
-  experimental: { optimizePackageImports: ["@efolusi/meridian"] },
+  experimental: {
+    optimizePackageImports: ["@efolusi/meridian"],
+    // The root layout sits under src/app/[lang], so no layout sits above an unknown URL that the middleware never
+    // sees (one under /_next/). src/app/global-not-found.tsx answers those.
+    globalNotFound: true,
+  },
   poweredByHeader: false,
-  // The commit of the build, for GET /healthz (src/lib/release.ts). GitHub Actions sets GITHUB_SHA.
-  env: { RELEASE_SHA: process.env.GITHUB_SHA ?? "" },
+  env: {
+    // The commit of the build, for GET /healthz (src/lib/release.ts). GitHub Actions sets GITHUB_SHA.
+    RELEASE_SHA: process.env.GITHUB_SHA ?? "",
+    TOOLIPS_PAGE_PATHS: JSON.stringify(pages),
+    TOOLIPS_PUBLIC_FILES: JSON.stringify(publicFiles),
+  },
   reactStrictMode: true,
-  // Metadata goes in <head> for every reader. Next streams it into <body>
-  // instead for a browser it does not list as a bot. Lighthouse and any reader
-  // outside that list read <head> only, so the audit found no description on a
-  // page that had one.
+  // Metadata goes in <head> for every reader. Next streams it into <body> for a browser it does not list as a bot;
+  // Lighthouse and any reader outside that list read <head> only.
   htmlLimitedBots: /.*/,
   async redirects() {
-    // The pages of the retired web product lead to the landing page.
+    // The pages of the retired web product lead to the pages that hold their content now.
     return retiredRedirects();
   },
-  async rewrites() {
-    // beforeFiles: runs after the middleware (which sets x-locale) and before
-    // the filesystem, so /id/privacy resolves to the /privacy route.
-    return { beforeFiles: localeRewrites(), afterFiles: [], fallback: [] };
-  },
   async headers() {
-    // Defense-in-depth security headers on every response. The
-    // Content-Security-Policy is NOT set here — it's built per-request in
-    // middleware (src/middleware.ts → lib/csp.ts) so production can carry a
-    // fresh nonce and drop 'unsafe-inline' from script-src. The static headers
-    // below have no per-request component and stay here.
+    // Security headers on every response. The Content-Security-Policy is set per page by the middleware
+    // (src/middleware.ts): a prerendered page allows its own inline scripts by hash, any other page by a nonce.
     return [
       {
         source: "/:path*",

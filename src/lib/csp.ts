@@ -1,18 +1,22 @@
-// Content-Security-Policy construction (NFR-SEC-1). In production we emit a
-// per-request nonce and drop 'unsafe-inline' from script-src, so an injected
-// inline <script> won't execute (the largest open XSS-mitigation gap). Next's
-// App Router reads the nonce from the request CSP header set by middleware and
-// stamps it onto its own hydration/data scripts automatically; our one external
-// script (/theme-init.js) is allowed by 'self'.
+// The Content-Security-Policy of every page.
 //
-// Production is otherwise the family form of the product sites: no inline event
-// handler, no inline style, fonts and pictures from the site only. The family
-// form allows 'unsafe-inline' scripts for prerendered pages; these pages are
-// rendered per request, so the nonce stays, which is the stricter of the two.
+// Every page is prerendered at build time, so no per-request nonce can reach its HTML. Its policy names each inline
+// script the page runs by its sha256 instead (src/lib/script-hashes.js, filled after the build by
+// scripts/csp-hashes.mjs). A page that is rendered per request (the global 404 under /_next/, and every page under
+// `next dev`) gets a fresh nonce, plus the hash of the site's own inline script, which carries no nonce.
 //
-// In development we keep 'unsafe-inline'/'unsafe-eval' (Next's dev tooling emits
-// un-nonced inline scripts and styles, and needs eval for source maps) and do not
-// set a nonce: a nonce would make browsers ignore 'unsafe-inline' and break dev.
+// Production allows no 'unsafe-inline' and no 'unsafe-eval' for scripts, no inline style, no inline event handler,
+// and fonts and pictures from the site only. Cloudflare Web Analytics stays on: Cloudflare adds its beacon script
+// to the page, and the beacon reports to its own origin; those two origins are the only ones outside the site.
+// No 'strict-dynamic': with it a browser ignores the host list, and the beacon, which Cloudflare inserts without a
+// nonce or a hash, would be blocked.
+//
+// Development keeps 'unsafe-inline' and 'unsafe-eval' (Next's dev tools emit inline scripts and styles and need eval
+// for source maps) and sets no nonce: a nonce makes a browser ignore 'unsafe-inline'.
+
+/** Where Cloudflare Web Analytics loads its beacon from, and where the beacon reports. */
+export const CF_BEACON_SCRIPT = "https://static.cloudflareinsights.com";
+export const CF_BEACON_REPORT = "https://cloudflareinsights.com";
 
 export function generateNonce(): string {
   const bytes = new Uint8Array(16);
@@ -22,23 +26,15 @@ export function generateNonce(): string {
   return btoa(bin);
 }
 
-/** Where Cloudflare Web Analytics loads its beacon from, and where the beacon reports. */
-export const CF_BEACON_SCRIPT = "https://static.cloudflareinsights.com";
-export const CF_BEACON_REPORT = "https://cloudflareinsights.com";
-
-export function buildCsp(opts: { nonce?: string; isProduction: boolean }): string {
-  const { nonce, isProduction } = opts;
-  // Cloudflare Web Analytics stays on: Cloudflare adds its beacon script to the page, and the
-  // beacon reports to its own origin. Those two origins are the only ones outside the site.
+/**
+ * The policy for a page whose inline scripts are allowed by `sources`: their 'sha256-...' hashes, or a
+ * 'nonce-...' and the hashes of the site's own scripts.
+ */
+export function buildCsp(opts: { sources: readonly string[]; isProduction: boolean }): string {
+  const { sources, isProduction } = opts;
   const scriptSrc = isProduction
-    ? ["'self'", nonce ? `'nonce-${nonce}'` : "", CF_BEACON_SCRIPT].filter(Boolean).join(" ")
+    ? ["'self'", ...sources, CF_BEACON_SCRIPT].join(" ")
     : `'self' 'unsafe-inline' 'unsafe-eval' ${CF_BEACON_SCRIPT}`;
-
-  // No WebAssembly, no worker and no blob: image: the site is a landing page and three legal
-  // pages. A worker falls back to script-src, so the site's own scripts are all it may load.
-  // In production this is the family form of the product sites: no inline event handler, no
-  // inline style, fonts and pictures from the site only (every page renders with classes, and
-  // the fonts and the QR picture are files). Development keeps inline styles for Next's tools.
   return [
     "default-src 'self'",
     `script-src ${scriptSrc}`,

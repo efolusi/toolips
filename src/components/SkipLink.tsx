@@ -5,11 +5,11 @@
 // yet. Every page renders exactly one <main id="main" tabIndex={-1}>: without
 // the tabIndex, Safari and Firefox scroll to the landmark but leave focus in
 // the header, so the next Tab lands back in the navigation. Styles are
-// `.tlp-skip` in app/globals.css.
+// `.tl-skip` in app/site.css.
 
 export function SkipLink({ label }: { label: string }) {
   return (
-    <a className="tlp-skip" href="#main">
+    <a className="tl-skip" href="#main">
       {label}
     </a>
   );

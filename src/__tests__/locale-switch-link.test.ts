@@ -3,9 +3,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-// /en/x and /id/x share one route, so next/link between them keeps the old
-// language rendered (router cache + a root layout that never re-renders).
-// Cross-locale links must be full document navigations.
+// /en/x and /id/x are two builds of one route under src/app/[lang]. A cross-language link must be a full document
+// load: the theme script, <html lang> and the language cookie (src/middleware.ts) all come with the document.
 const SRC = fileURLToPath(new URL("..", import.meta.url));
 
 function sources(dir: string): string[] {
@@ -25,7 +24,7 @@ describe("cross-locale links", () => {
   });
 
   it("the header language switch goes through LocaleSwitchLink", () => {
-    const nav = readFileSync(join(SRC, "components/SiteNav.tsx"), "utf8");
+    const nav = readFileSync(join(SRC, "components/SiteHeader.tsx"), "utf8");
     expect(nav).toMatch(/<LocaleSwitchLink\s+locale=\{other\}/);
   });
 

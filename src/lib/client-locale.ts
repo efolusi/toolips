@@ -1,15 +1,16 @@
 /**
  * The language of the page, for the two error screens.
  *
- * An error screen is a client component, so it cannot read the request the way the
- * server components do (src/lib/request-locale.ts). It reads what the browser holds,
- * in the order the rest of the site decides: the language prefix of the address,
- * then the reader's stored choice, then the `lang` of the document the layout wrote
- * (which already followed the country). Nothing known means English.
+ * An error screen is a client component that can stand outside a language's
+ * pages, so it does not take the language from the route the way the pages do. It
+ * reads what the browser holds, in the order the rest of the site decides: the
+ * language prefix of the address, then the reader's stored choice, then the `lang`
+ * of the document (the built page the middleware chose, which already followed the
+ * country). Nothing known means English.
  */
 
 import { useSyncExternalStore } from "react";
-import { DEFAULT_LOCALE, isLocale, LANG_COOKIE, type Locale } from "./i18n";
+import { DEFAULT_LOCALE, isLocale, LANG_COOKIE, type Locale } from "./locales";
 import { splitLocalePath } from "./locale-routing";
 
 export function pickLocale(input: { pathname: string; cookie: string; htmlLang: string }): Locale {

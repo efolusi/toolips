@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { CONTACT_EMAIL, SECURITY_EMAIL, SITE_HOST } from "~/lib/addresses";
-import { LICENSE_NAME, REPO_URL } from "~/lib/cli";
+import { REPO_URL } from "~/lib/addresses";
+import { LICENSE_NAME } from "~/lib/cli";
 import { BASE_HEADS, BASE_IDS, LEGAL_PATHS, type LegalBlock, type LegalPart, type LegalSection } from "~/lib/legal/part";
 import * as en from "~/lib/legal/part-en";
 import * as id from "~/lib/legal/part-id";

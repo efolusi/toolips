@@ -1,8 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import ErrorScreen from "~/app/error";
+import ErrorScreen from "~/app/[lang]/error";
 import GlobalError from "~/app/global-error";
+import { IconSet } from "~/components/icons/IconSet";
 import { dictionaries, LOCALES } from "~/lib/i18n";
 
 // The language the two screens read from the browser is mocked here: it is an input of the
@@ -15,7 +16,7 @@ const text = (markup: string) => markup.replace(/<[^>]*>/g, " ").replace(/&#x27;
 const props = (digest?: string) => ({ error: Object.assign(new Error("boom"), { digest }), reset: () => {} });
 
 const SCREENS = {
-  "error.tsx": (digest?: string) => renderToStaticMarkup(<ErrorScreen {...props(digest)} />),
+  "error.tsx": (digest?: string) => renderToStaticMarkup(<IconSet><ErrorScreen {...props(digest)} /></IconSet>),
   "global-error.tsx": (digest?: string) => renderToStaticMarkup(<GlobalError {...props(digest)} />),
 };
 
@@ -45,5 +46,6 @@ describe.each(LOCALES)("the error screens in %s", (lang) => {
   it("global-error.tsx declares the language of the page on <html>", () => {
     browser.locale = lang;
     expect(SCREENS["global-error.tsx"]()).toContain(`<html lang="${dictionaries[lang].htmlLang}"`);
+    expect(SCREENS["error.tsx"]()).toContain(`href="/${lang}"`);
   });
 });

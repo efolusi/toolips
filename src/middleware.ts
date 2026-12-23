@@ -1,117 +1,126 @@
-// Edge middleware — two jobs on one pass.
+// Edge middleware: the language of a request, and the Content-Security-Policy of the page it gets.
 //
-// 1. A per-request nonce-based Content-Security-Policy on document responses
-//    (NFR-SEC-1) so script-src can drop 'unsafe-inline' in production.
-// 2. Language routing: a first-time Indonesian visitor to '/' lands on /id,
-//    everyone else on /en, and a reader's own choice outlives both. Every
-//    public page also answers under /en/... and /id/...: this middleware
-//    passes the prefix's language along in x-locale, and the rewrite in
-//    locale-rewrites.mjs maps the URL onto the one unprefixed route. The
-//    rewrite is NOT done here on purpose; that file says why.
+// Every page lives once under src/app/[lang] and is prerendered in English and Indonesian. The middleware renders
+// nothing; it only decides which built page answers:
+//
+// - `/` sends a reader to /en or /id (307): the stored choice first, then the country, then Accept-Language.
+// - `/en/...` and `/id/...` are an explicit choice: that page, or the 404 of that language. The choice is stored, so
+//   it outlives the next visit to `/`.
+// - Any other path (`/privacy`, `/tools`) is the page in the reader's language (stored choice, then country), served
+//   from that language's built page without a redirect; a path no page has gets that language's 404.
+//
+// The CSP of a page names its inline scripts by hash (src/lib/script-hashes.js), so the built HTML is served as it is.
 
 import { NextResponse, type NextRequest } from "next/server";
 import { buildCsp, generateNonce } from "./lib/csp";
-import { isLocale, LANG_COOKIE, resolveLocale, type Locale } from "./lib/i18n";
-import { LOCALE_HEADER, PATH_HEADER, splitLocalePath } from "./lib/locale-routing";
+import { isLocale, LANG_COOKIE, resolveLocale, type Locale } from "./lib/locales";
+import { NOT_FOUND_PAGE } from "./lib/routes.mjs";
+import { PAGE_SCRIPT_HASHES, STATIC_SCRIPT_HASHES } from "./lib/script-hashes.js";
 
 const isProduction = process.env.NODE_ENV === "production";
 
 const YEAR_SECONDS = 60 * 60 * 24 * 365;
 
+/** What Next sends with a page rendered per request. A prerendered page gets it too, so no shared cache keeps a page,
+    and its CSP, past the next deploy: the build cache otherwise answers with s-maxage of a year. */
+const PAGE_CACHE_CONTROL = "private, no-cache, no-store, max-age=0, must-revalidate";
+
+/** The paths that are not pages: the files in public/ and the routes of src/app outside [lang]. */
+const OWN_ROUTES = new Set(["/robots.txt", "/sitemap.xml", "/healthz", "/og/en.png", "/og/id.png", "/icon.svg", "/apple-icon.png", "/favicon.ico", "/manifest.webmanifest"]);
+let publicFileSet: Set<string> | undefined;
+function isFile(path: string): boolean {
+  publicFileSet ??= new Set(JSON.parse(process.env.TOOLIPS_PUBLIC_FILES ?? "[]") as string[]);
+  return publicFileSet.has(path) || OWN_ROUTES.has(path);
+}
+
+/** The pages under each language, without it ("" is the home page), listed by next.config.mjs at build time. The 404
+    page is not among them: a request for it gets the 404 like any other unknown URL. */
+let pagePathSet: Set<string> | undefined;
+function isPage(path: string): boolean {
+  pagePathSet ??= new Set((JSON.parse(process.env.TOOLIPS_PAGE_PATHS ?? "[]") as string[]).filter((p) => p !== NOT_FOUND_PAGE));
+  return pagePathSet.has(path);
+}
+
 /**
- * Which landing page a visitor with no explicit choice should get.
- *
- * Cloudflare resolves the country at the edge (`cf-ipcountry`), so this costs no
- * lookup and no third-party call. The stored choice is checked FIRST and wins
- * forever after: an Indonesian reader who switched to English must not be thrown
- * back to Indonesian on every visit, and vice versa.
+ * The language of a reader who typed no prefix. The stored choice wins forever after: an Indonesian reader who
+ * switched to English is not thrown back on the next visit. Then the country Cloudflare resolved at the edge (no
+ * lookup, no third party), then the browser's Accept-Language.
  */
-function guessLocale(req: NextRequest): Locale {
+export function guessLocale(req: NextRequest): Locale {
   const stored = req.cookies.get(LANG_COOKIE)?.value;
-  if (isLocale(stored)) return stored;
   const country = req.headers.get("cf-ipcountry");
-  if (country) return country === "ID" ? "id" : "en";
-  // No cookie and no geo header (e.g. direct hits that bypass Cloudflare):
-  // fall back to the browser's Accept-Language. Indonesian → /id, else /en.
+  if (isLocale(stored) || country) return resolveLocale(stored, country);
   const accept = req.headers.get("accept-language") ?? "";
   return /(^|,)\s*(id|in)([-;_]|\s*(,|$))/i.test(accept) ? "id" : "en";
+}
+
+/** The policy of the page that renders at `path` (after any rewrite), and its nonce: none for a prerendered page. */
+export function pagePolicy(path: string): { nonce: string | null; policy: string } {
+  const hashes = Object.hasOwn(PAGE_SCRIPT_HASHES, path) ? (PAGE_SCRIPT_HASHES as Record<string, string[]>)[path] : null;
+  if (hashes) return { nonce: null, policy: buildCsp({ sources: hashes, isProduction }) };
+  const nonce = isProduction ? generateNonce() : null;
+  return { nonce, policy: buildCsp({ sources: nonce ? [`'nonce-${nonce}'`, ...STATIC_SCRIPT_HASHES] : STATIC_SCRIPT_HASHES, isProduction }) };
+}
+
+/** The page at `path` (after any rewrite): its render gets the policy and nonce on the request (Next puts the nonce
+    on its own scripts), the reader gets the policy on the response. A client-sent nonce never reaches a render. */
+function servePage(req: NextRequest, path: string, rewrite?: URL, status?: number): NextResponse {
+  const { nonce, policy } = pagePolicy(path);
+  const headers = new Headers(req.headers);
+  headers.delete("x-nonce");
+  if (nonce) headers.set("x-nonce", nonce);
+  headers.set("content-security-policy", policy);
+  const init = { request: { headers }, ...(status ? { status } : {}) };
+  const res = rewrite ? NextResponse.rewrite(rewrite, init) : NextResponse.next(init);
+  res.headers.set("Content-Security-Policy", policy);
+  if (!nonce && Object.hasOwn(PAGE_SCRIPT_HASHES, path)) res.headers.set("Cache-Control", PAGE_CACHE_CONTROL);
+  return res;
+}
+
+/** The built page `/<locale><path>`, served under the URL the reader typed. */
+function rewriteTo(req: NextRequest, locale: Locale, path: string, status?: number): NextResponse {
+  const target = req.nextUrl.clone();
+  target.pathname = `/${locale}${path}`;
+  return servePage(req, target.pathname, target, status);
 }
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // Language routing runs before the CSP work: a redirect carries no document,
-  // so it needs no nonce. It touches ONLY '/'. Widening it would put a redirect
-  // in front of every page; dropping it turns geo-detect off entirely.
   if (pathname === "/") {
-    // 307: the destination depends on who is asking and must not be cached as
-    // a fact about this URL. The target is built from the PUBLIC host headers:
-    // behind the proxy req.nextUrl is https://localhost:3105, and
-    // NextResponse.redirect() prints its URL into the response body
-    // (and middleware rejects a relative Location). '/' has no page of its
-    // own: this redirect is the only thing that answers it.
+    // 307: the destination depends on who is asking and must not be cached as a fact about this URL. The target is
+    // built from the public host headers, so a proxy in front never leaks its own address into Location.
     const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
     const proto = req.headers.get("x-forwarded-proto") ?? "https";
-    const target = new URL(
-      `/${guessLocale(req)}${req.nextUrl.search}`,
-      host ? `${proto}://${host}` : req.nextUrl.origin,
-    );
+    const target = new URL(`/${guessLocale(req)}${req.nextUrl.search}`, host ? `${proto}://${host}` : req.nextUrl.origin);
     return NextResponse.redirect(target, 307);
   }
 
-  // The language of the document about to be rendered, and the route that
-  // renders it. A prefix is an explicit choice and wins. Without one the stored
-  // choice, then the country, decide, which is exactly what the pages used to
-  // work out for themselves; now <html lang> gets the same answer they do.
-  const { locale: prefix, path } = splitLocalePath(pathname);
-  const locale: Locale =
-    prefix ?? resolveLocale(req.cookies.get(LANG_COOKIE)?.value, req.headers.get("cf-ipcountry"));
-  // Generate a nonce and expose it to the App Router via the request CSP header
-  // (Next reads it and nonces its own inline scripts); mirror the CSP onto the
-  // response so the browser enforces it. In dev buildCsp() omits the nonce and
-  // keeps 'unsafe-inline', so we skip the request-header dance there.
-  const nonce = isProduction ? generateNonce() : undefined;
-  const csp = buildCsp({ nonce, isProduction });
+  // Files and the routes outside [lang] are not pages.
+  if (isFile(pathname)) return NextResponse.next();
+  // Next's own paths (its dev tools among them) are not pages either, but what Next answers there can be a document,
+  // its 404 among them, so it carries the policy of a page rendered per request.
+  if (pathname.startsWith("/_next/") || pathname.startsWith("/__next")) return servePage(req, pathname);
 
-  const requestHeaders = new Headers(req.headers);
-  if (nonce) {
-    requestHeaders.set("x-nonce", nonce);
-    requestHeaders.set("content-security-policy", csp);
-  }
-  // Read by the root layout for <html lang>. A header rather than a cookie
-  // because it describes THIS response, not the reader's standing preference.
-  requestHeaders.set(LOCALE_HEADER, locale);
-  // The unprefixed route, so the language switch can point at this same page.
-  requestHeaders.set(PATH_HEADER, path);
-
-  const res = NextResponse.next({ request: { headers: requestHeaders } });
-  res.headers.set("Content-Security-Policy", csp);
-
-  // Remember whichever language prefix is being read, including a manual switch
-  // via the header link. Writing it only on change keeps the Set-Cookie off
-  // every repeat view.
-  if (prefix) {
+  const prefixed = /^\/(en|id)(\/.*)?$/.exec(pathname);
+  if (prefixed) {
+    const locale = prefixed[1] as Locale;
+    const path = prefixed[2] ?? "";
+    const res = isPage(path) ? servePage(req, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404);
+    // Remember the language being read, including a switch by the header link. Written only on a change, so the
+    // Set-Cookie stays off every repeat view; a response that sets a cookie is never kept by a shared cache.
     if (req.cookies.get(LANG_COOKIE)?.value !== locale) {
-      res.cookies.set(LANG_COOKIE, locale, {
-        maxAge: YEAR_SECONDS,
-        path: "/",
-        sameSite: "lax",
-      });
+      res.cookies.set(LANG_COOKIE, locale, { maxAge: YEAR_SECONDS, path: "/", sameSite: "lax" });
+      res.headers.set("Cache-Control", "private, no-store");
     }
+    return res;
   }
 
-  return res;
+  const locale = guessLocale(req);
+  return isPage(pathname) ? rewriteTo(req, locale, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404);
 }
 
 export const config = {
-  matcher: [
-    // All document routes. Exclude Next static assets, the image optimizer, and
-    // common static files — they don't need a nonce CSP and skipping them keeps
-    // middleware cheap.
-    //
-    // This stays broad because the CSP half needs every document. The language
-    // half narrows itself to '/', '/en' and '/id' in the body above, which is
-    // where that constraint is tested.
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
-  ],
+  // Every document needs its policy. Next's built assets and its image optimizer do not.
+  matcher: ["/((?!_next/static|_next/image).*)"],
 };

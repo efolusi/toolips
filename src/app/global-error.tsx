@@ -8,7 +8,7 @@ import "./global-error.css";
 import { useEffect } from "react";
 import { useClientLocale } from "~/lib/client-locale";
 import { fill } from "~/lib/fill";
-import { dictionaries } from "~/lib/i18n";
+import { ERROR_WORDS } from "~/lib/error-words";
 
 export default function GlobalError({
   error,
@@ -22,20 +22,19 @@ export default function GlobalError({
   }, [error]);
   // The layout is gone, so the language comes from the address and the stored choice (src/lib/client-locale.ts).
   const locale = useClientLocale();
-  const t = dictionaries[locale].error;
 
   return (
-    <html lang={dictionaries[locale].htmlLang}>
+    <html lang={locale}>
       <body className="ge-body">
-        <div className="ge-title">{t.title}</div>
-        <p>{fill(t.body, { ref: error?.digest ? ` (ref ${error.digest})` : "" })}</p>
+        <div className="ge-title">{ERROR_WORDS.title[locale]}</div>
+        <p>{fill(ERROR_WORDS.body[locale], { ref: error?.digest ? ` (ref ${error.digest})` : "" })}</p>
         <div className="ge-actions">
           <button type="button" onClick={reset} className="ge-btn ge-btn--primary">
-            {t.retry}
+            {ERROR_WORDS.retry[locale]}
           </button>
           {/* global-error replaces the app router, so a plain full-reload anchor is intentional here (next/link would rely on the router we just lost). */}
           <a href="/" className="ge-btn ge-btn--secondary">
-            {t.home}
+            {ERROR_WORDS.home[locale]}
           </a>
         </div>
       </body>

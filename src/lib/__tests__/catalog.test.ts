@@ -1,0 +1,42 @@
+import { describe, expect, it } from "vitest";
+
+import { AGENT_COMMAND, BUILT_INS, COMMANDS, TOOL_COMMANDS } from "../cli";
+import { AVAILABLE_TOOLS, KINDS } from "../facts";
+import { ICONS } from "~/components/icons/IconSet";
+
+// The catalog (src/lib/catalog.json) is the one list of tools every page shows. Its available tools are exactly the
+// commands of the release the site names, from `toolips schema`; everything else is Coming soon.
+
+describe("the catalog", () => {
+  it("lists as available exactly the commands of the release, less the built-ins and the agent command", () => {
+    const available = AVAILABLE_TOOLS.map((tool) => tool.cmd).sort();
+    const want = COMMANDS.map((c) => c.path).filter((path) => !(BUILT_INS as readonly string[]).includes(path) && path !== AGENT_COMMAND).sort();
+    expect(available).toEqual(want);
+    expect(TOOL_COMMANDS.map((c) => c.path).sort()).toEqual(want);
+  });
+
+  it("is 30 tools of 34 commands in v1.0.0, the count every page shows", () => {
+    expect(AVAILABLE_TOOLS).toHaveLength(30);
+    expect(COMMANDS).toHaveLength(34);
+  });
+
+  it("names every tool and kind in both languages, with ids that appear once", () => {
+    const ids = KINDS.flatMap((kind) => kind.tools.map((tool) => tool.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const kind of KINDS) {
+      expect(kind.name.en && kind.name.id && kind.line.en && kind.line.id, kind.id).toBeTruthy();
+      for (const tool of kind.tools) expect(tool.name.en && tool.name.id, tool.id).toBeTruthy();
+    }
+  });
+
+  it("gives a Coming soon tool no command, and every kind one 'And many more' row last", () => {
+    for (const kind of KINDS) {
+      for (const tool of kind.tools.filter((t) => t.status === "soon")) expect(tool.cmd, tool.id).toBeUndefined();
+      expect(kind.tools.at(-1)?.more, kind.id).toBe(true);
+    }
+  });
+
+  it("has an icon the site draws for every kind", () => {
+    for (const kind of KINDS) expect(ICONS[kind.icon], kind.icon).toBeTruthy();
+  });
+});

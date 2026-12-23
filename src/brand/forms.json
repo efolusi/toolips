@@ -1,0 +1,17 @@
+{
+ "radius": 0.24,
+ "scale": {"default": 0.7, "cops": 0.78},
+ "colours": {
+  "komando": {"mark": ["#A8623A", "#E7B496"], "box": [["#CD8F69", "{sand.950}"], ["#CD8F69", "{sand.950}"]]},
+  "cops": {"mark": ["#1F5FA8", "#6FA8E6"], "box": [["#1F5FA8", "{sand.25}"], ["#6FA8E6", "#14202C"]]},
+  "zoyya": {"mark": ["#545A2A", "#C3C88A"], "box": [["#545A2A", null], ["#C3C88A", null]]},
+  "toolips": {"mark": ["#0A7686", "#4FD1E0"], "box": [["#0A7686", "{sand.25}"], ["#4FD1E0", "#1C1814"]]},
+  "kongkow": {"mark": ["#237A42", "#5FD27F"], "box": [["#14120D", "#5FD27F"], ["#5FD27F", "#14120D"]]},
+  "trady": {"mark": ["#8A6100", "#FFD400"], "box": [["#FFD400", "{sand.950}"], ["#FFD400", "{sand.950}"]]},
+  "cuwan": {"mark": ["#2D753D", "#8FCB9A"], "box": [["#CFE6D2", "#1F5A2D"], ["#A9D6B2", "#173D20"]]},
+  "meridian": {"mark": ["{brand.800}", "{brand.300}"], "box": [["{brand.800}", "{brand.100}"], ["{brand.300}", "{brand.950}"]]},
+  "glamor": {"mark": ["{brand.800}", "{brand.300}"], "box": [["{brand.800}", "{brand.100}"], ["{brand.300}", "{brand.950}"]]},
+  "design-tokens": {"mark": ["{brand.800}", "{brand.300}"], "box": [["{brand.800}", "{brand.100}"], ["{brand.300}", "{brand.950}"]]}
+ },
+ "favicon": {"theme": "light", "hole": {"zoyya": "{sand.25}"}}
+}

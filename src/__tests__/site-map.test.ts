@@ -1,7 +1,12 @@
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import robots from "~/app/robots";
 import sitemap from "~/app/sitemap";
+import { NOT_FOUND_PAGE } from "~/lib/routes.mjs";
+import { pagePaths } from "~/lib/page-paths.mjs";
+
+const APP = fileURLToPath(new URL("../app", import.meta.url));
 
 const BASE = "https://toolips.efolusi.com";
 
@@ -9,25 +14,15 @@ describe("the sitemap", () => {
   const entries = sitemap();
   const urls = entries.map((e) => e.url);
 
-  it("lists the pages that exist, once in each language", () => {
-    expect(urls.sort()).toEqual(
-      [
-        `${BASE}/en`,
-        `${BASE}/id`,
-        `${BASE}/en/privacy`,
-        `${BASE}/id/privacy`,
-        `${BASE}/en/terms`,
-        `${BASE}/id/terms`,
-        `${BASE}/en/data-deletion`,
-        `${BASE}/id/data-deletion`,
-      ].sort(),
-    );
+  it("lists every page under src/app/[lang] but the 404, once in each language", () => {
+    const pages = pagePaths(APP).filter((p) => p !== NOT_FOUND_PAGE);
+    expect(urls.sort()).toEqual(pages.flatMap((p) => [`${BASE}/en${p}`, `${BASE}/id${p}`]).sort());
   });
 
   it("does not list `/`, which only redirects, nor a page of the retired product", () => {
     expect(urls).not.toContain(BASE);
     expect(urls).not.toContain(`${BASE}/`);
-    for (const url of urls) expect(url).not.toMatch(/pricing|docs|blog|status|tool\//);
+    for (const url of urls) expect(url).not.toMatch(/blog|account|status|not-found/);
   });
 
   it("names the other language and the language chooser as alternates of every page", () => {
