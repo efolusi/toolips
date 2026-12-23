@@ -8,7 +8,6 @@
 
 :root{
   --font-sans:var(--tl-font-body,'Figtree'),'Figtree','Figtree Fallback',ui-sans-serif,system-ui,sans-serif;
-  --font-display:var(--tl-font-display,'Bricolage Grotesque'),'Bricolage Grotesque Fallback','Figtree',ui-sans-serif,system-ui,sans-serif;
   --tl-teal:var(--terminal-cyan);
   --accent:var(--tl-teal);
   --accent-hover:color-mix(in oklab,var(--tl-teal) 84%,var(--sand-950));
@@ -156,7 +155,8 @@ button:disabled{cursor:not-allowed}
    theme, the mark in the box the light ink */
 .tl-logo__box,.tl-logo__mark{fill:var(--terminal-cyan)}
 .tl-logo__ink{fill:var(--tl-logo-ink)}
-.nav-links{display:flex;gap:var(--space-1);margin-inline-start:var(--space-4)}
+/* the menu stands at the left, 32 px after the wordmark (the bar's gap and this margin); the tools stand at the right */
+.nav-links{display:flex;gap:var(--space-1);margin-inline-start:var(--space-2)}
 .nav-links a{color:var(--text-secondary);text-decoration:none;font-size:var(--text-md);font-weight:var(--weight-medium);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);min-height:var(--control-h-md);display:inline-flex;align-items:center;transition-property:color,background-color;transition-duration:var(--dur-fast)}
 @media (hover:hover){.nav-links a:hover{color:var(--text-primary);background:var(--surface-sunken)}}
 .nav-links a[aria-current="page"]{color:var(--text-primary);font-weight:var(--weight-semibold);box-shadow:inset 0 -2px 0 var(--accent-edge);border-radius:var(--radius-sm) var(--radius-sm) 0 0}
@@ -206,7 +206,8 @@ html:not(.mo-js) .theme-btn{display:none}
 .glyph.on-ac{stroke:var(--art-ink)}
 /* pulses run along the links of a picture once it is in view */
 .flow{stroke-dasharray:4 7}
-/* They run for under five seconds and then rest, so nothing moves on without a pause control. */
+/* They run for under five seconds and come to rest on their finished frame; they run again when the picture is
+   pointed at or scrolled back to (src/components/InView.tsx). No control starts or stops them. */
 @media (prefers-reduced-motion:no-preference){
   .run .flow{animation:flow 2.8s linear 1.75 forwards}
   .run .pulse{animation:pulse 2.8s var(--ease-standard) 1.75 forwards}
@@ -223,6 +224,11 @@ html:not(.mo-js) .theme-btn{display:none}
 .hero-band .ef-hero__sub code{color:var(--tone-band-strong-on-fill)}
 .page-band .ef-hero{padding-block:var(--space-10) var(--space-12)}
 .hero-pic{width:100%}
+/* the strip under the home hero stands still and moves only under the pointer; it has no start or stop button
+   (Meridian 2.18.0's Marquee always writes one, so it is not shown) */
+.ef-marquee__pause{display:none}
+.ef-marquee .ef-marquee__track{animation-play-state:paused}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.ef-marquee:hover .ef-marquee__track{animation-play-state:running}}
 /* Meridian's Thread takes its message index as an inline property; here it comes from the position */
 .ef-thread__msg:nth-child(1){--ef-thread-i:0}.ef-thread__msg:nth-child(2){--ef-thread-i:1}.ef-thread__msg:nth-child(3){--ef-thread-i:2}.ef-thread__msg:nth-child(4){--ef-thread-i:3}
 /* Meridian 2.18.0's ToolCall writes its state in English. On the Indonesian page the word is hidden (out of the

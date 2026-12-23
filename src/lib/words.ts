@@ -74,8 +74,8 @@ export const WORDS = {
   home: {
     title: w("Every internet tool, on your own computer · toolips", "Semua alat internet, di komputer Anda sendiri · toolips"),
     description: w(
-      "Merge a PDF, shrink a photo, strip its location, make a QR code, check a certificate. One command does it on your own computer, for you or your AI agent. Free and open source.",
-      "Gabungkan PDF, kecilkan foto, hapus lokasinya, buat kode QR, periksa sertifikat. Satu perintah mengerjakannya di komputer Anda sendiri, untuk Anda atau agen AI Anda. Gratis dan open source.",
+      "Merge a PDF, shrink a photo, strip its location, make a QR code or check a certificate with one command on your own computer. Free and open source.",
+      "Gabungkan PDF, kecilkan foto, hapus lokasinya, buat kode QR, atau periksa sertifikat dengan satu perintah di komputer Anda. Gratis dan open source.",
     ),
     card: w("Every internet tool, on your own computer", "Semua alat internet, di komputer Anda sendiri"),
     h1: w("Every internet tool, on your own computer", "Semua alat internet, di komputer Anda sendiri"),
@@ -232,10 +232,10 @@ export const WORDS = {
   },
 
   tools: {
-    title: w("Tools · toolips", "Alat · toolips"),
+    title: w("File tools for PDFs, images and checks · toolips", "Alat berkas untuk PDF, gambar, dan pemeriksaan · toolips"),
     description: w(
-      "Every toolips tool by kind of file: what works in {version} today and what is coming soon.",
-      "Semua alat toolips menurut jenis berkas: yang sudah jalan di {version} dan yang segera hadir.",
+      "Every toolips tool by kind of file: what works in {version} today, with the command that runs it, and what is coming soon.",
+      "Semua alat toolips menurut jenis berkas: yang sudah jalan di {version}, dengan perintah yang menjalankannya, dan yang segera hadir.",
     ),
     h1: w("The toolips catalog", "Katalog toolips"),
     lead: w(
@@ -266,7 +266,7 @@ export const WORDS = {
   },
 
   pricing: {
-    title: w("Pricing · toolips", "Harga · toolips"),
+    title: w("Pricing: the command line is free · toolips", "Harga: command line gratis · toolips"),
     description: w(
       "The toolips command line is free and open source under {license}. A paid plan with apps and a hosted service is coming soon.",
       "Command line toolips gratis dan open source dengan {license}. Paket berbayar dengan aplikasi dan layanan yang di-host segera hadir.",
@@ -368,7 +368,7 @@ export const WORDS = {
   },
 
   docs: {
-    title: w("Docs · toolips", "Dokumentasi · toolips"),
+    title: w("Docs: commands, flags and exit codes · toolips", "Dokumentasi: perintah, flag, dan kode exit · toolips"),
     description: w(
       "How a toolips command reads, every command group of {version}, the global flags and the exit codes.",
       "Cara membaca perintah toolips, setiap kelompok perintah {version}, flag global, dan kode exit.",
@@ -427,10 +427,10 @@ export const WORDS = {
   },
 
   download: {
-    title: w("Download · toolips", "Unduh · toolips"),
+    title: w("Install on macOS, Linux and Windows · toolips", "Pasang di macOS, Linux, dan Windows · toolips"),
     description: w(
-      "Install toolips {version} with one line, or with Scoop on Windows, or take the archive for darwin (macOS), linux or windows, on amd64 or arm64, and check it yourself.",
-      "Pasang toolips {version} dengan satu baris, atau dengan Scoop di Windows, atau ambil arsip untuk darwin (macOS), linux, atau windows, untuk amd64 atau arm64, dan periksa sendiri.",
+      "Install toolips {version} with one line or with Scoop, or take the archive for macOS, Linux or Windows on amd64 or arm64 and check it yourself.",
+      "Pasang toolips {version} dengan satu baris atau Scoop, atau ambil arsip untuk macOS, Linux, atau Windows (amd64, arm64) lalu periksa sendiri.",
     ),
     h1: w("Install toolips {version}", "Pasang toolips {version}"),
     lead: w(

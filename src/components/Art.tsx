@@ -14,7 +14,7 @@ function drawing(name: ArtName, lang: Locale, size: "d" | "m"): string {
   return svg.replace("<svg ", `<svg class="v-${size}" `);
 }
 
-/** `run` starts the pulses along the links at once; a picture inside InView gets it when it comes into view. */
-export function Art({ name, lang, run = false }: { name: ArtName; lang: Locale; run?: boolean }) {
-  return <div className={run ? "art run" : "art"} dangerouslySetInnerHTML={{ __html: drawing(name, lang, "d") + drawing(name, lang, "m") }} />;
+/** A picture inside InView pulses along its links when it comes into view, and again when pointed at. */
+export function Art({ name, lang }: { name: ArtName; lang: Locale }) {
+  return <div className="art" dangerouslySetInnerHTML={{ __html: drawing(name, lang, "d") + drawing(name, lang, "m") }} />;
 }

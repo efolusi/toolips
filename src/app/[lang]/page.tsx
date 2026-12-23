@@ -134,7 +134,7 @@ export default async function HomePage(props: LangParams) {
         />
       </Section>
 
-      <Marquee label={t.marqueeLabel} lang={lang} items={[...t.marquee]} />
+      <Marquee label={t.marqueeLabel} items={[...t.marquee]} />
 
       <Section id="catalog">
         <SectionHead title={t.catH} lede={say(lang, t.catLead)} />

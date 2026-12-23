@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import { icon } from "~/components/icons/names";
 import { Art } from "~/components/Art";
 import { CatalogSection } from "~/components/CatalogSection";
+import { InView } from "~/components/InView";
 import { Page } from "~/components/Page";
 import { rich } from "~/components/Text";
 import { BUILT_INS, COMMANDS } from "~/lib/cli";
@@ -54,9 +55,9 @@ export default async function ToolsPage(props: LangParams) {
           title={t.h1}
           sub={say(lang, t.lead)}
           visual={
-            <div className="hero-pic">
-              <Art name="batch" lang={lang} run />
-            </div>
+            <InView className="hero-pic" threshold={0.2}>
+              <Art name="batch" lang={lang} />
+            </InView>
           }
           actions={
             <>

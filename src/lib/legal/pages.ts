@@ -13,6 +13,8 @@ export interface LegalDoc {
   title: string;
   /** Company, version and date of the base text. */
   metaLine: string;
+  /** The day the page last changed, YYYY-MM-DD: the later of the base text and the toolips part. */
+  updated: string;
   contentsHead: string;
   intro: LegalBlock[];
   sections: LegalSection[];
