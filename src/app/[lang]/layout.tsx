@@ -19,10 +19,19 @@ import { SITE_NAME } from "~/lib/metadata";
 import { SITE_URL } from "~/lib/site-url";
 import { THEME_SCRIPT } from "~/lib/theme-script";
 
-// The body face, preloaded: the largest text of a page's first screen can be the lead of the hero, and from
-// Meridian's stylesheet alone the browser finds the file only after the CSS has arrived. next/font adds the preload
-// and a metric-matched fallback; the file is Meridian's own. The display face is not preloaded: on a slow line it
-// would compete with the stylesheet, and the heading shows in its metric-matched fallback until it arrives.
+// The two faces of the first screen, preloaded, as the design does: from Meridian's stylesheet alone the browser finds
+// a font file only after the CSS has arrived, so the heading (the largest paint) waited for the stylesheet and then
+// for its face. next/font adds the preload; the files are Meridian's own. The body face gets next/font's
+// metric-matched fallback; the display face keeps Meridian's (Arial Bold fitted to the heading weight).
+const displayFont = localFont({
+  src: "../../../node_modules/@efolusi/meridian/assets/fonts/BricolageGrotesque-Variable.woff2",
+  weight: "200 800",
+  style: "normal",
+  display: "swap",
+  variable: "--tl-font-display",
+  adjustFontFallback: false,
+});
+
 const bodyFont = localFont({
   src: "../../../node_modules/@efolusi/meridian/assets/fonts/Figtree-Variable.woff2",
   weight: "300 900",
@@ -60,7 +69,7 @@ export default async function LangLayout({ children, params }: { children: React
   return (
     // suppressHydrationWarning: the theme script sets data-theme and two classes on <html> before React hydrates.
     // data-page-transition="off": Meridian fades a page change within a site; toolips changes page without it.
-    <html lang={dictionaries[lang].htmlLang} className={bodyFont.variable} data-density="comfortable" data-page-transition="off" suppressHydrationWarning>
+    <html lang={dictionaries[lang].htmlLang} className={`${bodyFont.variable} ${displayFont.variable}`} data-density="comfortable" data-page-transition="off" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

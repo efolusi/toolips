@@ -7,7 +7,8 @@
    Meridian's neutrals. */
 
 :root{
-  --font-sans:var(--tl-font-body),'Figtree','Figtree Fallback',ui-sans-serif,system-ui,sans-serif;
+  --font-sans:var(--tl-font-body,'Figtree'),'Figtree','Figtree Fallback',ui-sans-serif,system-ui,sans-serif;
+  --font-display:var(--tl-font-display,'Bricolage Grotesque'),'Bricolage Grotesque Fallback','Figtree',ui-sans-serif,system-ui,sans-serif;
   --tl-teal:var(--terminal-cyan);
   --accent:var(--tl-teal);
   --accent-hover:color-mix(in oklab,var(--tl-teal) 84%,var(--sand-950));
