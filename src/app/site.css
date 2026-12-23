@@ -362,7 +362,7 @@ html:not(.mo-js) .cat-bar{display:none}
 .agents-row .brand-tile,.os-chip .brand-tile{width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm)}
 .agents-row .brand-tile img,.os-chip .brand-tile img{width:var(--space-5);height:var(--space-5)}
 
-/* the matrices: Meridian's Table (Meridian's MD350 feature matrix replaces it when 2.19.0 ships) */
+/* the matrices: Meridian's Table (Meridian's feature matrix, efolusi/meridian#528, replaces it when 2.19.0 ships) */
 .mx .ef-table-wrap{position:relative;border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--surface-card);color:var(--text-primary)}
 .mx .ef-table th,.mx .ef-table td{padding:var(--space-4) var(--space-5);vertical-align:middle;font-size:var(--text-md);border-bottom:1px solid var(--border-default)}
 .mx .ef-table th{text-transform:none;letter-spacing:0;white-space:normal}

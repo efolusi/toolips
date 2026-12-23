@@ -2,8 +2,8 @@
 
 // The catalog: every kind of file toolips works on, each a Meridian FeatureCard with its tools, and above it a
 // search field, the availability chips and the kind chips that filter it. Built from one data file
-// (src/lib/catalog.json), so a tool joins without a redesign, and so Meridian 2.19.0's MD351 grid can replace this
-// FeatureGrid by kind without changing the words or the filter.
+// (src/lib/catalog.json), so a tool joins without a redesign, and so Meridian 2.19.0's integrations grid
+// (efolusi/meridian#529) can replace this FeatureGrid by kind without changing the words or the filter.
 //
 // Choosing a chip or typing re-flows the cards; each glides from its old place to the new one (250 ms, none under
 // reduced motion). A polite status line says how many available tools show. Without a script the filter bar is not
