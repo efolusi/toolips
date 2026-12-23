@@ -264,7 +264,7 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
 @media (hover:hover){.cat-chip[aria-pressed="true"]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-contrast)}}
 .cat-chip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-@media (max-width:760px){.cat-bar{grid-template-columns:minmax(0,1fr)}.cat-chip{min-height:var(--tap-min)}.cat-kinds{flex-wrap:nowrap;overflow-x:auto;padding:var(--space-1);margin:calc(-1 * var(--space-1));scroll-snap-type:x proximity}.cat-kinds .cat-chip{flex:none;scroll-snap-align:start}}
+@media (max-width:760px){.cat-bar{grid-template-columns:minmax(0,1fr)}.cat-chip{min-height:var(--tap-min)}.cat-kinds{flex-wrap:nowrap;overflow-x:auto;padding:var(--space-1) var(--space-1) var(--space-2);margin:calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0;scroll-snap-type:x proximity}.cat-kinds .cat-chip{flex:none;scroll-snap-align:start}}
 /* three columns; documents, the longest kind, spans two with its list in two columns, so rows stay even */
 .cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 .cat-cell>.ef-feature-card{height:100%}
