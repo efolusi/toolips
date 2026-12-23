@@ -21,7 +21,7 @@ const meridianCss = [
 const names = (text: string, pattern: RegExp) => new Set([...text.matchAll(pattern)].flatMap((m) => (m[1] ? [m[1]] : [])));
 
 // Set by next/font on <html> (src/app/[lang]/layout.tsx), not by a stylesheet.
-const FROM_NEXT_FONT = new Set(["--tl-font-body", "--tl-font-display"]);
+const FROM_NEXT_FONT = new Set(["--tl-font-body", "--tl-font-display", "--tl-font-mono"]);
 
 describe("the Meridian tokens the site reads", () => {
   it("are each defined by the site or by the installed Meridian", () => {
@@ -57,11 +57,19 @@ describe("the body face", () => {
     expect(css).toMatch(/--font-sans:var\(--tl-font-body,'Figtree'\)/);
   });
 
-  it("the heading face never holds the first paint: optional, not preloaded, with Meridian's fitted fallback next", () => {
+  it("the heading face is the preloaded cut with swap, and Meridian's fitted fallback comes next", () => {
     const layout = read("../app/[lang]/layout.tsx");
-    expect(layout).toMatch(/variable: "--tl-font-display"/);
-    expect(layout).toMatch(/display: "optional",\s*preload: false,/);
+    expect(layout).toMatch(/src: "..\/..\/fonts\/BricolageGrotesque-Latin.woff2"/);
+    expect(layout).toMatch(/display: "swap",\s*preload: true,\s*variable: "--tl-font-display"/);
+    expect(layout).not.toMatch(/display: "optional"/);
     expect(css).toMatch(/--font-display:var\(--tl-font-display,'Bricolage Grotesque'\),'Bricolage Grotesque Fallback'/);
+  });
+
+  it("the code face is the cut of JetBrains Mono, ahead of Meridian's monospace stack", () => {
+    const layout = read("../app/[lang]/layout.tsx");
+    expect(layout).toMatch(/src: "..\/..\/fonts\/JetBrainsMono-Latin.woff2"/);
+    expect(layout).toMatch(/\$\{monoFont.variable\}/);
+    expect(css).toMatch(/--font-mono:var\(--tl-font-mono,'JetBrains Mono'\),ui-monospace,'SF Mono',Menlo,monospace/);
   });
 });
 

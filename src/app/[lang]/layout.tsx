@@ -19,19 +19,44 @@ import { SITE_NAME } from "~/lib/metadata";
 import { SITE_URL } from "~/lib/site-url";
 import { THEME_SCRIPT } from "~/lib/theme-script";
 
-// The display face of every heading (about 200 KB), not preloaded and with `font-display: optional`: the heading, the
-// largest paint, never waits for it. A first visit on a slow line keeps Meridian's fallback for that page (Arial Bold
-// fitted to the face with size-adjust and ascent and descent overrides, src/app/site.css), so nothing shifts; once the
-// file is cached every page shows the face from its first frame. Measured: a preload or `swap` put the font before the
-// first paint and the largest paint near 4 s on a phone.
+// The display face of every heading: a 41 KB cut of Meridian's Bricolage Grotesque with the characters and weights
+// the pages use (scripts/font/subset.mjs), preloaded with `font-display: swap`. The face is the approved look, so it
+// is not left out on a first visit; a character outside the cut (unicode-range) falls to the next face. Until the file
+// arrives the heading shows Meridian's fallback, Arial Bold fitted to the face with size-adjust and ascent, descent and
+// line-gap overrides (src/app/site.css names it next), so the swap moves nothing.
 const displayFont = localFont({
-  src: "../../../node_modules/@efolusi/meridian/assets/fonts/BricolageGrotesque-Variable.woff2",
-  weight: "200 800",
+  src: "../../fonts/BricolageGrotesque-Latin.woff2",
+  weight: "560 700",
   style: "normal",
-  display: "optional",
-  preload: false,
+  display: "swap",
+  preload: true,
   variable: "--tl-font-display",
   adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value: "U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2192",
+    },
+  ],
+});
+
+// The code face of the commands and the terminals: a 26 KB cut of Meridian's JetBrains Mono (scripts/font/subset.mjs)
+// instead of its 70 KB file. Not preloaded: the heading and the lead come first; until it arrives the commands show the
+// system's monospace face, which has the same advance, so the swap moves nothing.
+const monoFont = localFont({
+  src: "../../fonts/JetBrainsMono-Latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  preload: false,
+  variable: "--tl-font-mono",
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value: "U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2192",
+    },
+  ],
 });
 
 // The body face, preloaded: the lead of a hero can be the largest paint, and from Meridian's stylesheet alone the
@@ -74,7 +99,7 @@ export default async function LangLayout({ children, params }: { children: React
   return (
     // suppressHydrationWarning: the theme script sets data-theme and two classes on <html> before React hydrates.
     // data-page-transition="off": Meridian fades a page change within a site; toolips changes page without it.
-    <html lang={dictionaries[lang].htmlLang} className={`${bodyFont.variable} ${displayFont.variable}`} data-density="comfortable" data-page-transition="off" suppressHydrationWarning>
+    <html lang={dictionaries[lang].htmlLang} className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable}`} data-density="comfortable" data-page-transition="off" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

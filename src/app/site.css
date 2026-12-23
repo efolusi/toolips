@@ -8,8 +8,10 @@
 
 :root{
   --font-sans:var(--tl-font-body,'Figtree'),'Figtree','Figtree Fallback',ui-sans-serif,system-ui,sans-serif;
-  /* the heading face with font-display optional (src/app/[lang]/layout.tsx), then Meridian's fitted fallback */
+  /* the heading face, a preloaded cut with font-display swap (src/app/[lang]/layout.tsx), then Meridian's fitted fallback */
   --font-display:var(--tl-font-display,'Bricolage Grotesque'),'Bricolage Grotesque Fallback','Figtree',ui-sans-serif,system-ui,sans-serif;
+  /* the code face, a cut of JetBrains Mono (src/app/[lang]/layout.tsx), then Meridian's monospace stack */
+  --font-mono:var(--tl-font-mono,'JetBrains Mono'),ui-monospace,'SF Mono',Menlo,monospace;
   --tl-teal:var(--terminal-cyan);
   --accent:var(--tl-teal);
   --accent-hover:color-mix(in oklab,var(--tl-teal) 84%,var(--sand-950));
