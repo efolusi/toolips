@@ -104,6 +104,15 @@ describe("files and routes that are not pages", () => {
   });
 });
 
+describe("Next's own paths", () => {
+  it.each(["/_next/nope", "/__nextjs_original-stack-frame"])("%s carries the policy of a page rendered per request", (path) => {
+    const res = get(path);
+    expect(rewrite(res)).toBeNull();
+    expect(scriptSrc(csp(res))).toMatch(/^'self' 'nonce-[^']+' 'sha256-[^']+' https:\/\/static\.cloudflareinsights\.com$/);
+    expect(csp(res)).toContain("default-src 'self'");
+  });
+});
+
 describe("pagePolicy", () => {
   it("gives a path no prerendered page has a fresh nonce and the site's own script hash", () => {
     const { nonce, policy } = pagePolicy("/en/whatever");

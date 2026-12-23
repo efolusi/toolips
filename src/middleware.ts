@@ -96,8 +96,11 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(target, 307);
   }
 
-  // Files, the routes outside [lang], and Next's own paths (its dev tools among them) are not pages.
-  if (isFile(pathname) || pathname.startsWith("/_next/") || pathname.startsWith("/__next")) return NextResponse.next();
+  // Files and the routes outside [lang] are not pages.
+  if (isFile(pathname)) return NextResponse.next();
+  // Next's own paths (its dev tools among them) are not pages either, but what Next answers there can be a document,
+  // its 404 among them, so it carries the policy of a page rendered per request.
+  if (pathname.startsWith("/_next/") || pathname.startsWith("/__next")) return servePage(req, pathname);
 
   const prefixed = /^\/(en|id)(\/.*)?$/.exec(pathname);
   if (prefixed) {
