@@ -9,7 +9,8 @@ import TermsPage from "~/app/terms/page";
 import { SECURITY_EMAIL } from "~/lib/addresses";
 import { buildCsp } from "~/lib/csp";
 import { LOCALES, type Locale } from "~/lib/i18n";
-import { LEGAL_VERSION, SECURITY_EMAIL as BASE_SECURITY_EMAIL } from "~/lib/legal/base/legal-base-en.js";
+import { LEGAL_VERSION, SECURITY_EMAIL as BASE_SECURITY_EMAIL, webAnalytics as webAnalyticsEn } from "~/lib/legal/base/legal-base-en.js";
+import { webAnalytics as webAnalyticsId } from "~/lib/legal/base/legal-base-id.js";
 import { BASE_IDS, LEGAL_PAGES, LEGAL_PATHS, LEGAL_ROUTES, type LegalPage } from "~/lib/legal/part";
 import { LEGAL_DOCS, legalMetadata } from "~/lib/legal/pages";
 import * as partEn from "~/lib/legal/part-en";
@@ -17,7 +18,7 @@ import * as partId from "~/lib/legal/part-id";
 
 import { outsideBase, render, strings } from "./server-render";
 
-const COMMIT = "1f9b9f802ce95589740dd1c6f91ae54112341180";
+const COMMIT = "dbab8599a17146f9ec6ff49d80ab1f8d98e04681";
 
 /**
  * The SHA-256 of each copy, header included. Each body equals the file at COMMIT in
@@ -25,10 +26,10 @@ const COMMIT = "1f9b9f802ce95589740dd1c6f91ae54112341180";
  * comes only with a new copy at a new commit, named in its header.
  */
 const COPIES: Record<string, string> = {
-  "legal-base-en.js": "55f3fface8f6f19035122098f1fa37e43ae431783c5e7ec0cc2254261a002def",
-  "legal-base-id.js": "ee4e87223131bcbb42a5d44aa388b765e7f429ef58ee06bdfe18a750ab58242e",
-  "legal-compose.js": "1b640f2f6bb4f073fededc25abe216117963166e314fc0a3f4507e64c5494e38",
-  "legal-inline.js": "3b9c08694fd567e7a40ed15fbc437a7fcf9f3409c18dffd34a8798f346225e34",
+  "legal-base-en.js": "b1a297bf782dbbdd16439e50889acf7b4d01ccfd92390f15995c04aed7e9e670",
+  "legal-base-id.js": "fa917af1d56e7884921f093ca4bfc9e1fc5aae6a5fc10f6830a9f3136cb543e8",
+  "legal-compose.js": "237de7036abcb1645751b8485cf3f08d8d30fb8aadfc173d20d5fc609f185d8a",
+  "legal-inline.js": "29745d40075f1f56a7b8f6fc5143424f630810559c0b3569a8d18b92fbff64d4",
 };
 
 const copy = (file: string) => readFileSync(fileURLToPath(new URL(`../lib/legal/base/${file}`, import.meta.url)), "utf8");
@@ -78,6 +79,16 @@ describe("the copies of the base text", () => {
 
   it("are legal version 2026-12-21", () => {
     expect(LEGAL_VERSION).toBe("2026-12-21");
+  });
+
+  it("date the Toolips part 2026-12-23 in both languages, so each page shows that day", () => {
+    for (const part of [partEn, partId]) {
+      expect([part.termsPart.updated, part.privacyPart.updated]).toEqual(["2026-12-23", "2026-12-23"]);
+    }
+    for (const name of LEGAL_PAGES) {
+      expect(LEGAL_DOCS[name].en.metaLine).toContain("Last updated 23 December 2026");
+      expect(LEGAL_DOCS[name].id.metaLine).toContain("Terakhir diperbarui 23 Desember 2026");
+    }
   });
 
   it("use the section ids that docs/legal-base.md lists at that commit", () => {
@@ -176,25 +187,24 @@ describe("the retired hosted service", () => {
 });
 
 describe("visit statistics", () => {
-  const site = (lang: Locale) => LEGAL_DOCS.privacy[lang].sections.find((s) => s.id === "site")?.blocks.join(" ") ?? "";
+  const site = (lang: Locale) => LEGAL_DOCS.privacy[lang].sections.find((s) => s.id === "site")?.blocks ?? [];
 
-  it("are named in the privacy notice, in the words of the other product sites", () => {
-    expect(site("en")).toContain(
-      "**Visit statistics:** Cloudflare Web Analytics runs on this website. It reports page views and page load times to Cloudflare and sets no cookie. Legal basis: legitimate interests, to see how the website is used and how fast it loads.",
-    );
-    expect(site("id")).toContain(
-      "**Statistik kunjungan:** Web Analytics milik Cloudflare berjalan di situs web ini. Web Analytics melaporkan kunjungan halaman dan waktu muat halaman kepada Cloudflare dan tidak memasang cookie. Dasar pemrosesan: kepentingan yang sah, untuk melihat cara situs web dipakai dan seberapa cepat situs web dimuat.",
-    );
+  it("are named in the privacy notice by the base's own paragraph, as it is, and by no paragraph of the site", () => {
+    expect(site("en")).toContain(webAnalyticsEn);
+    expect(site("id")).toContain(webAnalyticsId);
+    for (const lang of LOCALES) {
+      expect(site(lang).filter((b) => typeof b === "string" && /Web Analytics/.test(b))).toHaveLength(1);
+    }
   });
 
   it("are named where Cloudflare is named as the service provider of the site", () => {
-    expect(site("en")).toContain("Cloudflare serves the website for us and runs its visit statistics.");
-    expect(site("id")).toContain("Cloudflare menyajikan situs web ini untuk kami dan menjalankan statistik kunjungannya.");
+    expect(site("en").join(" ")).toContain("Cloudflare serves the website for us and runs its visit statistics.");
+    expect(site("id").join(" ")).toContain("Cloudflare menyajikan situs web ini untuk kami dan menjalankan statistik kunjungannya.");
   });
 
   it.each(LOCALES)("are shown on the privacy page and on no page that says the site runs no analytics (%s)", async (lang) => {
     const text = words(await page("privacy", lang));
-    expect(text).toContain(lang === "en" ? "Cloudflare Web Analytics runs on this website" : "Web Analytics milik Cloudflare berjalan di situs web ini");
+    expect(text).toContain(lang === "en" ? "Cloudflare Web Analytics runs on the site" : "Web Analytics milik Cloudflare berjalan di situs ini");
     expect(text).not.toMatch(/no analytics|nothing to opt out of|tanpa analitik/i);
   });
 

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
@@ -54,8 +55,12 @@ describe("output", () => {
     }
   });
 
-  it("shows a keyboard where the box is when it takes focus", () => {
-    expect(rule(".tl-run__pre:focus-visible")).toMatch(/outline: 2px solid/);
+  it("shows a keyboard where the box is when it takes focus: Meridian's ring, which the site does not turn off", () => {
+    const base = readFileSync(createRequire(import.meta.url).resolve("@efolusi/meridian/tokens/base.css"), "utf8");
+    const ring = /:where\(([^)]*\([^)]*\))*[^)]*\):focus-visible\{outline:2px solid/.exec(base)?.[0] ?? "";
+    expect(ring).toContain('[tabindex]:not([tabindex="-1"])');
+    expect(css).toMatch(/import "@efolusi\/meridian\/base\.css"/);
+    expect([...css.matchAll(/([^{}\n]*:focus-visible[^{]*)\{([^}]*)\}/g)].map((m) => m[1]!.trim())).toEqual([]);
   });
 });
 
