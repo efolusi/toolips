@@ -21,7 +21,7 @@ const meridianCss = [
 const names = (text: string, pattern: RegExp) => new Set([...text.matchAll(pattern)].flatMap((m) => (m[1] ? [m[1]] : [])));
 
 // Set by next/font on <html> (src/app/[lang]/layout.tsx), not by a stylesheet.
-const FROM_NEXT_FONT = new Set(["--tl-font-body"]);
+const FROM_NEXT_FONT = new Set(["--tl-font-body", "--tl-font-display"]);
 
 describe("the Meridian tokens the site reads", () => {
   it("are each defined by the site or by the installed Meridian", () => {
@@ -55,6 +55,13 @@ describe("the body face", () => {
   it("is set by next/font in the root layout under the name the stylesheet reads", () => {
     expect(read("../app/[lang]/layout.tsx")).toMatch(/variable: "--tl-font-body"/);
     expect(css).toMatch(/--font-sans:var\(--tl-font-body,'Figtree'\)/);
+  });
+
+  it("the heading face never holds the first paint: optional, not preloaded, with Meridian's fitted fallback next", () => {
+    const layout = read("../app/[lang]/layout.tsx");
+    expect(layout).toMatch(/variable: "--tl-font-display"/);
+    expect(layout).toMatch(/display: "optional",\s*preload: false,/);
+    expect(css).toMatch(/--font-display:var\(--tl-font-display,'Bricolage Grotesque'\),'Bricolage Grotesque Fallback'/);
   });
 });
 
