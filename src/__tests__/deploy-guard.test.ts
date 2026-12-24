@@ -30,6 +30,7 @@ const indexOf = (text: string) => steps.findIndex((s) => s.includes(text));
 let dir: string;
 let older: string;
 let newer: string;
+let side: string;
 const git = (...args: string[]) => execFileSync("git", ["-C", join(dir, "repo"), ...args], { encoding: "utf8" }).trim();
 
 beforeAll(() => {
@@ -46,6 +47,10 @@ beforeAll(() => {
   git("tag", "v0.1.0");
   newer = commit("newer");
   git("tag", "v0.2.0");
+  // A commit on another line of history: neither v0.2.0 nor the side branch holds the other.
+  git("checkout", "-q", "-b", "side", "v0.1.0");
+  side = commit("side");
+  git("checkout", "-q", "v0.2.0");
   // A stand-in curl: prints the answer of GET /healthz, or fails the way curl -f fails on an error answer.
   mkdirSync(join(dir, "bin"));
   writeFileSync(join(dir, "bin/curl"), '#!/bin/sh\n[ -n "$STUB_FAIL" ] && { echo "curl: (22) The requested URL returned error: 500" >&2; exit 22; }\nprintf "%s" "$STUB_HEALTHZ"\n');
@@ -120,6 +125,24 @@ describe("a deploy never goes backwards", () => {
     const { status, out } = guard({ tag: "v0.1.0", rollback: true, event: "workflow_dispatch", down: true });
     expect(status, out).toBe(0);
     expect(out).toContain("::warning::rollback: the live release cannot be read");
+  });
+
+  it("refuses a tag that does not hold the live commit, when that commit is on another line of history", () => {
+    const { status, out } = guard({ tag: "v0.2.0", live: side });
+    expect(status).toBe(1);
+    expect(out).toContain(`on another line of history than the live commit ${side}`);
+    expect(out).toContain(`::error::the tag v0.2.0 does not hold the live commit ${side}: no deploy`);
+  });
+
+  it("lets a rollback deploy when the live site names no commit of this history, and says so", () => {
+    for (const live of ["local", "a".repeat(40)]) {
+      const { status, out } = guard({ tag: "v0.1.0", live, rollback: true, event: "workflow_dispatch" });
+      expect(status, out).toBe(0);
+      expect(out).toContain(`::warning::rollback: the live release ${live} is no commit of this history`);
+    }
+    // Without rollback the same answers stay refused.
+    expect(guard({ tag: "v0.2.0", live: "a".repeat(40) }).out).toContain("is not in the history here");
+    expect(guard({ tag: "v0.2.0", live: "a".repeat(40) }).status).toBe(1);
   });
 
   it("runs before the build and the deploy, and the deploy is the only step with the token", () => {

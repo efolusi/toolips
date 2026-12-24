@@ -37,7 +37,8 @@ jobs:
       # A deploy never goes backwards: the tag's commit must hold the commit the live site names in GET /healthz
       # (scripts/check-deploy.sh), and an answer that cannot be read stops the deploy. A rollback is a run started by
       # hand with "rollback" ticked: it deploys an older tag and says so; when the live site cannot be read at all,
-      # it deploys without the comparison, since a rollback is often what mends a broken site.
+      # it deploys without the comparison, since a rollback is often what mends a broken site. The same holds when the
+      # live site names no commit of this history (`local`, or a build from elsewhere).
       - name: No deploy backwards
         shell: bash
         env:
@@ -59,8 +60,12 @@ jobs:
             echo "::error::cannot read the live release from $LIVE_URL: no deploy"
             exit 1
           fi
-          sh scripts/check-deploy.sh "$TAG" --live-file "$live_file" ${ROLLBACK:+"--rollback"}
           live=$(cat "$live_file")
+          if [ -n "$ROLLBACK" ] && ! { printf '%s' "$live" | grep -qE '^[0-9a-f]{40}$' && git cat-file -e "$live^{commit}" 2>/dev/null; }; then
+            echo "::warning::rollback: the live release $live is no commit of this history; $TAG deploys without a comparison"
+            exit 0
+          fi
+          sh scripts/check-deploy.sh "$TAG" --live-file "$live_file" ${ROLLBACK:+"--rollback"}
           if [ -n "$ROLLBACK" ]; then
             echo "::warning::rollback: $TAG ($GITHUB_SHA) deploys over the live release $live"
           elif ! git merge-base --is-ancestor "$live" "$GITHUB_SHA"; then
