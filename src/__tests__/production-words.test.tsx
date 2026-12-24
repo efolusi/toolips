@@ -50,6 +50,46 @@ describe.each(LOCALES)("the words of every page (%s)", (lang) => {
   });
 });
 
+// The Indonesian the site's readers say, one word per thing (the shared word list, settled 2026-12-24): file, folder,
+// browser, backup, restore, offline, database, plugin, invoice. So no Indonesian page holds the formal words for them.
+// "map" counts only as a whole word; "pulihkan" counts in every form (pulihkan, dipulihkan, memulihkan, whose p drops), "pemulihan" does not.
+const FORMAL_ID = /berkas|\bmap\b|peramban|cadangan|(?:pu|memu)lihkan|luring|basis data|pengaya|faktur/i;
+// The Toolips part of the legal text changes only in the next legal version, with the owner's yes. Until then these
+// phrases of it keep their words; each must still be in the legal text, so the list fails once the text changes.
+const LEGAL_WAITS = [
+  "bekerja pada berkas di perangkat Anda",
+  "baik berkas Anda",
+  "hapus berkas hasil",
+  "dan map skill",
+  "map yang sama",
+  "di dalam map proyek",
+  "meninggalkan map bernama",
+  "di samping berkas yang",
+];
+const formalHits = (text: string) => outsideBase(LEGAL_WAITS.reduce((rest, phrase) => rest.split(phrase).join(" "), text), FORMAL_ID);
+
+describe("the Indonesian words of every page", () => {
+  it.each(Object.keys(PAGES).map((p) => p || "/"))("%s: file, folder, browser, backup and the rest, as readers say them", async (path) => {
+    const page = path === "/" ? "" : path;
+    const text = words(await renderPage(page, "id"));
+    const meta = await pageMeta(page, "id");
+    expect(formalHits(`${text} ${JSON.stringify([meta.title, meta.description])}`), path).toEqual([]);
+  });
+
+  it("every Indonesian sentence of the site, filled, uses them too", () => {
+    for (const text of strings(dictionaries.id)) expect(formalHits(say("id", text)), text).toEqual([]);
+  });
+
+  it("catches each formal word, and lets the waiting legal phrases through only while the legal text holds them", async () => {
+    for (const bad of ["Berkas", "satu map", "peramban Anda", "cadangan", "memulihkan", "luring", "basis data", "pengaya", "faktur"]) {
+      expect(formalHits(`<p>${bad}</p>`), bad).toHaveLength(1);
+    }
+    expect(formalHits("frasa pemulihan, sitemap, file, folder")).toEqual([]);
+    const legal = words((await Promise.all(["/terms", "/privacy", "/data-deletion"].map((p) => renderPage(p, "id")))).join(" "));
+    for (const phrase of LEGAL_WAITS) expect(legal, phrase).toContain(phrase);
+  });
+});
+
 describe("the word test itself", () => {
   it("catches each banned word, and lets the code names through", () => {
     for (const bad of ["Planned", "sample file", "Examples", "Contoh", "berkas contoh", "rencana", "Direncanakan", "harga contoh", "Roadmap", "in beta", "early access", "not yet", "sedang diuji", "belum ada tanggal"]) {

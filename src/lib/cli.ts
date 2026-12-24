@@ -25,6 +25,9 @@ export const LINUX_ARCHIVE_SHA256 = "ca5c4a7bde16a6d7e322ceb350780a808f8a0cfd0c8
 /** The licence of the command line (README and LICENSE of the checked release). */
 export const LICENSE_NAME = "AGPL-3.0";
 
+/** Who makes, holds and publishes the command line, as the terms (src/lib/legal/part-en.ts) and the footer name him. */
+export const CLI_HOLDER = "Sugeng Agung Suganda";
+
 export const RELEASE_URL = `${RELEASES_URL}/tag/${CHECKED_RELEASE}`;
 export const DOWNLOAD_URL = `${RELEASES_URL}/download/${CHECKED_RELEASE}/`;
 

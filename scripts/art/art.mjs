@@ -265,7 +265,7 @@ const W = {
     batch: 'photos/*.jpg', web: 'web/ (one result per file)', batchAlt: 'Three photos of one folder go through toolips in one run; each gets its own result in web/.',
   },
   id: {
-    you: 'Anda, di terminal', youM: 'Anda', agent: 'agen AI Anda', agentM: 'agen AI', noUploadM: 'tak diunggah', homeM: 'semua proyek', projectM: 'folder ini', namedM: 'host Anda', staysM: 'tetap', uploadM: 'keluar', onlineM: 'konverter', files: 'berkas Anda', computer: 'komputer Anda', noUpload: 'tanpa unggahan',
+    you: 'Anda, di terminal', youM: 'Anda', agent: 'agen AI Anda', agentM: 'agen AI', noUploadM: 'tak diunggah', homeM: 'semua proyek', projectM: 'folder ini', namedM: 'host Anda', staysM: 'tetap', uploadM: 'keluar', onlineM: 'konverter', files: 'file Anda', computer: 'komputer Anda', noUpload: 'tanpa unggahan',
     local: 'tanpa jaringan', named: 'host yang Anda sebut',
     localAlt: 'Perintah document, image, file, dan security tetap di dalam komputer Anda; hanya perintah network yang keluar, ke satu host yang Anda sebut.',
     exists: 'exit 8: out.pdf sudah ada', dry: '--dry-run: akan menulis merged.pdf', inputs: 'a.pdf, b.pdf',
@@ -273,13 +273,13 @@ const W = {
     person: 'Anda', needs: 'exit 6: NEEDS_PERSON', home: 'skill untuk semua proyek', project: 'skill untuk folder ini',
     agentAlt: 'Anda memasang skill agen untuk seluruh komputer; agen AI Anda dihentikan di sana dengan NEEDS_PERSON dan hanya boleh memasangnya untuk folder tempatnya bekerja.',
     release: 'rilis GitHub v1.0.0', check: 'checksums.txt bertanda tangan', bin: 'toolips di komputer Anda', inst: 'install.sh',
-    dlAlt: 'install.sh mengunduh rilis dari GitHub, memeriksanya dengan checksums.txt yang bertanda tangan, lalu memasang satu berkas toolips di komputer Anda.',
+    dlAlt: 'install.sh mengunduh rilis dari GitHub, memeriksanya dengan checksums.txt yang bertanda tangan, lalu memasang satu file toolips di komputer Anda.',
     cli: 'command line: gratis', paid: 'paket berbayar', soon: 'Segera hadir',
     priceAlt: 'Dua alas: command line, gratis dengan AGPL-3.0, berdiri; paket berbayar sebagai garis putus-putus bertanda Segera hadir.',
-    online: 'konverter online', upload: 'berkas Anda keluar', stays: 'berkas Anda tetap di sini', them: 'server mereka',
-    cmpAlt: 'Kiri: berkas keluar dari komputer Anda ke server konverter online. Kanan: toolips mengerjakannya di komputer Anda dan berkas tetap di sana.',
+    online: 'konverter daring', upload: 'file Anda keluar', stays: 'file Anda tetap di sini', them: 'server mereka',
+    cmpAlt: 'Kiri: file keluar dari komputer Anda ke server konverter daring. Kanan: toolips mengerjakannya di komputer Anda dan file tetap di sana.',
     root: 'toolips', docsAlt: 'Pohon perintah toolips: satu perintah dengan lima jenis, document, image, file, network, dan security.',
-    batch: 'photos/*.jpg', web: 'web/ (satu hasil per berkas)', batchAlt: 'Tiga foto dari satu folder diproses toolips dalam satu kali jalan; masing-masing mendapat hasilnya sendiri di web/.',
+    batch: 'photos/*.jpg', web: 'web/ (satu hasil per file)', batchAlt: 'Tiga foto dari satu folder diproses toolips dalam satu kali jalan; masing-masing mendapat hasilnya sendiri di web/.',
   },
 };
 
