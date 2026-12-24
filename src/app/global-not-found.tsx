@@ -12,11 +12,12 @@ import { IconSet } from "~/components/icons/IconSet";
 import { NotFoundView } from "~/components/NotFoundView";
 import { SkipLink } from "~/components/SkipLink";
 import { DEFAULT_LOCALE, dictionaries } from "~/lib/i18n";
+import { releaseMarker } from "~/lib/release";
 import { THEME_SCRIPT } from "~/lib/theme-script";
 
 const t = dictionaries[DEFAULT_LOCALE];
 
-export const metadata: Metadata = { title: t.notFound.title, description: t.notFound.lead, robots: { index: false } };
+export const metadata: Metadata = { title: t.notFound.title, description: t.notFound.lead, robots: { index: false }, other: { release: releaseMarker() } };
 
 export default function GlobalNotFound() {
   return (

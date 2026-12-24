@@ -21,9 +21,14 @@ const isProduction = process.env.NODE_ENV === "production";
 
 const YEAR_SECONDS = 60 * 60 * 24 * 365;
 
-/** What Next sends with a page rendered per request. A prerendered page gets it too, so no shared cache keeps a page,
-    and its CSP, past the next deploy: the build cache otherwise answers with s-maxage of a year. */
-const PAGE_CACHE_CONTROL = "private, no-cache, no-store, max-age=0, must-revalidate";
+/** A prerendered page at its own address (/en/..., /id/...): any cache may keep it, but asks again on every use, so no
+    copy of a page, or of its CSP, outlives the next deploy. The build cache otherwise answers with s-maxage of a year.
+    The sitemap, robots.txt and the manifest leave with the same rule from the static assets. */
+const PAGE_CACHE_CONTROL = "public, max-age=0, must-revalidate";
+
+/** An answer that differs per reader: one that sets the language cookie, and a page at an address without a language,
+    which the reader's cookie or country picks. No cache keeps it. */
+const READER_CACHE_CONTROL = "private, no-store";
 
 /** The paths that are not pages: the files in public/ and the routes of src/app outside [lang]. */
 const OWN_ROUTES = new Set(["/robots.txt", "/sitemap.xml", "/healthz", "/og/en.png", "/og/id.png", "/icon.svg", "/apple-icon.png", "/favicon.ico", "/manifest.webmanifest"]);
@@ -111,13 +116,17 @@ export function middleware(req: NextRequest) {
     // Set-Cookie stays off every repeat view; a response that sets a cookie is never kept by a shared cache.
     if (req.cookies.get(LANG_COOKIE)?.value !== locale) {
       res.cookies.set(LANG_COOKIE, locale, { maxAge: YEAR_SECONDS, path: "/", sameSite: "lax" });
-      res.headers.set("Cache-Control", "private, no-store");
+      res.headers.set("Cache-Control", READER_CACHE_CONTROL);
     }
     return res;
   }
 
+  // The page of the reader's language under an address without one: the same address answers each reader in their own
+  // language, so no cache may keep it.
   const locale = guessLocale(req);
-  return isPage(pathname) ? rewriteTo(req, locale, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404);
+  const res = isPage(pathname) ? rewriteTo(req, locale, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404);
+  res.headers.set("Cache-Control", READER_CACHE_CONTROL);
+  return res;
 }
 
 export const config = {
