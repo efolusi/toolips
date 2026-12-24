@@ -12,7 +12,7 @@ describe("static assets", () => {
     expect(headers).toMatch(/^\/_next\/static\/\*\n {2}Cache-Control: public, max-age=31536000, immutable$/m);
   });
 
-  it("name no other path: the pages themselves are rendered per request", () => {
+  it("name no other path: a page leaves with the middleware's rule, asked again on every use (middleware.test.ts)", () => {
     const paths = headers.split("\n").filter((line) => line.startsWith("/"));
     expect(paths).toEqual(["/_next/static/*"]);
   });

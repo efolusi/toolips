@@ -50,7 +50,9 @@ describe("a page under a language", () => {
     expect(rewrite(res)).toBeNull();
     expect(scriptSrc(csp(res))).toBe(`'self' ${TOOLS.join(" ")} https://static.cloudflareinsights.com`);
     expect(csp(res)).not.toContain("'nonce-");
-    expect(res.headers.get("cache-control")).toBe("private, no-cache, no-store, max-age=0, must-revalidate");
+    // Any cache may keep it but asks again on every use, the rule of the sitemap and robots.txt.
+    expect(res.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
+    expect(get("/id/tools", { cookie: "lang=id" }).headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
   });
 
   it("hands the render no nonce, also when the client sent one", () => {
@@ -92,6 +94,12 @@ describe("a path without a language", () => {
 
   it("never writes the language cookie", () => {
     expect(get("/tools").headers.get("set-cookie")).toBeNull();
+  });
+
+  it("is kept by no cache: the same address answers each reader in their own language", () => {
+    expect(get("/tools", { cookie: "lang=id" }).headers.get("cache-control")).toBe("private, no-store");
+    expect(get("/tools", { cookie: "lang=en" }).headers.get("cache-control")).toBe("private, no-store");
+    expect(get("/nope.php", { cookie: "lang=en" }).headers.get("cache-control")).toBe("private, no-store");
   });
 });
 

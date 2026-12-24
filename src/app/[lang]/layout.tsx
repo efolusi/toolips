@@ -16,6 +16,7 @@ import { SkipLink } from "~/components/SkipLink";
 import { EFOLUSI_ADDRESS } from "~/lib/addresses";
 import { dictionaries, isLocale, LOCALES } from "~/lib/i18n";
 import { SITE_NAME } from "~/lib/metadata";
+import { releaseMarker } from "~/lib/release";
 import { SITE_URL } from "~/lib/site-url";
 import { THEME_SCRIPT } from "~/lib/theme-script";
 
@@ -85,6 +86,9 @@ export const metadata: Metadata = {
   creator: "PT Efolusi Dunia Teknologi",
   publisher: "PT Efolusi Dunia Teknologi",
   robots: { index: true, follow: true },
+  // <meta name="release" content="<commit>">: the build a page is of, the same commit GET /healthz names. The check
+  // after a deploy reads it off every page (scripts/check-live-pages.mjs).
+  other: { release: releaseMarker() },
 };
 
 export const viewport: Viewport = {

@@ -1,4 +1,5 @@
-// The release a build was made from, for GET /healthz (src/app/healthz/route.ts).
+// The release a build was made from, for GET /healthz (src/app/healthz/route.ts) and the <meta name="release"> of every
+// page (src/app/[lang]/layout.tsx, src/app/global-not-found.tsx).
 //
 // next.config.mjs bakes the commit of the build (GITHUB_SHA, set by GitHub
 // Actions) into RELEASE_SHA. A build anywhere else, or a value that is not a
