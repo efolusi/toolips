@@ -25,6 +25,14 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
 - `src/lib/cli.ts`: the commands and runs the site shows, the install lines, and the release it was checked against.
 - `src/lib/cli-fixtures/`: `toolips schema`, `toolips --help`, the README and `samples.json` (the output of the runs the
   site shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote.
+- `src/lib/structured-data.ts`: the JSON-LD of every page, in the shape every Efolusi site shares. The home page names
+  the site (published by the company) and the command line (made and published by its holder); every other page a
+  breadcrumb; the 404 none. `pnpm build` checks with `scripts/json-ld.mjs` that every page carries one valid block. It
+  is a data block the browser never runs, so the CSP does not name it.
+- `src/app/llms.txt/route.ts`: `/llms.txt`, toolips in plain text for AI tools (`src/lib/llms-text.ts`): what it is,
+  the tools of the release by kind, the install lines and the links.
+- Indonesian uses the words its readers say, one per thing: file, folder, browser, backup, restore, offline, database,
+  plugin, invoice. `src/__tests__/production-words.test.tsx` keeps the formal words for them off every Indonesian page.
 - `src/lib/art.json`: the isometric pictures, drawn by `scripts/art/art.mjs` (`node scripts/art/art.mjs`).
 - `src/brand/`: the toolips logo files of efolusi/efolusi `brand/logos` at commit 2c55a3e, byte for byte: the bare
   mark and the boxed mark, light and dark, and `forms.json` with their colours and box. The tab icons
@@ -47,7 +55,8 @@ instead: after `opennextjs-cloudflare build`, `scripts/csp-hashes.mjs` reads eve
 of page to hashes into the built middleware (`src/lib/script-hashes.js` holds the placeholder). It stops the deploy when
 a page was not prerendered or still carries a nonce. Scripts are never allowed by `'unsafe-inline'`. Cloudflare Web
 Analytics stays allowed: `static.cloudflareinsights.com` in `script-src`, `cloudflareinsights.com` in `connect-src`.
-`pnpm build` also checks, with `scripts/prerendered.mjs`, that the build made every page static.
+`pnpm build` also checks, with `scripts/prerendered.mjs`, that the build made every page static, and with
+`scripts/json-ld.mjs` that every page carries its structured data.
 
 ## Develop
 

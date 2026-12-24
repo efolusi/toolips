@@ -311,7 +311,7 @@
    },
    "line": {
     "en": "Prove a download is the file it says it is.",
-    "id": "Pastikan unduhan memang berkas yang dimaksud."
+    "id": "Pastikan unduhan memang file yang dimaksud."
    },
    "tools": [
     {
@@ -321,7 +321,7 @@
      "cmd": "file hash",
      "name": {
       "en": "Checksum of files",
-      "id": "Checksum berkas"
+      "id": "Checksum file"
      }
     },
     {
@@ -331,7 +331,7 @@
      "cmd": "file check",
      "name": {
       "en": "Check files against checksums.txt",
-      "id": "Cocokkan berkas dengan checksums.txt"
+      "id": "Cocokkan file dengan checksums.txt"
      }
     },
     {
@@ -459,7 +459,7 @@
    "icon": "table",
    "name": {
     "en": "Data files",
-    "id": "Berkas data"
+    "id": "File data"
    },
    "line": {
     "en": "Tidy, check and convert JSON, CSV and YAML.",
@@ -514,7 +514,7 @@
    },
    "line": {
     "en": "Video and sound files.",
-    "id": "Berkas video dan suara."
+    "id": "File video dan suara."
    },
    "tools": [
     {
