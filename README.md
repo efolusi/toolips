@@ -92,6 +92,18 @@ those tests.
 `.github/workflows/deploy.yml` deploys from a `v*` tag on `main`, with the `CLOUDFLARE_API_TOKEN` secret and the
 `CLOUDFLARE_ACCOUNT_ID` variable of the `production` environment. Every change reaches `main` through a pull request.
 
+- A deploy never goes backwards. Before it builds, the workflow reads the release the live site names in `GET /healthz`
+  and runs `scripts/check-deploy.sh`: a tag older than that release is refused, and so is a deploy when the live
+  release cannot be read. To put an older release live on purpose, start the workflow by hand on that tag with
+  `rollback` ticked; the run says that it rolls back.
+- Every page names the commit of its build in `<meta name="release" content="<commit>">`, the release `/healthz`
+  names. After the deploy, `scripts/check-live-pages.mjs` reads every page of the sitemap for about three minutes;
+  the run fails when a page in the last rounds does not answer 200 or names another release.
+- A page at its own address (`/en/...`, `/id/...`) leaves with `Cache-Control: public, max-age=0, must-revalidate`,
+  like the sitemap and `robots.txt`: a cache may keep it but asks again on every use. An answer that sets the language
+  cookie, and a page under an address without a language, leave with `private, no-store`. The files under
+  `/_next/static/` keep a year (`public/_headers`).
+
 ## License
 
 `LICENSE`. The files `src/lib/legal/base/legal-base-en.js`, `legal-base-id.js`, `legal-compose.js` and `legal-inline.js`
