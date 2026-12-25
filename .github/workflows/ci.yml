@@ -47,4 +47,8 @@ jobs:
           TOOLIPS_CLI_DIR: ${{ runner.temp }}/toolips
       - run: pnpm lint
       - run: pnpm run build
+      - name: Worker build and CSP hashes, as the deploy runs them
+        run: |
+          pnpm exec opennextjs-cloudflare build
+          node scripts/csp-hashes.mjs || { find .open-next/cache -maxdepth 4 | head -60; exit 1; }
 

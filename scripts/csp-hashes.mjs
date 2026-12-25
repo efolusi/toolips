@@ -46,8 +46,9 @@ export function pageSources(html, path = "page") {
   return sources;
 }
 
-/** URL path to HTML of every prerendered page in the OpenNext build: .open-next/cache/<build id>/en/tools.cache serves
-    /en/tools. A `.cache` file of an app page holds the HTML the Worker serves. */
+/** URL path to HTML of every prerendered page in the OpenNext build. A page's `.cache` file sits in
+    .open-next/cache/<build id>/route-cache/APP_PAGE/<hash>/$/en/tools.cache, holds the HTML the Worker serves, and names
+    its URL in meta.routeCache.key ("/route-cache/APP_PAGE/<hash>/$/en/tools" serves /en/tools). */
 export function builtPages(openNextDir) {
   const pages = {};
   const cacheRoot = join(openNextDir, "cache");
@@ -59,7 +60,9 @@ export function builtPages(openNextDir) {
       else if (entry.name.endsWith(".cache")) {
         const data = JSON.parse(readFileSync(file, "utf8"));
         if (data.type !== "app" || typeof data.html !== "string") continue;
-        const path = relative(cacheRoot, file).split(sep).slice(1).join("/").replace(/\.cache$/, "");
+        const key = data.meta?.routeCache?.key;
+        if (typeof key !== "string" || !key.includes("/$/")) continue;
+        const path = key.slice(key.indexOf("/$/") + 3);
         if (/^(en|id)(\/|$)/.test(path)) pages[`/${path}`] = data.html;
       }
     }
