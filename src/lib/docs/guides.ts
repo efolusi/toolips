@@ -22,6 +22,7 @@ export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 export const GUIDES_UPDATED = "2026-12-26";
 
 const INSTALL = "curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh";
+const INSTALL_TO = "curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | TOOLIPS_INSTALL_DIR=~/bin sh";
 const MERGE = "toolips document pdf merge a.pdf b.pdf --to out.pdf";
 const MERGE_DRY = "toolips document pdf merge a.pdf b.pdf --to merged.pdf --dry-run";
 const MERGE_AGAIN_OUT = "Error: out.pdf already exists\nHint: to replace it, run `toolips document pdf merge a.pdf b.pdf --to out.pdf --overwrite`\n(code OUTPUT_EXISTS, exit 8)";
@@ -53,6 +54,17 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
             { p: "Open a terminal and run:" },
             { cmd: INSTALL },
             { p: "The script installs a release only when its signature is right. It needs OpenSSL 3 or perl for that check." },
+            { p: "If the script prints an `export PATH` line, run that line. Add it to the file it names (such as `~/.zshrc`), so new terminals find Toolips too." },
+          ],
+        },
+        {
+          id: "folder",
+          h: "Choose the folder",
+          blocks: [
+            { p: "The script puts Toolips in `/usr/local/bin`, or in `~/.local/bin` when it cannot write there. To choose another folder, make it first:" },
+            { cmd: "mkdir -p ~/bin" },
+            { p: "Then put `TOOLIPS_INSTALL_DIR` before `sh`:" },
+            { cmd: INSTALL_TO },
           ],
         },
         {
@@ -68,7 +80,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "uninstall",
           h: "Uninstall",
-          blocks: [{ p: "Remove the program:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "Remove the agent skill, if you installed it:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }],
+          blocks: [{ p: "Remove the program:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "If you chose your own folder, remove Toolips from there instead:" }, { cmd: "rm -f ~/bin/toolips" }, { p: "Remove the agent skill, if you installed it:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }],
         },
       ],
     },
@@ -84,6 +96,17 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
             { p: "Buka terminal, lalu jalankan:" },
             { cmd: INSTALL },
             { p: "Skrip ini hanya memasang rilis yang tanda tangannya benar. Untuk pemeriksaan itu, skrip perlu OpenSSL 3 atau perl." },
+            { p: "Bila skrip mencetak baris `export PATH`, jalankan baris itu. Tambahkan juga ke file yang disebutnya (seperti `~/.zshrc`), agar terminal baru juga menemukan Toolips." },
+          ],
+        },
+        {
+          id: "folder",
+          h: "Pilih foldernya",
+          blocks: [
+            { p: "Skrip menaruh Toolips di `/usr/local/bin`, atau di `~/.local/bin` bila tidak bisa menulis di sana. Untuk memilih folder lain, buat dulu foldernya:" },
+            { cmd: "mkdir -p ~/bin" },
+            { p: "Lalu taruh `TOOLIPS_INSTALL_DIR` sebelum `sh`:" },
+            { cmd: INSTALL_TO },
           ],
         },
         {
@@ -99,7 +122,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "uninstall",
           h: "Menghapus",
-          blocks: [{ p: "Hapus programnya:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "Hapus skill agen, bila Anda memasangnya:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }],
+          blocks: [{ p: "Hapus programnya:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "Bila Anda memilih folder sendiri, hapus Toolips dari folder itu:" }, { cmd: "rm -f ~/bin/toolips" }, { p: "Hapus skill agen, bila Anda memasangnya:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }],
         },
       ],
     },
@@ -126,7 +149,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "merge",
           h: "3. Merge two PDFs",
-          blocks: [{ p: "Go to a folder with two PDFs, `a.pdf` and `b.pdf`. Run:" }, { cmd: MERGE }, { out: "out.pdf" }, { p: "Toolips prints the file it wrote. Your files never leave your computer." }],
+          blocks: [{ p: "Take any two PDF files you have. Put them in one folder and rename them `a.pdf` and `b.pdf`. Go to that folder in the terminal and run:" }, { cmd: MERGE }, { out: "out.pdf" }, { p: "Toolips prints the file it wrote. Your files never leave your computer." }],
         },
         {
           id: "safe",
@@ -146,7 +169,12 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "json",
           h: "6. Answers for scripts and agents",
-          blocks: [{ p: "Add `-o json` to get one JSON object instead of text. [Output and JSON](output-and-json) explains its fields." }, { p: "Next: the guides for [images](images), [PDFs](pdf) and [your AI agent](agent-skill)." }],
+          blocks: [
+            { p: "Add `-o json` to get one JSON object instead of text:" },
+            { cmd: "toolips document pdf page list out.pdf -o json" },
+            { p: "When the output does not go to a terminal (a pipe or a file), Toolips writes JSON on its own. [Output and JSON](output-and-json) explains the fields." },
+            { p: "Next: the guides for [images](images), [PDFs](pdf) and [your AI agent](agent-skill)." },
+          ],
         },
       ],
     },
@@ -171,7 +199,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "merge",
           h: "3. Gabungkan dua PDF",
-          blocks: [{ p: "Masuk ke folder yang berisi dua PDF, `a.pdf` dan `b.pdf`. Jalankan:" }, { cmd: MERGE }, { out: "out.pdf" }, { p: "Toolips mencetak file yang ditulisnya. File Anda tidak pernah keluar dari komputer Anda." }],
+          blocks: [{ p: "Ambil dua file PDF apa saja yang Anda punya. Taruh di satu folder dan ganti namanya menjadi `a.pdf` dan `b.pdf`. Masuk ke folder itu di terminal, lalu jalankan:" }, { cmd: MERGE }, { out: "out.pdf" }, { p: "Toolips mencetak file yang ditulisnya. File Anda tidak pernah keluar dari komputer Anda." }],
         },
         {
           id: "safe",
@@ -191,7 +219,12 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "json",
           h: "6. Jawaban untuk skrip dan agen",
-          blocks: [{ p: "Tambahkan `-o json` untuk mendapat satu objek JSON, bukan teks. [Keluaran dan JSON](output-and-json) menjelaskan isinya." }, { p: "Berikutnya: panduan untuk [gambar](images), [PDF](pdf), dan [agen AI Anda](agent-skill)." }],
+          blocks: [
+            { p: "Tambahkan `-o json` untuk mendapat satu objek JSON, bukan teks:" },
+            { cmd: "toolips document pdf page list out.pdf -o json" },
+            { p: "Bila keluaran tidak menuju terminal (pipe atau file), Toolips menulis JSON dengan sendirinya. [Keluaran dan JSON](output-and-json) menjelaskan isinya." },
+            { p: "Berikutnya: panduan untuk [gambar](images), [PDF](pdf), dan [agen AI Anda](agent-skill)." },
+          ],
         },
       ],
     },
