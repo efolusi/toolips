@@ -70,7 +70,7 @@ export default async function ComparePage(props: LangParams) {
                 <TableHead scope="col">
                   <span className="sr-only">{t.what}</span>
                 </TableHead>
-                <TableHead scope="col">toolips</TableHead>
+                <TableHead scope="col">Toolips</TableHead>
                 <TableHead scope="col">{t.online}</TableHead>
               </TableRow>
             </TableHeader>
@@ -78,7 +78,7 @@ export default async function ComparePage(props: LangParams) {
               {t.rows.map((row) => (
                 <TableRow key={row.what}>
                   <TableHead scope="row">{row.what}</TableHead>
-                  <TableCell data-h="toolips">
+                  <TableCell data-h="Toolips">
                     <Cell lang={lang} cell={row.toolips} />
                   </TableCell>
                   <TableCell data-h={t.online}>

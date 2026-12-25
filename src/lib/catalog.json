@@ -1,5 +1,5 @@
 {
- "_about": "The toolips catalog: the pages read it, so a tool joins without a redesign. Eight kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or scope (a kind of file the product covers, not built yet). No tool name is invented: a kind's road ahead is one row, 'And many more'. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
+ "_about": "The Toolips catalog: the pages read it, so a tool joins without a redesign. Eight kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or scope (a kind of file the product covers, not built yet). No tool name is invented: a kind's road ahead is one row, 'And many more'. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
  "kinds": [
   {
    "id": "documents",

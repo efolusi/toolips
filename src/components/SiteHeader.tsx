@@ -73,7 +73,7 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
       <div className="wrap bar">
         <a className="logo" href={localizedPath(lang, "/")} aria-label={t.home}>
           <ToolipsMark boxed />
-          <span>toolips</span>
+          <span>Toolips</span>
         </a>
         <nav className="nav-links" aria-label={t.mainNav}>
           {links}

@@ -20,7 +20,7 @@ describe.each(LOCALES)("every page in %s", (lang) => {
     const titles = await Promise.all(Object.keys(PAGES).map(async (p) => titleOf((await pageMeta(p, lang)).title)));
     expect(new Set(titles).size).toBe(titles.length);
     for (const title of titles) {
-      expect(title, title).toMatch(/ · toolips$/i);
+      expect(title, title).toMatch(/ · Toolips$/);
       expect(title.length, title).toBeLessThanOrEqual(62);
     }
   });

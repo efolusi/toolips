@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="src/brand/toolips-dark.svg">
-  <img src="src/brand/toolips-light.svg" alt="toolips" width="64" height="64">
+  <img src="src/brand/toolips-light.svg" alt="Toolips" width="64" height="64">
 </picture>
 
-# toolips site
+# Toolips site
 
-The website of toolips, in English and Indonesian: the product page of the open-source command line
+The website of Toolips, in English and Indonesian: the product page of the open-source command line
 [`toolips`](https://github.com/sgnd/toolips), its catalog of tools, pricing, a comparison with online converters, the
 docs, the download page, the terms of service, the privacy notice and data deletion. It is a Next.js site built with
 OpenNext and served by the Cloudflare Worker `toolips` (`wrangler.jsonc`), composed with the parts of the Meridian
@@ -29,12 +29,12 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
   the site (published by the company) and the command line (made and published by its holder); every other page a
   breadcrumb; the 404 none. `pnpm build` checks with `scripts/json-ld.mjs` that every page carries one valid block. It
   is a data block the browser never runs, so the CSP does not name it.
-- `src/app/llms.txt/route.ts`: `/llms.txt`, toolips in plain text for AI tools (`src/lib/llms-text.ts`): what it is,
+- `src/app/llms.txt/route.ts`: `/llms.txt`, Toolips in plain text for AI tools (`src/lib/llms-text.ts`): what it is,
   the tools of the release by kind, the install lines and the links.
 - Indonesian uses the words its readers say, one per thing: file, folder, browser, backup, restore, offline, database,
   plugin, invoice. `src/__tests__/production-words.test.tsx` keeps the formal words for them off every Indonesian page.
 - `src/lib/art.json`: the isometric pictures, drawn by `scripts/art/art.mjs` (`node scripts/art/art.mjs`).
-- `src/brand/`: the toolips logo files of efolusi/efolusi `brand/logos` at commit 2c55a3e, byte for byte: the bare
+- `src/brand/`: the Toolips logo files of efolusi/efolusi `brand/logos` at commit 2c55a3e, byte for byte: the bare
   mark and the boxed mark, light and dark, and `forms.json` with their colours and box. The tab icons
   (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) and the manifest icons (`public/icon-*.png`) are its favicon
   set. The header, the footer and the share picture draw the mark inline, so it follows the theme;
@@ -45,7 +45,7 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
   (needs `hb-subset` from HarfBuzz) after a Meridian release changes a face; `src/__tests__/site-faces.test.ts` fails
   when a page needs a character a cut lacks.
 - `src/lib/legal/`: the legal pages: the base text every Efolusi product shares, copied unchanged into
-  `src/lib/legal/base/` from efolusi/efolusi at one commit, with the toolips part (`part-en.ts`, `part-id.ts`) joined in
+  `src/lib/legal/base/` from efolusi/efolusi at one commit, with the Toolips part (`part-en.ts`, `part-id.ts`) joined in
   by `pages.ts`.
 
 ## Security policy

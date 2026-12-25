@@ -23,7 +23,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           <div className="foot-brand">
             <a className="logo" href={page("/")} aria-label={t.chrome.home}>
               <ToolipsMark />
-              <span>toolips</span>
+              <span>Toolips</span>
             </a>
             <p className="t-small">{f.tag}</p>
             <p className="t-small">{f.by}</p>

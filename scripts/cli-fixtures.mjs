@@ -120,5 +120,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(join(FIXTURES, "samples.json"), `${JSON.stringify(outputs, null, 2)}\n`);
   mkdirSync(dirname(SAMPLE_QR), { recursive: true });
   writeFileSync(SAMPLE_QR, qr);
-  console.log(`wrote ${FIXTURES} for toolips ${schema.meta.version}`);
+  console.log(`wrote ${FIXTURES} for Toolips ${schema.meta.version}`);
 }

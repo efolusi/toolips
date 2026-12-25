@@ -9,7 +9,7 @@ import { say } from "~/lib/facts";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { localeAlternates, localizedPath } from "~/lib/locale-routing";
 
-export const SITE_NAME = "toolips";
+export const SITE_NAME = "Toolips";
 
 /** Size of the social card, the one every network accepts as a large image. */
 export const OG_SIZE = { width: 1200, height: 630 } as const;

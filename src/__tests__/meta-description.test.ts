@@ -24,7 +24,7 @@ describe("meta description", () => {
     expect(typeof meta.description).toBe("string");
     expect((meta.description ?? "").trim().length).toBeGreaterThanOrEqual(50);
     const title = typeof meta.title === "object" && meta.title && "absolute" in meta.title ? meta.title.absolute : meta.title;
-    expect(String(title)).toMatch(/ · toolips$/i);
+    expect(String(title)).toMatch(/ · Toolips$/);
   });
 
   it("differs between the two languages of a page", async () => {

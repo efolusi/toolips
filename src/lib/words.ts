@@ -24,7 +24,7 @@ export const WORDS = {
 
   chrome: {
     skip: w("Skip to content", "Lewati ke konten"),
-    home: w("toolips home", "Beranda toolips"),
+    home: w("Toolips home", "Beranda Toolips"),
     mainNav: w("Main", "Utama"),
     menu: w("Menu", "Menu"),
     otherShort: w("ID", "EN"),
@@ -39,7 +39,7 @@ export const WORDS = {
       docs: w("Docs", "Dokumentasi"),
       download: w("Download", "Unduh"),
     },
-    install: w("Install toolips", "Pasang toolips"),
+    install: w("Install Toolips", "Pasang Toolips"),
     readDocs: w("Read the docs", "Baca dokumentasi"),
     copyLabel: w("Copy the install line", "Salin baris pemasangan"),
     soon: w("Coming soon", "Segera hadir"),
@@ -61,7 +61,7 @@ export const WORDS = {
     commands: w("Commands", "Perintah"),
     exitCodes: w("Exit codes", "Kode exit"),
     source: w("Source", "Sumber"),
-    onGitHub: w("toolips on GitHub", "toolips di GitHub"),
+    onGitHub: w("Toolips on GitHub", "Toolips di GitHub"),
     releases: w("Releases", "Rilis"),
     changelog: w("Changelog", "Catatan perubahan"),
     license: w("License", "Lisensi"),
@@ -72,7 +72,7 @@ export const WORDS = {
   },
 
   home: {
-    title: w("Every internet tool, on your own computer · toolips", "Semua alat internet, di komputer Anda sendiri · toolips"),
+    title: w("Every internet tool, on your own computer · Toolips", "Semua alat internet, di komputer Anda sendiri · Toolips"),
     description: w(
       "Merge a PDF, shrink a photo, strip its location, make a QR code or check a certificate with one command on your own computer. Free and open source.",
       "Gabungkan PDF, kecilkan foto, hapus lokasinya, buat kode QR, atau periksa sertifikat dengan satu perintah di komputer Anda. Gratis dan open source.",
@@ -86,9 +86,9 @@ export const WORDS = {
     browse: w("Browse the tools", "Lihat katalog alat"),
     proof: w("Heavy work, made light. Free and open source, {license}, version {plainVersion}.", "Pekerjaan berat jadi ringan. Gratis dan open source, {license}, versi {plainVersion}."),
     thread: {
-      label: w("You ask, your agent runs toolips", "Anda minta, agen menjalankan toolips"),
+      label: w("You ask, your agent runs Toolips", "Anda minta, agen menjalankan Toolips"),
       ask: w("Make a.pdf and b.pdf one file, then strip the location from photo.jpg.", "Gabungkan a.pdf dan b.pdf, lalu hapus lokasi di photo.jpg."),
-      confirm: w("Install the toolips skill for every project?", "Pasang skill toolips untuk semua proyek?"),
+      confirm: w("Install the Toolips skill for every project?", "Pasang skill Toolips untuk semua proyek?"),
       confirmBody: w(
         "An agent gets NEEDS_PERSON here. The install for the whole computer is yours to run.",
         "Agen mendapat NEEDS_PERSON di sini. Pemasangan untuk seluruh komputer adalah keputusan Anda.",
@@ -102,8 +102,8 @@ export const WORDS = {
     ),
     catH: w("Pick a job, run one line", "Pilih tugasnya, jalankan satu baris"),
     catLead: w(
-      "{n} tools work today in toolips {version}. New kinds of files join the catalog release by release, each one marked Coming soon until it ships.",
-      "{n} alat sudah bisa dipakai di toolips {version}. Jenis file baru bergabung ke katalog dari rilis ke rilis, masing-masing bertanda Segera hadir sampai dirilis.",
+      "{n} tools work today in Toolips {version}. New kinds of files join the catalog release by release, each one marked Coming soon until it ships.",
+      "{n} alat sudah bisa dipakai di Toolips {version}. Jenis file baru bergabung ke katalog dari rilis ke rilis, masing-masing bertanda Segera hadir sampai dirilis.",
     ),
     localH: w("Your files stay where they are", "File tetap di tempatnya"),
     localLead: w(
@@ -114,15 +114,15 @@ export const WORDS = {
       [
         { icon: "lock", title: "No upload, no account", body: "The job runs where the file is. Nothing to sign up for, nothing sent." },
         { icon: "globe", title: "The network, only on request", body: "`network tls check` connects to the host you type and nowhere else." },
-        { icon: "hard-drive", title: "Nothing left behind", body: "toolips keeps no settings, no cache and no log." },
+        { icon: "hard-drive", title: "Nothing left behind", body: "Toolips keeps no settings, no cache and no log." },
       ],
       [
         { icon: "lock", title: "Tanpa unggah, tanpa akun", body: "Tugas berjalan di tempat file berada. Tidak perlu mendaftar, tidak ada yang dikirim." },
         { icon: "globe", title: "Jaringan, hanya bila diminta", body: "`network tls check` menghubungi host yang Anda ketik, tidak ke tempat lain." },
-        { icon: "hard-drive", title: "Tidak ada sisa", body: "toolips tidak menyimpan pengaturan, cache, atau log." },
+        { icon: "hard-drive", title: "Tidak ada sisa", body: "Toolips tidak menyimpan pengaturan, cache, atau log." },
       ],
     ),
-    numH: w("toolips {version} in three numbers", "toolips {version} dalam tiga angka"),
+    numH: w("Toolips {version} in three numbers", "Toolips {version} dalam tiga angka"),
     nums: w(
       [
         { label: "tools", hint: "from merging PDFs to reading a JWT; with `agent skill install` and three built-ins, `toolips schema` lists {commands} commands" },
@@ -202,19 +202,19 @@ export const WORDS = {
         { q: "What does it cost?", a: "The command line is free and open source under {license}. A paid plan is coming soon; the command line stays free." },
         { q: "Can my AI agent use it?", a: "Yes. Run `toolips agent skill install` once and restart the agent. {agents} read the skill; any other agent can add `-o json`." },
         { q: "What happens if I run a command twice?", a: "The second run stops with exit 8 and prints the command that would replace the result. Add `--overwrite` only when you mean it. An input file is never replaced." },
-        { q: "How do I remove it?", a: "Delete the one binary and the two skill folders. The download page has the two lines, and the Scoop line for Windows. toolips keeps no settings, cache or log." },
+        { q: "How do I remove it?", a: "Delete the one binary and the two skill folders. The download page has the two lines, and the Scoop line for Windows. Toolips keeps no settings, cache or log." },
       ],
       [
         { q: "Apa saja yang lewat jaringan?", a: "Hanya dua hal. Pemasang mengunduh rilis dari GitHub lalu memeriksanya, dan perintah `network` menghubungi host yang Anda sebut, resolver DNS Anda, atau crt.sh untuk log sertifikat. Perintah `document`, `image`, `file`, dan `security` hanya bekerja pada file lokal." },
         { q: "Berapa biayanya?", a: "Command line gratis dan open source dengan {license}. Paket berbayar segera hadir; command line tetap gratis." },
         { q: "Bisakah agen AI saya memakainya?", a: "Bisa. Jalankan `toolips agent skill install` sekali lalu mulai ulang agen. {agents} membaca skill itu; agen lain dapat menambahkan `-o json`." },
         { q: "Apa yang terjadi bila perintah dijalankan dua kali?", a: "Jalan kedua berhenti dengan exit 8 dan mencetak perintah untuk mengganti hasilnya. Tambahkan `--overwrite` hanya jika memang ingin. File masukan tidak pernah diganti." },
-        { q: "Bagaimana cara menghapusnya?", a: "Hapus satu file biner dan dua folder skill. Halaman unduhan berisi dua barisnya, juga baris Scoop untuk Windows. toolips tidak menyimpan pengaturan, cache, atau log." },
+        { q: "Bagaimana cara menghapusnya?", a: "Hapus satu file biner dan dua folder skill. Halaman unduhan berisi dua barisnya, juga baris Scoop untuk Windows. Toolips tidak menyimpan pengaturan, cache, atau log." },
       ],
     ),
     closeH: w("This QR code never left the computer", "Kode QR ini tidak pernah keluar dari komputer"),
-    closeLead: w("toolips {version} wrote it with the command beside it. Install toolips and make your own.", "toolips {version} menulisnya dengan perintah di sebelahnya. Pasang toolips dan buat milik Anda sendiri."),
-    qrAlt: w("The QR code toolips {version} wrote with this command. It opens toolips.efolusi.com.", "Kode QR yang ditulis toolips {version} dengan perintah ini. Kode ini membuka toolips.efolusi.com."),
+    closeLead: w("Toolips {version} wrote it with the command beside it. Install Toolips and make your own.", "Toolips {version} menulisnya dengan perintah di sebelahnya. Pasang Toolips dan buat milik Anda sendiri."),
+    qrAlt: w("The QR code Toolips {version} wrote with this command. It opens toolips.efolusi.com.", "Kode QR yang ditulis Toolips {version} dengan perintah ini. Kode ini membuka toolips.efolusi.com."),
   },
 
   catalog: {
@@ -232,12 +232,12 @@ export const WORDS = {
   },
 
   tools: {
-    title: w("File tools for PDFs, images and checks · toolips", "Alat file untuk PDF, gambar, dan pemeriksaan · toolips"),
+    title: w("File tools for PDFs, images and checks · Toolips", "Alat file untuk PDF, gambar, dan pemeriksaan · Toolips"),
     description: w(
-      "Every toolips tool by kind of file: what works in {version} today, with the command that runs it, and what is coming soon.",
-      "Semua alat toolips menurut jenis file: yang sudah jalan di {version}, dengan perintah yang menjalankannya, dan yang segera hadir.",
+      "Every Toolips tool by kind of file: what works in {version} today, with the command that runs it, and what is coming soon.",
+      "Semua alat Toolips menurut jenis file: yang sudah jalan di {version}, dengan perintah yang menjalankannya, dan yang segera hadir.",
     ),
-    h1: w("The toolips catalog", "Katalog toolips"),
+    h1: w("The Toolips catalog", "Katalog Toolips"),
     lead: w(
       "One command line for many kinds of files. {n} tools work in {version}; the rest of each kind is marked Coming soon.",
       "Satu command line untuk banyak jenis file. {n} alat sudah jalan di {version}; sisanya di setiap jenis bertanda Segera hadir.",
@@ -252,7 +252,7 @@ export const WORDS = {
       ["Command", "What it does", "Writes files", "One result per file", "Network"],
       ["Perintah", "Fungsinya", "Menulis file", "Satu hasil per file", "Jaringan"],
     ),
-    agentShort: w("Teach {agents} to use toolips", "Ajari {agents} memakai toolips"),
+    agentShort: w("Teach {agents} to use Toolips", "Ajari {agents} memakai Toolips"),
     yes: w("Yes", "Ya"),
     no: w("No", "Tidak"),
     person: w("A person runs it", "Dijalankan orang"),
@@ -266,10 +266,10 @@ export const WORDS = {
   },
 
   pricing: {
-    title: w("Pricing: the command line is free · toolips", "Harga: command line gratis · toolips"),
+    title: w("Pricing: the command line is free · Toolips", "Harga: command line gratis · Toolips"),
     description: w(
-      "The toolips command line is free and open source under {license}. A paid plan with apps and a hosted service is coming soon.",
-      "Command line toolips gratis dan open source dengan {license}. Paket berbayar dengan aplikasi dan layanan yang di-host segera hadir.",
+      "The Toolips command line is free and open source under {license}. A paid plan with apps and a hosted service is coming soon.",
+      "Command line Toolips gratis dan open source dengan {license}. Paket berbayar dengan aplikasi dan layanan yang di-host segera hadir.",
     ),
     h1: w("Free command line. Paid plan coming soon.", "Command line gratis. Paket berbayar segera hadir."),
     lead: w("Every command on this site is in the free command line, under {license}, at home and at work.", "Setiap perintah di situs ini ada di command line gratis, dengan {license}, di rumah maupun di kantor."),
@@ -301,31 +301,31 @@ export const WORDS = {
     watch: w("Watch the releases on GitHub", "Ikuti rilis di GitHub"),
     commercialH: w("A commercial licence", "Lisensi komersial"),
     commercialBody: w(
-      "Building toolips into a closed-source product, or your company does not allow AGPL software? A commercial licence is available.",
-      "Ingin memasukkan toolips ke produk sumber tertutup, atau perusahaan Anda tidak mengizinkan perangkat lunak AGPL? Lisensi komersial tersedia.",
+      "Building Toolips into a closed-source product, or your company does not allow AGPL software? A commercial licence is available.",
+      "Ingin memasukkan Toolips ke produk sumber tertutup, atau perusahaan Anda tidak mengizinkan perangkat lunak AGPL? Lisensi komersial tersedia.",
     ),
     commercialLink: w("Read the commercial licence", "Baca lisensi komersial"),
     faq: w(
       [
         { q: "Will the command line stay free?", a: "Yes. The command line is free and open source, and it stays that way. The paid plan adds apps and a hosted service around it." },
-        { q: "Can I use it at work?", a: "Yes, for any purpose. If you change toolips and give it to others, or let them use it over a network, you share the source of your version under {license}." },
+        { q: "Can I use it at work?", a: "Yes, for any purpose. If you change Toolips and give it to others, or let them use it over a network, you share the source of your version under {license}." },
         { q: "What does the paid plan cost?", a: "The paid plan is coming soon. Its price is published on this page the day it opens." },
       ],
       [
         { q: "Apakah command line tetap gratis?", a: "Ya. Command line gratis dan open source, dan akan tetap begitu. Paket berbayar menambahkan aplikasi dan layanan yang di-host di sekitarnya." },
-        { q: "Bolehkah dipakai di kantor?", a: "Boleh, untuk keperluan apa pun. Jika Anda mengubah toolips lalu memberikannya kepada orang lain, atau membiarkan mereka memakainya lewat jaringan, Anda membagikan kode sumber versi Anda dengan {license}." },
+        { q: "Bolehkah dipakai di kantor?", a: "Boleh, untuk keperluan apa pun. Jika Anda mengubah Toolips lalu memberikannya kepada orang lain, atau membiarkan mereka memakainya lewat jaringan, Anda membagikan kode sumber versi Anda dengan {license}." },
         { q: "Berapa harga paket berbayar?", a: "Paket berbayar segera hadir. Harganya diumumkan di halaman ini pada hari paket itu dibuka." },
       ],
     ),
   },
 
   compare: {
-    title: w("toolips or an online converter · toolips", "toolips atau konverter daring · toolips"),
+    title: w("Toolips or an online converter · Toolips", "Toolips atau konverter daring · Toolips"),
     description: w(
       "How a command line on your own computer differs from uploading a file to an online converter: where the file goes, the account, the price.",
       "Bedanya command line di komputer sendiri dengan mengunggah file ke konverter daring: ke mana file pergi, akun, dan harga.",
     ),
-    h1: w("toolips or an online converter", "toolips atau konverter daring"),
+    h1: w("Toolips or an online converter", "Toolips atau konverter daring"),
     lead: w(
       "Both can merge a PDF or shrink a photo. The difference is where your file spends the next minute.",
       "Keduanya bisa menggabungkan PDF atau mengecilkan foto. Bedanya, di mana file Anda berada semenit ke depan.",
@@ -357,23 +357,23 @@ export const WORDS = {
     whenH: w("Which one fits the job", "Mana yang cocok untuk tugasnya"),
     when: w(
       [
-        { icon: "laptop", title: "toolips fits", body: "A contract, a scan of an ID card, a photo with your location in it, a folder of files, a job your AI agent runs for you." },
+        { icon: "laptop", title: "Toolips fits", body: "A contract, a scan of an ID card, a photo with your location in it, a folder of files, a job your AI agent runs for you." },
         { icon: "globe", title: "An online converter fits", body: "A file you do not mind sharing, on a computer where you cannot install anything." },
       ],
       [
-        { icon: "laptop", title: "toolips cocok untuk", body: "Kontrak, pindaian KTP, foto yang menyimpan lokasi Anda, satu folder file, tugas yang dijalankan agen AI Anda." },
+        { icon: "laptop", title: "Toolips cocok untuk", body: "Kontrak, pindaian KTP, foto yang menyimpan lokasi Anda, satu folder file, tugas yang dijalankan agen AI Anda." },
         { icon: "globe", title: "Konverter daring cocok untuk", body: "File yang tidak masalah dibagikan, di komputer yang tidak bisa dipasangi apa pun." },
       ],
     ),
   },
 
   docs: {
-    title: w("Docs: commands, flags and exit codes · toolips", "Dokumentasi: perintah, flag, dan kode exit · toolips"),
+    title: w("Docs: commands, flags and exit codes · Toolips", "Dokumentasi: perintah, flag, dan kode exit · Toolips"),
     description: w(
-      "How a toolips command reads, every command group of {version}, the global flags and the exit codes.",
-      "Cara membaca perintah toolips, setiap kelompok perintah {version}, flag global, dan kode exit.",
+      "How a Toolips command reads, every command group of {version}, the global flags and the exit codes.",
+      "Cara membaca perintah Toolips, setiap kelompok perintah {version}, flag global, dan kode exit.",
     ),
-    h1: w("How a toolips command reads", "Cara membaca perintah toolips"),
+    h1: w("How a Toolips command reads", "Cara membaca perintah Toolips"),
     lead: w(
       "Every command has the same shape. Add `--help` at any level to see what sits under it; `toolips schema` prints every command as JSON.",
       "Setiap perintah punya bentuk yang sama. Tambahkan `--help` di tingkat mana pun untuk melihat isinya; `toolips schema` mencetak semua perintah sebagai JSON.",
@@ -388,7 +388,7 @@ export const WORDS = {
       file: w("Work with files and folders", "Mengolah file dan folder"),
       network: w("Look up hosts, domains and mail setup", "Memeriksa host, domain, dan pengaturan email"),
       security: w("Read security tokens", "Membaca token keamanan"),
-      agent: w("Set up AI agents to use toolips", "Menyiapkan agen AI untuk memakai toolips"),
+      agent: w("Set up AI agents to use Toolips", "Menyiapkan agen AI untuk memakai Toolips"),
     },
     flagsH: w("Global flags", "Flag global"),
     flagCol: w("Flag", "Flag"),
@@ -427,19 +427,19 @@ export const WORDS = {
   },
 
   download: {
-    title: w("Install on macOS, Linux and Windows · toolips", "Pasang di macOS, Linux, dan Windows · toolips"),
+    title: w("Install on macOS, Linux and Windows · Toolips", "Pasang di macOS, Linux, dan Windows · Toolips"),
     description: w(
-      "Install toolips {version} with one line or with Scoop, or take the archive for macOS, Linux or Windows on amd64 or arm64 and check it yourself.",
-      "Pasang toolips {version} dengan satu baris atau Scoop, atau ambil arsip untuk macOS, Linux, atau Windows (amd64, arm64) lalu periksa sendiri.",
+      "Install Toolips {version} with one line or with Scoop, or take the archive for macOS, Linux or Windows on amd64 or arm64 and check it yourself.",
+      "Pasang Toolips {version} dengan satu baris atau Scoop, atau ambil arsip untuk macOS, Linux, atau Windows (amd64, arm64) lalu periksa sendiri.",
     ),
-    h1: w("Install toolips {version}", "Pasang toolips {version}"),
+    h1: w("Install Toolips {version}", "Pasang Toolips {version}"),
     lead: w(
       "One line installs the newest release and checks it before anything runs. Prefer to do it by hand? Take the archive for your system and check it yourself.",
       "Satu baris memasang rilis terbaru dan memeriksanya sebelum apa pun berjalan. Lebih suka manual? Ambil arsip untuk sistem Anda dan periksa sendiri.",
     ),
     lineNote: w(
-      "It puts toolips in /usr/local/bin when you may write there, otherwise in ~/.local/bin. It needs OpenSSL 3 or perl for the signature check.",
-      "Baris ini menaruh toolips di /usr/local/bin bila Anda boleh menulis di sana, jika tidak di ~/.local/bin. Pemeriksaan tanda tangan memerlukan OpenSSL 3 atau perl.",
+      "It puts Toolips in /usr/local/bin when you may write there, otherwise in ~/.local/bin. It needs OpenSSL 3 or perl for the signature check.",
+      "Baris ini menaruh Toolips di /usr/local/bin bila Anda boleh menulis di sana, jika tidak di ~/.local/bin. Pemeriksaan tanda tangan memerlukan OpenSSL 3 atau perl.",
     ),
     scoopH: w("On Windows, with Scoop", "Di Windows, dengan Scoop"),
     scoopLead: w(
@@ -447,24 +447,24 @@ export const WORDS = {
       "Tambahkan bucket sekali, lalu pasang. `scoop update toolips` membawa rilis berikutnya, dan `scoop uninstall toolips` menghapusnya.",
     ),
     archivesH: w("The six archives", "Enam arsip"),
-    archivesLead: w("Each archive holds the toolips binary, the README and the licence.", "Setiap arsip berisi biner toolips, README, dan lisensi."),
+    archivesLead: w("Each archive holds the Toolips binary, the README and the licence.", "Setiap arsip berisi biner Toolips, README, dan lisensi."),
     checkH: w("Check what you downloaded", "Periksa yang Anda unduh"),
     steps: w(
       [
-        { icon: "file-check", title: "Compare it with checksums.txt", body: "toolips checks the file you name against the release's checksums.txt." },
-        { icon: "badge-check", title: "Check the build provenance", body: "GitHub's attestation shows the archive was built by the toolips release workflow." },
+        { icon: "file-check", title: "Compare it with checksums.txt", body: "Toolips checks the file you name against the release's checksums.txt." },
+        { icon: "badge-check", title: "Check the build provenance", body: "GitHub's attestation shows the archive was built by the Toolips release workflow." },
         { icon: "code", title: "Or build it from source", body: "With the Go version in go.mod: `make build` writes bin/toolips." },
       ],
       [
-        { icon: "file-check", title: "Bandingkan dengan checksums.txt", body: "toolips memeriksa file yang Anda sebut terhadap checksums.txt rilis itu." },
-        { icon: "badge-check", title: "Periksa asal build", body: "Atestasi GitHub menunjukkan arsip dibuat oleh workflow rilis toolips." },
+        { icon: "file-check", title: "Bandingkan dengan checksums.txt", body: "Toolips memeriksa file yang Anda sebut terhadap checksums.txt rilis itu." },
+        { icon: "badge-check", title: "Periksa asal build", body: "Atestasi GitHub menunjukkan arsip dibuat oleh workflow rilis Toolips." },
         { icon: "code", title: "Atau build dari kode sumber", body: "Dengan versi Go di go.mod: `make build` menulis bin/toolips." },
       ],
     ),
     uninstallH: w("Uninstall", "Hapus pemasangan"),
     uninstallLead: w(
-      "Two lines remove everything toolips put on your computer. Each can run again: a file that is not there is skipped. On Windows, `scoop uninstall toolips` removes a Scoop install; otherwise delete toolips.exe and the two folders in %USERPROFILE%.",
-      "Dua baris menghapus semua yang dipasang toolips di komputer Anda. Masing-masing boleh dijalankan lagi: file yang tidak ada dilewati. Di Windows, `scoop uninstall toolips` menghapus pemasangan lewat Scoop; selain itu hapus toolips.exe dan dua folder di %USERPROFILE%.",
+      "Two lines remove everything Toolips put on your computer. Each can run again: a file that is not there is skipped. On Windows, `scoop uninstall toolips` removes a Scoop install; otherwise delete toolips.exe and the two folders in %USERPROFILE%.",
+      "Dua baris menghapus semua yang dipasang Toolips di komputer Anda. Masing-masing boleh dijalankan lagi: file yang tidak ada dilewati. Di Windows, `scoop uninstall toolips` menghapus pemasangan lewat Scoop; selain itu hapus toolips.exe dan dua folder di %USERPROFILE%.",
     ),
   },
 
@@ -473,12 +473,12 @@ export const WORDS = {
   },
 
   notFound: {
-    title: w("Page not found · toolips", "Halaman tidak ditemukan · toolips"),
+    title: w("Page not found · Toolips", "Halaman tidak ditemukan · Toolips"),
     eyebrow: w("Error {code}", "Kesalahan {code}"),
     h1: w("This page is not here", "Halaman ini tidak ada"),
     lead: w(
-      "It may have moved, or it never existed. The catalog shows every toolips tool, and the docs show how each command reads.",
-      "Mungkin sudah dipindah, atau memang tidak pernah ada. Katalog menampilkan setiap alat toolips, dan dokumentasi menjelaskan cara membaca setiap perintah.",
+      "It may have moved, or it never existed. The catalog shows every Toolips tool, and the docs show how each command reads.",
+      "Mungkin sudah dipindah, atau memang tidak pernah ada. Katalog menampilkan setiap alat Toolips, dan dokumentasi menjelaskan cara membaca setiap perintah.",
     ),
     home: w("Back to home", "Kembali ke beranda"),
     tools: w("See the catalog", "Lihat katalog"),

@@ -41,7 +41,7 @@ export function OgCard({ lang }: { lang: Locale }) {
             <rect width="64" height="64" rx={BOX.radius} fill={TEAL} />
             <path transform={`translate(${BOX.offset} ${BOX.offset}) scale(${BOX.scale})`} d={TOOLIPS_MARK_PATH} fill={INK} />
           </svg>
-          <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -6, lineHeight: 1 }}>toolips</div>
+          <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -6, lineHeight: 1 }}>Toolips</div>
         </div>
         <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.15, maxWidth: 940 }}>
           {dictionaries[lang].home.card}

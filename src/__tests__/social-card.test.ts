@@ -51,7 +51,7 @@ describe("the social card of a page", () => {
   it.each(LOCALES)("says the tagline of its own language (%s)", (lang) => {
     const markup = renderToStaticMarkup(createElement(OgCard, { lang }));
     expect(markup).toContain(dictionaries[lang].home.card);
-    expect(markup).toContain("toolips");
+    expect(markup).toContain(">Toolips<");
     expect(markup).toContain("toolips.efolusi.com");
   });
 
@@ -82,7 +82,7 @@ describe("the social card of a page", () => {
 
   it("gives a page its own title, address and description, never the landing page's", () => {
     const page = socialMetadata("id", { path: "/privacy", title: "Kebijakan Privasi · Toolips", description: "x" });
-    expect(page.openGraph).toMatchObject({ url: "/id/privacy", title: "Kebijakan Privasi · Toolips", locale: "id_ID", siteName: "toolips" });
+    expect(page.openGraph).toMatchObject({ url: "/id/privacy", title: "Kebijakan Privasi · Toolips", locale: "id_ID", siteName: "Toolips" });
     const landing = landingMetadata("id");
     expect(landing.openGraph).toMatchObject({ url: "/id", locale: "id_ID" });
   });
