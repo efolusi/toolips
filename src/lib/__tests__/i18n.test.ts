@@ -37,9 +37,10 @@ describe("the dictionaries", () => {
     expect(same).toEqual([]);
   });
 
+  // `short` and `path` are filled per command page, `tag` and `commit` from the docs reference (src/lib/docs/docs.ts).
   it.each(LOCALES)("fill every token from the facts, and hold no long dash (%s)", (lang) => {
     for (const [key, text] of leaves(dictionaries[lang])) {
-      const filled = say(lang, text, { a: 1, code: 404, ref: "" });
+      const filled = say(lang, text, { a: 1, code: 404, ref: "", short: "x", path: "x", tag: "x", commit: "x" });
       expect(filled, key).not.toMatch(/\{\w+\}/);
       expect(text, key).not.toMatch(/[\u2013\u2014]/);
     }

@@ -1,0 +1,281 @@
+// One docs page per slug, in both languages: a guide (src/lib/docs/guides.ts), output and JSON, the error codes, or a
+// command of the release the reference was made from (src/lib/docs/reference.json). Every page is built at build time.
+
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@efolusi/meridian/data/Table.js";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { Blocks, CommandBlock, OutputBlock, Prose } from "~/components/docs/Blocks";
+import { DocsShell, type Heading } from "~/components/docs/DocsShell";
+import { codesOfExit, commandShort, docsPage, flagUsage, REFERENCE, type Command, type DocsPage, type Flag } from "~/lib/docs/docs";
+import { GUIDES, type GuideSlug } from "~/lib/docs/guides";
+import { docsSlugs } from "~/lib/docs/slugs.mjs";
+import { EXIT_CODES } from "~/lib/facts";
+import { dictionaries, isLocale, type Locale } from "~/lib/i18n";
+import { pageMetadata } from "~/lib/metadata";
+
+type Params = { params: Promise<{ lang: string; slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return docsSlugs().map((slug) => ({ slug }));
+}
+
+async function resolve({ params }: Params) {
+  const { lang, slug } = await params;
+  if (!isLocale(lang)) notFound();
+  const found = docsPage(lang, slug);
+  if (!found) notFound();
+  return { lang, ...found };
+}
+
+export async function generateMetadata(props: Params): Promise<Metadata> {
+  const { lang, page } = await resolve(props);
+  return pageMetadata(lang, `/docs/${page.slug}`, { title: `${page.title} · Toolips`, description: page.description });
+}
+
+export default async function DocsSlugPage(props: Params) {
+  const { lang, page, previous, next } = await resolve(props);
+  const { lead, headings, body } = article(lang, page);
+  return (
+    <DocsShell lang={lang} page={page} previous={previous} next={next} lead={lead} headings={headings}>
+      {body}
+    </DocsShell>
+  );
+}
+
+function article(lang: Locale, page: DocsPage): { lead: React.ReactNode; headings: Heading[]; body: React.ReactNode } {
+  if (page.kind === "guide") return guideArticle(lang, page.slug as GuideSlug);
+  if (page.kind === "output") return outputArticle(lang);
+  if (page.kind === "errors") return errorsArticle(lang);
+  return commandArticle(lang, page.command!);
+}
+
+function guideArticle(lang: Locale, slug: GuideSlug) {
+  const g = GUIDES[slug][lang];
+  return {
+    lead: <Prose lang={lang} text={g.lead} />,
+    headings: g.sections.map((s) => ({ id: s.id, text: s.h })),
+    body: g.sections.map((s) => (
+      <section key={s.id} aria-labelledby={s.id}>
+        <h2 id={s.id}>{s.h}</h2>
+        <Blocks lang={lang} blocks={s.blocks} idPrefix={s.id} />
+      </section>
+    )),
+  };
+}
+
+/** A table of flags: the global ones on output and JSON, a command's own on its page. */
+function FlagTable({ lang, flags, label }: { lang: Locale; flags: readonly Flag[]; label: string }) {
+  const cols = dictionaries[lang].docsPages.cmd.flagCols;
+  return (
+    <div className="mx docs-table" tabIndex={0} role="region" aria-label={label}>
+      <Table aria-label={label} className="stack-table">
+        <TableHeader>
+          <TableRow>
+            {cols.map((col) => (
+              <TableHead key={col} scope="col">
+                {col}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {flags.map((flag) => (
+            <TableRow key={flag.name}>
+              <TableHead scope="row" className="nw">
+                <code>
+                  {flag.shorthand ? `-${flag.shorthand}, ` : ""}--{flag.name}
+                </code>
+              </TableHead>
+              <TableCell data-h={cols[1]}>
+                <code>{flag.type}</code>
+              </TableCell>
+              <TableCell data-h={cols[2]}>{flag.default && flag.default !== "false" ? <code>{flag.default}</code> : <span className="t-small">-</span>}</TableCell>
+              <TableCell data-h={cols[3]}>{flagUsage(lang, flag)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+function commandArticle(lang: Locale, command: Command) {
+  const t = dictionaries[lang].docsPages.cmd;
+  const tier = (t.tiers as Record<string, string>)[command.tier];
+  const headings: Heading[] = [
+    { id: "usage", text: t.usageH },
+    ...(tier ? [{ id: "changes", text: t.tierH }] : []),
+    { id: "flags", text: t.flagsH },
+    { id: "output", text: t.outputH },
+    { id: "errors", text: t.errorsH },
+  ];
+  return {
+    lead: <>{commandShort(lang, command)}.</>,
+    headings,
+    body: (
+      <>
+        <section aria-labelledby="usage">
+          <h2 id="usage">{t.usageH}</h2>
+          <OutputBlock lang={lang} text={command.use} />
+        </section>
+        {tier ? (
+          <section aria-labelledby="changes">
+            <h2 id="changes">{t.tierH}</h2>
+            <p>
+              <Prose lang={lang} text={tier} />
+            </p>
+          </section>
+        ) : null}
+        <section aria-labelledby="flags">
+          <h2 id="flags">{t.flagsH}</h2>
+          {command.flags.length ? <FlagTable lang={lang} flags={command.flags} label={`${t.flagsH}: toolips ${command.path}`} /> : <p>{t.noFlags}</p>}
+        </section>
+        <section aria-labelledby="output">
+          <h2 id="output">{t.outputH}</h2>
+          <p>
+            <Prose lang={lang} text={t.outputText} />
+          </p>
+          {command.results ? (
+            <p>
+              <Prose lang={lang} text={t.results} />
+            </p>
+          ) : null}
+        </section>
+        <section aria-labelledby="errors">
+          <h2 id="errors">{t.errorsH}</h2>
+          <p>
+            <Prose lang={lang} text={t.errorsText} />
+          </p>
+        </section>
+      </>
+    ),
+  };
+}
+
+/** The failure the output page shows: a real run of the release (src/lib/cli-fixtures/samples.json, stripJson). */
+const FAIL_COMMAND = "toolips image strip photo.jpg --to clean.jpg -o json --pretty";
+const FAIL_OUTPUT = `{
+  "ok": false,
+  "command": "image.strip",
+  "error": {
+    "code": "OUTPUT_EXISTS",
+    "message": "clean.jpg already exists",
+    "hint": "to replace it, run \`toolips image strip photo.jpg --to clean.jpg -o json --pretty --overwrite\`"
+  },
+  "meta": {
+    "contract": 2,
+    "version": "v1.0.0"
+  }
+}`;
+
+function outputArticle(lang: Locale) {
+  const t = dictionaries[lang].docsPages.output;
+  const headings: Heading[] = [
+    { id: "modes", text: t.modesH },
+    { id: "fields", text: t.fieldsH },
+    { id: "failure", text: t.failH },
+    { id: "results", text: t.resultsH },
+    { id: "global-flags", text: t.globalH },
+  ];
+  const list = (items: readonly string[]) => (
+    <ul className="docs-list">
+      {items.map((item) => (
+        <li key={item}>
+          <Prose lang={lang} text={item} />
+        </li>
+      ))}
+    </ul>
+  );
+  return {
+    lead: <Prose lang={lang} text={t.lead} />,
+    headings,
+    body: (
+      <>
+        <section aria-labelledby="modes">
+          <h2 id="modes">{t.modesH}</h2>
+          {list(t.modes)}
+        </section>
+        <section aria-labelledby="fields">
+          <h2 id="fields">{t.fieldsH}</h2>
+          {list(t.fields)}
+        </section>
+        <section aria-labelledby="failure">
+          <h2 id="failure">{t.failH}</h2>
+          <p>
+            <Prose lang={lang} text={t.failText} />
+          </p>
+          <CommandBlock lang={lang} command={FAIL_COMMAND} id="failure-cmd" />
+          <OutputBlock lang={lang} text={FAIL_OUTPUT} />
+        </section>
+        <section aria-labelledby="results">
+          <h2 id="results">{t.resultsH}</h2>
+          <p>
+            <Prose lang={lang} text={t.resultsText} />
+          </p>
+        </section>
+        <section aria-labelledby="global-flags">
+          <h2 id="global-flags">{t.globalH}</h2>
+          <p>{t.globalText}</p>
+          <FlagTable lang={lang} flags={REFERENCE.global_flags} label={t.globalH} />
+        </section>
+      </>
+    ),
+  };
+}
+
+function errorsArticle(lang: Locale) {
+  const d = dictionaries[lang];
+  const t = d.docsPages.errors;
+  const cols = d.docs.exitCols;
+  return {
+    lead: <Prose lang={lang} text={t.lead} />,
+    headings: [{ id: "codes", text: t.tableH }],
+    body: (
+      <section aria-labelledby="codes">
+        <h2 id="codes">{t.tableH}</h2>
+        <div className="mx docs-table" tabIndex={0} role="region" aria-label={t.tableH}>
+          <Table aria-label={t.tableH} className="stack-table">
+            <TableHeader>
+              <TableRow>
+                {cols.map((col) => (
+                  <TableHead key={col} scope="col">
+                    {col}
+                  </TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {EXIT_CODES.map((exit) => (
+                <TableRow key={exit}>
+                  <TableHead scope="row">
+                    <code>{exit}</code>
+                  </TableHead>
+                  <TableCell data-h={cols[1]}>{d.docs.exits[exit]}</TableCell>
+                  <TableCell data-h={cols[2]}>
+                    {codesOfExit(exit).length ? (
+                      <ul className="docs-codes">
+                        {codesOfExit(exit).map((code) => (
+                          <li key={code} id={code.toLowerCase().replace(/_/g, "-")}>
+                            <code>{code}</code>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <span className="t-small">-</span>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+        <p>
+          <Prose lang={lang} text={t.usage} />
+        </p>
+      </section>
+    ),
+  };
+}

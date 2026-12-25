@@ -7,15 +7,24 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { docsSlugs } from "./docs/slugs.mjs";
 import { PAGE_LOCALES } from "./routes.mjs";
 
-/** The path of every page under [lang] without the language: "" for the home page, "/tools", "/not-found". */
+/** The one dynamic folder: a docs page per slug (src/lib/docs/slugs.mjs). */
+const DYNAMIC = { "/docs/[slug]": docsSlugs };
+
+/** The path of every page under [lang] without the language: "" for the home page, "/tools", "/not-found", one
+    "/docs/<slug>" for each docs page. */
 export function pagePaths(appDir) {
   const paths = [];
   const walk = (dir, url) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       if (entry.isDirectory()) walk(join(dir, entry.name), `${url}/${entry.name}`);
-      else if (/^page\.[jt]sx?$/.test(entry.name)) paths.push(url);
+      else if (/^page\.[jt]sx?$/.test(entry.name)) {
+        if (url in DYNAMIC) paths.push(...DYNAMIC[url]().map((slug) => url.replace(/\[slug\]$/, slug)));
+        else if (url.includes("[")) throw new Error(`page-paths: no list of addresses for ${url}`);
+        else paths.push(url);
+      }
     }
   };
   walk(join(appDir, "[lang]"), "");

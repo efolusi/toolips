@@ -51,7 +51,7 @@ describe.each(LOCALES)("the structured data in %s", (lang) => {
     expect(byType.SoftwareApplication!.description).toEqual(lang === "en" ? expect.stringMatching(/^Merge a PDF/) : expect.stringMatching(/^Gabungkan PDF/));
   });
 
-  it.each(Object.keys(PAGES).filter((p) => p !== "" && p !== NOT_FOUND_PAGE))("%s: a breadcrumb from the home page to itself", async (path) => {
+  it.each(Object.keys(PAGES).filter((p) => p !== "" && p !== NOT_FOUND_PAGE && !p.startsWith("/docs/")))("%s: a breadcrumb from the home page to itself", async (path) => {
     const ld = await ldOf(path, lang);
     const items = ld.itemListElement as Node[];
     expect(ld["@type"]).toBe("BreadcrumbList");
@@ -60,6 +60,23 @@ describe.each(LOCALES)("the structured data in %s", (lang) => {
       [2, `${BASE}/${lang}${path}`],
     ]);
     expect(items[1]!.name).toMatch(/\S/);
+  });
+
+  it.each(Object.keys(PAGES).filter((p) => p.startsWith("/docs/")))("%s: a breadcrumb through the docs, and the article with its date", async (path) => {
+    const graph = (await ldOf(path, lang))["@graph"] as Node[];
+    const byType = Object.fromEntries(graph.map((node) => [node["@type"], node]));
+    expect(Object.keys(byType).sort()).toEqual(["BreadcrumbList", "TechArticle"]);
+    const items = byType.BreadcrumbList!.itemListElement as Node[];
+    expect(items.map((i) => [i.position, i.item])).toEqual([
+      [1, `${BASE}/${lang}`],
+      [2, `${BASE}/${lang}/docs`],
+      [3, `${BASE}/${lang}${path}`],
+    ]);
+    const html = await renderPage(path, lang);
+    const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(html)![1]!.replace(/<[^>]*>/g, "");
+    expect(byType.TechArticle).toMatchObject({ headline: h1, url: `${BASE}/${lang}${path}`, inLanguage: lang, about: { "@id": `${BASE}/#software` }, isPartOf: { "@id": `${BASE}/#website` }, publisher: ORG });
+    expect(String(byType.TechArticle!.dateModified)).toMatch(/^2026-\d\d-\d\d$/);
+    expect(items[2]!.name).toBe(h1);
   });
 
   it("names the pages as the header does", async () => {

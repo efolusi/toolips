@@ -5,7 +5,8 @@
 // before any page runs.
 //
 // The price list and the docs have pages of their own again (/pricing and /docs), so only the addresses under them
-// that no page has (/pricing/team, /docs/api/keys) are sent on, to that page. The blog leads to the landing page of
+// that no page has (/pricing/team, /docs/api/keys) are sent on, to that page. A docs page (/docs/install, one per
+// slug in src/lib/docs/slugs.mjs) is left to the page. The blog leads to the landing page of
 // the language; `/` then picks one. The account page, where the hosted service exported and deleted data, leads to
 // the data deletion page.
 //
@@ -21,15 +22,20 @@ export const RETIRED_SECTIONS = ["blog"];
 /** The pages that came back: an old address below one of them leads to the page itself. */
 export const RETURNED_PAGES = ["pricing", "docs"];
 
+import { docsSlugs } from "./src/lib/docs/slugs.mjs";
+
 /** Where the retired account page leads: the route of the data deletion page. */
 export const ACCOUNT_DESTINATION = "/data-deletion";
 
 export function retiredRedirects() {
   const section = `:section(${RETIRED_SECTIONS.join("|")})`;
-  const page = `:page(${RETURNED_PAGES.join("|")})`;
+  // Any path under /docs but a docs page itself: a lookahead leaves out each slug, alone, and nothing else.
+  const docsRest = `:rest((?!(?:${docsSlugs().join("|")})$).+)`;
   return [
-    { source: `/${page}/:rest+`, destination: "/:page", permanent: false },
-    { source: `/:locale(en|id)/${page}/:rest+`, destination: "/:locale/:page", permanent: false },
+    { source: "/:page(pricing)/:rest+", destination: "/:page", permanent: false },
+    { source: "/:locale(en|id)/:page(pricing)/:rest+", destination: "/:locale/:page", permanent: false },
+    { source: `/:page(docs)/${docsRest}`, destination: "/:page", permanent: false },
+    { source: `/:locale(en|id)/:page(docs)/${docsRest}`, destination: "/:locale/:page", permanent: false },
     { source: "/account/:rest*", destination: ACCOUNT_DESTINATION, permanent: false },
     { source: "/:locale(en|id)/account/:rest*", destination: `/:locale${ACCOUNT_DESTINATION}`, permanent: false },
     { source: `/${section}/:rest*`, destination: "/", permanent: false },
