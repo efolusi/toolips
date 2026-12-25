@@ -83,9 +83,10 @@ describe("scripts/csp-hashes.mjs", () => {
     const dir = mkdtempSync(join(tmpdir(), "tl-csp-hashes-"));
     dirs.push(dir);
     for (const [path, html] of Object.entries(pages)) {
-      const file = join(dir, "cache", "BUILDID", `${path.slice(1)}.cache`);
+      const key = `/route-cache/APP_PAGE/hash${path.length}/$${path}`;
+      const file = join(dir, "cache", "BUILDID", `${key.slice(1)}.cache`);
       mkdirSync(join(file, ".."), { recursive: true });
-      writeFileSync(file, JSON.stringify({ type: "app", html, rsc: "", meta: { status: 200 } }));
+      writeFileSync(file, JSON.stringify({ type: "app", html, rsc: "", meta: { status: 200, routeCache: { key } } }));
     }
     mkdirSync(join(dir, "cache", "BUILDID"), { recursive: true });
     writeFileSync(join(dir, "cache", "BUILDID", "healthz.cache"), JSON.stringify({ type: "route", body: "{}" }));
