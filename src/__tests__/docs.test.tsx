@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { GET as llms } from "~/app/llms.txt/route";
 import sitemap from "~/app/sitemap";
 import { IconSet } from "~/components/icons/IconSet";
-import { DocsSearch, matchItems, type SearchItem } from "~/components/docs/DocsSearch";
+import { CopyButton } from "~/components/docs/CopyButton";
+import { DocsSearch, matchItems, SearchOption, type SearchItem } from "~/components/docs/DocsSearch";
 import { CHECKED_COMMIT, CHECKED_RELEASE, EXIT_ERROR_CODES, RUNS } from "~/lib/cli";
 import samples from "~/lib/cli-fixtures/samples.json";
 import schema from "~/lib/cli-fixtures/schema.json";
@@ -248,6 +249,20 @@ describe("code in the docs", () => {
     expect(css).not.toMatch(/\.docs-side\{[^}]*display:none/);
   });
 
+  it.each(LOCALES)("tells in a live region what a blocked clipboard needs, on screen too (%s)", (lang) => {
+    const t = dictionaries[lang].docsPages.code;
+    expect(t.failed).toMatch(lang === "en" ? /^Selected: press Ctrl or Cmd and C$/ : /^Sudah dipilih: tekan Ctrl atau Cmd dan C$/);
+    const markup = renderToStaticMarkup(
+      <IconSet>
+        <CopyButton text="toolips version" target="x" labels={{ copy: t.copy, copied: t.copied, failed: t.failed, name: "toolips version" }} />
+      </IconSet>,
+    );
+    expect(markup).toContain('role="status"');
+    const source = readFileSync(fileURLToPath(new URL("../components/docs/CopyButton.tsx", import.meta.url)), "utf8");
+    expect(source).toContain('className={state === "failed" ? "docs-copy__note t-small" : "sr-only"} role="status"');
+    expect(css).toMatch(/\.docs-copy__note\{[^}]*flex-basis:100%/);
+  });
+
   it("hides the copy buttons and the search where no script runs: the commands stay selectable, the full list stays", () => {
     expect(css).toContain("html:not(.mo-js) .docs-copy{display:none}");
     expect(css).toContain("html:not(.mo-js) .docs-search{display:none}");
@@ -282,6 +297,13 @@ describe("the docs search", () => {
     expect(markup).toContain(`id="${controls}" role="listbox"`);
     expect(markup).toMatch(/<label for="([^"]+)"[^>]*>Search the docs<\/label>/);
     expect(markup).toMatch(/role="listbox"[^>]*hidden=""/);
+  });
+
+  it("draws each result as one option a reader hears once: no link or focus stop inside it", () => {
+    const markup = renderToStaticMarkup(<SearchOption id="o1" item={items[0]!} selected />);
+    expect(markup).toMatch(/^<li id="o1" role="option" aria-selected="true"/);
+    expect(markup).not.toMatch(/<a\b|tabindex/);
+    expect(markup).toContain("toolips document pdf merge");
   });
 
   it("lists every docs page on the docs home, in each language", async () => {

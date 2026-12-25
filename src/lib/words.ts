@@ -435,7 +435,7 @@ export const WORDS = {
     pager: w("Previous and next page", "Halaman sebelum dan sesudahnya"),
     previous: w("Previous", "Sebelumnya"),
     next: w("Next", "Berikutnya"),
-    source: w("Made from the output of toolips {tag} (commit {commit}).", "Dibuat dari keluaran toolips {tag} (commit {commit})."),
+    source: w("Made from the output of Toolips {tag} (commit {commit}).", "Dibuat dari keluaran Toolips {tag} (commit {commit})."),
     groups: {
       start: w("Get started", "Mulai"),
       guides: w("Guides", "Panduan"),
@@ -455,7 +455,7 @@ export const WORDS = {
       output: w("Output", "Keluaran"),
       copy: w("Copy", "Salin"),
       copied: w("Copied", "Tersalin"),
-      failed: w("Copy failed: the command is selected, press Ctrl or Cmd and C", "Gagal menyalin: perintah sudah dipilih, tekan Ctrl atau Cmd dan C"),
+      failed: w("Selected: press Ctrl or Cmd and C", "Sudah dipilih: tekan Ctrl atau Cmd dan C"),
     },
     cmd: {
       usageH: w("Usage", "Cara pakai"),

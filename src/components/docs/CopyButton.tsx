@@ -1,7 +1,7 @@
 "use client";
 
 // The copy button of a command block. It copies the command exactly as given, never a prompt or an output. Where the
-// clipboard is blocked it selects the command, so Ctrl or Cmd and C still works. Without a script it is hidden
+// clipboard is blocked it selects the command and says so on screen, so Ctrl or Cmd and C still works. Without a script it is hidden
 // (src/app/site.css), and the command stays selectable.
 
 import { Icon } from "@efolusi/meridian/icons/Icon.js";
@@ -49,7 +49,8 @@ export function CopyButton({ text, target, labels }: { text: string; target: str
         <Icon name={icon(state === "done" ? "check" : "copy")} size={14} />
         <span aria-hidden="true">{state === "done" ? labels.copied : labels.copy}</span>
       </button>
-      <span className="sr-only" role="status">
+      {/* One live region: a reader hears "Copied"; a blocked clipboard also shows its message, so everyone sees what to do. */}
+      <span className={state === "failed" ? "docs-copy__note t-small" : "sr-only"} role="status">
         {state === "done" ? labels.copied : state === "failed" ? labels.failed : ""}
       </span>
     </>

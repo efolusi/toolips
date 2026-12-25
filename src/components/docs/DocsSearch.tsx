@@ -31,6 +31,28 @@ export function matchItems(items: readonly SearchItem[], query: string): SearchI
     .map((r) => r.item);
 }
 
+/**
+ * One result, in the listbox pattern: the option itself is the thing a reader hears, once, with no link inside it to
+ * be read a second time. Focus stays in the input; Enter or a press opens the page.
+ */
+export function SearchOption({ id, item, selected, onHover }: { id: string; item: SearchItem; selected: boolean; onHover?: () => void }) {
+  return (
+    <li
+      id={id}
+      role="option"
+      aria-selected={selected}
+      className="docs-search__opt"
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={() => window.location.assign(item.href)}
+      onMouseEnter={onHover}
+    >
+      <span className="docs-search__title">{item.title}</span>
+      <span className="docs-search__group t-small">{item.group}</span>
+      <span className="docs-search__desc t-small">{item.description}</span>
+    </li>
+  );
+}
+
 export function DocsSearch({ items, labels }: { items: readonly SearchItem[]; labels: { label: string; placeholder: string; hint: string; none: string; results: string } }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -103,18 +125,7 @@ export function DocsSearch({ items, labels }: { items: readonly SearchItem[]; la
       </p>
       <ul id={listId} role="listbox" aria-label={labels.label} className="docs-search__list" hidden={!shown}>
         {found.map((item, i) => (
-          <li key={item.href} id={`${id}-opt-${i}`} role="option" aria-selected={i === active} className="docs-search__opt">
-            <a
-              href={item.href}
-              tabIndex={-1}
-              onMouseDown={(e) => e.preventDefault()}
-              onMouseEnter={() => setActive(i)}
-            >
-              <span className="docs-search__title">{item.title}</span>
-              <span className="docs-search__group t-small">{item.group}</span>
-              <span className="docs-search__desc t-small">{item.description}</span>
-            </a>
-          </li>
+          <SearchOption key={item.href} id={`${id}-opt-${i}`} item={item} selected={i === active} onHover={() => setActive(i)} />
         ))}
       </ul>
       <p className="sr-only" role="status">
