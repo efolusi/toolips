@@ -422,7 +422,7 @@ export const WORDS = {
       "The README of {version} holds every command with its limits, the stability promise and the uninstall steps. Agents that read no skills use AGENTS.md.",
       "README {version} memuat setiap perintah beserta batasnya, janji stabilitas, dan langkah menghapus. Agen yang tidak membaca skill memakai AGENTS.md.",
     ),
-    readmeLink: w("Read the README on GitHub", "Baca README di GitHub"),
+    readmeLink: w("README on GitHub", "README di GitHub"),
     agentsLink: w("Read AGENTS.md", "Baca AGENTS.md"),
   },
 

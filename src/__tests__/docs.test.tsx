@@ -332,3 +332,18 @@ describe("what engines read about the docs", () => {
     for (const p of docsPages("en")) expect(text).toContain(`- [${p.title}](${BASE}/en/docs/${p.slug}): ${p.description}`);
   });
 });
+
+describe("the header marks Docs on every docs page", async () => {
+  const { SiteHeader } = await import("~/components/SiteHeader");
+  const current = (path: string) => {
+    const html = renderToStaticMarkup(<IconSet><SiteHeader lang="en" path={path} words={dictionaries.en.chrome} /></IconSet>);
+    return [...html.matchAll(/<a[^>]*href="([^"]*)"[^>]*aria-current="page"/g)].map((m) => m[1]);
+  };
+  it("on the docs home, a guide and a command page", () => {
+    for (const path of ["/docs", "/docs/first-use", "/docs/network-tls-check"]) expect(current(path)).toContain("/en/docs");
+  });
+  it("and never marks Home for a deeper page", () => {
+    expect(current("/docs/first-use")).not.toContain("/en");
+    expect(new Set(current(""))).toEqual(new Set(["/en"]));
+  });
+});

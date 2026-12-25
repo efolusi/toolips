@@ -89,7 +89,7 @@ function FlagTable({ lang, flags, label }: { lang: Locale; flags: readonly Flag[
                   {flag.shorthand ? `-${flag.shorthand}, ` : ""}--{flag.name}
                 </code>
               </TableHead>
-              <TableCell data-h={cols[1]}>
+              <TableCell data-h={cols[1]} className="nw">
                 <code>{flag.type}</code>
               </TableCell>
               <TableCell data-h={cols[2]}>{flag.default && flag.default !== "false" ? <code>{flag.default}</code> : <span className="t-small">-</span>}</TableCell>
