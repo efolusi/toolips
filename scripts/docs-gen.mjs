@@ -9,7 +9,7 @@
 //   - the error codes and their exit codes: `schema` does not carry them, so they are read from
 //     internal/out/codes.go at the same tag. A reserved code (no command answers with it yet) is left out, as the
 //     README leaves it out.
-// The tag, its commit and the commit's date (the pages' dateModified and lastmod) are recorded in the file. src/lib/__tests__/docs-reference.test.ts fails when the file was
+// The tag, its commit and the commit's date (the pages' dateModified and lastmod) are recorded in the file. src/__tests__/docs.test.tsx fails when the file was
 // not made from the release the site names (CHECKED_RELEASE in src/lib/cli.ts).
 
 import { execFileSync } from "node:child_process";
