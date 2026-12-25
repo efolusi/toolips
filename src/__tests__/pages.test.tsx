@@ -102,3 +102,47 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
     expect(home).toContain(INSTALL_LINE.replace(/&/g, "&amp;"));
   });
 });
+
+describe.each(LOCALES)("where section headings sit, in %s", (lang) => {
+  /** The HTML of one section, from its opening tag to the next section. */
+  const section = (markup: string, marker: string) => {
+    const start = markup.lastIndexOf("<section", markup.indexOf(marker));
+    expect(start, marker).toBeGreaterThanOrEqual(0);
+    const end = markup.indexOf("<section", start + 1);
+    return markup.slice(start, end < 0 ? undefined : end);
+  };
+  const before = (html: string, a: string, b: string) => {
+    expect(html.indexOf(a), a).toBeGreaterThanOrEqual(0);
+    expect(html.indexOf(b), b).toBeGreaterThan(html.indexOf(a));
+  };
+
+  it("home: the questions' head stands above the questions, not beside them", async () => {
+    const faq = section(await page("/", lang), 'id="faq"');
+    expect(faq).not.toContain("faq-split");
+    before(faq, 'class="faq-head"', "ef-acc");
+  });
+
+  it("home: no section head is centred; the install block starts at the start edge", async () => {
+    const home = await page("/", lang);
+    expect(home).not.toMatch(/ef-section-head[^>]*data-align="center"/);
+    expect(home).not.toContain("install-c");
+    before(section(home, "install-block"), "ef-section-head", 'class="install-block"');
+  });
+
+  it("download: the archives head comes first, then Scoop, then the archives", async () => {
+    const html = section(await page("/download", lang), 'class="scoop"');
+    before(html, "ef-section-head", 'class="scoop"');
+    before(html, 'class="scoop"', 'class="dl"');
+  });
+
+  it("download: the uninstall head is centred on its terminal, and only there", async () => {
+    expect(section(await page("/download", lang), 'id="uninstall"')).toContain('class="faq-split uninstall-split"');
+    expect(await page("/docs", lang)).not.toContain("uninstall-split");
+  });
+
+  it("pricing: the licence card stands above its questions", async () => {
+    const html = section(await page("/pricing", lang), "licence-stack");
+    expect(html).not.toContain("faq-split");
+    before(html, "ef-card", "ef-acc");
+  });
+});

@@ -201,7 +201,7 @@ export default async function HomePage(props: LangParams) {
       </Section>
 
       <Section ruled id="agents">
-        <SectionHead title={t.agentH} lede={rich(lang, t.agentLead)} align="center" />
+        <SectionHead title={t.agentH} lede={rich(lang, t.agentLead)} />
         <InView className="readers" lineDelay={{ selector: ".json-term .ef-term__line", start: 300, step: 60 }}>
           <div className="reader">
             <p className="who-l">
@@ -258,8 +258,8 @@ export default async function HomePage(props: LangParams) {
       </Section>
 
       <Section className="install-sec">
-        <SectionHead title={t.installH} lede={say(lang, t.installLead)} align="center" />
-        <div className="install-c">
+        <SectionHead title={t.installH} lede={say(lang, t.installLead)} />
+        <div className="install-block">
           <CopyField value={INSTALL_LINE} label={d.chrome.copyLabel} />
           <div className="os-row">
             {SYSTEMS.map(([file, name]) => (
@@ -278,15 +278,13 @@ export default async function HomePage(props: LangParams) {
       </Section>
 
       <Section ruled id="faq">
-        <div className="faq-split">
-          <div>
-            <SectionHead title={t.faqH} lede={say(lang, t.faqMore)} />
-            <Button href={page("/docs")} shape="pill" size="lg" variant="secondary" iconLeft="book-open">
-              {d.chrome.readDocs}
-            </Button>
-          </div>
-          <Faq lang={lang} items={t.faq} />
+        <div className="faq-head">
+          <SectionHead title={t.faqH} lede={say(lang, t.faqMore)} />
+          <Button href={page("/docs")} shape="pill" size="lg" variant="secondary" iconLeft="book-open">
+            {d.chrome.readDocs}
+          </Button>
         </div>
+        <Faq lang={lang} items={t.faq} />
       </Section>
 
       <Section tone="band-strong" className="close-band">
