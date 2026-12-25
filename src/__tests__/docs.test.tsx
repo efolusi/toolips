@@ -177,6 +177,19 @@ describe.each(LOCALES)("each docs page as built (%s)", (lang) => {
     }
   });
 
+  it.each(SLUGS.slice(0, 3).concat("error-codes", "document-pdf-merge"))("/docs/%s: a closed All pages list above the article, with the side list's links, on narrow screens only", async (slug) => {
+    const markup = await page(slug, lang);
+    const jump = /<details class="docs-jump">([\s\S]*?)<\/details>/.exec(markup);
+    expect(jump, slug).not.toBeNull();
+    expect(jump![0]).not.toMatch(/<details[^>]*\sopen/);
+    expect(jump![1]).toContain(`<summary>${dictionaries[lang].docsPages.allPages}</summary>`);
+    expect(markup.indexOf('<details class="docs-jump">')).toBeLessThan(markup.indexOf("<article"));
+    const side = /<nav class="docs-side"[^>]*>([\s\S]*?)<\/nav>/.exec(markup)![1]!;
+    const links = (html: string) => [...html.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
+    expect(links(jump![1]!)).toEqual(links(side));
+    expect(links(side)).toHaveLength(SLUGS.length);
+  });
+
   it("gives every command block a copy button that copies it exactly, and no output block a button", async () => {
     for (const slug of [...GUIDE_SLUGS, "output-and-json"]) {
       const markup = await page(slug, lang);
@@ -228,6 +241,11 @@ describe("code in the docs", () => {
     expect(css).toMatch(/\.docs-cmd pre,\.docs-out\{[^}]*white-space:pre-wrap;overflow-wrap:normal;word-break:normal;overflow-x:auto/);
     expect(css).toContain(".docs-cmd .nw,.docs-out .nw{white-space:nowrap}");
     expect(css).not.toMatch(/\.docs-(cmd|out)[^{]*\{[^}]*(break-all|anywhere)/);
+  });
+
+  it("shows the All pages list on narrow screens only: from 64rem the side list is the only one", () => {
+    expect(css).toMatch(/@media \(min-width:64rem\)\{\s*\.docs-jump\{display:none\}/);
+    expect(css).not.toMatch(/\.docs-side\{[^}]*display:none/);
   });
 
   it("hides the copy buttons and the search where no script runs: the commands stay selectable, the full list stays", () => {

@@ -56,6 +56,13 @@ export function DocsShell({
         </Breadcrumb>
 
         <div className="docs-grid">
+          <details className="docs-jump">
+            <summary>{t.allPages}</summary>
+            <nav aria-label={t.allPages}>
+              <DocsLinks lang={lang} pages={pages} current={page.slug} />
+            </nav>
+          </details>
+
           <article className="docs-article" aria-labelledby="docs-title">
             <h1 id="docs-title" className={page.kind === "command" ? "docs-h1 docs-h1--code" : "docs-h1"}>
               {page.title}
@@ -103,11 +110,19 @@ export function DocsShell({
   );
 }
 
-/** Every docs page by group. The current page is marked for every reader. */
+/** Every docs page by group: the side list, and on a narrow screen the "All pages" list above the article. */
 export function DocsSideList({ lang, pages, current }: { lang: Locale; pages: readonly DocsPage[]; current: string | null }) {
-  const t = dictionaries[lang].docsPages;
   return (
-    <nav className="docs-side" aria-label={t.sideNav}>
+    <nav className="docs-side" aria-label={dictionaries[lang].docsPages.sideNav}>
+      <DocsLinks lang={lang} pages={pages} current={current} />
+    </nav>
+  );
+}
+
+/** The links of every docs page by group, one source for both lists. The current page is marked for every reader. */
+function DocsLinks({ lang, pages, current }: { lang: Locale; pages: readonly DocsPage[]; current: string | null }) {
+  return (
+    <>
       {DOCS_GROUPS.map((group) => {
         const inGroup = pages.filter((p) => p.group === group);
         if (!inGroup.length) return null;
@@ -126,6 +141,6 @@ export function DocsSideList({ lang, pages, current }: { lang: Locale; pages: re
           </div>
         );
       })}
-    </nav>
+    </>
   );
 }

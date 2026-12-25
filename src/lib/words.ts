@@ -429,6 +429,7 @@ export const WORDS = {
   /** The docs pages under /docs/ (src/app/[lang]/docs/[slug]) and the parts the docs home shares with them. */
   docsPages: {
     sideNav: w("Docs pages", "Halaman dokumentasi"),
+    allPages: w("All pages", "Semua halaman"),
     breadcrumb: w("You are here", "Posisi Anda"),
     onThisPage: w("On this page", "Di halaman ini"),
     pager: w("Previous and next page", "Halaman sebelum dan sesudahnya"),
