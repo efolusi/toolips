@@ -30,11 +30,11 @@ describe.each(LOCALES)("the structured data in %s", (lang) => {
     const byType = Object.fromEntries(graph.map((node) => [node["@type"], node]));
     expect(Object.keys(byType).sort()).toEqual(["Organization", "Person", "SoftwareApplication", "WebSite"]);
     expect(byType.Organization).toEqual({ "@type": "Organization", ...ORG, name: "Efolusi", legalName: "PT Efolusi Dunia Teknologi", url: "https://efolusi.com" });
-    expect(byType.WebSite).toMatchObject({ "@id": `${BASE}/#website`, url: BASE, name: "toolips", inLanguage: ["en", "id"], publisher: ORG });
+    expect(byType.WebSite).toMatchObject({ "@id": `${BASE}/#website`, url: BASE, name: "Toolips", inLanguage: ["en", "id"], publisher: ORG });
     expect(byType.Person).toEqual({ "@type": "Person", ...HOLDER, name: "Sugeng Agung Suganda" });
     expect(byType.SoftwareApplication).toMatchObject({
       "@id": `${BASE}/#software`,
-      name: "toolips",
+      name: "Toolips",
       url: `${BASE}/${lang}`,
       inLanguage: lang,
       applicationCategory: "DeveloperApplication",
@@ -118,7 +118,7 @@ describe("GET /llms.txt", () => {
 
   it("says what toolips is, who makes it, how to install it, its 30 tools by kind, and where to read more", async () => {
     const text = await llms().text();
-    expect(text).toMatch(/^# toolips\n\n> Merge a PDF/);
+    expect(text).toMatch(/^# Toolips\n\n> Merge a PDF/);
     expect(text).toContain("Made and published by Sugeng Agung Suganda.");
     expect(text).toContain("curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh");
     expect(text).toContain("## The 30 tools of v1.0.0, by kind");

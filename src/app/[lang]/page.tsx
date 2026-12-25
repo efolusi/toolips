@@ -128,7 +128,7 @@ export default async function HomePage(props: LangParams) {
           visual={
             <HeroThread
               words={{ ...t.thread, person: d.chrome.person, agent: d.chrome.agent }}
-              runs={{ calls: HERO_CALLS, pdfShow: PDF_SHOW, showFooter: `document pdf show, toolips ${CHECKED_RELEASE}` }}
+              runs={{ calls: HERO_CALLS, pdfShow: PDF_SHOW, showFooter: `document pdf show, Toolips ${CHECKED_RELEASE}` }}
             />
           }
         />
