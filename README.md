@@ -5,7 +5,7 @@
 
 # Toolips site
 
-The website of Toolips, in English and Indonesian: the product page of the open-source command line
+The website of Toolips, live at [toolips.efolusi.com](https://toolips.efolusi.com), in English and Indonesian: the product page of the open-source command line
 [`toolips`](https://github.com/sgnd/toolips), its catalog of tools, pricing, a comparison with online converters, the
 docs, the download page, the terms of service, the privacy notice and data deletion. It is a Next.js site built with
 OpenNext and served by the Cloudflare Worker `toolips` (`wrangler.jsonc`), composed with the parts of the Meridian
@@ -113,9 +113,13 @@ those tests.
   cookie, and a page under an address without a language, leave with `private, no-store`. The files under
   `/_next/static/` keep a year (`public/_headers`).
 
+## Report a security problem
+
+Do not open a public issue. See [SECURITY.md](SECURITY.md).
+
 ## License
 
-`LICENSE`. The files `src/lib/legal/base/legal-base-en.js`, `legal-base-id.js`, `legal-compose.js` and `legal-inline.js`
+[`LICENSE`](LICENSE), held by PT Efolusi Dunia Teknologi. The files `src/lib/legal/base/legal-base-en.js`, `legal-base-id.js`, `legal-compose.js` and `legal-inline.js`
 are copied from efolusi/efolusi and stay under the Efolusi Reference License of that repository. They may stay,
 unchanged, in this repository and its forks, and may not be used for another product, site or service. The five icons
 in `src/components/icons/IconSet.tsx` that Meridian does not carry are Lucide's, under the ISC licence beside that file.
