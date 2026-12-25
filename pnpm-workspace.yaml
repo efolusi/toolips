@@ -4,3 +4,7 @@ allowBuilds:
   workerd: true
 minimumReleaseAgeExclude:
   - '@efolusi/meridian@2.18.0'
+overrides:
+  cross-spawn: ^7.1.2
+  postcss: ^8.5.33
+  terser: ^5.51.4
