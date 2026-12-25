@@ -1,0 +1,1236 @@
+{
+  "tag": "v1.0.0",
+  "commit": "27ab10a711bd30ba75376202c0af7900d3944b20",
+  "date": "2026-12-23",
+  "global_flags": [
+    {
+      "name": "dry-run",
+      "type": "bool",
+      "default": "false",
+      "usage": "show what would change without writing"
+    },
+    {
+      "name": "output",
+      "shorthand": "o",
+      "type": "string",
+      "default": "auto",
+      "usage": "output format: text, json or auto"
+    },
+    {
+      "name": "pretty",
+      "type": "bool",
+      "default": "false",
+      "usage": "pretty-print JSON"
+    },
+    {
+      "name": "yes",
+      "shorthand": "y",
+      "type": "bool",
+      "default": "false",
+      "usage": "a person said yes; an agent never adds it on its own"
+    }
+  ],
+  "commands": [
+    {
+      "path": "agent skill install",
+      "id": "agent.skill.install",
+      "type": "agent",
+      "kind": "skill",
+      "verb": "install",
+      "use": "toolips agent skill install",
+      "short": "Teach Claude Code, Codex, Cursor and Gemini CLI to use toolips",
+      "tier": "person",
+      "batch": 1,
+      "flags": [
+        {
+          "name": "project",
+          "type": "bool",
+          "default": "false",
+          "usage": "install into the current folder instead of your home folder; an agent may use it",
+          "tier_when": "change"
+        }
+      ]
+    },
+    {
+      "path": "document pdf compress",
+      "id": "document.pdf.compress",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "compress",
+      "use": "toolips document pdf compress FILE",
+      "short": "Make a PDF smaller",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "document pdf decrypt",
+      "id": "document.pdf.decrypt",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "decrypt",
+      "use": "toolips document pdf decrypt FILE --password-file FILE",
+      "short": "Remove the password from a PDF",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "password-file",
+          "type": "string",
+          "default": "",
+          "usage": "file holding the password, or - for standard input"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "document pdf edit",
+      "id": "document.pdf.edit",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "edit",
+      "use": "toolips document pdf edit FILE",
+      "short": "Add a watermark or page numbers, or put pages on sheets",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "watermark",
+          "type": "string",
+          "default": "",
+          "usage": "add this text as a watermark"
+        },
+        {
+          "name": "watermark-style",
+          "type": "string",
+          "default": "",
+          "usage": "pdfcpu watermark description for --watermark"
+        },
+        {
+          "name": "number",
+          "type": "bool",
+          "default": "false",
+          "usage": "add page numbers"
+        },
+        {
+          "name": "number-text",
+          "type": "string",
+          "default": "%p",
+          "usage": "number text; %p page, %P page count"
+        },
+        {
+          "name": "number-position",
+          "type": "string",
+          "default": "bc",
+          "usage": "bl, bc, br, tl, tc or tr"
+        },
+        {
+          "name": "nup",
+          "type": "int",
+          "default": "0",
+          "usage": "put N pages on each sheet: 2, 3, 4, 6, 8, 9, 12, 16"
+        },
+        {
+          "name": "booklet",
+          "type": "int",
+          "default": "0",
+          "usage": "arrange pages for a booklet, N pages on each sheet: 2, 4, 6, 8"
+        },
+        {
+          "name": "paper",
+          "type": "string",
+          "default": "A4",
+          "usage": "sheet size for --nup and --booklet: A4 or Letter"
+        },
+        {
+          "name": "pages",
+          "type": "string",
+          "default": "",
+          "usage": "page selection such as 1-3,5, even, odd or l for the last page; without it every page gets the change"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        }
+      ]
+    },
+    {
+      "path": "document pdf encrypt",
+      "id": "document.pdf.encrypt",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "encrypt",
+      "use": "toolips document pdf encrypt FILE --password-file FILE",
+      "short": "Lock a PDF with a password (AES-256)",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "password-file",
+          "type": "string",
+          "default": "",
+          "usage": "file holding the password, or - for standard input"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "document pdf image extract",
+      "id": "document.pdf.image.extract",
+      "type": "document",
+      "kind": "pdf",
+      "area": "image",
+      "verb": "extract",
+      "use": "toolips document pdf image extract FILE",
+      "short": "Save the pictures inside a PDF",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        }
+      ]
+    },
+    {
+      "path": "document pdf merge",
+      "id": "document.pdf.merge",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "merge",
+      "use": "toolips document pdf merge FILE FILE [FILE...]",
+      "short": "Merge PDF files into one",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "document pdf page delete",
+      "id": "document.pdf.page.delete",
+      "type": "document",
+      "kind": "pdf",
+      "area": "page",
+      "verb": "delete",
+      "use": "toolips document pdf page delete FILE --pages PAGES",
+      "short": "Write a PDF without the chosen pages",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "pages",
+          "type": "string",
+          "default": "",
+          "usage": "page selection such as 1-3,5, even, odd or l for the last page; required"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "document pdf page extract",
+      "id": "document.pdf.page.extract",
+      "type": "document",
+      "kind": "pdf",
+      "area": "page",
+      "verb": "extract",
+      "use": "toolips document pdf page extract FILE --pages PAGES",
+      "short": "Write the chosen pages of a PDF, in the order given",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "pages",
+          "type": "string",
+          "default": "",
+          "usage": "page selection such as 1-3,5, even, odd or l for the last page; required"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "document pdf page list",
+      "id": "document.pdf.page.list",
+      "type": "document",
+      "kind": "pdf",
+      "area": "page",
+      "verb": "list",
+      "use": "toolips document pdf page list FILE",
+      "short": "List the pages of a PDF with their size and rotation",
+      "tier": "read",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "pages",
+          "type": "string",
+          "default": "",
+          "usage": "page selection such as 1-3,5, even, odd or l for the last page; without it every page is listed"
+        }
+      ]
+    },
+    {
+      "path": "document pdf page move",
+      "id": "document.pdf.page.move",
+      "type": "document",
+      "kind": "pdf",
+      "area": "page",
+      "verb": "move",
+      "use": "toolips document pdf page move FILE --pages PAGES --after N",
+      "short": "Move pages of a PDF to another place",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "after",
+          "type": "int",
+          "default": "0",
+          "usage": "put the pages just after this page number of the input; 0 puts them first; required"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "pages",
+          "type": "string",
+          "default": "",
+          "usage": "page selection such as 1-3,5, even, odd or l for the last page; required"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "document pdf rotate",
+      "id": "document.pdf.rotate",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "rotate",
+      "use": "toolips document pdf rotate FILE",
+      "short": "Rotate the pages of a PDF",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "degrees",
+          "type": "int",
+          "default": "90",
+          "usage": "clockwise rotation in degrees, a multiple of 90 (90, 180, 270; -90 turns left)"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "pages",
+          "type": "string",
+          "default": "",
+          "usage": "page selection such as 1-3,5, even, odd or l for the last page; without it every page is turned"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "document pdf show",
+      "id": "document.pdf.show",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "show",
+      "use": "toolips document pdf show FILE [FILE...]",
+      "short": "Show pages, size, details and encryption of PDFs",
+      "tier": "read",
+      "batch": 1,
+      "field": "document",
+      "results": true,
+      "flags": []
+    },
+    {
+      "path": "document pdf split",
+      "id": "document.pdf.split",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "split",
+      "use": "toolips document pdf split FILE",
+      "short": "Split a PDF into smaller files",
+      "tier": "change",
+      "batch": 1,
+      "field": "document",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "span",
+          "type": "int",
+          "default": "1",
+          "usage": "pages per output file"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        }
+      ]
+    },
+    {
+      "path": "file check",
+      "id": "file.check",
+      "type": "file",
+      "verb": "check",
+      "use": "toolips file check [FILE...] --sum-file FILE",
+      "short": "Compare files with a list of checksums",
+      "tier": "read",
+      "batch": 1,
+      "field": "file",
+      "flags": [
+        {
+          "name": "sum-file",
+          "type": "string",
+          "default": "",
+          "usage": "sha256sum-style list of checksums to compare with"
+        }
+      ]
+    },
+    {
+      "path": "file hash",
+      "id": "file.hash",
+      "type": "file",
+      "verb": "hash",
+      "use": "toolips file hash FILE [FILE...]",
+      "short": "Print the checksum of files",
+      "tier": "read",
+      "batch": 1,
+      "field": "file",
+      "results": true,
+      "flags": [
+        {
+          "name": "algo",
+          "type": "string",
+          "default": "sha256",
+          "usage": "sha256, sha512, sha1 or md5"
+        }
+      ]
+    },
+    {
+      "path": "image compress",
+      "id": "image.compress",
+      "type": "image",
+      "verb": "compress",
+      "use": "toolips image compress FILE [FILE...]",
+      "short": "Make images smaller",
+      "tier": "change",
+      "batch": 1,
+      "field": "image",
+      "results": true,
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "quality",
+          "type": "int",
+          "default": "75",
+          "usage": "JPEG quality 1 to 100"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        }
+      ]
+    },
+    {
+      "path": "image convert",
+      "id": "image.convert",
+      "type": "image",
+      "verb": "convert",
+      "use": "toolips image convert FILE [FILE...]",
+      "short": "Save images as jpg, png or gif",
+      "tier": "change",
+      "batch": 1,
+      "field": "image",
+      "results": true,
+      "flags": [
+        {
+          "name": "format",
+          "type": "string",
+          "default": "",
+          "usage": "the format to write where --to does not say it: jpg, png or gif (default png)"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        }
+      ]
+    },
+    {
+      "path": "image crop",
+      "id": "image.crop",
+      "type": "image",
+      "verb": "crop",
+      "use": "toolips image crop FILE [FILE...]",
+      "short": "Cut images down to a rectangle",
+      "tier": "change",
+      "batch": 1,
+      "field": "image",
+      "results": true,
+      "flags": [
+        {
+          "name": "height",
+          "type": "int",
+          "default": "0",
+          "usage": "crop height"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "default": "0",
+          "usage": "crop width"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "default": "0",
+          "usage": "left"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "default": "0",
+          "usage": "top"
+        }
+      ]
+    },
+    {
+      "path": "image edit",
+      "id": "image.edit",
+      "type": "image",
+      "verb": "edit",
+      "use": "toolips image edit FILE [FILE...]",
+      "short": "Add a text watermark or make images gray",
+      "tier": "change",
+      "batch": 1,
+      "field": "image",
+      "results": true,
+      "flags": [
+        {
+          "name": "watermark",
+          "type": "string",
+          "default": "",
+          "usage": "draw this text as a watermark"
+        },
+        {
+          "name": "grayscale",
+          "type": "bool",
+          "default": "false",
+          "usage": "make the image gray"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        }
+      ]
+    },
+    {
+      "path": "image merge",
+      "id": "image.merge",
+      "type": "image",
+      "verb": "merge",
+      "use": "toolips image merge FILE [FILE...]",
+      "short": "Put images into one PDF",
+      "tier": "change",
+      "batch": 1,
+      "field": "image",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "image qr create",
+      "id": "image.qr.create",
+      "type": "image",
+      "area": "qr",
+      "verb": "create",
+      "use": "toolips image qr create TEXT",
+      "short": "Make a QR code picture for a text or URL",
+      "tier": "change",
+      "batch": 1,
+      "flags": [
+        {
+          "name": "level",
+          "type": "string",
+          "default": "M",
+          "usage": "error correction: L, M, Q or H"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "scale",
+          "type": "int",
+          "default": "8",
+          "usage": "pixels per module (image side at most 8192)"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "image resize",
+      "id": "image.resize",
+      "type": "image",
+      "verb": "resize",
+      "use": "toolips image resize FILE [FILE...]",
+      "short": "Change the size of images",
+      "tier": "change",
+      "batch": 1,
+      "field": "image",
+      "results": true,
+      "flags": [
+        {
+          "name": "height",
+          "type": "int",
+          "default": "0",
+          "usage": "target height (0 keeps the shape)"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "default": "0",
+          "usage": "target width (0 keeps the shape)"
+        }
+      ]
+    },
+    {
+      "path": "image rotate",
+      "id": "image.rotate",
+      "type": "image",
+      "verb": "rotate",
+      "use": "toolips image rotate FILE [FILE...]",
+      "short": "Turn images 90, 180 or 270 degrees",
+      "tier": "change",
+      "batch": 1,
+      "field": "image",
+      "results": true,
+      "flags": [
+        {
+          "name": "degrees",
+          "type": "int",
+          "default": "90",
+          "usage": "clockwise rotation in degrees, a multiple of 90 (90, 180, 270; -90 turns left)"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        }
+      ]
+    },
+    {
+      "path": "image strip",
+      "id": "image.strip",
+      "type": "image",
+      "verb": "strip",
+      "use": "toolips image strip FILE [FILE...]",
+      "short": "Remove EXIF, GPS and other details from JPG and PNG images",
+      "tier": "change",
+      "batch": 1,
+      "field": "image",
+      "results": true,
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        }
+      ]
+    },
+    {
+      "path": "list",
+      "id": "list",
+      "verb": "list",
+      "use": "toolips list",
+      "short": "List the commands",
+      "tier": "read",
+      "batch": 1,
+      "flags": []
+    },
+    {
+      "path": "network dns show",
+      "id": "network.dns.show",
+      "type": "network",
+      "kind": "dns",
+      "verb": "show",
+      "use": "toolips network dns show DOMAIN",
+      "short": "Show the DNS records of a domain",
+      "tier": "read",
+      "batch": 1,
+      "field": "network",
+      "flags": [
+        {
+          "name": "server",
+          "type": "string",
+          "default": "",
+          "usage": "DNS server to ask, as host or host:port (default: the system resolver)"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "10s",
+          "usage": "how long the command may run"
+        }
+      ]
+    },
+    {
+      "path": "network domain list",
+      "id": "network.domain.list",
+      "type": "network",
+      "kind": "domain",
+      "verb": "list",
+      "use": "toolips network domain list DOMAIN",
+      "short": "List the certificates logged for a domain",
+      "tier": "read",
+      "batch": 1,
+      "field": "network",
+      "flags": [
+        {
+          "name": "api",
+          "type": "string",
+          "default": "",
+          "usage": "CT API base URL (default https://crt.sh/)"
+        }
+      ]
+    },
+    {
+      "path": "network email check",
+      "id": "network.email.check",
+      "type": "network",
+      "kind": "email",
+      "verb": "check",
+      "use": "toolips network email check DOMAIN",
+      "short": "Check the MX, SPF and DMARC setup of a domain",
+      "tier": "read",
+      "batch": 1,
+      "field": "network",
+      "flags": [
+        {
+          "name": "server",
+          "type": "string",
+          "default": "",
+          "usage": "DNS server to ask, as host or host:port (default: the system resolver)"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "10s",
+          "usage": "how long the command may run"
+        }
+      ]
+    },
+    {
+      "path": "network http show",
+      "id": "network.http.show",
+      "type": "network",
+      "kind": "http",
+      "verb": "show",
+      "use": "toolips network http show URL",
+      "short": "Show the status, redirects and headers of a URL",
+      "tier": "read",
+      "batch": 1,
+      "field": "network",
+      "flags": []
+    },
+    {
+      "path": "network tls check",
+      "id": "network.tls.check",
+      "type": "network",
+      "kind": "tls",
+      "verb": "check",
+      "use": "toolips network tls check HOST",
+      "short": "Check the TLS certificate of a host",
+      "tier": "read",
+      "batch": 1,
+      "field": "network",
+      "flags": [
+        {
+          "name": "port",
+          "type": "string",
+          "default": "443",
+          "usage": "TCP port"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "10s",
+          "usage": "how long the command may run"
+        }
+      ]
+    },
+    {
+      "path": "schema",
+      "id": "schema",
+      "verb": "schema",
+      "use": "toolips schema [TYPE [KIND [VERB]]]",
+      "short": "Print every command with its flags and tier, as JSON",
+      "tier": "read",
+      "batch": 1,
+      "flags": [
+        {
+          "name": "help",
+          "shorthand": "h",
+          "type": "bool",
+          "default": "false",
+          "usage": "help for schema"
+        }
+      ]
+    },
+    {
+      "path": "security jwt show",
+      "id": "security.jwt.show",
+      "type": "security",
+      "kind": "jwt",
+      "verb": "show",
+      "use": "toolips security jwt show [FILE]",
+      "short": "Show the header and claims of a JWT",
+      "tier": "read",
+      "batch": 1,
+      "field": "security",
+      "flags": []
+    },
+    {
+      "path": "version",
+      "id": "version",
+      "verb": "version",
+      "use": "toolips version",
+      "short": "Print the toolips version",
+      "tier": "read",
+      "batch": 1,
+      "flags": []
+    }
+  ],
+  "list": {
+    "commands": [
+      {
+        "command": "agent",
+        "contains": [
+          "skill"
+        ],
+        "description": "Set up AI agents to use toolips"
+      },
+      {
+        "command": "completion",
+        "contains": [
+          "bash",
+          "fish",
+          "powershell",
+          "zsh"
+        ],
+        "description": "Generate the autocompletion script for the specified shell"
+      },
+      {
+        "command": "document",
+        "contains": [
+          "pdf"
+        ],
+        "description": "Work with PDFs and other documents"
+      },
+      {
+        "command": "file",
+        "contains": [
+          "check",
+          "hash"
+        ],
+        "description": "Work with files and folders"
+      },
+      {
+        "command": "image",
+        "contains": [
+          "compress",
+          "convert",
+          "crop",
+          "edit",
+          "merge",
+          "qr",
+          "resize",
+          "rotate",
+          "strip"
+        ],
+        "description": "Work with pictures"
+      },
+      {
+        "command": "list",
+        "description": "List the commands"
+      },
+      {
+        "command": "network",
+        "contains": [
+          "dns",
+          "domain",
+          "email",
+          "http",
+          "tls"
+        ],
+        "description": "Look up hosts, domains and mail setup (connects over the network)"
+      },
+      {
+        "command": "schema",
+        "description": "Print every command with its flags and tier, as JSON"
+      },
+      {
+        "command": "security",
+        "contains": [
+          "jwt"
+        ],
+        "description": "Read security tokens"
+      },
+      {
+        "command": "version",
+        "description": "Print the toolips version"
+      }
+    ]
+  },
+  "codes": [
+    {
+      "code": "USAGE",
+      "exit": 2
+    },
+    {
+      "code": "PDF_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "PDF_TOO_LARGE",
+      "exit": 2
+    },
+    {
+      "code": "IMAGE_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "FORMAT_UNSUPPORTED",
+      "exit": 2
+    },
+    {
+      "code": "QR_TOO_LONG",
+      "exit": 2
+    },
+    {
+      "code": "JWT_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "SUM_FILE_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "INPUT_NOT_FOUND",
+      "exit": 3
+    },
+    {
+      "code": "DOMAIN_NOT_FOUND",
+      "exit": 3
+    },
+    {
+      "code": "PDF_PASSWORD_WRONG",
+      "exit": 4
+    },
+    {
+      "code": "HOST_UNREACHABLE",
+      "exit": 4
+    },
+    {
+      "code": "TLS_FAILED",
+      "exit": 4
+    },
+    {
+      "code": "HOST_TIMEOUT",
+      "exit": 7
+    },
+    {
+      "code": "HTTP_DENIED",
+      "exit": 5
+    },
+    {
+      "code": "NEEDS_PERSON",
+      "exit": 6
+    },
+    {
+      "code": "CONFIRM_REQUIRED",
+      "exit": 6
+    },
+    {
+      "code": "OUTPUT_EXISTS",
+      "exit": 8
+    },
+    {
+      "code": "COMMAND_FAILED",
+      "exit": 1
+    },
+    {
+      "code": "WRITE_FAILED",
+      "exit": 1
+    },
+    {
+      "code": "READ_FAILED",
+      "exit": 1
+    },
+    {
+      "code": "HASH_MISMATCH",
+      "exit": 1
+    },
+    {
+      "code": "CANCELLED",
+      "exit": 1
+    }
+  ]
+}
