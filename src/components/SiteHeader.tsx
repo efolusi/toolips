@@ -21,6 +21,10 @@ import { THEME_STORAGE_KEY } from "~/lib/theme-script";
 export const NAV_PAGES = ["", "/tools", "/pricing", "/compare", "/docs", "/download"] as const;
 const NAV_KEYS = { "": "home", "/tools": "tools", "/pricing": "pricing", "/compare": "compare", "/docs": "docs", "/download": "download" } as const;
 
+/** What the GitHub tooltip does: Escape hides it (WCAG 1.4.13, focus stays put); a new hover or focus shows it again. */
+export type TipEvent = "escape" | "enter" | "leave";
+export const tipHidden = (event: TipEvent): boolean => event === "escape";
+
 function currentTheme(): "light" | "dark" {
   const set = document.documentElement.dataset.theme;
   if (set === "light" || set === "dark") return set;
@@ -33,8 +37,18 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const menu = useRef<HTMLButtonElement>(null);
+  const [tipOff, setTipOff] = useState(false);
+  const tip = (event: TipEvent) => setTipOff(tipHidden(event));
 
   useEffect(() => setTheme(currentTheme()), []);
+  // Escape hides the GitHub tooltip wherever focus is, as long as the tooltip may be showing (hover or focus).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setTipOff(tipHidden("escape"));
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e: KeyboardEvent) => {
@@ -90,7 +104,17 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
             <Icon name="sun" size={20} className="sun" />
           </button>
           {/* The icon alone, in the theme switch's box; its name and a tooltip (hover and keyboard focus) say GitHub. */}
-          <a className="icon-btn gh-btn hide-s" href={REPO_URL} aria-label="GitHub" data-tip="GitHub">
+          <a
+            className="icon-btn gh-btn hide-s"
+            href={REPO_URL}
+            aria-label="GitHub"
+            data-tip="GitHub"
+            data-tip-off={tipOff ? "" : undefined}
+            onMouseEnter={() => tip("enter")}
+            onFocus={() => tip("enter")}
+            onMouseLeave={() => tip("leave")}
+            onBlur={() => tip("leave")}
+          >
             <Icon name="github" size={20} />
           </a>
           <Button href={localizedPath(lang, "/download")} shape="pill" size="md" iconLeft="download" className="hide-s">

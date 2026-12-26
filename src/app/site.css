@@ -177,9 +177,12 @@ button:disabled{cursor:not-allowed}
 html:not(.mo-js) .theme-btn{display:none}
 /* the GitHub icon has no word, so its name shows as a tooltip on hover and on keyboard focus (a title shows on hover only) */
 .gh-btn{position:relative}
-.gh-btn::after{content:attr(data-tip);position:absolute;top:calc(100% + var(--space-1));inset-inline-start:50%;translate:-50% 0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--text-primary);color:var(--surface-page);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--dur-fast) var(--ease-enter)}
+.gh-btn::after{content:attr(data-tip);position:absolute;top:100%;border-top:var(--space-1) solid transparent;background-clip:padding-box;inset-inline-start:50%;translate:-50% 0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--text-primary);color:var(--surface-page);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;opacity:0;transition:opacity var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.gh-btn:hover::after{opacity:1}}
 .gh-btn:focus-visible::after{opacity:1}
+/* hidden it takes no pointer, so it cannot hold a hover; shown, the pointer can move onto it (the clear top border bridges the gap); Escape hides it */
+.gh-btn:not(:hover):not(:focus-visible)::after{visibility:hidden}
+.gh-btn[data-tip-off]::after{opacity:0;visibility:hidden}
 .mnav{border-top:1px solid var(--border-default);background:var(--surface-page);padding:var(--space-4) 0 var(--space-6)}
 .mnav[hidden]{display:none}
 .mnav nav{display:grid}
