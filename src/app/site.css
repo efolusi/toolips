@@ -285,7 +285,7 @@ html:not(.mo-js) .cat-bar{display:none}
 @media (hover:hover){.cat-item a:hover{background:color-mix(in oklab,currentColor 8%,transparent);color:inherit}}
 .cat-item a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .cat-name{font-weight:var(--weight-semibold);font-size:var(--text-md)}
-/* A badge under running text stands 16px below its last line box (Meridian DESIGN.md, meridian#579). The link above it
+/* A badge under running text stands at least 16px below its last line box (Meridian DESIGN.md, meridian#579). The link above it
    ends in 8px of padding, so the badge adds 8px; a soon badge that wraps under its 4px-padded name adds 12px. */
 .cat-item>a+.ef-badge{display:flex;inline-size:fit-content;margin-block-start:calc(var(--space-4) - var(--space-2))}
 .cat-soon{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-2);flex-wrap:wrap}
@@ -523,6 +523,9 @@ html:not(.mo-js) .faq .ef-acc__content[hidden]{display:block}
 .docs-article section{margin-block-end:var(--space-8)}
 .docs-article h2{font-family:var(--font-display);font-size:var(--text-2xl);margin:0 0 var(--space-3);scroll-margin-top:var(--space-16)}
 .docs-article p{margin:0 0 var(--space-3);max-width:40rem}
+/* The experimental line stands at least 16px under the lead (meridian#579): the lead's 12px margin, 4px of padding, the badge at the line top. */
+.docs-article .docs-lead+.docs-exp{padding-block-start:var(--space-1)}
+.docs-exp .ef-badge{vertical-align:top}
 .docs-article code,.docs-index code{font-family:var(--font-mono);font-size:.92em}
 .docs-list{margin:0 0 var(--space-4);padding-inline-start:var(--space-5);display:grid;gap:var(--space-2)}
 .docs-cmd{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-2);margin:0 0 var(--space-3);background:var(--surface-code);color:var(--text-code);border:1px solid var(--border-code);border-radius:var(--radius-md)}
