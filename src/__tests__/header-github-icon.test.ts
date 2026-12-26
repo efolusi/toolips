@@ -48,14 +48,24 @@ describe("header GitHub control", () => {
   });
 
   it("hides the tooltip on Escape and shows it again on a new hover or focus", () => {
-    expect(tipHidden("escape")).toBe(true);
-    expect(tipHidden("enter")).toBe(false);
-    expect(tipHidden("leave")).toBe(false);
-    expect(header).toMatch(/if \(e\.key === "Escape"\) setTipOff\(tipHidden\("escape"\)\)/);
+    expect(tipHidden(false, "escape")).toBe(true);
+    expect(tipHidden(true, "pointer-enter")).toBe(false);
+    expect(tipHidden(true, "focus")).toBe(false);
+    expect(tipHidden(false, "pointer-leave")).toBe(false);
+    expect(header).toMatch(/if \(e\.key === "Escape"\) setTipOff\(\(hidden\) => tipHidden\(hidden, "escape"\)\)/);
     expect(ghLink).toMatch(/data-tip-off=\{tipOff \? "" : undefined\}/);
-    expect(ghLink).toMatch(/onMouseEnter=\{\(\) => tip\("enter"\)\}/);
-    expect(ghLink).toMatch(/onFocus=\{\(\) => tip\("enter"\)\}/);
+    expect(ghLink).toMatch(/onMouseEnter=\{\(\) => tip\("pointer-enter"\)\}/);
+    expect(ghLink).toMatch(/onFocus=\{\(\) => tip\("focus"\)\}/);
     expect(css).toMatch(/\n\.gh-btn\[data-tip-off\]::after\{opacity:0;visibility:hidden\}/);
+  });
+
+  it("stays hidden after Escape when the pointer leaves, until focus leaves or the pointer enters again", () => {
+    const run = (events: Parameters<typeof tipHidden>[1][]) => events.reduce(tipHidden, false);
+    expect(run(["focus", "pointer-enter", "escape", "pointer-leave"])).toBe(true);
+    expect(run(["focus", "pointer-enter", "escape", "pointer-leave", "blur"])).toBe(false);
+    expect(run(["focus", "escape", "pointer-leave", "pointer-enter"])).toBe(false);
+    expect(ghLink).toMatch(/onMouseLeave=\{\(\) => tip\("pointer-leave"\)\}/);
+    expect(ghLink).toMatch(/onBlur=\{\(\) => tip\("blur"\)\}/);
   });
 
   it("is hoverable: it takes the pointer and the gap to the icon is part of it", () => {

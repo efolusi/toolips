@@ -22,9 +22,14 @@ import { THEME_STORAGE_KEY } from "~/lib/theme-script";
 export const NAV_PAGES = ["", "/tools", "/pricing", "/compare", "/docs"] as const;
 const NAV_KEYS = { "": "home", "/tools": "tools", "/pricing": "pricing", "/compare": "compare", "/docs": "docs" } as const;
 
-/** What the GitHub tooltip does: Escape hides it (WCAG 1.4.13, focus stays put); a new hover or focus shows it again. */
-export type TipEvent = "escape" | "enter" | "leave";
-export const tipHidden = (event: TipEvent): boolean => event === "escape";
+/** Whether the GitHub tooltip is hidden after an event. Escape hides it (WCAG 1.4.13, focus stays put); it stays hidden
+ * when the pointer leaves, until focus leaves the icon or the pointer enters it again. */
+export type TipEvent = "escape" | "focus" | "blur" | "pointer-enter" | "pointer-leave";
+export function tipHidden(hidden: boolean, event: TipEvent): boolean {
+  if (event === "escape") return true;
+  if (event === "pointer-leave") return hidden;
+  return false;
+}
 
 function currentTheme(): "light" | "dark" {
   const set = document.documentElement.dataset.theme;
@@ -39,13 +44,13 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const menu = useRef<HTMLButtonElement>(null);
   const [tipOff, setTipOff] = useState(false);
-  const tip = (event: TipEvent) => setTipOff(tipHidden(event));
+  const tip = (event: TipEvent) => setTipOff((hidden) => tipHidden(hidden, event));
 
   useEffect(() => setTheme(currentTheme()), []);
   // Escape hides the GitHub tooltip wherever focus is, as long as the tooltip may be showing (hover or focus).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setTipOff(tipHidden("escape"));
+      if (e.key === "Escape") setTipOff((hidden) => tipHidden(hidden, "escape"));
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -111,10 +116,10 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
             aria-label="GitHub"
             data-tip="GitHub"
             data-tip-off={tipOff ? "" : undefined}
-            onMouseEnter={() => tip("enter")}
-            onFocus={() => tip("enter")}
-            onMouseLeave={() => tip("leave")}
-            onBlur={() => tip("leave")}
+            onMouseEnter={() => tip("pointer-enter")}
+            onFocus={() => tip("focus")}
+            onMouseLeave={() => tip("pointer-leave")}
+            onBlur={() => tip("blur")}
           >
             <Icon name="github" size={20} />
           </a>
