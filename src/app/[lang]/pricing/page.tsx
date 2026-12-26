@@ -88,7 +88,7 @@ export default async function PricingPage(props: LangParams) {
       </Section>
 
       <Section tone="band">
-        <div className="faq-split">
+        <div className="licence-stack">
           <Card size="page">
             <CardHeader>
               <CardTitle as="h2" size="display">

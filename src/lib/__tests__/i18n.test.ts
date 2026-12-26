@@ -19,7 +19,7 @@ function leaves(value: unknown, path = ""): Array<[string, string]> {
 }
 
 /** Words that read the same in both languages: names, commands, the licence, icons and a few loanwords. */
-const SAME = /^(icon|[a-z]+\.cells\[\d+\]|.*\.flag|catalog\.findHint|footer\.legal|pricing\.free|pricing\.freeSub|docs\.exitCols\[0\]|docs\.flagCol|compare\.rows\[\d+\]\.(toolips|online)\[0\]|home\.marquee\[\d+\]|home\.mxRows\[\d+\]\.cells\[\d+\]|.*\.icon|home\.steps\[2\]\.title|home\.mxCells\.yes|tools\.cols\[0\])$/;
+const SAME = /^(icon|[a-z]+\.cells\[\d+\]|.*\.flag|catalog\.findHint|footer\.legal|pricing\.free|pricing\.freeSub|docs\.exitCols\[0\]|docs\.flagCol|compare\.rows\[\d+\]\.(toolips|online)\[0\]|home\.mxRows\[\d+\]\.cells\[\d+\]|.*\.icon|home\.steps\[2\]\.title|home\.mxCells\.yes|tools\.cols\[0\])$/;
 
 describe("the dictionaries", () => {
   it("exist for every language the router builds, and the build lists the same languages", () => {
