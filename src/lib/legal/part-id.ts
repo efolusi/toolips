@@ -11,16 +11,16 @@ const links = { terms: LEGAL_PATHS.terms.id, privacy: LEGAL_PATHS.privacy.id };
 
 export const termsPart: LegalPart = {
   links,
-  updated: "2026-12-23",
+  updated: "2026-12-26",
   meta: {
     title: "Ketentuan layanan · Toolips",
-    description: "Ketentuan untuk baris perintah Toolips dan situs web ini.",
+    description: "Ketentuan untuk command line Toolips dan situs web ini.",
   },
   title: "Ketentuan layanan Toolips",
   scope: [
     {
       ul: [
-        "**Toolips**, baris perintah yang berjalan di perangkat Anda. Lihat [Toolips](#toolips).",
+        "**Toolips**, command line yang berjalan di perangkat Anda. Lihat [Toolips](#toolips).",
         `**${SITE_HOST}**, situs web ini. Lihat [Situs web ini](#site).`,
       ],
     },
@@ -30,7 +30,7 @@ export const termsPart: LegalPart = {
       id: "toolips",
       head: "Toolips",
       blocks: [
-        "Toolips adalah baris perintah untuk PDF, gambar, kode QR, dan pemeriksaan TLS Anda. Toolips berjalan di komputer Anda sendiri sehingga bagian [Perangkat lunak yang berjalan di perangkat Anda](#device) berlaku untuknya. Kami tidak menjalankan layanan Toolips untuk Anda, dan Anda tidak perlu mendaftar kepada kami untuk memakai Toolips.",
+        "Toolips adalah command line untuk PDF, gambar, kode QR, dan pemeriksaan TLS Anda. Toolips berjalan di komputer Anda sendiri sehingga bagian [Perangkat lunak yang berjalan di perangkat Anda](#device) berlaku untuknya. Kami tidak menjalankan layanan Toolips untuk Anda, dan Anda tidak perlu mendaftar kepada kami untuk memakai Toolips.",
         "Perintah `document`, `image`, `file`, dan `security` bekerja pada berkas di perangkat Anda dan tidak pernah memakai jaringan. Perintah `network` terhubung ke host yang Anda sebut. Lihat [Perintah jaringan](#network). Toolips tidak menyimpan pengaturan, cache, atau log.",
         "Kode sumbernya diterbitkan oleh Sugeng Agung Suganda di bawah GNU Affero General Public License versi 3 (AGPL-3.0). Lisensi komersial tersedia untuk pemakaian yang tidak cocok dengan AGPL. Lihat [Lisensi open source](#licences).",
       ],
@@ -47,7 +47,7 @@ export const termsPart: LegalPart = {
       id: "coming",
       head: "Aplikasi dan layanan daring",
       blocks: [
-        "Aplikasi web, aplikasi untuk Mac, iPhone, dan iPad, serta layanan daring segera hadir. Aplikasi dan layanan daring itu akan memakai paket berbayar, yang juga segera hadir. Hari ini belum ada yang ditawarkan, dan ketentuannya ditambahkan ke halaman ini pada hari salah satunya ditawarkan. Baris perintahnya tetap gratis dan sumber terbuka.",
+        "Aplikasi web, aplikasi untuk Mac, iPhone, dan iPad, serta layanan daring segera hadir. Aplikasi dan layanan daring itu akan memakai paket berbayar, yang juga segera hadir. Hari ini belum ada yang ditawarkan, dan ketentuannya ditambahkan ke halaman ini pada hari salah satunya ditawarkan. Command line-nya tetap gratis dan sumber terbuka.",
       ],
     },
     {
@@ -69,16 +69,16 @@ export const termsPart: LegalPart = {
 
 export const privacyPart: LegalPart = {
   links,
-  updated: "2026-12-23",
+  updated: "2026-12-26",
   meta: {
     title: "Pemberitahuan privasi · Toolips",
-    description: "Data pribadi yang ditangani baris perintah Toolips dan situs web ini.",
+    description: "Data pribadi yang ditangani command line Toolips dan situs web ini.",
   },
   title: "Pemberitahuan privasi Toolips",
   scope: [
     {
       ul: [
-        "**Toolips**, baris perintah yang berjalan di perangkat Anda. Lihat [Toolips](#toolips).",
+        "**Toolips**, command line yang berjalan di perangkat Anda. Lihat [Toolips](#toolips).",
         `**${SITE_HOST}**, situs web ini. Lihat [Situs web ini](#site).`,
       ],
     },
@@ -104,7 +104,7 @@ export const privacyPart: LegalPart = {
       id: "deletion",
       head: "Menghapus data Anda",
       blocks: [
-        "Baris perintah Toolips tidak memberi kami data tentang Anda sehingga tidak ada yang perlu kami hapus darinya. Untuk menghapus apa yang ditulis Toolips, hapus berkas hasil di tempat Anda menyimpannya, program itu sendiri, dan map skill yang ditulis `toolips agent skill install`: `~/.claude/skills/toolips` dan `~/.agents/skills/toolips`. Untuk pemasangan dengan `--project`, map yang sama ada di dalam map proyek itu. Perintah yang dihentikan di tengah jalan dapat meninggalkan map bernama `.toolips-stage-*` di samping berkas yang sedang ditulisnya.",
+        "Command line Toolips tidak memberi kami data tentang Anda sehingga tidak ada yang perlu kami hapus darinya. Untuk menghapus apa yang ditulis Toolips, hapus berkas hasil di tempat Anda menyimpannya, program itu sendiri, dan map skill yang ditulis `toolips agent skill install`: `~/.claude/skills/toolips` dan `~/.agents/skills/toolips`. Untuk pemasangan dengan `--project`, map yang sama ada di dalam map proyek itu. Perintah yang dihentikan di tengah jalan dapat meninggalkan map bernama `.toolips-stage-*` di samping berkas yang sedang ditulisnya.",
         `Bila Anda pernah menulis kepada kami, pesan Anda kami simpan selama diperlukan untuk menjawab Anda dan untuk mencatat surat-menyurat itu. Dasar pemrosesan: kepentingan yang sah. Anda dapat meminta kami menghapusnya: [${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).`,
       ],
     },
