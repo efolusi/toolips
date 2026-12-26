@@ -39,7 +39,6 @@ export const WORDS = {
       docs: w("Docs", "Dokumentasi"),
       download: w("Download", "Unduh"),
     },
-    install: w("Install Toolips", "Pasang Toolips"),
     readDocs: w("Read the docs", "Baca dokumentasi"),
     copyLabel: w("Copy the install line", "Salin baris pemasangan"),
     soon: w("Coming soon", "Segera hadir"),

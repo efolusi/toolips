@@ -109,3 +109,21 @@ describe("header GitHub control", () => {
     expect(header.match(/\{t\.nav\.download\}/g)).toHaveLength(2);
   });
 });
+
+describe("one word for one action", () => {
+  const files = ["app/[lang]/page.tsx", "app/[lang]/tools/page.tsx", "app/[lang]/pricing/page.tsx", "app/[lang]/compare/page.tsx", "components/SiteHeader.tsx"];
+  it.each(files)("%s: every control to the download page reads Download / Unduh", (file) => {
+    const src = read(file);
+    const controls = [...src.matchAll(/<(Button|a)\b[^>]*href=\{(?:page|localizedPath)\((?:lang, )?"\/download"\)\}[^>]*>\s*([^<]*)</g)].map((m) => m[2]!.trim());
+    expect(controls.length).toBeGreaterThan(0);
+    for (const label of controls) expect(label).toMatch(/^\{(d\.chrome|t)\.nav\.download\}$|^\{t\.installMore\}$/);
+    expect(src).not.toMatch(/chrome\.install\b/);
+  });
+
+  it("has no Install / Pasang label left for a control", () => {
+    expect(Object.keys(dictionaries.en.chrome)).not.toContain("install");
+    expect(dictionaries.en.chrome.nav.download).toBe("Download");
+    expect(dictionaries.id.chrome.nav.download).toBe("Unduh");
+    expect(`${dictionaries.en.home.installMore} ${dictionaries.id.home.installMore}`).not.toMatch(/Install|Pasang/);
+  });
+});

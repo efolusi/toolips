@@ -71,7 +71,7 @@ describe.each(cases)("%s in %s", (path, lang) => {
     const other = dictionaries[lang === "en" ? "id" : "en"].chrome;
     const words = readable(await page(path, lang));
     expect(words).toContain(dictionaries[lang].footer.tag);
-    for (const phrase of [other.install, other.readDocs, other.copyLabel]) expect(words).not.toContain(phrase);
+    for (const phrase of [other.nav.download, other.readDocs, other.copyLabel]) expect(words).not.toContain(phrase);
   });
 });
 
