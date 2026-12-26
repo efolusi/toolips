@@ -47,9 +47,9 @@ describe("the joins between sections", () => {
 });
 
 describe("a row of the catalog", () => {
-  it("holds its tag in the hover ground, as far below the command as the row's padding", () => {
+  it("holds its tag in the hover ground, 16 px (--space-4) below the command", () => {
     expect(css).toMatch(/\.cat-item a,\.cat-row\{[^}]*padding:var\(--space-2\)/);
-    expect(css).toContain(".cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-2)}");
+    expect(css).toContain(".cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}");
     expect(css).toMatch(/@media \(hover:hover\)\{\.cat-item a:hover\{background:/);
   });
 });

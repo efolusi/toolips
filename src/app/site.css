@@ -284,8 +284,8 @@ html:not(.mo-js) .cat-bar{display:none}
 @media (hover:hover){.cat-item a:hover{background:color-mix(in oklab,currentColor 8%,transparent);color:inherit}}
 .cat-item a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* the Experimental tag sits inside the row, under its command, so the hover ground holds the title, the command and the
-   tag; it is as far from the command as the row's padding */
-.cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-2)}
+   tag; a badge after running text stands --space-4 (16 px) below it */
+.cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}
 .cat-name{font-weight:var(--weight-semibold);font-size:var(--text-md)}
 .cat-soon{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
 .cat-soon .cat-row{padding-block:var(--space-1)}
