@@ -57,3 +57,17 @@ describe("the stylesheet", () => {
     expect(code).toContain(".ef-term .ef-term__body{max-height:none!important}");
   });
 });
+
+describe("where section headings sit", () => {
+  it("centres the uninstall head on its terminal without touching the other two-column sections", () => {
+    expect(code).toContain(".uninstall-split{align-items:center}");
+    expect(code).toMatch(/\.faq-split\{[^}]*align-items:start/);
+  });
+
+  it("stacks the questions and the licence block, and centres no install block", () => {
+    expect(code).toMatch(/\.faq-head\{display:grid/);
+    expect(code).toMatch(/\.licence-stack\{display:grid/);
+    expect(code).not.toContain(".install-c");
+    expect(code).toMatch(/\.install-block\{[^}]*justify-items:start/);
+  });
+});

@@ -389,9 +389,9 @@ td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
   .stack-table tr:last-child{border-bottom:0}
 }
 
-/* install, centred */
-.install-c{display:grid;justify-items:center;gap:var(--space-6);max-width:46rem;margin:var(--space-8) auto 0}
-.install-c .ef-copyfield,.ef-hero .ef-copyfield{width:100%;max-width:100%;min-width:0}
+/* install, from the start edge under its head */
+.install-block{display:grid;justify-items:start;gap:var(--space-6);max-width:46rem}
+.install-block .ef-copyfield,.ef-hero .ef-copyfield{width:100%;max-width:100%;min-width:0}
 .os-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .os-chip{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-md);font-weight:var(--weight-medium);color:var(--text-secondary)}
 /* Meridian's CopyField copy button is 28 px; a phone gets 44 px */
@@ -401,6 +401,13 @@ td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
 .faq-split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-12);align-items:start}
 .faq-split>div:first-child{display:grid;gap:var(--space-6);justify-items:start}
 @media (max-width:1023px){.faq-split{grid-template-columns:minmax(0,1fr)}}
+/* the uninstall head is shorter than its terminal: centred on it */
+.uninstall-split{align-items:center}
+/* the head of the home questions, then the questions */
+.faq-head{display:grid;gap:var(--space-6);justify-items:start;margin-bottom:var(--space-10)}
+.faq-head .ef-section-head{margin-bottom:0}
+/* pricing: the licence card, then its questions */
+.licence-stack{display:grid;gap:var(--space-10)}
 .faq.ef-acc{display:grid;gap:var(--space-3)}
 .faq .ef-acc__item,.faq .ef-acc__item:first-child{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);transition:border-color 180ms var(--ease-enter)}
 .faq .ef-acc__item[data-state="open"]{border-color:var(--border-strong)}
