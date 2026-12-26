@@ -14,8 +14,8 @@ importers:
   .:
     dependencies:
       '@efolusi/meridian':
-        specifier: 2.18.0
-        version: 2.18.0(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react-is@16.13.1)(react@18.3.1)(redux@5.0.1)
+        specifier: 2.20.0
+        version: 2.20.0(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react-is@16.13.1)(react@18.3.1)(redux@5.0.1)
       lucide-react:
         specifier: ^0.469.0
         version: 0.469.0(react@18.3.1)
@@ -381,8 +381,8 @@ packages:
   '@dotenvx/tooling@1.0.6':
     resolution: {integrity: sha512-d1AhKqlprzjR7+/7YTYbf9lTjeIUxr2WN+gYL5jf9O25wymlVWzuwOujq9IWJOt33sGWcLjr1eswSOmqm4SRMg==}
 
-  '@efolusi/meridian@2.18.0':
-    resolution: {integrity: sha512-jS3ouZK5oMxAtTw7h/jBONYWL2DzLBvXnM6eynOTJ5lIZOzg4bJ06+ela4iBdUUpgXEQOLqddm+qccPfgxv+YA==}
+  '@efolusi/meridian@2.20.0':
+    resolution: {integrity: sha512-WRgEnMZg6Zd2ABjcPUm3EzCMx3tacFHztmA7yspDll6SK4xgN72x4TTOKawnOaNHWhHWJeQUImtkRoY8d0yx3g==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -3763,7 +3763,7 @@ snapshots:
 
   '@dotenvx/tooling@1.0.6': {}
 
-  '@efolusi/meridian@2.18.0(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react-is@16.13.1)(react@18.3.1)(redux@5.0.1)':
+  '@efolusi/meridian@2.20.0(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react-is@16.13.1)(react@18.3.1)(redux@5.0.1)':
     dependencies:
       es-toolkit: 1.53.2
       react: 18.3.1
