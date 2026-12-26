@@ -1,6 +1,6 @@
 "use client";
 
-// The header of every page: the logo, the six pages, the language switch, the theme switch, GitHub and Install.
+// The header of every page: the logo, the six pages, the language switch, the theme switch, the GitHub icon and Install.
 // Below 1024 px the pages and the two buttons move into a menu that the menu button opens; Escape closes it and puts
 // the focus back on the button. The theme switch stores the reader's choice (src/lib/theme-script.ts reads it).
 
@@ -89,9 +89,10 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
             <Icon name="moon" size={20} className="moon" />
             <Icon name="sun" size={20} className="sun" />
           </button>
-          <Button href={REPO_URL} variant="secondary" shape="pill" size="md" iconLeft="github" className="hide-s">
-            GitHub
-          </Button>
+          {/* The icon alone, in the theme switch's box; its name and a tooltip (hover and keyboard focus) say GitHub. */}
+          <a className="icon-btn gh-btn hide-s" href={REPO_URL} aria-label="GitHub" data-tip="GitHub">
+            <Icon name="github" size={20} />
+          </a>
           <Button href={localizedPath(lang, "/download")} shape="pill" size="md" iconLeft="download" className="hide-s">
             {t.install}
           </Button>
