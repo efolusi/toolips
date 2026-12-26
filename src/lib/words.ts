@@ -388,7 +388,7 @@ export const WORDS = {
       image: w("Work with pictures", "Mengolah gambar"),
       file: w("Work with files and folders", "Mengolah file dan folder"),
       data: w("Tidy, check and convert JSON, YAML and CSV", "Merapikan, memeriksa, dan mengonversi JSON, YAML, dan CSV"),
-      text: w("Encode, decode and hash text", "Mengenkode, mendekode, dan membuat hash teks"),
+      text: w("Encode, decode and hash text", "Mengodekan, mendekode, dan membuat hash teks"),
       network: w("Look up hosts, domains and mail setup", "Memeriksa host, domain, dan pengaturan email"),
       security: w("Read tokens, make UUIDs and secrets", "Membaca token, membuat UUID dan secret"),
       agent: w("Set up AI agents to use Toolips", "Menyiapkan agen AI untuk memakai Toolips"),
