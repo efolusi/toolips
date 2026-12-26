@@ -13,9 +13,11 @@ const require = createRequire(import.meta.url);
 const colors = strip(readFileSync(require.resolve("@efolusi/meridian/tokens/colors.css"), "utf8"));
 
 describe("the dividers of the site's tables", () => {
-  it("every cell of a matrix row carries the 1px divider, and only the last row drops it", () => {
+  it("every cell of a matrix row and of its header carries the 1px divider, and only the last body row drops it", () => {
     expect(css).toContain(".mx .ef-table th,.mx .ef-table td{padding:var(--space-4) var(--space-5);vertical-align:middle;font-size:var(--text-md);border-bottom:1px solid var(--border-default)}");
-    expect(css).toContain(".mx .ef-table tr:last-child>*{border-bottom:0}");
+    // only the last body row: a thead's one row is also tr:last-child, and the line under the header must stay
+    expect(css).toContain(".mx .ef-table tbody tr:last-child>*{border-bottom:0}");
+    expect(css).not.toMatch(/\.mx \.ef-table tr:last-child/);
   });
 
   it("a tinted row keeps its divider in every cell, recoloured for the tint and not moved", () => {

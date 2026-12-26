@@ -368,7 +368,7 @@ html:not(.mo-js) .cat-bar{display:none}
 .mx .ef-table th{text-transform:none;letter-spacing:0;white-space:normal}
 .mx .ef-table thead th{background:var(--surface-subtle);font-weight:var(--weight-semibold);color:var(--text-primary);white-space:nowrap}
 .mx .ef-table tbody th{font-weight:var(--weight-semibold);color:var(--text-primary);min-width:14rem;text-align:start}
-.mx .ef-table tr:last-child>*{border-bottom:0}
+.mx .ef-table tbody tr:last-child>*{border-bottom:0}
 .mx .ef-table td{color:var(--text-secondary)}
 .mx [data-slot="icon"]{display:inline-flex;vertical-align:-3px;margin-inline-end:var(--space-1)}
 .mx .mx-yes{color:var(--status-success-text)}
