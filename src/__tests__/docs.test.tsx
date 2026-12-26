@@ -335,8 +335,10 @@ describe("code in the docs", () => {
     expect(css).toMatch(/\.docs-copy__note\{[^}]*flex-basis:100%/);
   });
 
-  it("draws links on the dark card of the docs home in the card's text colour (10.47:1 light, 6.01:1 dark)", () => {
-    expect(css).toContain('.ef-feature-card[data-tone="cocoa"] a{color:var(--tone-cocoa-on-fill)}');
+  it("draws links on the filled cards of the docs home in each card's text colour", () => {
+    for (const tone of ["cocoa", "copper", "olive"]) {
+      expect(css).toContain(`.ef-feature-card[data-tone="${tone}"] a{color:var(--tone-${tone}-on-fill)}`);
+    }
   });
 
   it("hides the copy buttons and the search where no script runs: the commands stay selectable, the full list stays", () => {

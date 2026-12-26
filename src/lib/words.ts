@@ -469,7 +469,7 @@ export const WORDS = {
         person: w("Only a person may run it for the whole computer. An agent gets `NEEDS_PERSON` (exit 6).", "Hanya orang yang boleh menjalankannya untuk seluruh komputer. Agen mendapat `NEEDS_PERSON` (exit 6)."),
       },
       runH: w("A real run", "Hasil nyata"),
-      runText: w("A real run of Toolips {tag}, on a small picture and the PDF made from it:", "Hasil nyata Toolips {tag}, pada sebuah gambar kecil dan PDF yang dibuat darinya:"),
+      runText: w("A real run of Toolips {tag}:", "Hasil nyata Toolips {tag}:"),
       runNetwork: w(
         "This command reaches the network, so the docs show the command only, with no output. Run it to see the answer for your host.",
         "Perintah ini memakai jaringan, jadi dokumentasi hanya menampilkan perintahnya, tanpa keluaran. Jalankan untuk melihat jawaban bagi host Anda.",
