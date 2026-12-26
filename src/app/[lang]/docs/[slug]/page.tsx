@@ -138,6 +138,7 @@ function commandArticle(lang: Locale, command: Command) {
               <p>{say(lang, t.runText, { tag: REFERENCE.tag })}</p>
               <CommandBlock lang={lang} command={example.command} id="run-cmd" />
               <OutputBlock lang={lang} text={example.output} />
+              {/<[^>]+>/.test(example.output) ? <p className="t-small">{t.runMasked}</p> : null}
             </>
           )}
         </section>

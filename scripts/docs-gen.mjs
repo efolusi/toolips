@@ -83,6 +83,21 @@ export const EXAMPLES = [
   { network: true, args: ["network", "tls", "check", "toolips.efolusi.com"] },
 ];
 
+/** What stands in an output where a second run would print something else. */
+export const RUN_TIME = "<time of the run>";
+export const GO_BUILD = "<Go version and system of the build>";
+
+/**
+ * An output as the reference keeps it: the parts that differ between two runs of the same tag replaced by a fixed
+ * marker, so the same tag always gives the same file. `document pdf show` prints when the PDF was made, `version`
+ * the Go version and system of the computer that built it.
+ */
+export function maskRun(path, output) {
+  if (path === "document pdf show") return output.replace(/^(\s+(?:created|modified)\s+)\S+$/gm, `$1${RUN_TIME}`);
+  if (path === "version") return output.replace(/\(go[^)]*\)/, `(${GO_BUILD})`);
+  return output;
+}
+
 /** A command line as a person types it: an argument with a space is quoted. */
 export function commandLine(args) {
   return `toolips ${args.map((a) => (a.includes(" ") ? `"${a}"` : a)).join(" ")}`;
@@ -112,7 +127,7 @@ function runExamples(bin, work, paths) {
       env: { ...process.env, NO_COLOR: "1", TERM: "dumb", ...(ex.env ?? {}) },
     });
     if (result.status !== 0) throw new Error(`example failed (exit ${result.status}): ${commandLine(ex.args)}\n${result.stdout}`);
-    if (ex.show !== false) examples[path] = { command: commandLine(ex.args), output: printed(result.stdout) };
+    if (ex.show !== false) examples[path] = { command: commandLine(ex.args), output: maskRun(path, printed(result.stdout)) };
   }
   const missing = paths.filter((p) => !(p in examples));
   if (missing.length) throw new Error(`no example for: ${missing.join(", ")}`);

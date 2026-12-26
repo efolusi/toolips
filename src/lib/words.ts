@@ -474,6 +474,10 @@ export const WORDS = {
         "This command reaches the network, so the docs show the command only, with no output. Run it to see the answer for your host.",
         "Perintah ini memakai jaringan, jadi dokumentasi hanya menampilkan perintahnya, tanpa keluaran. Jalankan untuk melihat jawaban bagi host Anda.",
       ),
+      runMasked: w(
+        "A part in angle brackets differs on every run or computer, so the docs show a marker in its place.",
+        "Bagian di dalam kurung sudut berbeda di setiap proses atau komputer, jadi dokumentasi menampilkan penanda di tempatnya.",
+      ),
       types: {
         bool: w("on or off: add the flag to turn it on", "nyala atau mati: tambahkan flag untuk menyalakannya"),
         string: w("text", "teks"),

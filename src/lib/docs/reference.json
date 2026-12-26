@@ -1272,7 +1272,7 @@
     },
     "document pdf show": {
       "command": "toolips document pdf show four.pdf",
-      "output": "four.pdf  PDF 1.7, 4 pages, 96x64, 75800 bytes\n  producer  pdfcpu v0.16.4\n  created   2026-12-26T07:32:33+07:00\n  modified  2026-12-26T07:32:33+07:00\n  encrypted false, form false, signatures false"
+      "output": "four.pdf  PDF 1.7, 4 pages, 96x64, 75800 bytes\n  producer  pdfcpu v0.16.4\n  created   <time of the run>\n  modified  <time of the run>\n  encrypted false, form false, signatures false"
     },
     "document pdf page list": {
       "command": "toolips document pdf page list four.pdf",
@@ -1348,7 +1348,7 @@
     },
     "version": {
       "command": "toolips version",
-      "output": "toolips v1.0.0 (go1.27.5 darwin/arm64)"
+      "output": "toolips v1.0.0 (<Go version and system of the build>)"
     },
     "network dns show": {
       "command": "toolips network dns show efolusi.com",
