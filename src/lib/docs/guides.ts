@@ -139,21 +139,13 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [{ cmd: "toolips list" }, { p: "You see the command groups. Add `--help` to any command to see what sits under it." }],
         },
         {
-          id: "shape",
-          h: "2. How a command reads",
-          blocks: [
-            { p: "Every command has the same shape: `toolips TYPE [KIND] [AREA] VERB INPUT [flags]`. TYPE and VERB are always there." },
-            { p: "In `toolips document pdf merge`, the type is `document`, the kind is `pdf` and the verb is `merge`." },
-          ],
-        },
-        {
           id: "merge",
-          h: "3. Merge two PDFs",
+          h: "2. Merge two PDFs",
           blocks: [{ p: "Take any two PDF files you have. Put them in one folder and rename them `a.pdf` and `b.pdf`. Go to that folder in the terminal and run:" }, { cmd: MERGE }, { out: "out.pdf" }, { p: "Toolips prints the file it wrote. Your files never leave your computer." }],
         },
         {
           id: "safe",
-          h: "4. Nothing is replaced by accident",
+          h: "3. Nothing is replaced by accident",
           blocks: [
             { p: "Run the same command again. The file exists now, so Toolips stops:" },
             { cmd: MERGE },
@@ -163,8 +155,16 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         },
         {
           id: "dry-run",
-          h: "5. Try a change first",
+          h: "4. Try a change first",
           blocks: [{ p: "Add `--dry-run` to see what a command would write, without writing it:" }, { cmd: MERGE_DRY }, { out: DRY_OUT }],
+        },
+        {
+          id: "shape",
+          h: "5. How a command reads",
+          blocks: [
+            { p: "Every command has the same shape: `toolips TYPE [KIND] [AREA] VERB INPUT [flags]`. TYPE and VERB are always there." },
+            { p: "In `toolips document pdf merge`, the type is `document`, the kind is `pdf` and the verb is `merge`." },
+          ],
         },
         {
           id: "json",
@@ -189,21 +189,13 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [{ cmd: "toolips list" }, { p: "Anda melihat kelompok perintah. Tambahkan `--help` pada perintah mana pun untuk melihat isinya." }],
         },
         {
-          id: "shape",
-          h: "2. Cara membaca perintah",
-          blocks: [
-            { p: "Setiap perintah punya bentuk yang sama: `toolips TYPE [KIND] [AREA] VERB INPUT [flags]`. TYPE dan VERB selalu ada." },
-            { p: "Pada `toolips document pdf merge`, jenisnya `document`, macamnya `pdf`, dan kata kerjanya `merge`." },
-          ],
-        },
-        {
           id: "merge",
-          h: "3. Gabungkan dua PDF",
+          h: "2. Gabungkan dua PDF",
           blocks: [{ p: "Ambil dua file PDF apa saja yang Anda punya. Taruh di satu folder dan ganti namanya menjadi `a.pdf` dan `b.pdf`. Masuk ke folder itu di terminal, lalu jalankan:" }, { cmd: MERGE }, { out: "out.pdf" }, { p: "Toolips mencetak file yang ditulisnya. File Anda tidak pernah keluar dari komputer Anda." }],
         },
         {
           id: "safe",
-          h: "4. Tidak ada yang tertimpa tanpa sengaja",
+          h: "3. Tidak ada yang tertimpa tanpa sengaja",
           blocks: [
             { p: "Jalankan perintah yang sama sekali lagi. Filenya sudah ada, jadi Toolips berhenti:" },
             { cmd: MERGE },
@@ -213,8 +205,16 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         },
         {
           id: "dry-run",
-          h: "5. Coba perubahan lebih dulu",
+          h: "4. Coba perubahan lebih dulu",
           blocks: [{ p: "Tambahkan `--dry-run` untuk melihat apa yang akan ditulis, tanpa menulisnya:" }, { cmd: MERGE_DRY }, { out: DRY_OUT }],
+        },
+        {
+          id: "shape",
+          h: "5. Cara membaca perintah",
+          blocks: [
+            { p: "Setiap perintah punya bentuk yang sama: `toolips TYPE [KIND] [AREA] VERB INPUT [flags]`. TYPE dan VERB selalu ada." },
+            { p: "Pada `toolips document pdf merge`, jenisnya `document`, macamnya `pdf`, dan kata kerjanya `merge`." },
+          ],
         },
         {
           id: "json",

@@ -50,7 +50,7 @@ export default async function DocsPage(props: LangParams) {
   const firstSteps = pages.filter((page) => page.group === "start" || page.group === "guides" || page.group === "reference");
   return (
     <Page lang={lang} path="/docs">
-      <Section tone="band-strong" className="hero-band page-band">
+      <Section tone="band-strong" className="hero-band page-band docs-hero">
         <Hero
           align="start"
           title={t.h1}
@@ -60,9 +60,8 @@ export default async function DocsPage(props: LangParams) {
               <Art name="docs" lang={lang} />
             </div>
           }
-        >
-          <DocsSearch items={items} labels={p.search} />
-        </Hero>
+          proof={<DocsSearch items={items} labels={p.search} />}
+        />
       </Section>
 
       <Section>
