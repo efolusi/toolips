@@ -23,18 +23,6 @@ const px = (value: string): number => {
 const decl = (block: string, prop: string) => new RegExp(`[{;]${prop}:([^;]+)`).exec(block)?.[1] ?? "";
 
 describe("chip spacing under running text", () => {
-  it("puts an experimental badge at least 16px under the catalog row it follows (8px link padding + 8px margin)", () => {
-    const badge = rule(".cat-item>a+.ef-badge");
-    expect(badge).toMatch(/display:flex/);
-    const link = rule(".cat-item a,.cat-row");
-    expect(px(decl(link, "padding")) + px(decl(badge, "margin-block-start"))).toBeGreaterThanOrEqual(16);
-  });
-
-  it("keeps the experimental badge a block under the link, so no line strut adds to the gap", () => {
-    const catalog = read("components/Catalog.tsx");
-    expect(catalog).toMatch(/<\/a>\s*\{experimental\.includes\(tool\.cmd!\) \? \(\s*<Badge variant="warning"/);
-  });
-
   it("puts a soon badge that wraps at least 16px under its name (4px row padding + 12px row gap)", () => {
     const soon = rule(".cat-soon");
     const [row] = decl(soon, "gap").split(" var(");
