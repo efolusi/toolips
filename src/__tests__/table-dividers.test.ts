@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 // The design rule for tables (efolusi/meridian#580): a row divider runs the full row, and where the row is tinted
-// (the matrices tint the row under the pointer with --accent-subtle) it stays at the same place and thickness in a
-// colour that reads 3:1 on the tint. Browser measurement: tools/table-divider-check.mjs in the notes workspace.
+// (the matrices tint the row under the pointer with --accent-subtle) it is drawn, never dropped, at the same place and
+// thickness: a quiet line whose contrast on the tint is at least the plain divider's on a plain cell, and not much more. Browser measurement: tools/table-divider-check.mjs in the notes workspace.
 
 const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 const css = strip(readFileSync(fileURLToPath(new URL("../app/site.css", import.meta.url)), "utf8"));
@@ -20,7 +20,7 @@ describe("the dividers of the site's tables", () => {
 
   it("a tinted row keeps its divider in every cell, recoloured for the tint and not moved", () => {
     const rule = css.match(/@media \(hover:hover\)\{\.mx-rows \.ef-table tbody tr:hover>\*\{([^}]*)\}\}/);
-    expect(rule?.[1]).toBe("background:var(--accent-subtle);border-bottom-color:var(--accent-edge)");
+    expect(rule?.[1]).toBe("background:var(--accent-subtle);border-bottom-color:var(--accent-subtle-border)");
   });
 
   it("on a phone a stacked row carries one divider, and the reset of its cells beats the matrix rule", () => {
@@ -69,17 +69,21 @@ const ratio = (a: number[], b: number[]) => {
 
 // Meridian's light block comes first in colors.css, its dark block second; the site mixes the tint from them.
 const token = (name: string, nth: number) => [...colors.matchAll(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`, "g"))][nth]![1]!;
-const tintShare = (nth: number) => Number([...css.matchAll(/--accent-subtle:color-mix\(in oklab,var\(--tl-teal\) (\d+)%,var\(--surface-card\)\)/g)][nth]![1]) / 100;
+const share = (name: string, nth: number) =>
+  Number([...css.matchAll(new RegExp(`--${name}:color-mix\\(in oklab,var\\(--tl-teal\\) (\\d+)%,var\\(--surface-card\\)\\)`, "g"))][nth]![1]) / 100;
 
 describe.each([
   ["light", 0],
   ["dark", 1],
 ] as const)("the divider of a tinted row in %s", (_theme, nth) => {
-  it("reads 3:1 or more on the tint", () => {
-    const edge = hex(token("terminal-cyan", nth));
-    const tint = mix(edge, tintShare(nth), hex(token("surface-card", nth)));
-    expect(css).toContain("--accent-edge:var(--tl-teal)");
+  it("reads at least as well on the tint as the plain divider on a plain cell, and is not much heavier", () => {
+    const teal = hex(token("terminal-cyan", nth));
+    const card = hex(token("surface-card", nth));
+    const tint = mix(teal, share("accent-subtle", nth), card);
+    const line = mix(teal, share("accent-subtle-border", nth), card);
+    const plain = ratio(hex(token("border-default", nth)), card);
     expect(css).toContain("--tl-teal:var(--terminal-cyan)");
-    expect(ratio(edge, tint)).toBeGreaterThanOrEqual(3);
+    expect(ratio(line, tint)).toBeGreaterThanOrEqual(plain);
+    expect(ratio(line, tint)).toBeLessThanOrEqual(plain * 1.5);
   });
 });

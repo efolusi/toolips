@@ -375,8 +375,8 @@ html:not(.mo-js) .cat-bar{display:none}
 .mx .mx-note{font-size:var(--text-sm)}
 .mx .mx-note [data-slot="icon"]{color:var(--text-muted)}
 .mx .mx-ok{color:var(--status-success-text)}
-/* a tinted row keeps its divider in every cell, in a colour that reads 3:1 on the tint (efolusi/meridian#580) */
-@media (hover:hover){.mx-rows .ef-table tbody tr:hover>*{background:var(--accent-subtle);border-bottom-color:var(--accent-edge)}}
+/* a tinted row keeps its quiet divider in every cell, at least as clear on the tint as the plain one (efolusi/meridian#580) */
+@media (hover:hover){.mx-rows .ef-table tbody tr:hover>*{background:var(--accent-subtle);border-bottom-color:var(--accent-subtle-border)}}
 .every td:nth-child(2){min-width:16rem}
 td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
 .yes,.no,.plain{display:inline-flex;align-items:center;gap:var(--space-2)}
