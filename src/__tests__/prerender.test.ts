@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { STATIC_SCRIPT_HASHES } from "~/lib/script-hashes.js";
+import { docsSlugs } from "~/lib/docs/slugs.mjs";
 import { pagePaths, prerenderedUrls } from "~/lib/page-paths.mjs";
 import { THEME_SCRIPT } from "~/lib/theme-script";
 import { builtPages, fillMiddleware, hashSource, inlineScripts, pageHashes, pageSources, PLACEHOLDER } from "../../scripts/csp-hashes.mjs";
@@ -46,11 +47,18 @@ describe("every page renders at build time", () => {
     expect(read("app/[lang]/layout.tsx")).toMatch(/export function generateStaticParams\(\) \{\s*return LOCALES\.map\(\(lang\) => \(\{ lang \}\)\);\s*\}/);
   });
 
-  it("the build expects all 20 pages: 9 pages and the 404, in both languages", () => {
-    expect(pagePaths(APP)).toEqual(["", "/compare", "/data-deletion", "/docs", "/download", "/not-found", "/pricing", "/privacy", "/terms", "/tools"]);
+  it("the build expects 9 pages, the 404 and every docs page, in both languages", () => {
+    const docs = docsSlugs().map((slug) => `/docs/${slug}`);
+    expect(pagePaths(APP)).toEqual(["", "/compare", "/data-deletion", "/docs", ...docs, "/download", "/not-found", "/pricing", "/privacy", "/terms", "/tools"].sort());
     const urls = prerenderedUrls(APP);
-    expect(urls).toHaveLength(20);
-    for (const url of ["/en", "/id", "/en/tools", "/id/not-found"]) expect(urls).toContain(url);
+    expect(urls).toHaveLength((10 + docs.length) * 2);
+    for (const url of ["/en", "/id", "/en/tools", "/id/not-found", "/en/docs/install", "/id/docs/document-pdf-merge"]) expect(urls).toContain(url);
+  });
+
+  it("the docs route builds every slug and no other", () => {
+    const route = read("app/[lang]/docs/[slug]/page.tsx");
+    expect(route).toContain("export const dynamicParams = false;");
+    expect(route).toMatch(/export function generateStaticParams\(\) \{\s*return docsSlugs\(\)\.map\(\(slug\) => \(\{ slug \}\)\);\s*\}/);
   });
 });
 

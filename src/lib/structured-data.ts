@@ -3,13 +3,15 @@
 //
 // The home page names the site (WebSite, published by the company) and the command line (SoftwareApplication). The
 // command line is made and published by the person who holds it, as the terms and the footer say, so its author,
-// copyright holder and publisher are that Person. Every other page names where it sits (BreadcrumbList). The 404
+// copyright holder and publisher are that Person. Every other page names where it sits (BreadcrumbList); a docs page
+// adds the article (TechArticle). The 404
 // stands for every missing address and names nothing.
 //
 // Every value comes from what the page renders or from the release the site names (src/lib/cli.ts), never typed twice.
 
 import { LICENSE_URL, REPO_URL } from "./addresses";
 import { CHECKED_RELEASE, CLI_HOLDER } from "./cli";
+import { docsPage } from "./docs/docs";
 import { say } from "./facts";
 import { dictionaries, type Locale } from "./i18n";
 import { LEGAL_DOCS } from "./legal/pages";
@@ -63,6 +65,8 @@ export function structuredData(lang: Locale, path: string): Record<string, unkno
       ],
     };
   }
+  const docs = /^\/docs\/([a-z0-9-]+)$/.exec(path);
+  if (docs) return docsData(lang, docs[1]!, home);
   const name = pageName(lang, path);
   if (name === null) return null;
   return {
@@ -71,6 +75,38 @@ export function structuredData(lang: Locale, path: string): Record<string, unkno
     itemListElement: [
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: home },
       { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${localizedPath(lang, path)}` },
+    ],
+  };
+}
+
+/** A docs page: where it sits (site, docs, page) and the article itself, with the day its content last changed. */
+function docsData(lang: Locale, slug: string, home: string): Record<string, unknown> | null {
+  const found = docsPage(lang, slug);
+  if (!found) return null;
+  const { page } = found;
+  const url = `${SITE_URL}${localizedPath(lang, `/docs/${slug}`)}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: home },
+          { "@type": "ListItem", position: 2, name: dictionaries[lang].chrome.nav.docs, item: `${SITE_URL}${localizedPath(lang, "/docs")}` },
+          { "@type": "ListItem", position: 3, name: page.title, item: url },
+        ],
+      },
+      {
+        "@type": "TechArticle",
+        headline: page.title,
+        description: page.description,
+        url,
+        inLanguage: lang,
+        dateModified: page.updated,
+        about: { "@id": SOFTWARE },
+        isPartOf: { "@id": WEBSITE },
+        publisher: { "@id": ORG },
+      },
     ],
   };
 }

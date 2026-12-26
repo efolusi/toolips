@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { liveCli, liveSamples } from "../../../scripts/cli-fixtures.mjs";
 import { CHECKED_COMMIT, CHECKED_RELEASE, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, RUNS, type RunLine } from "../cli";
+import { REFERENCE } from "../docs/docs";
 import { AVAILABLE_TOOLS, groupCommands } from "../facts";
 import { dictionaries, LOCALES } from "../i18n";
 import samples from "../cli-fixtures/samples.json";
@@ -130,9 +131,14 @@ describe("the output on the site", () => {
   });
 });
 
+/** The fields of a JSON answer the docs name (README of the release, "Stability"), and a command id as `command` holds it. */
+const JSON_NAMES = ["ok", "command", "data", "error", "meta", "code", "message", "hint", "contract", "version", "data.results", "error.code", "image.strip"];
+/** Every error code of the release (src/lib/docs/reference.json, from internal/out/codes.go at the tag). */
+const ERROR_CODES = REFERENCE.codes.map((c) => c.code);
+
 describe("the inline code of the words", () => {
   // Words that are neither a command nor a flag.
-  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips"]);
+  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips", ...JSON_NAMES, ...ERROR_CODES]);
   const inlineCode = (lang: (typeof LOCALES)[number]) => leaves(dictionaries[lang]).flatMap((text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? ""));
 
   it.each(LOCALES)("is a real command, type, command path, flag or a known name (%s)", (lang) => {

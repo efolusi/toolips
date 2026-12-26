@@ -30,7 +30,12 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
   breadcrumb; the 404 none. `pnpm build` checks with `scripts/json-ld.mjs` that every page carries one valid block. It
   is a data block the browser never runs, so the CSP does not name it.
 - `src/app/llms.txt/route.ts`: `/llms.txt`, Toolips in plain text for AI tools (`src/lib/llms-text.ts`): what it is,
-  the tools of the release by kind, the install lines and the links.
+  the tools of the release by kind, the install lines, every docs page and the links.
+- `src/lib/docs/`: the docs under `/docs/`. `guides.ts` holds the guides, written by hand in both languages;
+  `reference.json` holds every command, flag and error code of the release, written by `scripts/docs-gen.mjs`;
+  `reference-id.json` the Indonesian of each command and flag text. `slugs.mjs` lists every docs page for the routes
+  (`src/app/[lang]/docs/[slug]`), the build checks and the middleware. A docs page carries a breadcrumb and a
+  TechArticle in its JSON-LD, and is in the sitemap and `/llms.txt`. `src/__tests__/docs.test.tsx` checks them.
 - Indonesian uses the words its readers say, one per thing: file, folder, browser, backup, restore, offline, database,
   plugin, invoice. `src/__tests__/production-words.test.tsx` keeps the formal words for them off every Indonesian page.
 - `src/lib/art.json`: the isometric pictures, drawn by `scripts/art/art.mjs` (`node scripts/art/art.mjs`).
@@ -78,8 +83,12 @@ The site names one release (`CHECKED_RELEASE` and `CHECKED_COMMIT` in `src/lib/c
 2. Unpack the release for your system into a folder and run `node scripts/cli-fixtures.mjs <folder>` to rewrite
    `src/lib/cli-fixtures/` and the QR code. It runs the site's commands (`RUNS` in that script) at a terminal through
    Python's `pty` module, on made-up files in a temporary folder.
-3. Run `TOOLIPS_CLI_DIR=<folder> pnpm test`. With that variable the tests also read the release itself.
-4. Change the tag, the commit and the checksum of `toolips_linux_amd64.tar.gz` in the step "Fetch the released command
+3. Rewrite the docs reference from the release tag: `node scripts/docs-gen.mjs <tag> <toolips checkout>`. It builds
+   the command line at the tag into a temporary folder with the `go` on PATH, reads `toolips schema`, `toolips list`
+   and `internal/out/codes.go` (`schema` does not carry the error codes), and writes `src/lib/docs/reference.json`.
+   Give a new command or flag text its Indonesian in `src/lib/docs/reference-id.json`; a test names what is missing.
+4. Run `TOOLIPS_CLI_DIR=<folder> pnpm test`. With that variable the tests also read the release itself.
+5. Change the tag, the commit and the checksum of `toolips_linux_amd64.tar.gz` in the step "Fetch the released command
    line" of `.github/workflows/ci.yml`.
 
 The install line installs the latest release, so the workflow `CI` also fails when the latest release of

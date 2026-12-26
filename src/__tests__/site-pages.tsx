@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { IconSet } from "~/components/icons/IconSet";
+import { docsSlugs } from "~/lib/docs/slugs.mjs";
 import type { Locale } from "~/lib/i18n";
 
 import { render } from "./server-render";
@@ -26,7 +27,16 @@ export const PAGES: Record<string, () => Promise<PageModule>> = {
   "/privacy": () => import("~/app/[lang]/privacy/page"),
   "/terms": () => import("~/app/[lang]/terms/page"),
   "/tools": () => import("~/app/[lang]/tools/page"),
+  // One docs page per slug, from the one route src/app/[lang]/docs/[slug]/page.tsx.
+  ...Object.fromEntries(docsSlugs().map((slug) => [`/docs/${slug}`, () => docsPageModule(slug)])),
 };
+
+/** The docs route with its slug filled in, so it takes the same props as every other page. */
+async function docsPageModule(slug: string): Promise<PageModule> {
+  const mod = await import("~/app/[lang]/docs/[slug]/page");
+  const withSlug = ({ params }: { params: Promise<{ lang: string }> }) => ({ params: params.then((p) => ({ ...p, slug })) });
+  return { default: (props) => mod.default(withSlug(props)), generateMetadata: (props) => mod.generateMetadata(withSlug(props)) };
+}
 
 const params = (lang: Locale) => ({ params: Promise.resolve({ lang }) });
 
