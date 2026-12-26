@@ -128,6 +128,13 @@ describe("header, to the product-site header standard (2026-12-26)", () => {
     expect([en.nav.download, id.nav.download]).toEqual(["Download", "Unduh"]);
   });
 
+  it("the header ground is opaque in the page colour, with its bottom border: nothing shows through", () => {
+    const rule = css.match(/\n\.site-header\{[^}]*\}/)?.[0] ?? "";
+    expect(rule).toMatch(/background:var\(--surface-page\)/);
+    expect(rule).toMatch(/border-bottom:1px solid var\(--border-default\)/);
+    expect(rule).not.toMatch(/color-mix|transparent|backdrop-filter|opacity/);
+  });
+
   it("one gap for every header tool", () => {
     expect(css).not.toMatch(/\.head-actions *> *[^{]*\{[^}]*margin/);
   });
