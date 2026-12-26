@@ -95,11 +95,6 @@ export const WORDS = {
       ),
       ran: w("Run by you", "Dijalankan oleh Anda"),
     },
-    marqueeLabel: w("What it does today", "Yang sudah bisa dikerjakan"),
-    marquee: w(
-      ["PDF", "Images", "QR codes", "Checksums", "TLS", "DNS", "Email records", "JWT", "For AI agents"],
-      ["PDF", "Gambar", "Kode QR", "Checksum", "TLS", "DNS", "Catatan email", "JWT", "Untuk agen AI"],
-    ),
     catH: w("Pick a job, run one line", "Pilih tugasnya, jalankan satu baris"),
     catLead: w(
       "{n} tools work today in Toolips {version}. New kinds of files join the catalog release by release, each one marked Coming soon until it ships.",
@@ -600,8 +595,11 @@ export const WORDS = {
       "Add the bucket once, then install. `scoop update toolips` brings the next release, and `scoop uninstall toolips` removes it.",
       "Tambahkan bucket sekali, lalu pasang. `scoop update toolips` membawa rilis berikutnya, dan `scoop uninstall toolips` menghapusnya.",
     ),
-    archivesH: w("The six archives", "Enam arsip"),
-    archivesLead: w("Each archive holds the Toolips binary, the README and the licence.", "Setiap arsip berisi biner Toolips, README, dan lisensi."),
+    archivesH: w("Scoop on Windows, or one of six archives", "Scoop di Windows, atau salah satu dari enam arsip"),
+    archivesLead: w(
+      "Scoop installs and updates Toolips on Windows. Each archive holds the Toolips binary, the README and the licence.",
+      "Scoop memasang dan memperbarui Toolips di Windows. Setiap arsip berisi biner Toolips, README, dan lisensi.",
+    ),
     checkH: w("Check what you downloaded", "Periksa yang Anda unduh"),
     steps: w(
       [

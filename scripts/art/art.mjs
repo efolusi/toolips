@@ -202,7 +202,8 @@ export function scene(opt) {
     for (const l of order) {
       const own = obs.filter((pl) => inPoly([l.ax, l.ay + 0.5], pl) || inPoly([l.ax, l.ay - 0.5], pl));
       let best = null, bestCost = Infinity; const why = { obs: 0, link: 0, chip: 0, lead: 0 };
-      const lim = l.w / 2 - 10, dxs = [l.dx];
+      // the leader meets the straight part of the chip's bottom edge, never a rounded end (radius h / 2)
+      const lim = Math.max(0, l.w / 2 - l.h / 2 - 1), dxs = [Math.max(-lim, Math.min(lim, l.dx))];
       for (let v = 0; v <= lim; v += 6) dxs.push(v, -v);
       for (let lift = l.lift; lift <= l.lift + 220; lift += 4) for (const dx of dxs) {
         const x = l.ax + dx - l.w / 2, y = l.ay - lift - l.h, r = [x - 6, y - 6, x + l.w + 6, y + l.h + 6];
@@ -424,12 +425,16 @@ const SCENES = {
 };
 
 
-/** The placed chips' faults: a chip that covers the leader line of another chip, or meets another chip. A chip is
+/** The placed chips' faults: a leader that meets a rounded end of its own chip (radius h / 2), a chip that covers
+ * the leader line of another chip, or two chips that meet. A chip is
  * {text, x, y, w, h, ax, ay}; its leader runs straight down from (ax, y + h) to (ax, ay). */
 export function coverFaults(chips) {
   const out = [];
   chips.forEach((a, i) => chips.forEach((b, j) => {
-    if (i === j) return;
+    if (i === j) {
+      if (a.ax < a.x + a.h / 2 || a.ax > a.x + a.w - a.h / 2) out.push(`the leader of ${JSON.stringify(a.text)} meets a rounded end of its chip`);
+      return;
+    }
     const inX = b.ax > a.x && b.ax < a.x + a.w, inY = Math.min(b.ay, a.y + a.h) > Math.max(b.y + b.h, a.y);
     if (inX && inY) out.push(`chip ${JSON.stringify(a.text)} covers the leader of ${JSON.stringify(b.text)}`);
     if (i < j && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) out.push(`chips ${JSON.stringify(a.text)} and ${JSON.stringify(b.text)} meet`);
