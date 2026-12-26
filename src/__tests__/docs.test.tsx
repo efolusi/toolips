@@ -8,7 +8,7 @@ import sitemap from "~/app/sitemap";
 import { IconSet } from "~/components/icons/IconSet";
 import { CopyButton } from "~/components/docs/CopyButton";
 import { DocsSearch, matchItems, SearchOption, type SearchItem } from "~/components/docs/DocsSearch";
-import { CHECKED_COMMIT, CHECKED_RELEASE, EXIT_ERROR_CODES, RUNS } from "~/lib/cli";
+import { CHECKED_COMMIT, CHECKED_RELEASE, EXPERIMENTAL, EXIT_ERROR_CODES, RUNS } from "~/lib/cli";
 import samples from "~/lib/cli-fixtures/samples.json";
 import schema from "~/lib/cli-fixtures/schema.json";
 import { codeLine, wordChunks } from "~/lib/docs/code-text";
@@ -23,7 +23,7 @@ import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BU
 import { pageMeta, readable, renderPage } from "./site-pages";
 
 // The docs: a page per command made from the command line at a tag, the error codes from the same tag, and guides
-// written by hand in both languages. Expected values come from the release v1.0.0 as the site already checks it
+// written by hand in both languages. Expected values come from the release the site names (v1.1.1) as the site already checks it
 // (src/lib/cli-fixtures, src/lib/cli.ts), not from the docs code.
 
 const BASE = "https://toolips.efolusi.com";
@@ -173,6 +173,11 @@ describe("the docs pages", () => {
     expect(at("ef-hero__title")).toBeLessThan(at("ef-hero__sub"));
     expect(at("ef-hero__sub")).toBeLessThan(at('class="docs-search"'));
     expect(css).toContain(".docs-hero .ef-hero__inner{grid-template-rows:auto}");
+    // The band's own padding is the next section step down (Meridian's Section uses --space-24 by default).
+    expect(css).toContain(".docs-hero{--section-y:var(--space-20)}");
+    // The picture takes the height of the text rows and adds none of its own.
+    expect(css).toContain(".docs-hero .ef-hero__visual{grid-row:1 / 4;align-self:stretch;justify-self:end;height:0;min-height:100%}");
+    expect(css).toContain(".docs-hero .ef-hero__visual .art svg{height:100%;width:auto}");
     expect(css).toMatch(/\.docs-hero \.ef-hero__inner\{grid-template-rows:repeat\(5,auto\)\}/);
   });
 
@@ -339,6 +344,21 @@ describe("code in the docs", () => {
     for (const tone of ["cocoa", "copper", "olive"]) {
       expect(css).toContain(`.ef-feature-card[data-tone="${tone}"] a{color:var(--tone-${tone}-on-fill)}`);
     }
+  });
+
+  it.each(LOCALES)("marks each experimental command, and only those, on its page and in the catalog (%s)", async (lang) => {
+    const readme = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/readme.md", import.meta.url)), "utf8").replace(/\s+/g, " ");
+    expect(readme).toContain(`Experimental in ${CHECKED_RELEASE}:`);
+    for (const command of REFERENCE.commands) {
+      const markup = await page(command.path.split(" ").join("-"), lang);
+      const marked = markup.includes(`>${dictionaries[lang].docsPages.cmd.experimental}</span>`);
+      expect(marked, command.path).toBe(EXPERIMENTAL.includes(command.path));
+    }
+    expect([...EXPERIMENTAL].sort()).toEqual(
+      ["data csv convert", "data json check", "data json convert", "data json format", "data yaml convert", "security secret create", "security uuid create", "text decode", "text encode", "text hash"],
+    );
+    const tools = await renderPage("/tools", lang);
+    expect(tools.split(`>${dictionaries[lang].catalog.experimental}</span>`).length - 1).toBe(EXPERIMENTAL.length);
   });
 
   it("hides the copy buttons and the search where no script runs: the commands stay selectable, the full list stays", () => {

@@ -229,6 +229,7 @@ export const WORDS = {
     count: w("{a} available", "{a} tersedia"),
     more: w("Show all {a}", "Tampilkan semua {a}"),
     shown: w("{a} available tools shown", "{a} alat tersedia ditampilkan"),
+    experimental: w("Experimental", "Eksperimental"),
   },
 
   tools: {
@@ -386,8 +387,10 @@ export const WORDS = {
       document: w("Work with PDFs and other documents", "Mengolah PDF dan dokumen lain"),
       image: w("Work with pictures", "Mengolah gambar"),
       file: w("Work with files and folders", "Mengolah file dan folder"),
+      data: w("Tidy, check and convert JSON, YAML and CSV", "Merapikan, memeriksa, dan mengonversi JSON, YAML, dan CSV"),
+      text: w("Encode, decode and hash text", "Mengenkode, mendekode, dan membuat hash teks"),
       network: w("Look up hosts, domains and mail setup", "Memeriksa host, domain, dan pengaturan email"),
-      security: w("Read security tokens", "Membaca token keamanan"),
+      security: w("Read tokens, make UUIDs and secrets", "Membaca token, membuat UUID dan secret"),
       agent: w("Set up AI agents to use Toolips", "Menyiapkan agen AI untuk memakai Toolips"),
     },
     flagsH: w("Global flags", "Flag global"),
@@ -459,6 +462,11 @@ export const WORDS = {
     },
     cmd: {
       usageH: w("Usage", "Cara pakai"),
+      experimental: w("Experimental", "Eksperimental"),
+      experimentalLine: w(
+        "This command is new in {version}. It may still change in the next minor release, then it joins the stability promise.",
+        "Perintah ini baru di {version}. Perintah ini masih bisa berubah di rilis minor berikutnya, lalu masuk ke janji stabilitas.",
+      ),
       tierH: w("What it may change", "Apa yang boleh diubah"),
       tiers: {
         read: w("It only reads. It writes no file.", "Perintah ini hanya membaca. Tidak ada file yang ditulis."),

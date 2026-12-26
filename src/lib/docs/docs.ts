@@ -17,7 +17,7 @@ export type ErrorCode = { code: string; exit: number };
 export const REFERENCE = reference as { tag: string; commit: string; date: string; global_flags: Flag[]; commands: Command[]; codes: ErrorCode[]; examples: Record<string, { command: string; output: string | null }> };
 
 /** The groups of the side list, in order. A command type is its own group, the built-ins come last. */
-export const COMMAND_GROUPS = ["document", "image", "file", "network", "security", "agent", "builtin"] as const;
+export const COMMAND_GROUPS = ["document", "image", "file", "data", "text", "network", "security", "agent", "builtin"] as const;
 export type DocsGroup = "start" | "guides" | "reference" | (typeof COMMAND_GROUPS)[number];
 export const DOCS_GROUPS: readonly DocsGroup[] = ["start", "guides", "reference", ...COMMAND_GROUPS];
 

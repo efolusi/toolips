@@ -75,7 +75,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "check",
           h: "Check that it works",
-          blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.0.0`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
+          blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.1.1`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
         },
         {
           id: "uninstall",
@@ -117,7 +117,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "check",
           h: "Periksa apakah sudah jalan",
-          blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.0.0`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
+          blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.1.1`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
         },
         {
           id: "uninstall",

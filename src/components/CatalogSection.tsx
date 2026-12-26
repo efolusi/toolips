@@ -1,6 +1,7 @@
 // The catalog with its words, as the home page and the tools page show it.
 
 import { Catalog } from "~/components/Catalog";
+import { EXPERIMENTAL } from "~/lib/cli";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
 
@@ -11,6 +12,7 @@ export function CatalogSection({ id, lang }: { id: string; lang: Locale }) {
       id={id}
       lang={lang}
       docsHref={localizedPath(lang, "/docs")}
+      experimental={EXPERIMENTAL}
       words={{
         find: c.find,
         findHint: c.findHint,
@@ -24,6 +26,7 @@ export function CatalogSection({ id, lang }: { id: string; lang: Locale }) {
         count: c.count,
         more: c.more,
         shown: c.shown,
+        experimental: c.experimental,
       }}
     />
   );

@@ -1,7 +1,7 @@
 {
-  "tag": "v1.0.0",
-  "commit": "27ab10a711bd30ba75376202c0af7900d3944b20",
-  "date": "2026-12-23",
+  "tag": "v1.1.1",
+  "commit": "4f219ee833602ad31158ba7799a764bbc6eda171",
+  "date": "2026-12-26",
   "global_flags": [
     {
       "name": "dry-run",
@@ -38,7 +38,7 @@
       "kind": "skill",
       "verb": "install",
       "use": "toolips agent skill install",
-      "short": "Teach Claude Code, Codex, Cursor and Gemini CLI to use toolips",
+      "short": "Teach Claude Code, Codex, Cursor and Gemini CLI to use Toolips",
       "tier": "person",
       "batch": 1,
       "flags": [
@@ -48,6 +48,211 @@
           "default": "false",
           "usage": "install into the current folder instead of your home folder; an agent may use it",
           "tier_when": "change"
+        }
+      ]
+    },
+    {
+      "path": "data csv convert",
+      "id": "data.csv.convert",
+      "type": "data",
+      "kind": "csv",
+      "verb": "convert",
+      "use": "toolips data csv convert [FILE]",
+      "short": "Convert CSV to JSON or YAML",
+      "tier": "change",
+      "batch": 1,
+      "field": "data",
+      "flags": [
+        {
+          "name": "delimiter",
+          "type": "string",
+          "default": ",",
+          "usage": "the character between CSV fields: one character, or tab"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "default": "",
+          "usage": "the format to write where --to does not say it: json or yaml"
+        },
+        {
+          "name": "minify",
+          "type": "bool",
+          "default": "false",
+          "usage": "write JSON on one line"
+        },
+        {
+          "name": "no-header",
+          "type": "bool",
+          "default": "false",
+          "usage": "the CSV has no header row: rows are lists, not objects"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "data json check",
+      "id": "data.json.check",
+      "type": "data",
+      "kind": "json",
+      "verb": "check",
+      "use": "toolips data json check [FILE]",
+      "short": "Check that a file is valid JSON",
+      "tier": "read",
+      "batch": 1,
+      "field": "data",
+      "flags": []
+    },
+    {
+      "path": "data json convert",
+      "id": "data.json.convert",
+      "type": "data",
+      "kind": "json",
+      "verb": "convert",
+      "use": "toolips data json convert [FILE]",
+      "short": "Convert JSON to YAML or CSV",
+      "tier": "change",
+      "batch": 1,
+      "field": "data",
+      "flags": [
+        {
+          "name": "delimiter",
+          "type": "string",
+          "default": ",",
+          "usage": "the character between CSV fields: one character, or tab"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "default": "",
+          "usage": "the format to write where --to does not say it: yaml or csv"
+        },
+        {
+          "name": "no-header",
+          "type": "bool",
+          "default": "false",
+          "usage": "the CSV has no header row: rows are lists, not objects"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "data json format",
+      "id": "data.json.format",
+      "type": "data",
+      "kind": "json",
+      "verb": "format",
+      "use": "toolips data json format [FILE]",
+      "short": "Pretty-print or minify JSON, and sort its keys",
+      "tier": "change",
+      "batch": 1,
+      "field": "data",
+      "flags": [
+        {
+          "name": "indent",
+          "type": "int",
+          "default": "2",
+          "usage": "spaces per level of JSON, 1 to 8"
+        },
+        {
+          "name": "minify",
+          "type": "bool",
+          "default": "false",
+          "usage": "write JSON on one line"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "sort-keys",
+          "type": "bool",
+          "default": "false",
+          "usage": "sort the keys of every JSON object"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "data yaml convert",
+      "id": "data.yaml.convert",
+      "type": "data",
+      "kind": "yaml",
+      "verb": "convert",
+      "use": "toolips data yaml convert [FILE]",
+      "short": "Convert YAML to JSON or CSV",
+      "tier": "change",
+      "batch": 1,
+      "field": "data",
+      "flags": [
+        {
+          "name": "delimiter",
+          "type": "string",
+          "default": ",",
+          "usage": "the character between CSV fields: one character, or tab"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "default": "",
+          "usage": "the format to write where --to does not say it: json or csv"
+        },
+        {
+          "name": "minify",
+          "type": "bool",
+          "default": "false",
+          "usage": "write JSON on one line"
+        },
+        {
+          "name": "no-header",
+          "type": "bool",
+          "default": "false",
+          "usage": "the CSV has no header row: rows are lists, not objects"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
         }
       ]
     },
@@ -531,6 +736,12 @@
           "type": "string",
           "default": "sha256",
           "usage": "sha256, sha512, sha1 or md5"
+        },
+        {
+          "name": "key-file",
+          "type": "string",
+          "default": "",
+          "usage": "file holding the HMAC key (first line), or - for standard input; the key is never printed"
         }
       ]
     },
@@ -1048,6 +1259,168 @@
       "flags": []
     },
     {
+      "path": "security secret create",
+      "id": "security.secret.create",
+      "type": "security",
+      "kind": "secret",
+      "verb": "create",
+      "use": "toolips security secret create",
+      "short": "Make random secrets for API keys and tokens",
+      "tier": "read",
+      "batch": 1,
+      "field": "security",
+      "flags": [
+        {
+          "name": "bytes",
+          "type": "int",
+          "default": "32",
+          "usage": "random bytes in each secret, 16 to 1024"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "default": "1",
+          "usage": "how many to make, 1 to 1000"
+        },
+        {
+          "name": "encoding",
+          "type": "string",
+          "default": "base64url",
+          "usage": "the text encoding: base64url, base64, base32, hex"
+        }
+      ]
+    },
+    {
+      "path": "security uuid create",
+      "id": "security.uuid.create",
+      "type": "security",
+      "kind": "uuid",
+      "verb": "create",
+      "use": "toolips security uuid create",
+      "short": "Make random UUIDs (version 4 or 7)",
+      "tier": "read",
+      "batch": 1,
+      "field": "security",
+      "flags": [
+        {
+          "name": "count",
+          "type": "int",
+          "default": "1",
+          "usage": "how many to make, 1 to 1000"
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "default": "4",
+          "usage": "UUID version: 4 (random) or 7 (time, then random)"
+        }
+      ]
+    },
+    {
+      "path": "text decode",
+      "id": "text.decode",
+      "type": "text",
+      "verb": "decode",
+      "use": "toolips text decode [TEXT]",
+      "short": "Decode base64, base32, hex, URL or HTML text",
+      "tier": "change",
+      "batch": 1,
+      "flags": [
+        {
+          "name": "encoding",
+          "type": "string",
+          "default": "base64",
+          "usage": "the text encoding: base64, base64url, base32, hex, url, html"
+        },
+        {
+          "name": "file",
+          "type": "string",
+          "default": "",
+          "usage": "read the input from this file instead of TEXT or stdin"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "text encode",
+      "id": "text.encode",
+      "type": "text",
+      "verb": "encode",
+      "use": "toolips text encode [TEXT]",
+      "short": "Encode text or a file as base64, base32, hex, URL or HTML",
+      "tier": "change",
+      "batch": 1,
+      "flags": [
+        {
+          "name": "encoding",
+          "type": "string",
+          "default": "base64",
+          "usage": "the text encoding: base64, base64url, base32, hex, url, html"
+        },
+        {
+          "name": "file",
+          "type": "string",
+          "default": "",
+          "usage": "read the input from this file instead of TEXT or stdin"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "text hash",
+      "id": "text.hash",
+      "type": "text",
+      "verb": "hash",
+      "use": "toolips text hash [TEXT]",
+      "short": "Print the checksum or HMAC of a text",
+      "tier": "read",
+      "batch": 1,
+      "flags": [
+        {
+          "name": "algo",
+          "type": "string",
+          "default": "sha256",
+          "usage": "sha256, sha512, sha1 or md5"
+        },
+        {
+          "name": "file",
+          "type": "string",
+          "default": "",
+          "usage": "read the input from this file instead of TEXT or stdin"
+        },
+        {
+          "name": "key-file",
+          "type": "string",
+          "default": "",
+          "usage": "file holding the HMAC key (first line), or - for standard input; the key is never printed"
+        }
+      ]
+    },
+    {
       "path": "version",
       "id": "version",
       "verb": "version",
@@ -1076,6 +1449,15 @@
           "zsh"
         ],
         "description": "Generate the autocompletion script for the specified shell"
+      },
+      {
+        "command": "data",
+        "contains": [
+          "csv",
+          "json",
+          "yaml"
+        ],
+        "description": "Format, check and convert JSON, YAML and CSV"
       },
       {
         "command": "document",
@@ -1129,9 +1511,20 @@
       {
         "command": "security",
         "contains": [
-          "jwt"
+          "jwt",
+          "secret",
+          "uuid"
         ],
-        "description": "Read security tokens"
+        "description": "Read security tokens and make secrets and UUIDs"
+      },
+      {
+        "command": "text",
+        "contains": [
+          "decode",
+          "encode",
+          "hash"
+        ],
+        "description": "Encode, decode and hash text"
       },
       {
         "command": "version",
@@ -1170,6 +1563,34 @@
     },
     {
       "code": "SUM_FILE_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "ENCODING_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "INPUT_TOO_LARGE",
+      "exit": 2
+    },
+    {
+      "code": "JSON_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "YAML_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "CSV_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "DATA_TOO_COMPLEX",
+      "exit": 2
+    },
+    {
+      "code": "DATA_UNSUPPORTED",
       "exit": 2
     },
     {
@@ -1338,17 +1759,57 @@
       "command": "toolips agent skill install --dry-run",
       "output": "Dry run: nothing was changed\nThe real run needs: a person\ncreated  /Users/you/.claude/skills/toolips/SKILL.md\ncreated  /Users/you/.agents/skills/toolips/SKILL.md"
     },
+    "text encode": {
+      "command": "toolips text encode \"hello world\"",
+      "output": "aGVsbG8gd29ybGQ="
+    },
+    "text decode": {
+      "command": "toolips text decode aGVsbG8gd29ybGQ=",
+      "output": "hello world"
+    },
+    "text hash": {
+      "command": "toolips text hash abc",
+      "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "security uuid create": {
+      "command": "toolips security uuid create --version 7",
+      "output": "<a new random value>"
+    },
+    "security secret create": {
+      "command": "toolips security secret create --bytes 16",
+      "output": "<a new random value>"
+    },
+    "data json format": {
+      "command": "toolips data json format data.json --sort-keys",
+      "output": "{\n  \"id\": 12345678901234567890,\n  \"name\": \"a, b\",\n  \"tags\": [\n    \"x\"\n  ]\n}"
+    },
+    "data json check": {
+      "command": "toolips data json check data.json",
+      "output": "valid JSON"
+    },
+    "data json convert": {
+      "command": "toolips data json convert data.json --to data.yaml",
+      "output": "data.yaml"
+    },
+    "data yaml convert": {
+      "command": "toolips data yaml convert data.yaml --to data-again.json",
+      "output": "data-again.json"
+    },
+    "data csv convert": {
+      "command": "toolips data csv convert data.csv --to data-csv.json",
+      "output": "data-csv.json"
+    },
     "list": {
       "command": "toolips list",
-      "output": "agent       Set up AI agents to use toolips (skill)\ncompletion  Generate the autocompletion script for the specified shell (bash, fish, powershell, zsh)\ndocument    Work with PDFs and other documents (pdf)\nfile        Work with files and folders (check, hash)\nimage       Work with pictures (compress, convert, crop, edit, merge, qr, resize, rotate, strip)\nlist        List the commands\nnetwork     Look up hosts, domains and mail setup (connects over the network) (dns, domain, email, http, tls)\nschema      Print every command with its flags and tier, as JSON\nsecurity    Read security tokens (jwt)\nversion     Print the toolips version"
+      "output": "agent       Set up AI agents to use toolips (skill)\ncompletion  Generate the autocompletion script for the specified shell (bash, fish, powershell, zsh)\ndata        Format, check and convert JSON, YAML and CSV (csv, json, yaml)\ndocument    Work with PDFs and other documents (pdf)\nfile        Work with files and folders (check, hash)\nimage       Work with pictures (compress, convert, crop, edit, merge, qr, resize, rotate, strip)\nlist        List the commands\nnetwork     Look up hosts, domains and mail setup (connects over the network) (dns, domain, email, http, tls)\nschema      Print every command with its flags and tier, as JSON\nsecurity    Read security tokens and make secrets and UUIDs (jwt, secret, uuid)\ntext        Encode, decode and hash text (decode, encode, hash)\nversion     Print the toolips version"
     },
     "schema": {
       "command": "toolips schema",
-      "output": "agent skill install                person   Teach Claude Code, Codex, Cursor and Gemini CLI to use toolips\ndocument pdf compress              change   Make a PDF smaller\ndocument pdf decrypt               change   Remove the password from a PDF\ndocument pdf edit                  change   Add a watermark or page numbers, or put pages on sheets\ndocument pdf encrypt               change   Lock a PDF with a password (AES-256)\ndocument pdf image extract         change   Save the pictures inside a PDF\ndocument pdf merge                 change   Merge PDF files into one\ndocument pdf page delete           change   Write a PDF without the chosen pages\ndocument pdf page extract          change   Write the chosen pages of a PDF, in the order given\ndocument pdf page list             read     List the pages of a PDF with their size and rotation\ndocument pdf page move             change   Move pages of a PDF to another place\ndocument pdf rotate                change   Rotate the pages of a PDF\ndocument pdf show                  read     Show pages, size, details and encryption of PDFs\ndocument pdf split                 change   Split a PDF into smaller files\nfile check                         read     Compare files with a list of checksums\nfile hash                          read     Print the checksum of files\nimage compress                     change   Make images smaller\nimage convert                      change   Save images as jpg, png or gif\nimage crop                         change   Cut images down to a rectangle\nimage edit                         change   Add a text watermark or make images gray\nimage merge                        change   Put images into one PDF\nimage qr create                    change   Make a QR code picture for a text or URL\nimage resize                       change   Change the size of images\nimage rotate                       change   Turn images 90, 180 or 270 degrees\nimage strip                        change   Remove EXIF, GPS and other details from JPG and PNG images\nlist                               read     List the commands\nnetwork dns show                   read     Show the DNS records of a domain\nnetwork domain list                read     List the certificates logged for a domain\nnetwork email check                read     Check the MX, SPF and DMARC setup of a domain\nnetwork http show                  read     Show the status, redirects and headers of a URL\nnetwork tls check                  read     Check the TLS certificate of a host\nschema                             read     Print every command with its flags and tier, as JSON\nsecurity jwt show                  read     Show the header and claims of a JWT\nversion                            read     Print the toolips version"
+      "output": "agent skill install                person   Teach Claude Code, Codex, Cursor and Gemini CLI to use Toolips\ndata csv convert                   change   Convert CSV to JSON or YAML\ndata json check                    read     Check that a file is valid JSON\ndata json convert                  change   Convert JSON to YAML or CSV\ndata json format                   change   Pretty-print or minify JSON, and sort its keys\ndata yaml convert                  change   Convert YAML to JSON or CSV\ndocument pdf compress              change   Make a PDF smaller\ndocument pdf decrypt               change   Remove the password from a PDF\ndocument pdf edit                  change   Add a watermark or page numbers, or put pages on sheets\ndocument pdf encrypt               change   Lock a PDF with a password (AES-256)\ndocument pdf image extract         change   Save the pictures inside a PDF\ndocument pdf merge                 change   Merge PDF files into one\ndocument pdf page delete           change   Write a PDF without the chosen pages\ndocument pdf page extract          change   Write the chosen pages of a PDF, in the order given\ndocument pdf page list             read     List the pages of a PDF with their size and rotation\ndocument pdf page move             change   Move pages of a PDF to another place\ndocument pdf rotate                change   Rotate the pages of a PDF\ndocument pdf show                  read     Show pages, size, details and encryption of PDFs\ndocument pdf split                 change   Split a PDF into smaller files\nfile check                         read     Compare files with a list of checksums\nfile hash                          read     Print the checksum of files\nimage compress                     change   Make images smaller\nimage convert                      change   Save images as jpg, png or gif\nimage crop                         change   Cut images down to a rectangle\nimage edit                         change   Add a text watermark or make images gray\nimage merge                        change   Put images into one PDF\nimage qr create                    change   Make a QR code picture for a text or URL\nimage resize                       change   Change the size of images\nimage rotate                       change   Turn images 90, 180 or 270 degrees\nimage strip                        change   Remove EXIF, GPS and other details from JPG and PNG images\nlist                               read     List the commands\nnetwork dns show                   read     Show the DNS records of a domain\nnetwork domain list                read     List the certificates logged for a domain\nnetwork email check                read     Check the MX, SPF and DMARC setup of a domain\nnetwork http show                  read     Show the status, redirects and headers of a URL\nnetwork tls check                  read     Check the TLS certificate of a host\nschema                             read     Print every command with its flags and tier, as JSON\nsecurity jwt show                  read     Show the header and claims of a JWT\nsecurity secret create             read     Make random secrets for API keys and tokens\nsecurity uuid create               read     Make random UUIDs (version 4 or 7)\ntext decode                        change   Decode base64, base32, hex, URL or HTML text\ntext encode                        change   Encode text or a file as base64, base32, hex, URL or HTML\ntext hash                          read     Print the checksum or HMAC of a text\nversion                            read     Print the toolips version"
     },
     "version": {
       "command": "toolips version",
-      "output": "toolips v1.0.0 (<Go version and system of the build>)"
+      "output": "toolips v1.1.1 (<Go version and system of the build>)"
     },
     "network dns show": {
       "command": "toolips network dns show efolusi.com",

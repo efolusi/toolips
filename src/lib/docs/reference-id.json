@@ -1,6 +1,11 @@
 {
   "commands": {
     "agent skill install": "Mengajari Claude Code, Codex, Cursor, dan Gemini CLI cara memakai Toolips",
+    "data csv convert": "Mengonversi CSV ke JSON atau YAML",
+    "data json check": "Memeriksa apakah sebuah file berisi JSON yang valid",
+    "data json convert": "Mengonversi JSON ke YAML atau CSV",
+    "data json format": "Merapikan atau memadatkan JSON, dan mengurutkan kuncinya",
+    "data yaml convert": "Mengonversi YAML ke JSON atau CSV",
     "document pdf compress": "Memperkecil ukuran PDF",
     "document pdf decrypt": "Menghapus kata sandi dari PDF",
     "document pdf edit": "Menambah watermark atau nomor halaman, atau menaruh beberapa halaman di satu lembar",
@@ -33,6 +38,11 @@
     "network tls check": "Memeriksa sertifikat TLS sebuah host",
     "schema": "Mencetak setiap perintah beserta flag dan tingkatnya, sebagai JSON",
     "security jwt show": "Menampilkan header dan klaim sebuah JWT",
+    "security secret create": "Membuat secret acak untuk kunci API dan token",
+    "security uuid create": "Membuat UUID acak (versi 4 atau 7)",
+    "text decode": "Mendekode teks base64, base32, hex, URL, atau HTML",
+    "text encode": "Mengenkode teks atau file sebagai base64, base32, hex, URL, atau HTML",
+    "text hash": "Mencetak checksum atau HMAC sebuah teks",
     "version": "Mencetak versi Toolips"
   },
   "flags": {
@@ -78,6 +88,21 @@
     "how long the command may run": "berapa lama perintah boleh berjalan",
     "CT API base URL (default https://crt.sh/)": "URL dasar API CT (bawaan https://crt.sh/)",
     "TCP port": "port TCP",
-    "help for schema": "bantuan untuk schema"
+    "help for schema": "bantuan untuk schema",
+    "the character between CSV fields: one character, or tab": "karakter pemisah antar kolom CSV: satu karakter, atau tab",
+    "the format to write where --to does not say it: json or yaml": "format yang ditulis bila --to tidak menyebutnya: json atau yaml",
+    "write JSON on one line": "tulis JSON dalam satu baris",
+    "the CSV has no header row: rows are lists, not objects": "CSV tidak punya baris judul: setiap baris menjadi daftar, bukan objek",
+    "the format to write where --to does not say it: yaml or csv": "format yang ditulis bila --to tidak menyebutnya: yaml atau csv",
+    "spaces per level of JSON, 1 to 8": "jumlah spasi per tingkat JSON, 1 sampai 8",
+    "sort the keys of every JSON object": "urutkan kunci setiap objek JSON",
+    "the format to write where --to does not say it: json or csv": "format yang ditulis bila --to tidak menyebutnya: json atau csv",
+    "file holding the HMAC key (first line), or - for standard input; the key is never printed": "file yang berisi kunci HMAC (baris pertama), atau - untuk standard input; kuncinya tidak pernah dicetak",
+    "random bytes in each secret, 16 to 1024": "jumlah byte acak di setiap secret, 16 sampai 1024",
+    "how many to make, 1 to 1000": "berapa banyak yang dibuat, 1 sampai 1000",
+    "the text encoding: base64url, base64, base32, hex": "enkode teks: base64url, base64, base32, hex",
+    "UUID version: 4 (random) or 7 (time, then random)": "versi UUID: 4 (acak) atau 7 (waktu, lalu acak)",
+    "the text encoding: base64, base64url, base32, hex, url, html": "enkode teks: base64, base64url, base32, hex, url, html",
+    "read the input from this file instead of TEXT or stdin": "baca masukan dari file ini, bukan dari TEXT atau stdin"
   }
 }

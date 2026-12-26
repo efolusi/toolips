@@ -73,6 +73,16 @@ export const EXAMPLES = [
   { args: ["file", "check", "photo.png", "--sum-file", "sums.txt"] },
   { args: ["security", "jwt", "show", "token.jwt"] },
   { args: ["agent", "skill", "install", "--dry-run"], env: { HOME: "/Users/you" } },
+  { args: ["text", "encode", "hello world"] },
+  { args: ["text", "decode", "aGVsbG8gd29ybGQ="] },
+  { args: ["text", "hash", "abc"] },
+  { args: ["security", "uuid", "create", "--version", "7"] },
+  { args: ["security", "secret", "create", "--bytes", "16"] },
+  { args: ["data", "json", "format", "data.json", "--sort-keys"] },
+  { args: ["data", "json", "check", "data.json"] },
+  { args: ["data", "json", "convert", "data.json", "--to", "data.yaml"] },
+  { args: ["data", "yaml", "convert", "data.yaml", "--to", "data-again.json"] },
+  { args: ["data", "csv", "convert", "data.csv", "--to", "data-csv.json"] },
   { args: ["list"] },
   { args: ["schema"] },
   { args: ["version"] },
@@ -86,14 +96,18 @@ export const EXAMPLES = [
 /** What stands in an output where a second run would print something else. */
 export const RUN_TIME = "<time of the run>";
 export const GO_BUILD = "<Go version and system of the build>";
+export const RANDOM = "<a new random value>";
 
 /**
  * An output as the reference keeps it: the parts that differ between two runs of the same tag replaced by a fixed
  * marker, so the same tag always gives the same file. `document pdf show` prints when the PDF was made, `version`
- * the Go version and system of the computer that built it.
+ * the Go version and system of the computer that built it, `security uuid create` and `security secret create` a new
+ * random value.
  */
 export function maskRun(path, output) {
   if (path === "document pdf show") return output.replace(/^(\s+(?:created|modified)\s+)\S+$/gm, `$1${RUN_TIME}`);
+  // A new UUID or secret is random on every run: each value line is the marker.
+  if (path === "security uuid create" || path === "security secret create") return output.replace(/^\S+$/gm, RANDOM);
   if (path === "version") return output.replace(/\(go[^)]*\)/, `(${GO_BUILD})`);
   return output;
 }
@@ -112,6 +126,9 @@ export function examplePath(args, paths) {
 function runExamples(bin, work, paths) {
   const examples = {};
   writeFileSync(join(work, "password.txt"), "toolips-docs\n");
+  // The data files of the CLI's own end-to-end check at v1.1.1 (scripts/e2e.sh), byte for byte.
+  writeFileSync(join(work, "data.json"), '{"id":12345678901234567890,"name":"a, b","tags":["x"]}\n');
+  writeFileSync(join(work, "data.csv"), 'name,city\nann,"New\nYork"\n');
   for (const ex of EXAMPLES) {
     const path = examplePath(ex.args, paths);
     if (!path) throw new Error(`example names no command: ${ex.args.join(" ")}`);
