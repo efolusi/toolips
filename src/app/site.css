@@ -289,7 +289,8 @@ html:not(.mo-js) .cat-bar{display:none}
    tag; a badge after running text stands --space-4 (16 px) below it */
 .cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}
 .cat-name{font-weight:var(--weight-semibold);font-size:var(--text-md)}
-.cat-soon{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
+/* A soon badge that wraps stands at least 16px under its name (Meridian DESIGN.md, meridian#579): 4px row padding + 12px. */
+.cat-soon{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-2);flex-wrap:wrap}
 .cat-soon .cat-row{padding-block:var(--space-1)}
 .cat-soon .cat-name{font-weight:var(--weight-medium);opacity:.85}
 .cat-ok{color:var(--status-success-text)}
@@ -537,6 +538,9 @@ html:not(.mo-js) .faq .ef-acc__content[hidden]{display:block}
 .docs-article section{margin-block-end:var(--space-8)}
 .docs-article h2{font-family:var(--font-display);font-size:var(--text-2xl);margin:0 0 var(--space-3);scroll-margin-top:var(--space-16)}
 .docs-article p{margin:0 0 var(--space-3);max-width:40rem}
+/* The experimental line stands at least 16px under the lead (meridian#579): the lead's 12px margin, 4px of padding, the badge at the line top. */
+.docs-article .docs-lead+.docs-exp{padding-block-start:var(--space-1)}
+.docs-exp .ef-badge{vertical-align:top}
 .docs-article code,.docs-index code{font-family:var(--font-mono);font-size:.92em}
 .docs-list{margin:0 0 var(--space-4);padding-inline-start:var(--space-5);display:grid;gap:var(--space-2)}
 .docs-cmd{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-2);margin:0 0 var(--space-3);background:var(--surface-code);color:var(--text-code);border:1px solid var(--border-code);border-radius:var(--radius-md)}
