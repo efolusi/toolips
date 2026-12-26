@@ -16,18 +16,19 @@ import * as partId from "~/lib/legal/part-id";
 import { outsideBase, strings } from "./server-render";
 import { renderPage } from "./site-pages";
 
-const COMMIT = "dbab8599a17146f9ec6ff49d80ab1f8d98e04681";
+const BASE_COMMIT = "36a5e1210f00e1951cd7ae3181dc38491539212c";
+const JOIN_COMMIT = "dbab8599a17146f9ec6ff49d80ab1f8d98e04681";
 
 /**
- * The SHA-256 of each copy, header included. Each body equals the file at COMMIT in
- * efolusi/efolusi (app/dictionaries/ and app/lib/); a copy is never edited here, so a new hash
- * comes only with a new copy at a new commit, named in its header.
+ * The commit each copy was taken at, and the SHA-256 of the copy, header included. Each body
+ * equals the file at that commit in efolusi/efolusi (app/dictionaries/ and app/lib/); a copy is
+ * never edited here, so a new hash comes only with a new copy at a new commit, named in its header.
  */
-const COPIES: Record<string, string> = {
-  "legal-base-en.js": "b1a297bf782dbbdd16439e50889acf7b4d01ccfd92390f15995c04aed7e9e670",
-  "legal-base-id.js": "fa917af1d56e7884921f093ca4bfc9e1fc5aae6a5fc10f6830a9f3136cb543e8",
-  "legal-compose.js": "237de7036abcb1645751b8485cf3f08d8d30fb8aadfc173d20d5fc609f185d8a",
-  "legal-inline.js": "29745d40075f1f56a7b8f6fc5143424f630810559c0b3569a8d18b92fbff64d4",
+const COPIES: Record<string, { commit: string; sha: string }> = {
+  "legal-base-en.js": { commit: BASE_COMMIT, sha: "4629fca169c5a3865de0a5b246ffd3c18a4e6e98c3575333bd5630f94b194ea6" },
+  "legal-base-id.js": { commit: BASE_COMMIT, sha: "8779d47665278ea568220a6fca6365cdf0fd587420686e4f40f502ac0d9b1e18" },
+  "legal-compose.js": { commit: JOIN_COMMIT, sha: "237de7036abcb1645751b8485cf3f08d8d30fb8aadfc173d20d5fc609f185d8a" },
+  "legal-inline.js": { commit: JOIN_COMMIT, sha: "29745d40075f1f56a7b8f6fc5143424f630810559c0b3569a8d18b92fbff64d4" },
 };
 
 const copy = (file: string) => readFileSync(fileURLToPath(new URL(`../lib/legal/base/${file}`, import.meta.url)), "utf8");
@@ -55,28 +56,28 @@ const words = (html: string) =>
 const CASES = LEGAL_PAGES.flatMap((name) => LOCALES.map((lang) => [name, lang] as const));
 
 describe("the copies of the base text", () => {
-  it.each(Object.keys(COPIES))("%s carries the licence header with the commit it was copied at", (file) => {
+  it.each(Object.entries(COPIES))("%s carries the licence header with the commit it was copied at", (file, { commit }) => {
     const head = copy(file).split("\n").slice(0, 7).join("\n");
     expect(head).toContain("SPDX-License-Identifier: LicenseRef-Efolusi-Reference-License");
-    expect(head).toContain(`Copied from efolusi/efolusi at ${COMMIT}.`);
-    expect(head).toContain(`https://github.com/efolusi/efolusi/blob/${COMMIT}/LICENSE`);
+    expect(head).toContain(`Copied from efolusi/efolusi at ${commit}.`);
+    expect(head).toContain(`https://github.com/efolusi/efolusi/blob/${commit}/LICENSE`);
   });
 
-  it.each(Object.entries(COPIES))("%s is unchanged since that copy", (file, sha) => {
+  it.each(Object.entries(COPIES))("%s is unchanged since that copy", (file, { sha }) => {
     expect(createHash("sha256").update(copy(file)).digest("hex")).toBe(sha);
   });
 
-  it("are legal version 2026-12-21", () => {
-    expect(LEGAL_VERSION).toBe("2026-12-21");
+  it("are legal version 2026-12-25", () => {
+    expect(LEGAL_VERSION).toBe("2026-12-25");
   });
 
-  it("date the Toolips part 2026-12-23 in both languages, so each page shows that day", () => {
+  it("date the Toolips part 2026-12-26 in both languages, so each page shows that day", () => {
     for (const part of [partEn, partId]) {
-      expect([part.termsPart.updated, part.privacyPart.updated]).toEqual(["2026-12-23", "2026-12-23"]);
+      expect([part.termsPart.updated, part.privacyPart.updated]).toEqual(["2026-12-26", "2026-12-26"]);
     }
     for (const name of LEGAL_PAGES) {
-      expect(LEGAL_DOCS[name].en.metaLine).toContain("Last updated 23 December 2026");
-      expect(LEGAL_DOCS[name].id.metaLine).toContain("Terakhir diperbarui 23 Desember 2026");
+      expect(LEGAL_DOCS[name].en.metaLine).toContain("Last updated 26 December 2026");
+      expect(LEGAL_DOCS[name].id.metaLine).toContain("Terakhir diperbarui 26 Desember 2026");
     }
   });
 
@@ -85,6 +86,14 @@ describe("the copies of the base text", () => {
       terms: ["scope", "device", "licences", "third-party", "use", "content", "marks", "output", "availability", "warranty", "liability", "ending", "law", "changes", "contact"],
       privacy: ["scope", "device", "bases", "sharing", "transfers", "retention", "rights", "security", "children", "changes", "contact"],
     });
+  });
+
+  it.each([
+    ["legal-base-en.js", "b9a2fc988d360612fd38016d72a311527740893c969548fbc3b1e319e40f4155"],
+    ["legal-base-id.js", "4c1974dad13f95bf1024a9c1535152831ae5cdbc67ad8c086680952cf2d824d6"],
+  ])("%s below its header equals the file at the base commit byte for byte", (file, sha) => {
+    const body = copy(file).split("\n").slice(7).join("\n");
+    expect(createHash("sha256").update(body).digest("hex")).toBe(sha);
   });
 
   it("name the security mailbox the site shows", () => {
@@ -195,6 +204,12 @@ describe("visit statistics", () => {
     const text = words(await page("privacy", lang));
     expect(text).toContain(lang === "en" ? "Cloudflare Web Analytics runs on the site" : "Web Analytics milik Cloudflare berjalan di situs ini");
     expect(text).not.toMatch(/no analytics|nothing to opt out of|tanpa analitik/i);
+  });
+
+  it.each(LOCALES)("leave Google Analytics off the privacy page (%s)", async (lang) => {
+    const text = words(await page("privacy", lang));
+    expect(text).toContain(lang === "en" ? "Cloudflare Web Analytics runs on the site" : "Web Analytics milik Cloudflare berjalan di situs ini");
+    expect(text).not.toMatch(/Google Analytics/);
   });
 
   it("are let in by the security policy, and nothing else from outside the site", () => {

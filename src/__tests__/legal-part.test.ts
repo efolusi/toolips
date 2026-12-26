@@ -58,7 +58,7 @@ const PAIRS: { doc: Doc; section: string; en: string; id: string }[] = [
   { doc: "terms", section: "network", en: "Check only hosts and domains that you may check", id: "Periksa hanya host dan domain yang boleh Anda periksa" },
   { doc: "terms", section: "coming", en: "are coming soon", id: "segera hadir" },
   { doc: "terms", section: "coming", en: "None of them is offered today", id: "Hari ini belum ada yang ditawarkan" },
-  { doc: "terms", section: "coming", en: "The command line stays free and open source", id: "Baris perintahnya tetap gratis dan sumber terbuka" },
+  { doc: "terms", section: "coming", en: "The command line stays free and open source", id: "Command line-nya tetap gratis dan sumber terbuka" },
   { doc: "terms", section: "site", en: "no sign-in, no form and no payment", id: "tidak punya halaman masuk, formulir, atau pembayaran" },
   { doc: "terms", section: "reports", en: "privately with the details", id: "secara pribadi beserta rinciannya" },
   { doc: "privacy", section: "toolips", en: "We receive none of the data it handles", id: "Kami tidak menerima data apa pun yang ditanganinya" },
