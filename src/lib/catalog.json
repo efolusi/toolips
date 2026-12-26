@@ -493,7 +493,7 @@
    },
    "line": {
     "en": "Tidy, check and convert JSON, CSV and YAML, and encode or decode text.",
-    "id": "Rapikan, periksa, dan konversi JSON, CSV, dan YAML, serta enkode atau dekode teks."
+    "id": "Rapikan, periksa, dan konversi JSON, CSV, dan YAML, serta mengodekan atau mendekode teks."
    },
    "tools": [
     {
@@ -553,7 +553,7 @@
      "cmd": "text encode",
      "name": {
       "en": "Encode text: base64, hex, URL and more",
-      "id": "Enkode teks: base64, hex, URL, dan lainnya"
+      "id": "Pengodean teks: base64, hex, URL, dan lainnya"
      }
     },
     {

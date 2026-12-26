@@ -261,7 +261,7 @@ const W = {
     priceAlt: 'Two plinths: the command line, free under AGPL-3.0, standing; the paid plan as a dashed outline marked Coming soon.',
     online: 'online converter', upload: 'your file leaves', stays: 'your file stays', them: 'their server',
     cmpAlt: 'Left: a file leaves your computer for the server of an online converter. Right: Toolips does the job on your computer and the file stays.',
-    root: 'toolips', docsAlt: 'The Toolips command tree: one command with five types on it, document, image, file, network and security.',
+    root: 'toolips', docsAlt: 'The Toolips command tree: one command with seven types on it, document, image, file, data, text, network and security.',
     batch: 'photos/*.jpg', web: 'web/ (one result per file)', batchAlt: 'Three photos of one folder go through Toolips in one run; each gets its own result in web/.',
   },
   id: {
@@ -278,7 +278,7 @@ const W = {
     priceAlt: 'Dua alas: command line, gratis dengan AGPL-3.0, berdiri; paket berbayar sebagai garis putus-putus bertanda Segera hadir.',
     online: 'konverter daring', upload: 'file Anda keluar', stays: 'file Anda tetap di sini', them: 'server mereka',
     cmpAlt: 'Kiri: file keluar dari komputer Anda ke server konverter daring. Kanan: Toolips mengerjakannya di komputer Anda dan file tetap di sana.',
-    root: 'toolips', docsAlt: 'Pohon perintah Toolips: satu perintah dengan lima jenis, document, image, file, network, dan security.',
+    root: 'toolips', docsAlt: 'Pohon perintah Toolips: satu perintah dengan tujuh jenis, document, image, file, data, text, network, dan security.',
     batch: 'photos/*.jpg', web: 'web/ (satu hasil per file)', batchAlt: 'Tiga foto dari satu folder diproses Toolips dalam satu kali jalan; masing-masing mendapat hasilnya sendiri di web/.',
   },
 };
@@ -389,14 +389,15 @@ const SCENES = {
   },
   docs(t, phone, x = {}) {
     const s = scene({ phone, alt: t.docsAlt, name: 'docs', ...x });
-    s.slab(0, 0, 560, 230, 10);
+    s.slab(0, 0, 744, 230, 10);
     s.setGround(s.mark());
-    const names = ['document', 'image', 'file', 'network', 'security'];
+    const names = ['document', 'image', 'file', 'data', 'text', 'network', 'security'];
     const blocks = names.map((n, i) => s.box(100 + i * 92, 22, 0, 32, 32, 18 + (i % 2) * 8, n === 'network' ? AC : N));
     const R = s.unit(14, 150, 56, 56, 40);
     blocks.forEach((b) => s.link(R, b, { order: 'xy' }));
     s.label('toolips', R, { mono: true, kind: 'acc' });
-    names.forEach((n, i) => s.label(n, blocks[i], { mono: true }));
+    // seven chips in one row: every second one stands higher, so neighbours do not meet
+    names.forEach((n, i) => s.label(n, blocks[i], { mono: true, lift: i % 2 ? 80 : 16 }));
     return s.out();
   },
   batch(t, phone, x = {}) {

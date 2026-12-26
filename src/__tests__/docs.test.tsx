@@ -8,7 +8,7 @@ import sitemap from "~/app/sitemap";
 import { IconSet } from "~/components/icons/IconSet";
 import { CopyButton } from "~/components/docs/CopyButton";
 import { DocsSearch, matchItems, SearchOption, type SearchItem } from "~/components/docs/DocsSearch";
-import { CHECKED_COMMIT, CHECKED_RELEASE, EXPERIMENTAL, EXIT_ERROR_CODES, RUNS } from "~/lib/cli";
+import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, EXPERIMENTAL, EXPERIMENTAL_FLAGS, EXIT_ERROR_CODES, RUNS } from "~/lib/cli";
 import samples from "~/lib/cli-fixtures/samples.json";
 import schema from "~/lib/cli-fixtures/schema.json";
 import { codeLine, wordChunks } from "~/lib/docs/code-text";
@@ -346,19 +346,56 @@ describe("code in the docs", () => {
     }
   });
 
-  it.each(LOCALES)("marks each experimental command, and only those, on its page and in the catalog (%s)", async (lang) => {
+  /**
+   * The list the released README gives under "Stability": "Experimental in vX.Y.Z: `text encode`, `decode` and
+   * `hash`, ...". A short item shares the leading words of the item before it (`decode` after `text encode` is
+   * `text decode`); a lone group name (`data` in "the `data` commands") names no command.
+   */
+  const readmeExperimental = () => {
     const readme = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/readme.md", import.meta.url)), "utf8").replace(/\s+/g, " ");
-    expect(readme).toContain(`Experimental in ${CHECKED_RELEASE}:`);
+    const start = readme.indexOf(`Experimental in ${CHECKED_RELEASE}:`);
+    expect(start).toBeGreaterThan(-1);
+    const sentence = readme.slice(start, readme.indexOf(". ", start));
+    const items: string[] = [];
+    let previous: string[] = [];
+    for (const [, item] of sentence.matchAll(/`([^`]+)`/g)) {
+      const words = item!.split(" ");
+      if (words.length === 1 && (COMMAND_TYPES as readonly string[]).includes(words[0]!)) continue;
+      const full = (COMMAND_TYPES as readonly string[]).includes(words[0]!) ? words : [...previous.slice(0, previous.length - words.length), ...words];
+      items.push(full.join(" "));
+      previous = full;
+    }
+    return items;
+  };
+
+  it("reads the experimental commands and flags from the released README", () => {
+    const items = readmeExperimental();
+    expect(items.filter((i) => !i.includes(" --")).sort()).toEqual([...EXPERIMENTAL].sort());
+    expect(items.filter((i) => i.includes(" --")).sort()).toEqual([...EXPERIMENTAL_FLAGS].sort());
+    expect(items.length).toBeGreaterThan(0);
+  });
+
+  it.each(LOCALES)("marks each experimental command, and only those, on its page and in the catalog (%s)", async (lang) => {
+    const experimental = readmeExperimental().filter((i) => !i.includes(" --"));
     for (const command of REFERENCE.commands) {
       const markup = await page(command.path.split(" ").join("-"), lang);
-      const marked = markup.includes(`>${dictionaries[lang].docsPages.cmd.experimental}</span>`);
-      expect(marked, command.path).toBe(EXPERIMENTAL.includes(command.path));
+      const marked = markup.includes(`<p class="docs-exp">`);
+      expect(marked, command.path).toBe(experimental.includes(command.path));
     }
-    expect([...EXPERIMENTAL].sort()).toEqual(
-      ["data csv convert", "data json check", "data json convert", "data json format", "data yaml convert", "security secret create", "security uuid create", "text decode", "text encode", "text hash"],
-    );
     const tools = await renderPage("/tools", lang);
-    expect(tools.split(`>${dictionaries[lang].catalog.experimental}</span>`).length - 1).toBe(EXPERIMENTAL.length);
+    expect(tools.split(`>${dictionaries[lang].catalog.experimental}</span>`).length - 1).toBe(experimental.length);
+  });
+
+  it.each(LOCALES)("marks each experimental flag, and only those, in its command's flag table (%s)", async (lang) => {
+    const flags = readmeExperimental().filter((i) => i.includes(" --"));
+    const badge = `>${dictionaries[lang].docsPages.cmd.experimental}</span>`;
+    for (const command of REFERENCE.commands) {
+      const markup = await page(command.path.split(" ").join("-"), lang);
+      const table = markup.slice(markup.indexOf('id="flags"'), markup.indexOf('id="output"'));
+      const want = flags.filter((f) => f.startsWith(`${command.path} --`));
+      expect(table.split(badge).length - 1, command.path).toBe(want.length);
+      for (const f of want) expect(table).toContain(`--${f.split(" --")[1]}</code> <span`);
+    }
   });
 
   it("hides the copy buttons and the search where no script runs: the commands stay selectable, the full list stays", () => {

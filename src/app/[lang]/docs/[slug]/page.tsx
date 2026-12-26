@@ -12,7 +12,7 @@ import samples from "~/lib/cli-fixtures/samples.json";
 import { codesOfExit, commandShort, docsPage, flagUsage, REFERENCE, type Command, type DocsPage, type Flag } from "~/lib/docs/docs";
 import { GUIDES, type GuideSlug } from "~/lib/docs/guides";
 import { docsSlugs } from "~/lib/docs/slugs.mjs";
-import { EXPERIMENTAL } from "~/lib/cli";
+import { EXPERIMENTAL, EXPERIMENTAL_FLAGS } from "~/lib/cli";
 import { EXIT_CODES, say } from "~/lib/facts";
 import { dictionaries, isLocale, type Locale } from "~/lib/i18n";
 import { pageMetadata } from "~/lib/metadata";
@@ -70,7 +70,8 @@ function guideArticle(lang: Locale, slug: GuideSlug) {
 }
 
 /** A table of flags: the global ones on output and JSON, a command's own on its page. */
-function FlagTable({ lang, flags, label }: { lang: Locale; flags: readonly Flag[]; label: string }) {
+function FlagTable({ lang, path, flags, label }: { lang: Locale; path: string; flags: readonly Flag[]; label: string }) {
+  const t = dictionaries[lang].docsPages.cmd;
   const cols = dictionaries[lang].docsPages.cmd.flagCols;
   // Each type's form in plain words, for a reader new to flags (bool, string, int, duration).
   const typeForms = dictionaries[lang].docsPages.cmd.types as Record<string, string>;
@@ -93,6 +94,12 @@ function FlagTable({ lang, flags, label }: { lang: Locale; flags: readonly Flag[
                 <code>
                   {flag.shorthand ? `-${flag.shorthand}, ` : ""}--{flag.name}
                 </code>
+                {EXPERIMENTAL_FLAGS.includes(`${path} --${flag.name}`) ? (
+                  <>
+                    {" "}
+                    <Badge variant="warning">{t.experimental}</Badge>
+                  </>
+                ) : null}
               </TableHead>
               <TableCell data-h={cols[1]}>
                 <code className="nw">{flag.type}</code>
@@ -163,7 +170,7 @@ function commandArticle(lang: Locale, command: Command) {
         ) : null}
         <section aria-labelledby="flags">
           <h2 id="flags">{t.flagsH}</h2>
-          {command.flags.length ? <FlagTable lang={lang} flags={command.flags} label={`${t.flagsH}: toolips ${command.path}`} /> : <p>{t.noFlags}</p>}
+          {command.flags.length ? <FlagTable lang={lang} path={command.path} flags={command.flags} label={`${t.flagsH}: toolips ${command.path}`} /> : <p>{t.noFlags}</p>}
         </section>
         <section aria-labelledby="output">
           <h2 id="output">{t.outputH}</h2>
@@ -239,7 +246,7 @@ function outputArticle(lang: Locale) {
         <section aria-labelledby="global-flags">
           <h2 id="global-flags">{t.globalH}</h2>
           <p>{t.globalText}</p>
-          <FlagTable lang={lang} flags={REFERENCE.global_flags} label={t.globalH} />
+          <FlagTable lang={lang} path="toolips" flags={REFERENCE.global_flags} label={t.globalH} />
         </section>
       </>
     ),
