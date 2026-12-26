@@ -8,6 +8,7 @@ import { dictionaries } from "~/lib/i18n";
 const read = (path: string) => readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8");
 const header = read("components/SiteHeader.tsx");
 const css = read("app/site.css");
+const home = read("app/[lang]/page.tsx");
 /** The GitHub link of the header bar, from its <a to its </a>. */
 const ghLink = (() => {
   const at = header.indexOf('className="icon-btn gh-btn');
@@ -93,5 +94,18 @@ describe("header GitHub control", () => {
     const actions = css.match(/\.head-actions\{[^}]*\}/)?.[0] ?? "";
     expect(actions).toMatch(/gap:var\(--space-2\)/);
     expect(css).not.toMatch(/\.head-actions *> *[^{]*\{[^}]*margin/);
+  });
+
+  it("home page: no install button in the hero, the closing button reads Download, three download controls in all", () => {
+    const hero = home.slice(home.indexOf("<Hero"), home.indexOf("proof={", home.indexOf("<Hero")));
+    expect(hero).not.toMatch(/\/download|chrome\.install/);
+    expect(hero).toMatch(/actions=\{\s*<Button href="#catalog"/);
+    expect(home).not.toMatch(/chrome\.install/);
+    const close = home.slice(home.indexOf('className="close-actions"'));
+    expect(close).toMatch(/^[^]*?<Button href=\{page\("\/download"\)\} shape="pill" size="xl" iconLeft="download">\s*\{d\.chrome\.nav\.download\}/);
+    // The header button plus the two on the page: the details link under the install line and the closing button.
+    expect(home.match(/page\("\/download"\)/g)).toHaveLength(2);
+    expect(home).toMatch(/page\("\/download"\)\} shape="pill" size="lg" variant="secondary" iconLeft="arrow-right">\s*\{t\.installMore\}/);
+    expect(header.match(/\{t\.nav\.download\}/g)).toHaveLength(2);
   });
 });

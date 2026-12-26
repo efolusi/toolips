@@ -110,14 +110,9 @@ export default async function HomePage(props: LangParams) {
           title={t.h1}
           sub={say(lang, t.sub)}
           actions={
-            <>
-              <Button href={page("/download")} shape="pill" size="xl" iconLeft="download">
-                {d.chrome.install}
-              </Button>
-              <Button href="#catalog" shape="pill" size="xl" variant="secondary" iconLeft="arrow-down-right">
-                {t.browse}
-              </Button>
-            </>
+            <Button href="#catalog" shape="pill" size="xl" variant="secondary" iconLeft="arrow-down-right">
+              {t.browse}
+            </Button>
           }
           proof={
             <span className="proof">
@@ -295,7 +290,7 @@ export default async function HomePage(props: LangParams) {
             <SectionHead title={t.closeH} lede={say(lang, t.closeLead)} />
             <div className="close-actions">
               <Button href={page("/download")} shape="pill" size="xl" iconLeft="download">
-                {d.chrome.install}
+                {d.chrome.nav.download}
               </Button>
               <Button href={page("/docs")} shape="pill" size="xl" variant="secondary" iconLeft="book-open">
                 {d.chrome.readDocs}
