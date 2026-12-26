@@ -250,7 +250,9 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-search{display:grid;gap:var(--space-2)}
 .cat-search label{font-size:var(--text-md);font-weight:var(--weight-semibold)}
 .cat-field{display:flex;align-items:center;gap:var(--space-2);height:var(--control-h-lg);padding:0 var(--space-3);border:1px solid var(--border-control);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-muted);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
-.cat-field:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
+/* a focused field shows one line: Meridian's ring (a gap, then the ring) stands outside the field, so the field's own
+   border steps aside while it shows */
+.cat-field:focus-within{border-color:transparent;box-shadow:var(--focus-ring)}
 .cat-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:var(--text-lg);color:var(--text-primary);outline:none;appearance:none}
 .cat-field input:focus-visible,.docs-search__field input:focus-visible{box-shadow:none;outline:none}
 .cat-field input::-webkit-search-cancel-button{appearance:none}
@@ -587,7 +589,7 @@ html:not(.mo-js) .docs-copy{display:none}
 @media (min-width:64rem){.docs-hero .ef-hero__inner{grid-template-rows:repeat(5,auto)}.docs-hero .ef-hero__title{grid-row:1}.docs-hero .ef-hero__sub{grid-row:2}.docs-hero .ef-hero__proof{grid-row:3}.docs-hero .ef-hero__visual{grid-row:1 / 4;align-self:stretch;justify-self:end;height:0;min-height:100%}.docs-hero .ef-hero__visual .hero-pic,.docs-hero .ef-hero__visual .art{height:100%}.docs-hero .ef-hero__visual .art svg{height:100%;width:auto}}
 .docs-search__label{display:block;margin-block-end:var(--space-2);font-weight:var(--weight-semibold)}
 .docs-search__field{display:flex;align-items:center;gap:var(--space-2);min-height:var(--control-h-md);padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-muted)}
-.docs-search__field:focus-within{box-shadow:var(--focus-ring)}
+.docs-search__field:focus-within{border-color:transparent;box-shadow:var(--focus-ring)}
 .docs-search__field input{flex:1;min-width:0;min-height:var(--tap-min);border:0;background:none;color:var(--text-primary);font:inherit;outline:none}
 .docs-search__hint{margin:var(--space-2) 0 0}
 .docs-search__list{position:absolute;inset-inline:0;z-index:5;margin:var(--space-1) 0 0;padding:var(--space-1);list-style:none;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);box-shadow:var(--shadow-lg)}
