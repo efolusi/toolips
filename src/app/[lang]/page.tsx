@@ -9,7 +9,6 @@ import { Button } from "@efolusi/meridian/forms/Button.js";
 import { Icon } from "@efolusi/meridian/icons/Icon.js";
 import { Counter } from "@efolusi/meridian/marketing/Counter.js";
 import { Hero } from "@efolusi/meridian/marketing/Hero.js";
-import { Marquee } from "@efolusi/meridian/marketing/Marquee.js";
 import { PostCard } from "@efolusi/meridian/marketing/PostCard.js";
 import { Section, SectionHead } from "@efolusi/meridian/marketing/Section.js";
 import { Stage } from "@efolusi/meridian/marketing/Stage.js";
@@ -133,8 +132,6 @@ export default async function HomePage(props: LangParams) {
           }
         />
       </Section>
-
-      <Marquee label={t.marqueeLabel} items={[...t.marquee]} />
 
       <Section id="catalog">
         <SectionHead title={t.catH} lede={say(lang, t.catLead)} />

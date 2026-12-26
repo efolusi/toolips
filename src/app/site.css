@@ -228,11 +228,6 @@ html:not(.mo-js) .theme-btn{display:none}
 .hero-band .ef-hero__sub code{color:var(--tone-band-strong-on-fill)}
 .page-band .ef-hero{padding-block:var(--space-10) var(--space-12)}
 .hero-pic{width:100%}
-/* the strip under the home hero stands still and moves only under the pointer; it has no start or stop button
-   (Meridian 2.18.0's Marquee always writes one, so it is not shown) */
-.ef-marquee__pause{display:none}
-.ef-marquee .ef-marquee__track{animation-play-state:paused}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.ef-marquee:hover .ef-marquee__track{animation-play-state:running}}
 /* Meridian's Thread takes its message index as an inline property; here it comes from the position */
 .ef-thread__msg:nth-child(1){--ef-thread-i:0}.ef-thread__msg:nth-child(2){--ef-thread-i:1}.ef-thread__msg:nth-child(3){--ef-thread-i:2}.ef-thread__msg:nth-child(4){--ef-thread-i:3}
 /* Meridian 2.18.0's ToolCall writes its state in English. On the Indonesian page the word is hidden (out of the
@@ -257,7 +252,7 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-field{display:flex;align-items:center;gap:var(--space-2);height:var(--control-h-lg);padding:0 var(--space-3);border:1px solid var(--border-control);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-muted);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
 .cat-field:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
 .cat-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:var(--text-lg);color:var(--text-primary);outline:none;appearance:none}
-.cat-field input:focus-visible{box-shadow:none}
+.cat-field input:focus-visible,.docs-search__field input:focus-visible{box-shadow:none;outline:none}
 .cat-field input::-webkit-search-cancel-button{appearance:none}
 .cat-field input::placeholder{color:var(--text-muted)}
 .cat-chips,.cat-kinds{display:flex;flex-wrap:wrap;gap:var(--space-2)}
@@ -272,10 +267,14 @@ html:not(.mo-js) .cat-bar{display:none}
 /* three columns; documents, the longest kind, spans two with its list in two columns, so rows stay even */
 .cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 .cat-cell>.ef-feature-card{height:100%}
-.cat-cell[data-kind="documents"]{grid-column:span 2}
-.cat-cell[data-kind="documents"] .cat-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-6)}
+/* The documents card takes two of the three columns only beside other cards: alone (filtered to documents), or where
+   the grid has two columns, it is a box as wide as every other card, never the full row. */
+@media (min-width:1101px){
+  .cat-cell[data-kind="documents"]:has(~.cat-cell:not([hidden])){grid-column:span 2}
+  .cat-cell[data-kind="documents"]:has(~.cat-cell:not([hidden])) .cat-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-6)}
+}
 @media (max-width:1100px){.cat-grid.ef-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.cat-grid.ef-feature-grid{grid-template-columns:minmax(0,1fr)}.cat-cell[data-kind="documents"]{grid-column:auto}.cat-cell[data-kind="documents"] .cat-list{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.cat-grid.ef-feature-grid{grid-template-columns:minmax(0,1fr)}}
 .cat-cell{display:grid;min-width:0}
 .cat-cell[hidden]{display:none}
 .cat-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
@@ -284,6 +283,9 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-item a code{grid-column:2;font-family:var(--font-mono);font-size:var(--text-sm);color:inherit;opacity:.82;background:none;border:0;padding:0}
 @media (hover:hover){.cat-item a:hover{background:color-mix(in oklab,currentColor 8%,transparent);color:inherit}}
 .cat-item a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* the Experimental tag sits inside the row, under its command, so the hover ground holds the title, the command and the
+   tag; it is as far from the command as the row's padding */
+.cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-2)}
 .cat-name{font-weight:var(--weight-semibold);font-size:var(--text-md)}
 .cat-soon{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
 .cat-soon .cat-row{padding-block:var(--space-1)}
@@ -315,6 +317,12 @@ html:not(.mo-js) .cat-bar{display:none}
 .wrap-term .ef-term__line{white-space:pre-wrap}
 /* every run shows whole: no terminal on the site scrolls inside itself */
 .ef-term .ef-term__body{max-height:none!important}
+/* A terminal in a page card keeps the card's padding on all four sides: the padding at the card's edges, and the same
+   space to the part beside it. Its corner is radius-sm: at 24 to 32 px of padding the card's radius minus the padding is
+   below zero, so the terminal takes the token of the card's other inner parts (the QR code). */
+.ef-card--composed[data-size="page"]>.ef-term{justify-self:stretch;margin-inline:var(--card-spacing)}
+.ef-card--composed[data-size="page"]:has(>.ef-term),.ef-card--composed[data-size="page"] .ef-card__content:has(>.ef-term){gap:var(--card-spacing)}
+.ef-card--composed[data-size="page"] .ef-term{border-radius:var(--radius-sm)}
 @media (max-width:760px){.stage-local{padding:var(--space-4)}.stage-term{margin-top:var(--space-4)}}
 @media (prefers-reduced-motion:no-preference){.mo-js .stage-local .stage-term{opacity:0;translate:var(--space-8) 0;transition:opacity 500ms var(--ease-enter),translate 500ms var(--ease-enter)}.mo-js .seen .stage-local .stage-term{opacity:1;translate:0 0}}
 .points{display:grid;gap:var(--space-6);margin:0;padding:0;list-style:none}
@@ -356,7 +364,7 @@ html:not(.mo-js) .cat-bar{display:none}
 }
 .skill-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-8);align-items:center;margin-top:var(--space-16)}
 @media (max-width:1023px){.skill-split{grid-template-columns:minmax(0,1fr)}}
-.skill-card .ef-card__content{display:grid;gap:var(--space-5)}
+.skill-card .ef-card__content{display:grid}
 .agents-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
 .agents-row>span{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-md);font-weight:var(--weight-medium);color:var(--text-secondary)}
 .agents-row .brand-tile,.os-chip .brand-tile{width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm)}
@@ -418,8 +426,7 @@ html:not(.mo-js) .faq .ef-acc__content[hidden]{display:block}
 /* the closing band */
 .close-split{align-items:center}
 .close-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
-.qr-card2 .ef-card__content,.qr-card2{display:grid;gap:var(--space-4);justify-items:center}
-.qr-card2 .ef-term{width:100%}
+.qr-card2{display:grid;justify-items:center}
 .qr{width:var(--space-32);height:var(--space-32);image-rendering:pixelated;border-radius:var(--radius-sm);background:var(--sand-25)}
 @media (prefers-reduced-motion:no-preference){.mo-js .qr-card2 .qr{scale:.92;opacity:0;transition:scale 500ms var(--ease-emphasised),opacity 400ms var(--ease-enter)}.mo-js .seen .qr-card2 .qr{scale:1;opacity:1}}
 

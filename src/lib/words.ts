@@ -95,11 +95,6 @@ export const WORDS = {
       ),
       ran: w("Run by you", "Dijalankan oleh Anda"),
     },
-    marqueeLabel: w("What it does today", "Yang sudah bisa dikerjakan"),
-    marquee: w(
-      ["PDF", "Images", "QR codes", "Checksums", "TLS", "DNS", "Email records", "JWT", "For AI agents"],
-      ["PDF", "Gambar", "Kode QR", "Checksum", "TLS", "DNS", "Catatan email", "JWT", "Untuk agen AI"],
-    ),
     catH: w("Pick a job, run one line", "Pilih tugasnya, jalankan satu baris"),
     catLead: w(
       "{n} tools work today in Toolips {version}. New kinds of files join the catalog release by release, each one marked Coming soon until it ships.",
