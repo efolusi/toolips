@@ -81,7 +81,6 @@ describe("header, to the product-site header standard (2026-12-26)", () => {
     expect(css).toMatch(/\n\.icon-btn\{width:var\(--tap-min\)\}/);
     expect(css).toMatch(/\n\.lang-btn\{padding:0 10px\}/);
     expect(css).toMatch(/\n\.site-header \.head-dl\{height:var\(--tap-min\);padding-inline:var\(--space-4\);border-radius:var\(--radius-md\)\}/);
-    expect(css).toMatch(/\n\.site-header \.head-dl svg\{width:var\(--icon-lg\);height:var\(--icon-lg\)\}/);
     expect(themeButton.split('"')[1]!.split(" ")).toContain("icon-btn");
   });
 

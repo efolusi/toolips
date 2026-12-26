@@ -175,7 +175,6 @@ button:disabled{cursor:not-allowed}
 .icon-btn{width:var(--tap-min)}
 .lang-btn{padding:0 10px}
 .site-header .head-dl{height:var(--tap-min);padding-inline:var(--space-4);border-radius:var(--radius-md)}
-.site-header .head-dl svg{width:var(--icon-lg);height:var(--icon-lg)}
 .menu-btn{display:none}
 .icon-btn .sun{display:none}
 [data-theme="dark"] .icon-btn .sun{display:inline-flex}[data-theme="dark"] .icon-btn .moon{display:none}
