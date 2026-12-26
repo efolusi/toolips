@@ -1,8 +1,8 @@
 "use client";
 
-// The header of every page: the logo, the six pages, the language switch, the theme switch and the GitHub icon.
-// No install button: the Download page is in the nav already.
-// Below 1024 px the pages and GitHub move into a menu that the menu button opens; Escape closes it and puts
+// The header of every page: the logo, five pages, the language switch, the theme switch, the GitHub icon and
+// the filled Download button (the Download page has no nav link of its own).
+// Below 1024 px the pages, GitHub and Download move into a menu that the menu button opens; Escape closes it and puts
 // the focus back on the button. The theme switch stores the reader's choice (src/lib/theme-script.ts reads it).
 
 import { Button } from "@efolusi/meridian/forms/Button.js";
@@ -18,9 +18,9 @@ import { localizedPath } from "~/lib/locale-routing";
 import { otherLocale, type Locale } from "~/lib/locales";
 import { THEME_STORAGE_KEY } from "~/lib/theme-script";
 
-/** The pages of the header, in its order, by their path under the language. */
-export const NAV_PAGES = ["", "/tools", "/pricing", "/compare", "/docs", "/download"] as const;
-const NAV_KEYS = { "": "home", "/tools": "tools", "/pricing": "pricing", "/compare": "compare", "/docs": "docs", "/download": "download" } as const;
+/** The pages of the header nav, in its order, by their path under the language. The Download page is the filled button. */
+export const NAV_PAGES = ["", "/tools", "/pricing", "/compare", "/docs"] as const;
+const NAV_KEYS = { "": "home", "/tools": "tools", "/pricing": "pricing", "/compare": "compare", "/docs": "docs" } as const;
 
 /** What the GitHub tooltip does: Escape hides it (WCAG 1.4.13, focus stays put); a new hover or focus shows it again. */
 export type TipEvent = "escape" | "enter" | "leave";
@@ -118,6 +118,9 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
           >
             <Icon name="github" size={20} />
           </a>
+          <Button href={localizedPath(lang, "/download")} shape="pill" size="md" iconLeft="download" className="hide-s">
+            {t.nav.download}
+          </Button>
           <button ref={menu} className="menu-btn" type="button" aria-label={t.menu} aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
             <Icon name="menu" size={20} />
           </button>
@@ -127,6 +130,9 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
         <div className="wrap">
           <nav aria-label={t.mainNav}>{links}</nav>
           <div className="mnav-actions">
+            <Button href={localizedPath(lang, "/download")} shape="pill" size="lg" iconLeft="download" fullWidth>
+              {t.nav.download}
+            </Button>
             <Button href={REPO_URL} variant="secondary" shape="pill" size="lg" iconLeft="github" fullWidth>
               GitHub
             </Button>

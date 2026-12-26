@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { tipHidden } from "~/components/SiteHeader";
+import { NAV_PAGES, tipHidden } from "~/components/SiteHeader";
+import { dictionaries } from "~/lib/i18n";
 
 const read = (path: string) => readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8");
 const header = read("components/SiteHeader.tsx");
@@ -64,11 +65,18 @@ describe("header GitHub control", () => {
     expect(css).toMatch(/\n\.gh-btn:not\(:hover\):not\(:focus-visible\)::after\{visibility:hidden\}/);
   });
 
-  it("carries no install or download button: the nav's Download link is the one way there", () => {
+  it("has no Download nav link: the filled Download button in the bar and the phone menu leads there", () => {
+    expect(NAV_PAGES).toEqual(["", "/tools", "/pricing", "/compare", "/docs"]);
     expect(header).not.toMatch(/\{t\.install\}/);
-    expect(header).not.toMatch(/iconLeft="download"/);
-    expect(header).toMatch(/"\/download": "download"/);
-    expect(header.match(/localizedPath\(lang, "\/download"\)/g) ?? []).toHaveLength(0);
+    const buttons = header.match(/<Button href=\{localizedPath\(lang, "\/download"\)\} shape="pill" size="(md|lg)" iconLeft="download"[^>]*>\s*\{t\.nav\.download\}/g) ?? [];
+    expect(buttons).toHaveLength(2);
+    expect(buttons.join(" ")).not.toMatch(/variant=/);
+    expect(dictionaries.en.chrome.nav.download).toBe("Download");
+    expect(dictionaries.id.chrome.nav.download).toBe("Unduh");
+  });
+
+  it("keeps one gap between the nav links", () => {
+    expect(css).toMatch(/\n\.nav-links\{display:flex;gap:var\(--space-1\)/);
   });
 
   it("keeps one gap for every header tool", () => {
