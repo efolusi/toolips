@@ -41,7 +41,7 @@
     "security secret create": "Membuat secret acak untuk kunci API dan token",
     "security uuid create": "Membuat UUID acak (versi 4 atau 7)",
     "text decode": "Mendekode teks base64, base32, hex, URL, atau HTML",
-    "text encode": "Mengenkode teks atau file sebagai base64, base32, hex, URL, atau HTML",
+    "text encode": "Mengodekan teks atau file sebagai base64, base32, hex, URL, atau HTML",
     "text hash": "Mencetak checksum atau HMAC sebuah teks",
     "version": "Mencetak versi Toolips"
   },
