@@ -100,7 +100,7 @@ export default async function ComparePage(props: LangParams) {
         </FeatureGrid>
         <div className="close-actions">
           <Button href={localizedPath(lang, "/download")} shape="pill" size="lg" iconLeft="download">
-            {d.chrome.install}
+            {d.chrome.nav.download}
           </Button>
           <Button href={`${localizedPath(lang, "/")}#local`} shape="pill" size="lg" variant="secondary" iconLeft="lock">
             {d.home.localH}

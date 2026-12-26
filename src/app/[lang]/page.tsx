@@ -109,14 +109,9 @@ export default async function HomePage(props: LangParams) {
           title={t.h1}
           sub={say(lang, t.sub)}
           actions={
-            <>
-              <Button href={page("/download")} shape="pill" size="xl" iconLeft="download">
-                {d.chrome.install}
-              </Button>
-              <Button href="#catalog" shape="pill" size="xl" variant="secondary" iconLeft="arrow-down-right">
-                {t.browse}
-              </Button>
-            </>
+            <Button href="#catalog" shape="pill" size="xl" variant="secondary" iconLeft="arrow-down-right">
+              {t.browse}
+            </Button>
           }
           proof={
             <span className="proof">
@@ -136,6 +131,12 @@ export default async function HomePage(props: LangParams) {
       <Section id="catalog">
         <SectionHead title={t.catH} lede={say(lang, t.catLead)} />
         <CatalogSection id="home" lang={lang} />
+        {/* The tools page left the header nav (header standard, 2026-12-26): this is its link from the Product page. */}
+        <div className="cat-all">
+          <Button href={page("/tools")} shape="pill" size="lg" variant="secondary" iconLeft="arrow-right">
+            {t.catAll}
+          </Button>
+        </div>
       </Section>
 
       <Section tone="band" className="split-band" id="local">
@@ -290,7 +291,7 @@ export default async function HomePage(props: LangParams) {
             <SectionHead title={t.closeH} lede={say(lang, t.closeLead)} />
             <div className="close-actions">
               <Button href={page("/download")} shape="pill" size="xl" iconLeft="download">
-                {d.chrome.install}
+                {d.chrome.nav.download}
               </Button>
               <Button href={page("/docs")} shape="pill" size="xl" variant="secondary" iconLeft="book-open">
                 {d.chrome.readDocs}

@@ -44,7 +44,7 @@ describe("touch targets on a phone", () => {
   });
 
   it("give the header buttons, the chips, the catalog rows and the footer links 44 px", () => {
-    expect(css).toMatch(/@media \(pointer:coarse\),\(max-width:760px\)\{\.icon-btn,\.lang-btn,\.menu-btn\{min-width:var\(--tap-min\);height:var\(--tap-min\)\}\}/);
+    expect(css).toMatch(/\n\.icon-btn,\.lang-btn,\.menu-btn\{[^}]*min-width:var\(--tap-min\);height:var\(--tap-min\);/);
     expect(css).toMatch(/\.cat-chip\{min-height:var\(--tap-min\)\}/);
     expect(rule(".cat-item a,.cat-row")).toMatch(/min-height:var\(--tap-min\)/);
     expect(css).toMatch(/@media \(max-width:760px\)\{\.foot-col a\{min-height:var\(--tap-min\)\}\}/);
