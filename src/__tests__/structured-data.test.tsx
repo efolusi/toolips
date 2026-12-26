@@ -81,7 +81,7 @@ describe.each(LOCALES)("the structured data in %s", (lang) => {
 
   it("names the pages as the header does", async () => {
     const items = (await ldOf("/tools", lang)).itemListElement as Node[];
-    expect(items[1]!.name).toBe(dictionaries[lang].chrome.nav.tools);
+    expect(items[1]!.name).toBe(dictionaries[lang].footer.tools);
   });
 
   it("the 404 stands for every missing address and carries none", async () => {

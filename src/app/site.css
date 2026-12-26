@@ -151,7 +151,7 @@ button:disabled{cursor:not-allowed}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:var(--z-sticky);background:color-mix(in oklab,var(--surface-page) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-default)}
-.bar{display:flex;align-items:center;gap:var(--space-6);min-height:var(--space-16)}
+.bar{display:flex;align-items:center;gap:var(--space-6);min-height:calc(var(--space-16) + var(--space-3))}
 .logo{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--text-primary);text-decoration:none;font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--text-2xl);letter-spacing:var(--tracking-tight);min-height:var(--tap-min)}
 @media (hover:hover){.logo:hover{color:var(--text-primary)}}
 .logo .tl-logo{width:var(--space-8);height:var(--space-8);flex-shrink:0}
@@ -161,38 +161,46 @@ button:disabled{cursor:not-allowed}
 .tl-logo__ink{fill:var(--tl-logo-ink)}
 /* the menu stands at the left, 32 px after the wordmark (the bar's gap and this margin); the tools stand at the right */
 .nav-links{display:flex;gap:var(--space-1);margin-inline-start:var(--space-2)}
-.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:var(--text-md);font-weight:var(--weight-medium);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);min-height:var(--control-h-md);display:inline-flex;align-items:center;transition-property:color,background-color;transition-duration:var(--dur-fast)}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:var(--text-md);font-weight:var(--weight-medium);padding:10px 14px;border-radius:var(--radius-sm);min-height:var(--control-h-md);display:inline-flex;align-items:center;transition-property:color,background-color;transition-duration:var(--dur-fast)}
 @media (hover:hover){.nav-links a:hover{color:var(--text-primary);background:var(--surface-sunken)}}
 .nav-links a[aria-current="page"]{color:var(--text-primary);font-weight:var(--weight-semibold);box-shadow:inset 0 -2px 0 var(--accent-edge);border-radius:var(--radius-sm) var(--radius-sm) 0 0}
 .nav-links a[aria-current="page"]:focus-visible{box-shadow:inset 0 -2px 0 var(--accent-edge),var(--focus-ring)}
+.cat-all{display:flex;justify-content:center;margin-top:var(--space-6)}
 .head-actions{display:flex;align-items:center;gap:var(--space-2);margin-inline-start:auto}
-.icon-btn,.lang-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-width:var(--control-h-md);height:var(--control-h-md);padding:0 var(--space-2);border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-secondary);font:inherit;font-size:var(--text-md);font-weight:var(--weight-semibold);text-decoration:none;transition-property:background-color,color,scale;transition-duration:var(--dur-fast);transition-timing-function:var(--ease-enter)}
+/* the header tools (header standard, 2026-12-26): 44 px boxes, a 1 px control edge, corner --radius-md, 20 px icons */
+.icon-btn,.lang-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-width:var(--tap-min);height:var(--tap-min);padding:0;border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-secondary);font:inherit;font-size:var(--text-sm);font-weight:var(--weight-semibold);text-decoration:none;transition-property:background-color,color,scale;transition-duration:var(--dur-fast);transition-timing-function:var(--ease-enter)}
 @media (hover:hover){.icon-btn:hover,.lang-btn:hover,.menu-btn:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .icon-btn:active,.lang-btn:active,.menu-btn:active{background:var(--state-pressed);scale:var(--motion-press)}
+.icon-btn{width:var(--tap-min)}
+.lang-btn{padding:0 10px}
+.site-header .head-dl{height:var(--tap-min);padding-inline:var(--space-4);border-radius:var(--radius-md)}
 .menu-btn{display:none}
 .icon-btn .sun{display:none}
 [data-theme="dark"] .icon-btn .sun{display:inline-flex}[data-theme="dark"] .icon-btn .moon{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .icon-btn .sun{display:inline-flex}:root:not([data-theme="light"]) .icon-btn .moon{display:none}}
 /* the theme switch only works with a script, so it shows only with one */
 html:not(.mo-js) .theme-btn{display:none}
-/* the GitHub icon has no word, so its name shows as a tooltip on hover and on keyboard focus (a title shows on hover only) */
-.gh-btn{position:relative}
-.gh-btn::after{content:attr(data-tip);position:absolute;top:100%;border-top:var(--space-1) solid transparent;background-clip:padding-box;inset-inline-start:50%;translate:-50% 0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--text-primary);color:var(--surface-page);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;opacity:0;transition:opacity var(--dur-fast) var(--ease-enter)}
-@media (hover:hover){.gh-btn:hover::after{opacity:1}}
-.gh-btn:focus-visible::after{opacity:1}
+/* each header tool shows its name as a tooltip on hover and on keyboard focus (a title shows on hover only) */
+.tip{position:relative}
+.tip::after{content:attr(data-tip);position:absolute;top:100%;border-top:var(--space-1) solid transparent;background-clip:padding-box;inset-inline-start:50%;translate:-50% 0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--text-primary);color:var(--surface-page);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;opacity:0;transition:opacity var(--dur-fast) var(--ease-enter)}
+@media (hover:hover){.tip:hover::after{opacity:1}}
+.tip:focus-visible::after{opacity:1}
 /* hidden it takes no pointer, so it cannot hold a hover; shown, the pointer can move onto it (the clear top border bridges the gap); Escape hides it */
-.gh-btn:not(:hover):not(:focus-visible)::after{visibility:hidden}
-.gh-btn[data-tip-off]::after{opacity:0;visibility:hidden}
+.tip:not(:hover):not(:focus-visible)::after{visibility:hidden}
+.tip[data-tip-off]::after{opacity:0;visibility:hidden}
 .mnav{border-top:1px solid var(--border-default);background:var(--surface-page);padding:var(--space-4) 0 var(--space-6)}
 .mnav[hidden]{display:none}
 .mnav nav{display:grid}
 .mnav nav a{color:var(--text-primary);text-decoration:none;font-size:var(--text-xl);font-weight:var(--weight-medium);min-height:var(--space-12);display:flex;align-items:center;border-bottom:1px solid var(--border-default)}
 .mnav nav a[aria-current="page"]{color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
 .mnav-actions{display:grid;gap:var(--space-3);margin-top:var(--space-6)}
-@media (max-width:1023px){.nav-links,.hide-s{display:none}html.mo-js .menu-btn{display:inline-flex}}
+.mnav-tools{display:flex;gap:var(--space-2)}
+.mnav-tools .hide-s{display:inline-flex}
+.mnav-tools .theme-btn{display:inline-flex}
+html:not(.mo-js) .mnav-tools .theme-btn{display:none}
+@media (max-width:859px){.nav-links,.head-actions>.hide-s{display:none}html.mo-js .menu-btn{display:inline-flex}html:not(.mo-js) .head-actions>.lang-btn{display:inline-flex}}
 /* without a script the menu cannot open, so the phone header keeps its links in a row that scrolls */
-@media (max-width:1023px){html:not(.mo-js) .nav-links{display:flex;overflow-x:auto;margin-inline-start:0}html:not(.mo-js) .bar{flex-wrap:wrap}}
-@media (pointer:coarse),(max-width:760px){.icon-btn,.lang-btn,.menu-btn{min-width:var(--tap-min);height:var(--tap-min)}}
+@media (max-width:859px){html:not(.mo-js) .nav-links{display:flex;overflow-x:auto;margin-inline-start:0}html:not(.mo-js) .bar{flex-wrap:wrap}}
 
 /* brand tiles: a real logo on a light tile in both themes */
 .brand-tile{display:inline-flex;align-items:center;justify-content:center;width:var(--space-10);height:var(--space-10);border-radius:var(--radius-md-minus);background:var(--sand-25);border:1px solid var(--sand-200);flex-shrink:0}

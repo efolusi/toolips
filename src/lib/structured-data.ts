@@ -28,7 +28,7 @@ const SOFTWARE = `${SITE_URL}/#software`;
 /** The pages that carry a breadcrumb, by their path under the language, with the name the header gives them. */
 function pageName(lang: Locale, path: string): string | null {
   const nav = dictionaries[lang].chrome.nav;
-  const product: Record<string, string> = { "/tools": nav.tools, "/pricing": nav.pricing, "/compare": nav.compare, "/docs": nav.docs, "/download": nav.download };
+  const product: Record<string, string> = { "/tools": dictionaries[lang].footer.tools, "/pricing": nav.pricing, "/compare": nav.compare, "/docs": nav.docs, "/download": nav.download };
   if (path in product) return product[path]!;
   const legal = (Object.keys(LEGAL_ROUTES) as LegalPage[]).find((page) => LEGAL_ROUTES[page] === path);
   return legal ? LEGAL_DOCS[legal][lang].title : null;

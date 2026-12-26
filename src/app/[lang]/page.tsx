@@ -134,6 +134,12 @@ export default async function HomePage(props: LangParams) {
       <Section id="catalog">
         <SectionHead title={t.catH} lede={say(lang, t.catLead)} />
         <CatalogSection id="home" lang={lang} />
+        {/* The tools page left the header nav (header standard, 2026-12-26): this is its link from the Product page. */}
+        <div className="cat-all">
+          <Button href={page("/tools")} shape="pill" size="lg" variant="secondary" iconLeft="arrow-right">
+            {t.catAll}
+          </Button>
+        </div>
       </Section>
 
       <Section tone="band" className="split-band" id="local">
