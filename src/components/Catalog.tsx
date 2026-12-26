@@ -181,12 +181,12 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
                           <Icon name="circle-check" size={16} className="cat-ok" />
                           <span className="cat-name">{tool.name[lang]}</span>
                           <code>{tool.cmd}</code>
+                          {experimental.includes(tool.cmd!) ? (
+                            <Badge variant="warning" size="page" className="cat-flag">
+                              {words.experimental}
+                            </Badge>
+                          ) : null}
                         </a>
-                        {experimental.includes(tool.cmd!) ? (
-                          <Badge variant="warning" size="page">
-                            {words.experimental}
-                          </Badge>
-                        ) : null}
                       </li>
                     ) : (
                       <li key={tool.id} className="cat-item cat-soon" data-state="soon" hidden={!tools[i]}>
