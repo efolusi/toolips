@@ -23,6 +23,14 @@ describe("the dividers of the site's tables", () => {
     expect(rule?.[1]).toBe("background:var(--accent-subtle);border-bottom-color:var(--accent-edge)");
   });
 
+  it("on a phone a stacked row carries one divider, and the reset of its cells beats the matrix rule", () => {
+    const phone = [...css.matchAll(/@media \(max-width:760px\)\{([\s\S]*?)\n\}/g)].map((m) => m[1]!).find((block) => block.includes(".stack-table thead")) ?? "";
+    expect(phone).toContain(".stack-table tr{display:grid;padding:var(--space-3) 0;border-bottom:1px solid var(--border-default)}");
+    // .mx .ef-table td is 0,2,1; the reset must be at least as specific and come later to win.
+    expect(phone).toContain(".mx .stack-table :is(td,th){border:0;");
+    expect(css.indexOf(".mx .stack-table :is(td,th)")).toBeGreaterThan(css.indexOf(".mx .ef-table th,.mx .ef-table td{"));
+  });
+
   it("a legal table's cells all carry the divider", () => {
     expect(css).toContain(".prose th,.prose td{text-align:start;vertical-align:top;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border-default)}");
   });
