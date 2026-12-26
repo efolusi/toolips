@@ -79,7 +79,7 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
   it("the home page and the tools page list every available tool with its command, and mark the rest Coming soon", async () => {
     for (const path of ["/", "/tools"]) {
       const markup = await page(path, lang);
-      for (const tool of AVAILABLE_TOOLS) expect(markup, `${path} ${tool.cmd}`).toContain(`<code>${tool.cmd}</code>`);
+      for (const tool of AVAILABLE_TOOLS) expect(markup, `${path} ${tool.cmd}`).toContain(`<code class="ef-integrations__code">${tool.cmd}</code>`);
       expect(readable(markup)).toContain(dictionaries[lang].chrome.soon);
     }
   });

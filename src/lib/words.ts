@@ -218,17 +218,12 @@ export const WORDS = {
   },
 
   catalog: {
-    all: w("All", "Semua"),
     now: w("Available now", "Sudah tersedia"),
     find: w("Find a tool", "Cari alat"),
     findHint: w("merge, resize, qr, dns", "merge, resize, qr, dns"),
-    availability: w("Show tools", "Tampilkan alat"),
-    kinds: w("Kinds of file", "Jenis file"),
+    kinds: w("Kinds of tool", "Jenis alat"),
     none: w("No tool by that name yet. Try another word, or show every kind.", "Belum ada alat dengan nama itu. Coba kata lain, atau tampilkan semua jenis."),
     showAll: w("Show every kind", "Tampilkan semua jenis"),
-    count: w("{a} available", "{a} tersedia"),
-    more: w("Show all {a}", "Tampilkan semua {a}"),
-    shown: w("{a} available tools shown", "{a} alat tersedia ditampilkan"),
     experimental: w("Experimental", "Eksperimental"),
   },
 
@@ -243,7 +238,7 @@ export const WORDS = {
       "One command line for many kinds of files. {n} tools work in {version}; the rest of each kind is marked Coming soon.",
       "Satu command line untuk banyak jenis file. {n} alat sudah jalan di {version}; sisanya di setiap jenis bertanda Segera hadir.",
     ),
-    kindsH: w("By kind of file", "Menurut jenis file"),
+    kindsH: w("By kind of tool", "Menurut jenis alat"),
     everyH: w("Every command of {version}", "Setiap perintah {version}"),
     everyLead: w(
       "The {n} tools and `agent skill install`, straight from `toolips schema`: what each does, whether it writes, and whether it gives one result per file.",

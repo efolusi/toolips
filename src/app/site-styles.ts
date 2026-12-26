@@ -24,6 +24,7 @@ import "@efolusi/meridian/marketing/Thread.css";
 import "@efolusi/meridian/marketing/PostCard.css";
 import "@efolusi/meridian/marketing/Marquee.css";
 import "@efolusi/meridian/marketing/FeatureCard.css";
+import "@efolusi/meridian/marketing/IntegrationGrid.css";
 import "@efolusi/meridian/marketing/Reveal.css";
 import "@efolusi/meridian/marketing/Stage.css";
 import "@efolusi/meridian/marketing/Counter.css";

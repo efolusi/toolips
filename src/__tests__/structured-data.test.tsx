@@ -141,7 +141,7 @@ describe("GET /llms.txt", () => {
     expect(text).toContain("## The 40 tools of v1.1.1, by kind");
     expect(AVAILABLE_TOOLS).toHaveLength(40);
     for (const tool of AVAILABLE_TOOLS) expect(text).toContain(`- \`toolips ${tool.cmd}\`: ${tool.name.en}`);
-    for (const kind of ["### Documents and PDFs", "### Images", "### QR codes", "### Checksums", "### Network checks", "### Security", "### Data files"]) expect(text).toContain(kind);
+    for (const kind of ["### Documents and PDFs", "### Images", "### Files and checksums", "### Data files", "### Text", "### Network checks", "### Security"]) expect(text).toContain(kind);
     expect(text).not.toContain("### Media");
     expect(text).toContain(`(${BASE}/en/docs)`);
     expect(text).toContain("(https://github.com/sgnd/toolips#readme)");

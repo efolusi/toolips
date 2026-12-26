@@ -248,60 +248,9 @@ html:not(.mo-js) .theme-btn{display:none}
 }
 @keyframes rise-art{from{opacity:0;translate:0 16px;scale:var(--motion-enter-scale-lg)}}
 
-/* the catalog: search, availability chips, kind chips, then the FeatureGrid by kind. The bar needs a script to
-   work, so it shows only with one; without, every tool shows. */
-.cat-bar{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:var(--space-4) var(--space-6);align-items:end;margin-bottom:var(--space-8)}
-html:not(.mo-js) .cat-bar{display:none}
-.cat-search{display:grid;gap:var(--space-2)}
-.cat-search label{font-size:var(--text-md);font-weight:var(--weight-semibold)}
-.cat-field{display:flex;align-items:center;gap:var(--space-2);height:var(--control-h-lg);padding:0 var(--space-3);border:1px solid var(--border-control);border-radius:var(--radius-full);background:var(--surface-card);color:var(--text-muted);transition:border-color var(--dur-fast) var(--ease-enter),box-shadow var(--dur-fast) var(--ease-enter)}
-.cat-field:focus-within{border-color:var(--accent-edge);box-shadow:var(--focus-ring)}
-.cat-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:var(--text-lg);color:var(--text-primary);outline:none;appearance:none}
-.cat-field input:focus-visible{box-shadow:none}
-.cat-field input::-webkit-search-cancel-button{appearance:none}
-.cat-field input::placeholder{color:var(--text-muted)}
-.cat-chips,.cat-kinds{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.cat-kinds{grid-column:1 / -1;position:relative}
-.cat-chip{display:inline-flex;align-items:center;min-height:var(--control-h-md);padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-secondary);font:inherit;font-size:var(--text-md);font-weight:var(--weight-semibold);transition-property:background-color,border-color,color,scale;transition-duration:var(--dur-fast);transition-timing-function:var(--ease-enter)}
-@media (hover:hover){.cat-chip:hover{border-color:var(--border-control-hover);color:var(--text-primary)}}
-.cat-chip:active{scale:var(--motion-press)}
-.cat-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
-@media (hover:hover){.cat-chip[aria-pressed="true"]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-contrast)}}
-.cat-chip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-@media (max-width:760px){.cat-bar{grid-template-columns:minmax(0,1fr)}.cat-chip{min-height:var(--tap-min)}.cat-kinds{flex-wrap:nowrap;overflow-x:auto;padding:var(--space-1) var(--space-1) var(--space-2);margin:calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0;scroll-snap-type:x proximity}.cat-kinds .cat-chip{flex:none;scroll-snap-align:start}}
-/* three columns; documents, the longest kind, spans two with its list in two columns, so rows stay even */
-.cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
-.cat-cell>.ef-feature-card{height:100%}
-.cat-cell[data-kind="documents"]{grid-column:span 2}
-.cat-cell[data-kind="documents"] .cat-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-6)}
-@media (max-width:1100px){.cat-grid.ef-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.cat-grid.ef-feature-grid{grid-template-columns:minmax(0,1fr)}.cat-cell[data-kind="documents"]{grid-column:auto}.cat-cell[data-kind="documents"] .cat-list{grid-template-columns:minmax(0,1fr)}}
-.cat-cell{display:grid;min-width:0}
-.cat-cell[hidden]{display:none}
-.cat-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
-.cat-item[hidden]{display:none}
-.cat-item a,.cat-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--space-2);align-items:center;padding:var(--space-2);margin-inline:calc(-1 * var(--space-2));border-radius:var(--radius-sm);color:inherit;text-decoration:none;min-height:var(--tap-min)}
-.cat-item a code{grid-column:2;font-family:var(--font-mono);font-size:var(--text-sm);color:inherit;opacity:.82;background:none;border:0;padding:0}
-@media (hover:hover){.cat-item a:hover{background:color-mix(in oklab,currentColor 8%,transparent);color:inherit}}
-.cat-item a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.cat-name{font-weight:var(--weight-semibold);font-size:var(--text-md)}
-.cat-soon{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
-.cat-soon .cat-row{padding-block:var(--space-1)}
-.cat-soon .cat-name{font-weight:var(--weight-medium);opacity:.85}
-.cat-ok{color:var(--status-success-text)}
-.ef-feature-card[data-tone] .cat-ok{color:currentColor}
-.cat-empty{display:grid;justify-items:start;gap:var(--space-4);padding:var(--space-8);border:1px dashed var(--border-strong);border-radius:var(--radius-lg);color:var(--text-secondary)}
-.cat-empty[hidden]{display:none}
-@media (prefers-reduced-motion:no-preference){.cat-cell.flip{transition:transform 250ms var(--ease-enter)}}
-/* the phone shows four tools a kind, with a button for the rest; without a script it shows them all */
-.cat-more-btn{display:none;align-items:center;gap:var(--space-2);align-self:flex-start;min-height:var(--tap-min);padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:var(--text-md);font-weight:var(--weight-semibold)}
-.cat-more-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.cat-more-btn[aria-expanded="true"] [data-slot="icon"]{rotate:180deg}
-@media (max-width:760px){
-  html.mo-js .cat-more-btn{display:inline-flex}
-  html.mo-js .cat-cell:not([data-open]) .cat-extra{display:none}
-  html.mo-js .cat-grid.is-searching .cat-extra:not([hidden]){display:block}
-}
+/* the catalog (Meridian's IntegrationGrid): on a phone its kind buttons and its tool rows are 44 px, as the site's
+   other controls are; Meridian raises the buttons only under a coarse pointer */
+@media (max-width:760px){.ef-integrations__chip,a.ef-integrations__tile{min-height:var(--tap-min)}}
 
 /* the asymmetric split: a wide Stage and a narrow column */
 .split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-12);align-items:center}

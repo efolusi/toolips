@@ -74,7 +74,7 @@ export default async function ToolsPage(props: LangParams) {
 
       <Section id="catalog">
         <SectionHead title={t.kindsH} lede={say(lang, d.home.catLead)} />
-        <CatalogSection id="tools" lang={lang} />
+        <CatalogSection lang={lang} />
       </Section>
 
       <Section tone="band" id="every">
