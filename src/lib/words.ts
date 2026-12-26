@@ -468,6 +468,18 @@ export const WORDS = {
         ),
         person: w("Only a person may run it for the whole computer. An agent gets `NEEDS_PERSON` (exit 6).", "Hanya orang yang boleh menjalankannya untuk seluruh komputer. Agen mendapat `NEEDS_PERSON` (exit 6)."),
       },
+      runH: w("A real run", "Hasil nyata"),
+      runText: w("A real run of Toolips {tag}, on a small picture and the PDF made from it:", "Hasil nyata Toolips {tag}, pada sebuah gambar kecil dan PDF yang dibuat darinya:"),
+      runNetwork: w(
+        "This command reaches the network, so the docs show the command only, with no output. Run it to see the answer for your host.",
+        "Perintah ini memakai jaringan, jadi dokumentasi hanya menampilkan perintahnya, tanpa keluaran. Jalankan untuk melihat jawaban bagi host Anda.",
+      ),
+      types: {
+        bool: w("on or off: add the flag to turn it on", "nyala atau mati: tambahkan flag untuk menyalakannya"),
+        string: w("text", "teks"),
+        int: w("whole number, such as 90", "bilangan bulat, seperti 90"),
+        duration: w("duration, such as 10s or 2m", "durasi, seperti 10s atau 2m"),
+      },
       flagsH: w("Flags", "Daftar flag"),
       noFlags: w("This command has no flags of its own. The global flags work on it.", "Perintah ini tidak punya flag sendiri. Flag global tetap berlaku."),
       flagCols: w(["Flag", "Type", "Default", "What it does"], ["Flag", "Jenis", "Bawaan", "Fungsinya"]),

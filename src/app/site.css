@@ -534,6 +534,7 @@ html:not(.mo-js) .docs-copy{display:none}
 .docs-copy__note{flex-basis:100%;margin:0;padding:0 var(--space-4) var(--space-3);color:var(--code-ink-bright)}
 .docs-table{margin:0 0 var(--space-4);overflow-x:auto}
 .docs-table:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.docs-type{display:block;margin-block-start:var(--space-1)}
 .docs-codes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3)}
 .docs-source{margin-block:var(--space-8) 0}
 .docs-pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-block-start:var(--space-8);padding-block-start:var(--space-6);border-top:1px solid var(--border-default)}
@@ -567,7 +568,11 @@ html:not(.mo-js) .docs-copy{display:none}
   .docs-grid{grid-template-columns:15rem minmax(0,1fr) 13rem}
   .docs-toc{display:block;grid-column:3;grid-row:1;position:sticky;top:var(--space-16);align-self:start}
 }
-.docs-search{position:relative;max-width:36rem;margin-block-start:var(--space-6)}
+.docs-search{position:relative;max-width:36rem}
+/* The docs home hero: heading, lead, then the search (Meridian's proof row). No stretched band: the rows above and
+   below the text take no free space, and the picture is held to the text column's height range. */
+.docs-hero .ef-hero__inner{grid-template-rows:auto}
+@media (min-width:64rem){.docs-hero .ef-hero__inner{grid-template-rows:repeat(5,auto)}.docs-hero .ef-hero__title{grid-row:1}.docs-hero .ef-hero__sub{grid-row:2}.docs-hero .ef-hero__proof{grid-row:3}.docs-hero .ef-hero__visual{grid-row:1 / 4;align-self:start;max-width:26rem;justify-self:end}}
 .docs-search__label{display:block;margin-block-end:var(--space-2);font-weight:var(--weight-semibold)}
 .docs-search__field{display:flex;align-items:center;gap:var(--space-2);min-height:var(--control-h-md);padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-muted)}
 .docs-search__field:focus-within{box-shadow:var(--focus-ring)}

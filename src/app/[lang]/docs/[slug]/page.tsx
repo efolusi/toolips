@@ -10,7 +10,7 @@ import { DocsShell, type Heading } from "~/components/docs/DocsShell";
 import { codesOfExit, commandShort, docsPage, flagUsage, REFERENCE, type Command, type DocsPage, type Flag } from "~/lib/docs/docs";
 import { GUIDES, type GuideSlug } from "~/lib/docs/guides";
 import { docsSlugs } from "~/lib/docs/slugs.mjs";
-import { EXIT_CODES } from "~/lib/facts";
+import { EXIT_CODES, say } from "~/lib/facts";
 import { dictionaries, isLocale, type Locale } from "~/lib/i18n";
 import { pageMetadata } from "~/lib/metadata";
 
@@ -69,6 +69,8 @@ function guideArticle(lang: Locale, slug: GuideSlug) {
 /** A table of flags: the global ones on output and JSON, a command's own on its page. */
 function FlagTable({ lang, flags, label }: { lang: Locale; flags: readonly Flag[]; label: string }) {
   const cols = dictionaries[lang].docsPages.cmd.flagCols;
+  // Each type's form in plain words, for a reader new to flags (bool, string, int, duration).
+  const typeForms = dictionaries[lang].docsPages.cmd.types as Record<string, string>;
   return (
     <div className="mx docs-table" tabIndex={0} role="region" aria-label={label}>
       <Table aria-label={label} className="stack-table">
@@ -89,8 +91,9 @@ function FlagTable({ lang, flags, label }: { lang: Locale; flags: readonly Flag[
                   {flag.shorthand ? `-${flag.shorthand}, ` : ""}--{flag.name}
                 </code>
               </TableHead>
-              <TableCell data-h={cols[1]} className="nw">
-                <code>{flag.type}</code>
+              <TableCell data-h={cols[1]}>
+                <code className="nw">{flag.type}</code>
+                {typeForms[flag.type] ? <span className="docs-type t-small">{typeForms[flag.type]}</span> : null}
               </TableCell>
               <TableCell data-h={cols[2]}>{flag.default && flag.default !== "false" ? <code>{flag.default}</code> : <span className="t-small">-</span>}</TableCell>
               <TableCell data-h={cols[3]}>{flagUsage(lang, flag)}</TableCell>
@@ -105,8 +108,10 @@ function FlagTable({ lang, flags, label }: { lang: Locale; flags: readonly Flag[
 function commandArticle(lang: Locale, command: Command) {
   const t = dictionaries[lang].docsPages.cmd;
   const tier = (t.tiers as Record<string, string>)[command.tier];
+  const example = REFERENCE.examples[command.path]!;
   const headings: Heading[] = [
     { id: "usage", text: t.usageH },
+    { id: "run", text: t.runH },
     ...(tier ? [{ id: "changes", text: t.tierH }] : []),
     { id: "flags", text: t.flagsH },
     { id: "output", text: t.outputH },
@@ -120,6 +125,21 @@ function commandArticle(lang: Locale, command: Command) {
         <section aria-labelledby="usage">
           <h2 id="usage">{t.usageH}</h2>
           <OutputBlock lang={lang} text={command.use} />
+        </section>
+        <section aria-labelledby="run">
+          <h2 id="run">{t.runH}</h2>
+          {example.output === null ? (
+            <>
+              <p>{t.runNetwork}</p>
+              <CommandBlock lang={lang} command={example.command} id="run-cmd" />
+            </>
+          ) : (
+            <>
+              <p>{say(lang, t.runText, { tag: REFERENCE.tag })}</p>
+              <CommandBlock lang={lang} command={example.command} id="run-cmd" />
+              <OutputBlock lang={lang} text={example.output} />
+            </>
+          )}
         </section>
         {tier ? (
           <section aria-labelledby="changes">

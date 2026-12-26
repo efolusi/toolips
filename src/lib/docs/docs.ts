@@ -14,7 +14,7 @@ export type Command = { path: string; id: string; type?: string; use: string; sh
 export type ErrorCode = { code: string; exit: number };
 
 /** What the generator wrote: the tag and commit it read, and what that binary printed. */
-export const REFERENCE = reference as { tag: string; commit: string; date: string; global_flags: Flag[]; commands: Command[]; codes: ErrorCode[] };
+export const REFERENCE = reference as { tag: string; commit: string; date: string; global_flags: Flag[]; commands: Command[]; codes: ErrorCode[]; examples: Record<string, { command: string; output: string | null }> };
 
 /** The groups of the side list, in order. A command type is its own group, the built-ins come last. */
 export const COMMAND_GROUPS = ["document", "image", "file", "network", "security", "agent", "builtin"] as const;

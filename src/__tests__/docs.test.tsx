@@ -18,7 +18,7 @@ import referenceId from "~/lib/docs/reference-id.json";
 import { docsSlugs, GUIDE_SLUGS } from "~/lib/docs/slugs.mjs";
 import { EXIT_CODES } from "~/lib/facts";
 import { dictionaries, LOCALES } from "~/lib/i18n";
-import { buildReference, envelopeData, parseCodes } from "../../scripts/docs-gen.mjs";
+import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, parseCodes } from "../../scripts/docs-gen.mjs";
 
 import { pageMeta, readable, renderPage } from "./site-pages";
 
@@ -65,6 +65,51 @@ describe("the reference", () => {
   });
 });
 
+describe("the real run on each command page", () => {
+  const paths = REFERENCE.commands.map((c) => c.path);
+
+  it("is one run per command, made by the generator at the tag, network commands without output", () => {
+    expect(Object.keys(REFERENCE.examples).sort()).toEqual([...paths].sort());
+    for (const command of REFERENCE.commands) {
+      const ex = REFERENCE.examples[command.path]!;
+      expect(examplePath(ex.command.replace(/^toolips /, "").split(" "), paths), ex.command).toBe(command.path);
+      const shown = EXAMPLES.find((e) => !("show" in e && e.show === false) && commandLine(e.args) === ex.command);
+      expect(shown, `${ex.command} is not a run of scripts/docs-gen.mjs`).toBeDefined();
+      if (command.type === "network") expect(ex.output, command.path).toBeNull();
+      else expect(ex.output, command.path).toMatch(/\S/);
+    }
+  });
+
+  it("agrees with every run of the same command in samples.json", () => {
+    let same = 0;
+    for (const sample of Object.values(samples)) {
+      const ex = Object.values(REFERENCE.examples).find((e) => e.command === sample.command);
+      if (!ex || sample.exit !== 0) continue;
+      expect(ex.output, sample.command).toBe(sample.output);
+      same++;
+    }
+    expect(same).toBeGreaterThanOrEqual(4);
+  });
+
+  it.each(LOCALES)("is on the command's page, the output in a block without a copy button (%s)", async (lang) => {
+    for (const command of REFERENCE.commands) {
+      const ex = REFERENCE.examples[command.path]!;
+      const markup = await page(command.path.split(" ").join("-"), lang);
+      const section = /<section aria-labelledby="run">([\s\S]*?)<\/section>/.exec(markup)![1]!;
+      expect(section.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"), command.path).toContain(ex.command);
+      if (ex.output === null) expect(section).toContain(dictionaries[lang].docsPages.cmd.runNetwork);
+      else expect(section).toContain('class="docs-out"');
+    }
+  });
+
+  it.each(LOCALES)("names each flag type's form once, in plain words (%s)", (lang) => {
+    const forms = dictionaries[lang].docsPages.cmd.types as Record<string, string>;
+    const used = new Set([...REFERENCE.global_flags, ...REFERENCE.commands.flatMap((c) => c.flags)].map((f) => f.type));
+    for (const type of used) expect(forms[type], type).toMatch(/\S/);
+    expect(forms.duration).toMatch(/10s/);
+  });
+});
+
 describe("scripts/docs-gen.mjs", () => {
   const codes = `CodeA = def("USAGE", ExitInvalid)\nCodeB = reserved("ENGINE_MISSING", ExitNotFound)\nCodeC = def("OUTPUT_EXISTS", ExitExists)`;
   const env = (command: string, data: unknown, version = "v1.0.0") => JSON.stringify({ ok: true, command, data, meta: { contract: 2, version } });
@@ -102,6 +147,23 @@ describe("the docs pages", () => {
     const shape = (lang: (typeof LOCALES)[number]) => docsPages(lang).map((p) => [p.slug, p.group, p.kind, p.updated]);
     expect(shape("id")).toEqual(shape("en"));
     expect(docsPages("en").map((p) => p.slug).sort()).toEqual([...SLUGS].sort());
+  });
+
+  it("teach first use in the order a newcomer needs: try, merge, safety, dry run, then the shape, then JSON", () => {
+    for (const lang of LOCALES) {
+      const sections = GUIDES["first-use"][lang].sections;
+      expect(sections.map((x) => x.id)).toEqual(["list", "merge", "safe", "dry-run", "shape", "json"]);
+      sections.forEach((x, i) => expect(x.h.startsWith(`${i + 1}. `), x.h).toBe(true));
+    }
+  });
+
+  it.each(LOCALES)("show the docs home hero as heading, lead, then search, in a band that does not stretch (%s)", async (lang) => {
+    const markup = await page("", lang);
+    const at = (needle: string) => markup.indexOf(needle);
+    expect(at("ef-hero__title")).toBeLessThan(at("ef-hero__sub"));
+    expect(at("ef-hero__sub")).toBeLessThan(at('class="docs-search"'));
+    expect(css).toContain(".docs-hero .ef-hero__inner{grid-template-rows:auto}");
+    expect(css).toMatch(/\.docs-hero \.ef-hero__inner\{grid-template-rows:repeat\(5,auto\)\}/);
   });
 
   it("give each guide the same sections, commands and outputs in both languages", () => {

@@ -1232,5 +1232,143 @@
       "code": "CANCELLED",
       "exit": 1
     }
-  ]
+  ],
+  "examples": {
+    "image merge": {
+      "command": "toolips image merge photo.png photo.png photo.png photo.png --to four.pdf",
+      "output": "four.pdf"
+    },
+    "image convert": {
+      "command": "toolips image convert photo.png --to photo.jpg",
+      "output": "ok      photo.png  photo.jpg"
+    },
+    "image compress": {
+      "command": "toolips image compress photo.jpg --to small.jpg",
+      "output": "ok      photo.jpg  small.jpg"
+    },
+    "image crop": {
+      "command": "toolips image crop photo.png --width 40 --height 30 --to cropped.png",
+      "output": "ok      photo.png  cropped.png"
+    },
+    "image edit": {
+      "command": "toolips image edit photo.png --grayscale --to gray.png",
+      "output": "ok      photo.png  gray.png"
+    },
+    "image resize": {
+      "command": "toolips image resize photo.png --width 48 --to resized.png",
+      "output": "ok      photo.png  resized.png"
+    },
+    "image rotate": {
+      "command": "toolips image rotate photo.png --degrees 90 --to rotated.png",
+      "output": "ok      photo.png  rotated.png"
+    },
+    "image strip": {
+      "command": "toolips image strip photo.jpg --to clean.jpg",
+      "output": "ok      photo.jpg  clean.jpg"
+    },
+    "image qr create": {
+      "command": "toolips image qr create https://toolips.efolusi.com --to toolips.png",
+      "output": "toolips.png"
+    },
+    "document pdf show": {
+      "command": "toolips document pdf show four.pdf",
+      "output": "four.pdf  PDF 1.7, 4 pages, 96x64, 75800 bytes\n  producer  pdfcpu v0.16.4\n  created   2026-12-26T07:32:33+07:00\n  modified  2026-12-26T07:32:33+07:00\n  encrypted false, form false, signatures false"
+    },
+    "document pdf page list": {
+      "command": "toolips document pdf page list four.pdf",
+      "output": "four.pdf: 4 pages\npage  width  height  rotation\n1     96     64      0\n2     96     64      0\n3     96     64      0\n4     96     64      0"
+    },
+    "document pdf compress": {
+      "command": "toolips document pdf compress four.pdf --to compressed.pdf",
+      "output": "compressed.pdf"
+    },
+    "document pdf encrypt": {
+      "command": "toolips document pdf encrypt four.pdf --password-file password.txt --to locked.pdf",
+      "output": "locked.pdf"
+    },
+    "document pdf decrypt": {
+      "command": "toolips document pdf decrypt locked.pdf --password-file password.txt --to unlocked.pdf",
+      "output": "unlocked.pdf"
+    },
+    "document pdf edit": {
+      "command": "toolips document pdf edit four.pdf --number --to numbered.pdf",
+      "output": "numbered.pdf"
+    },
+    "document pdf image extract": {
+      "command": "toolips document pdf image extract four.pdf --to-dir pictures",
+      "output": "pictures/four_1_Im0.png\npictures/four_2_Im0.png\npictures/four_3_Im0.png\npictures/four_4_Im0.png\nsaved the pictures inside the PDF; pages are not drawn as pictures"
+    },
+    "document pdf merge": {
+      "command": "toolips document pdf merge a.pdf b.pdf --to out.pdf",
+      "output": "out.pdf"
+    },
+    "document pdf page delete": {
+      "command": "toolips document pdf page delete four.pdf --pages 2 --to deleted.pdf",
+      "output": "deleted.pdf"
+    },
+    "document pdf page extract": {
+      "command": "toolips document pdf page extract four.pdf --pages 1-2 --to extracted.pdf",
+      "output": "extracted.pdf"
+    },
+    "document pdf page move": {
+      "command": "toolips document pdf page move four.pdf --pages 1 --after 4 --to moved.pdf",
+      "output": "moved.pdf\nmoved page 1 to after page 4"
+    },
+    "document pdf rotate": {
+      "command": "toolips document pdf rotate four.pdf --degrees 90 --to turned.pdf",
+      "output": "turned.pdf"
+    },
+    "document pdf split": {
+      "command": "toolips document pdf split four.pdf --to-dir parts",
+      "output": "parts/four_1.pdf\nparts/four_2.pdf\nparts/four_3.pdf\nparts/four_4.pdf"
+    },
+    "file hash": {
+      "command": "toolips file hash photo.png",
+      "output": "1b19ec79df2b71199d741c10f7dff672599348a29a076ccf10450e8ebc925253  photo.png"
+    },
+    "file check": {
+      "command": "toolips file check photo.png --sum-file sums.txt",
+      "output": "ok        photo.png\n1 ok, 0 failed"
+    },
+    "security jwt show": {
+      "command": "toolips security jwt show token.jwt",
+      "output": "header\n  alg        \"HS256\"\n  typ        \"JWT\"\nclaims\n  exp        4102444800  (2100-01-01T00:00:00Z)\n  iat        1767225600  (2026-01-01T00:00:00Z)\n  sub        \"e2e\"\nsignature not checked"
+    },
+    "agent skill install": {
+      "command": "toolips agent skill install --dry-run",
+      "output": "Dry run: nothing was changed\nThe real run needs: a person\ncreated  /Users/you/.claude/skills/toolips/SKILL.md\ncreated  /Users/you/.agents/skills/toolips/SKILL.md"
+    },
+    "list": {
+      "command": "toolips list",
+      "output": "agent       Set up AI agents to use toolips (skill)\ncompletion  Generate the autocompletion script for the specified shell (bash, fish, powershell, zsh)\ndocument    Work with PDFs and other documents (pdf)\nfile        Work with files and folders (check, hash)\nimage       Work with pictures (compress, convert, crop, edit, merge, qr, resize, rotate, strip)\nlist        List the commands\nnetwork     Look up hosts, domains and mail setup (connects over the network) (dns, domain, email, http, tls)\nschema      Print every command with its flags and tier, as JSON\nsecurity    Read security tokens (jwt)\nversion     Print the toolips version"
+    },
+    "schema": {
+      "command": "toolips schema",
+      "output": "agent skill install                person   Teach Claude Code, Codex, Cursor and Gemini CLI to use toolips\ndocument pdf compress              change   Make a PDF smaller\ndocument pdf decrypt               change   Remove the password from a PDF\ndocument pdf edit                  change   Add a watermark or page numbers, or put pages on sheets\ndocument pdf encrypt               change   Lock a PDF with a password (AES-256)\ndocument pdf image extract         change   Save the pictures inside a PDF\ndocument pdf merge                 change   Merge PDF files into one\ndocument pdf page delete           change   Write a PDF without the chosen pages\ndocument pdf page extract          change   Write the chosen pages of a PDF, in the order given\ndocument pdf page list             read     List the pages of a PDF with their size and rotation\ndocument pdf page move             change   Move pages of a PDF to another place\ndocument pdf rotate                change   Rotate the pages of a PDF\ndocument pdf show                  read     Show pages, size, details and encryption of PDFs\ndocument pdf split                 change   Split a PDF into smaller files\nfile check                         read     Compare files with a list of checksums\nfile hash                          read     Print the checksum of files\nimage compress                     change   Make images smaller\nimage convert                      change   Save images as jpg, png or gif\nimage crop                         change   Cut images down to a rectangle\nimage edit                         change   Add a text watermark or make images gray\nimage merge                        change   Put images into one PDF\nimage qr create                    change   Make a QR code picture for a text or URL\nimage resize                       change   Change the size of images\nimage rotate                       change   Turn images 90, 180 or 270 degrees\nimage strip                        change   Remove EXIF, GPS and other details from JPG and PNG images\nlist                               read     List the commands\nnetwork dns show                   read     Show the DNS records of a domain\nnetwork domain list                read     List the certificates logged for a domain\nnetwork email check                read     Check the MX, SPF and DMARC setup of a domain\nnetwork http show                  read     Show the status, redirects and headers of a URL\nnetwork tls check                  read     Check the TLS certificate of a host\nschema                             read     Print every command with its flags and tier, as JSON\nsecurity jwt show                  read     Show the header and claims of a JWT\nversion                            read     Print the toolips version"
+    },
+    "version": {
+      "command": "toolips version",
+      "output": "toolips v1.0.0 (go1.27.5 darwin/arm64)"
+    },
+    "network dns show": {
+      "command": "toolips network dns show efolusi.com",
+      "output": null
+    },
+    "network domain list": {
+      "command": "toolips network domain list efolusi.com",
+      "output": null
+    },
+    "network email check": {
+      "command": "toolips network email check efolusi.com",
+      "output": null
+    },
+    "network http show": {
+      "command": "toolips network http show https://toolips.efolusi.com",
+      "output": null
+    },
+    "network tls check": {
+      "command": "toolips network tls check toolips.efolusi.com",
+      "output": null
+    }
+  }
 }
