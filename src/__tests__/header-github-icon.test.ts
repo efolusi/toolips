@@ -63,4 +63,17 @@ describe("header GitHub control", () => {
     expect(after).toMatch(/top:100%;border-top:var\(--space-1\) solid transparent;background-clip:padding-box/);
     expect(css).toMatch(/\n\.gh-btn:not\(:hover\):not\(:focus-visible\)::after\{visibility:hidden\}/);
   });
+
+  it("carries no install or download button: the nav's Download link is the one way there", () => {
+    expect(header).not.toMatch(/\{t\.install\}/);
+    expect(header).not.toMatch(/iconLeft="download"/);
+    expect(header).toMatch(/"\/download": "download"/);
+    expect(header.match(/localizedPath\(lang, "\/download"\)/g) ?? []).toHaveLength(0);
+  });
+
+  it("keeps one gap for every header tool", () => {
+    const actions = css.match(/\.head-actions\{[^}]*\}/)?.[0] ?? "";
+    expect(actions).toMatch(/gap:var\(--space-2\)/);
+    expect(css).not.toMatch(/\.head-actions *> *[^{]*\{[^}]*margin/);
+  });
 });

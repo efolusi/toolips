@@ -1,7 +1,8 @@
 "use client";
 
-// The header of every page: the logo, the six pages, the language switch, the theme switch, the GitHub icon and Install.
-// Below 1024 px the pages and the two buttons move into a menu that the menu button opens; Escape closes it and puts
+// The header of every page: the logo, the six pages, the language switch, the theme switch and the GitHub icon.
+// No install button: the Download page is in the nav already.
+// Below 1024 px the pages and GitHub move into a menu that the menu button opens; Escape closes it and puts
 // the focus back on the button. The theme switch stores the reader's choice (src/lib/theme-script.ts reads it).
 
 import { Button } from "@efolusi/meridian/forms/Button.js";
@@ -117,9 +118,6 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
           >
             <Icon name="github" size={20} />
           </a>
-          <Button href={localizedPath(lang, "/download")} shape="pill" size="md" iconLeft="download" className="hide-s">
-            {t.install}
-          </Button>
           <button ref={menu} className="menu-btn" type="button" aria-label={t.menu} aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
             <Icon name="menu" size={20} />
           </button>
@@ -129,9 +127,6 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
         <div className="wrap">
           <nav aria-label={t.mainNav}>{links}</nav>
           <div className="mnav-actions">
-            <Button href={localizedPath(lang, "/download")} shape="pill" size="lg" iconLeft="download" fullWidth>
-              {t.install}
-            </Button>
             <Button href={REPO_URL} variant="secondary" shape="pill" size="lg" iconLeft="github" fullWidth>
               GitHub
             </Button>
