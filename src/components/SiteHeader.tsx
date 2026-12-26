@@ -63,7 +63,7 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
   };
 
   const links = NAV_PAGES.map((page) => (
-    <a key={page} href={localizedPath(lang, page || "/")} aria-current={page === path ? "page" : undefined}>
+    <a key={page} href={localizedPath(lang, page || "/")} aria-current={page === path || (page !== "" && path.startsWith(`${page}/`)) ? "page" : undefined}>
       {t.nav[NAV_KEYS[page]]}
     </a>
   ));

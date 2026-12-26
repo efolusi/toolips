@@ -17,6 +17,7 @@ import "@efolusi/meridian/code/CopyField.css";
 import "@efolusi/meridian/ai/Bubble.css";
 import "@efolusi/meridian/ai/ToolCall.css";
 import "@efolusi/meridian/ai/Confirmation.css";
+import "@efolusi/meridian/navigation/Breadcrumbs.css";
 import "@efolusi/meridian/marketing/Section.css";
 import "@efolusi/meridian/marketing/Hero.css";
 import "@efolusi/meridian/marketing/Thread.css";

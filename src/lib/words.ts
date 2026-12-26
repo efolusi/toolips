@@ -229,6 +229,7 @@ export const WORDS = {
     count: w("{a} available", "{a} tersedia"),
     more: w("Show all {a}", "Tampilkan semua {a}"),
     shown: w("{a} available tools shown", "{a} alat tersedia ditampilkan"),
+    experimental: w("Experimental", "Eksperimental"),
   },
 
   tools: {
@@ -370,8 +371,8 @@ export const WORDS = {
   docs: {
     title: w("Docs: commands, flags and exit codes · Toolips", "Dokumentasi: perintah, flag, dan kode exit · Toolips"),
     description: w(
-      "How a Toolips command reads, every command group of {version}, the global flags and the exit codes.",
-      "Cara membaca perintah Toolips, setiap kelompok perintah {version}, flag global, dan kode exit.",
+      "Install Toolips, take your first steps, follow a guide for each job, and look up every command of {version} with its flags, output and error codes.",
+      "Pasang Toolips, mulai langkah pertama, ikuti panduan untuk setiap pekerjaan, dan lihat setiap perintah {version} beserta flag, keluaran, dan kode error.",
     ),
     h1: w("How a Toolips command reads", "Cara membaca perintah Toolips"),
     lead: w(
@@ -386,8 +387,10 @@ export const WORDS = {
       document: w("Work with PDFs and other documents", "Mengolah PDF dan dokumen lain"),
       image: w("Work with pictures", "Mengolah gambar"),
       file: w("Work with files and folders", "Mengolah file dan folder"),
+      data: w("Tidy, check and convert JSON, YAML and CSV", "Merapikan, memeriksa, dan mengonversi JSON, YAML, dan CSV"),
+      text: w("Encode, decode and hash text", "Mengodekan, mendekode, dan membuat hash teks"),
       network: w("Look up hosts, domains and mail setup", "Memeriksa host, domain, dan pengaturan email"),
-      security: w("Read security tokens", "Membaca token keamanan"),
+      security: w("Read tokens, make UUIDs and secrets", "Membaca token, membuat UUID dan secret"),
       agent: w("Set up AI agents to use Toolips", "Menyiapkan agen AI untuk memakai Toolips"),
     },
     flagsH: w("Global flags", "Flag global"),
@@ -422,8 +425,159 @@ export const WORDS = {
       "The README of {version} holds every command with its limits, the stability promise and the uninstall steps. Agents that read no skills use AGENTS.md.",
       "README {version} memuat setiap perintah beserta batasnya, janji stabilitas, dan langkah menghapus. Agen yang tidak membaca skill memakai AGENTS.md.",
     ),
-    readmeLink: w("Read the README on GitHub", "Baca README di GitHub"),
+    readmeLink: w("README on GitHub", "README di GitHub"),
     agentsLink: w("Read AGENTS.md", "Baca AGENTS.md"),
+  },
+
+  /** The docs pages under /docs/ (src/app/[lang]/docs/[slug]) and the parts the docs home shares with them. */
+  docsPages: {
+    sideNav: w("Docs pages", "Halaman dokumentasi"),
+    allPages: w("All pages", "Semua halaman"),
+    breadcrumb: w("You are here", "Posisi Anda"),
+    onThisPage: w("On this page", "Di halaman ini"),
+    pager: w("Previous and next page", "Halaman sebelum dan sesudahnya"),
+    previous: w("Previous", "Sebelumnya"),
+    next: w("Next", "Berikutnya"),
+    source: w("Made from the output of Toolips {tag} (commit {commit}).", "Dibuat dari keluaran Toolips {tag} (commit {commit})."),
+    groups: {
+      start: w("Get started", "Mulai"),
+      guides: w("Guides", "Panduan"),
+      reference: w("Reference", "Referensi"),
+      builtin: w("Built-in commands", "Perintah bawaan"),
+    },
+    search: {
+      label: w("Search the docs", "Cari di dokumentasi"),
+      placeholder: w("A command or a task, such as merge", "Perintah atau tugas, seperti merge"),
+      hint: w("Press Ctrl or Cmd and / to search from anywhere on this page.", "Tekan Ctrl atau Cmd dan / untuk mencari dari mana saja di halaman ini."),
+      none: w("No page matches. Try a shorter word.", "Tidak ada halaman yang cocok. Coba kata yang lebih pendek."),
+      results: w("Pages found: {a}", "Halaman yang ditemukan: {a}"),
+    },
+    allH: w("Every page of the docs", "Semua halaman dokumentasi"),
+    code: {
+      command: w("Command", "Perintah"),
+      output: w("Output", "Keluaran"),
+      copy: w("Copy", "Salin"),
+      copied: w("Copied", "Tersalin"),
+      failed: w("Selected: press Ctrl or Cmd and C", "Sudah dipilih: tekan Ctrl atau Cmd dan C"),
+    },
+    cmd: {
+      usageH: w("Usage", "Cara pakai"),
+      experimental: w("Experimental", "Eksperimental"),
+      experimentalLine: w(
+        "This command is new in {version}. It may still change in the next minor release, then it joins the stability promise.",
+        "Perintah ini baru di {version}. Perintah ini masih bisa berubah di rilis minor berikutnya, lalu masuk ke janji stabilitas.",
+      ),
+      tierH: w("What it may change", "Apa yang boleh diubah"),
+      tiers: {
+        read: w("It only reads. It writes no file.", "Perintah ini hanya membaca. Tidak ada file yang ditulis."),
+        change: w(
+          "It writes a new file. A file that exists stays unless you add `--overwrite`, and an input is never replaced.",
+          "Perintah ini menulis file baru. File yang sudah ada tetap aman kecuali Anda menambahkan `--overwrite`, dan file masukan tidak pernah diganti.",
+        ),
+        person: w("Only a person may run it for the whole computer. An agent gets `NEEDS_PERSON` (exit 6).", "Hanya orang yang boleh menjalankannya untuk seluruh komputer. Agen mendapat `NEEDS_PERSON` (exit 6)."),
+      },
+      runH: w("A real run", "Hasil nyata"),
+      runText: w("A real run of Toolips {tag}:", "Hasil nyata Toolips {tag}:"),
+      runNetwork: w(
+        "This command reaches the network, so the docs show the command only, with no output. Run it to see the answer for your host.",
+        "Perintah ini memakai jaringan, jadi dokumentasi hanya menampilkan perintahnya, tanpa keluaran. Jalankan untuk melihat jawaban bagi host Anda.",
+      ),
+      runMasked: w(
+        "A part in angle brackets differs on every run or computer, so the docs show a marker in its place.",
+        "Bagian di dalam kurung sudut berbeda di setiap proses atau komputer, jadi dokumentasi menampilkan penanda di tempatnya.",
+      ),
+      types: {
+        bool: w("on or off: add the flag to turn it on", "nyala atau mati: tambahkan flag untuk menyalakannya"),
+        string: w("text", "teks"),
+        int: w("whole number, such as 90", "bilangan bulat, seperti 90"),
+        duration: w("duration, such as 10s or 2m", "durasi, seperti 10s atau 2m"),
+      },
+      flagsH: w("Flags", "Daftar flag"),
+      noFlags: w("This command has no flags of its own. The global flags work on it.", "Perintah ini tidak punya flag sendiri. Flag global tetap berlaku."),
+      flagCols: w(["Flag", "Type", "Default", "What it does"], ["Flag", "Jenis", "Bawaan", "Fungsinya"]),
+      outputH: w("Output", "Keluaran"),
+      outputText: w(
+        "At a terminal it prints text for a person. With `-o json` it prints one JSON object: see [output and JSON](output-and-json).",
+        "Di terminal, perintah ini mencetak teks untuk orang. Dengan `-o json`, perintah ini mencetak satu objek JSON: lihat [keluaran dan JSON](output-and-json).",
+      ),
+      results: w(
+        "It takes several inputs and gives one result per input in `data.results`. One input that fails does not stop the others.",
+        "Perintah ini menerima beberapa masukan dan memberi satu hasil per masukan di `data.results`. Satu masukan yang gagal tidak menghentikan yang lain.",
+      ),
+      errorsH: w("Errors", "Error"),
+      errorsText: w(
+        "A failure answers with an error code and an exit code. Every code is on [error codes](error-codes).",
+        "Kegagalan dijawab dengan kode error dan kode exit. Semua kode ada di [kode error](error-codes).",
+      ),
+      description: w(
+        "{short}. The usage of toolips {path}, every flag with its default, and what it prints as text and as JSON.",
+        "{short}. Cara pakai toolips {path}, setiap flag beserta nilai bawaannya, dan apa yang dicetaknya sebagai teks dan JSON.",
+      ),
+      descriptionLong: w(
+        "{short}. How to run toolips {path}, each of its flags with the default value, what it prints as text and JSON, and the errors it returns.",
+        "{short}. Cara menjalankan toolips {path}, setiap flag beserta nilai bawaannya, apa yang dicetaknya sebagai teks dan JSON, serta error yang mungkin muncul.",
+      ),
+      descriptionShort: w("{short}. Usage, flags with defaults, and output as text and JSON of toolips {path}.", "{short}. Cara pakai, flag dan nilai bawaannya, serta keluaran teks dan JSON toolips {path}."),
+      descriptionMin: w("{short}. The flags, the output and the errors of toolips {path}.", "{short}. Flag, keluaran, dan error toolips {path}."),
+    },
+    output: {
+      title: w("Output and JSON", "Keluaran dan JSON"),
+      description: w(
+        "How Toolips answers: text for a person, one JSON object for a script or an agent, the fields of that object, and the global flags.",
+        "Cara Toolips menjawab: teks untuk orang, satu objek JSON untuk skrip atau agen, isi objek itu, dan flag global yang berlaku di semua perintah.",
+      ),
+      lead: w(
+        "Every command can answer in two ways. A person reads text. A script or an AI agent reads JSON and branches on the codes, never on the words.",
+        "Setiap perintah bisa menjawab dengan dua cara. Orang membaca teks. Skrip atau agen AI membaca JSON dan bercabang pada kodenya, bukan pada kata-katanya.",
+      ),
+      modesH: w("Text or JSON", "Teks atau JSON"),
+      modes: w(
+        ["`-o text`: text for a person", "`-o json`: one JSON object", "`-o auto`, the default: text at a terminal, JSON when the output goes to a pipe or a file"],
+        ["`-o text`: teks untuk orang", "`-o json`: satu objek JSON", "`-o auto`, nilai bawaan: teks di terminal, JSON bila keluaran dialirkan ke pipe atau file"],
+      ),
+      fieldsH: w("The fields of the JSON object", "Isi objek JSON"),
+      fields: w(
+        [
+          "`ok`: true when the command worked",
+          "`command`: the command, with dots, such as `image.strip`",
+          "`data`: the result. A field of `data` is never renamed or removed in 1.x",
+          "`error`: on a failure, `code`, `message` and `hint`",
+          "`meta`: `contract` (stays 2), `version` and more",
+        ],
+        [
+          "`ok`: true bila perintah berhasil",
+          "`command`: nama perintah dengan titik, seperti `image.strip`",
+          "`data`: hasilnya. Isi `data` tidak pernah diganti nama atau dihapus di 1.x",
+          "`error`: saat gagal, berisi `code`, `message`, dan `hint`",
+          "`meta`: `contract` (tetap 2), `version`, dan lainnya",
+        ],
+      ),
+      failH: w("A failure as JSON", "Kegagalan sebagai JSON"),
+      failText: w("The file exists, so the command stops with `OUTPUT_EXISTS` and exit 8:", "Filenya sudah ada, jadi perintah berhenti dengan `OUTPUT_EXISTS` dan exit 8:"),
+      resultsH: w("Several files at once", "Beberapa file sekaligus"),
+      resultsText: w(
+        "A command that takes several files gives one result per file in `data.results`. One file that fails does not stop the others. The exit code is that of the first file that failed.",
+        "Perintah yang menerima beberapa file memberi satu hasil per file di `data.results`. Satu file yang gagal tidak menghentikan yang lain. Kode exit-nya mengikuti file pertama yang gagal.",
+      ),
+      globalH: w("Global flags", "Flag global"),
+      globalText: w("These flags work on every command.", "Flag ini berlaku di semua perintah."),
+    },
+    errors: {
+      title: w("Error codes and exit codes", "Kode error dan kode exit"),
+      description: w(
+        "Every error code Toolips can return, grouped by exit code, so a script or an agent knows what failed and what to do next.",
+        "Semua kode error yang bisa dikembalikan Toolips, dikelompokkan menurut kode exit, agar skrip atau agen tahu apa yang gagal dan langkah berikutnya.",
+      ),
+      lead: w(
+        "Each failure has one error code, `error.code` in JSON. Each code has one exit code. A script branches on these, never on the text of the message.",
+        "Setiap kegagalan punya satu kode error, `error.code` di JSON. Setiap kode punya satu kode exit. Skrip bercabang pada kode ini, bukan pada teks pesannya.",
+      ),
+      tableH: w("The codes", "Daftar kode"),
+      usage: w(
+        "A mistake in the arguments or flags is `USAGE`, before any work. A file that cannot be read is `READ_FAILED`, and one that cannot be written is `WRITE_FAILED`.",
+        "Kesalahan pada argumen atau flag adalah `USAGE`, sebelum pekerjaan dimulai. File yang tidak bisa dibaca adalah `READ_FAILED`, dan yang tidak bisa ditulis adalah `WRITE_FAILED`.",
+      ),
+    },
   },
 
   download: {

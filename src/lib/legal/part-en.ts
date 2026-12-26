@@ -15,7 +15,7 @@ const links = { terms: LEGAL_PATHS.terms.en, privacy: LEGAL_PATHS.privacy.en };
 
 export const termsPart: LegalPart = {
   links,
-  updated: "2026-12-23",
+  updated: "2026-12-26",
   meta: {
     title: "Terms of service · Toolips",
     description: "The terms for the Toolips command line and this website.",
@@ -73,7 +73,7 @@ export const termsPart: LegalPart = {
 
 export const privacyPart: LegalPart = {
   links,
-  updated: "2026-12-23",
+  updated: "2026-12-26",
   meta: {
     title: "Privacy notice · Toolips",
     description: "What personal data the Toolips command line and this website handle.",

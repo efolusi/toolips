@@ -69,7 +69,7 @@ export const RUNS = [
 ];
 
 /** A run's printed text, with the time it took left out (it differs on every run). */
-function printed(text) {
+export function printed(text) {
   return text
     .replace(/\r\n/g, "\n")
     .replace(/\n?\s*"duration_ms": \d+/g, "")
@@ -79,7 +79,7 @@ function printed(text) {
 
 // A run at a terminal, as a person sees it: `-o auto` prints text to a terminal and JSON to a pipe,
 // so each run gets a pseudo-terminal (Python's pty module, on macOS and Linux). Both streams land on it.
-const AT_A_TERMINAL = "import os, pty, sys; sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:])))";
+export const AT_A_TERMINAL = "import os, pty, sys; sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:])))";
 
 /**
  * Run RUNS with the binary in `dir`, at a terminal, in a new private folder.

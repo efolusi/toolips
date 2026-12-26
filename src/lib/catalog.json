@@ -335,6 +335,16 @@
      }
     },
     {
+     "id": "text-hash",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "text hash",
+     "name": {
+      "en": "Checksum of a text",
+      "id": "Checksum sebuah teks"
+     }
+    },
+    {
      "status": "soon",
      "source": "scope",
      "more": true,
@@ -424,12 +434,12 @@
    "id": "security",
    "icon": "key-round",
    "name": {
-    "en": "Security tokens",
-    "id": "Token keamanan"
+    "en": "Security",
+    "id": "Keamanan"
    },
    "line": {
-    "en": "Read what a token says, without sending it anywhere.",
-    "id": "Baca isi token tanpa mengirimnya ke mana pun."
+    "en": "Read a token, or make a UUID or a strong secret, without sending anything anywhere.",
+    "id": "Baca token, atau buat UUID dan secret yang kuat, tanpa mengirim apa pun ke mana pun."
    },
    "tools": [
     {
@@ -440,6 +450,26 @@
      "name": {
       "en": "Read a JWT",
       "id": "Baca JWT"
+     }
+    },
+    {
+     "id": "uuid-create",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "security uuid create",
+     "name": {
+      "en": "Make UUIDs",
+      "id": "Buat UUID"
+     }
+    },
+    {
+     "id": "secret-create",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "security secret create",
+     "name": {
+      "en": "Make a strong secret",
+      "id": "Buat secret yang kuat"
      }
     },
     {
@@ -462,35 +492,78 @@
     "id": "File data"
    },
    "line": {
-    "en": "Tidy, check and convert JSON, CSV and YAML.",
-    "id": "Rapikan, periksa, dan konversi JSON, CSV, dan YAML."
+    "en": "Tidy, check and convert JSON, CSV and YAML, and encode or decode text.",
+    "id": "Rapikan, periksa, dan konversi JSON, CSV, dan YAML, serta mengodekan atau mendekode teks."
    },
    "tools": [
     {
-     "id": "data-json",
-     "status": "soon",
-     "source": "scope",
+     "id": "json-format",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "data json format",
      "name": {
-      "en": "JSON",
-      "id": "JSON"
+      "en": "Pretty-print or minify JSON",
+      "id": "Rapikan atau padatkan JSON"
      }
     },
     {
-     "id": "data-csv",
-     "status": "soon",
-     "source": "scope",
+     "id": "json-check",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "data json check",
      "name": {
-      "en": "CSV",
-      "id": "CSV"
+      "en": "Check that JSON is valid",
+      "id": "Periksa apakah JSON valid"
      }
     },
     {
-     "id": "data-yaml",
-     "status": "soon",
-     "source": "scope",
+     "id": "json-convert",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "data json convert",
      "name": {
-      "en": "YAML",
-      "id": "YAML"
+      "en": "JSON to YAML or CSV",
+      "id": "JSON ke YAML atau CSV"
+     }
+    },
+    {
+     "id": "yaml-convert",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "data yaml convert",
+     "name": {
+      "en": "YAML to JSON or CSV",
+      "id": "YAML ke JSON atau CSV"
+     }
+    },
+    {
+     "id": "csv-convert",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "data csv convert",
+     "name": {
+      "en": "CSV to JSON or YAML",
+      "id": "CSV ke JSON atau YAML"
+     }
+    },
+    {
+     "id": "text-encode",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "text encode",
+     "name": {
+      "en": "Encode text: base64, hex, URL and more",
+      "id": "Pengodean teks: base64, hex, URL, dan lainnya"
+     }
+    },
+    {
+     "id": "text-decode",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "text decode",
+     "name": {
+      "en": "Decode base64, hex, URL and more",
+      "id": "Dekode base64, hex, URL, dan lainnya"
      }
     },
     {

@@ -6,8 +6,10 @@ import * as baseId from "./base/legal-base-id.js";
 /**
  * The shape of a product part of the shared Efolusi legal text: what one
  * product site adds to the base Terms of service and Privacy notice. The base
- * and the function that joins the two are copies in ./base (efolusi/efolusi at
- * dbab859, legal version 2026-12-21; docs/legal-base.md of that repository).
+ * and the function that joins the two are copies in ./base (the base at
+ * efolusi/efolusi 36a5e12, legal version 2026-12-25; the join at dbab859;
+ * docs/legal-base.md of that repository). The base's googleAnalytics item is
+ * never placed in a part: this site runs no Google Analytics.
  */
 export type LegalBlock =
   | string

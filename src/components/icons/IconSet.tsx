@@ -22,9 +22,11 @@ import { bookOpenGlyph } from "@efolusi/meridian/icons/book-open.js";
 import { botGlyph } from "@efolusi/meridian/icons/bot.js";
 import { checkGlyph } from "@efolusi/meridian/icons/check.js";
 import { chevronDownGlyph } from "@efolusi/meridian/icons/chevron-down.js";
+import { chevronRightGlyph } from "@efolusi/meridian/icons/chevron-right.js";
 import { circleCheckGlyph } from "@efolusi/meridian/icons/circle-check.js";
 import { clockGlyph } from "@efolusi/meridian/icons/clock.js";
 import { codeGlyph } from "@efolusi/meridian/icons/code.js";
+import { copyGlyph } from "@efolusi/meridian/icons/copy.js";
 import { downloadGlyph } from "@efolusi/meridian/icons/download.js";
 import { eyeGlyph } from "@efolusi/meridian/icons/eye.js";
 import { fileTextGlyph } from "@efolusi/meridian/icons/file-text.js";
@@ -59,7 +61,7 @@ export const ICONS: Record<string, string> = {
   ...Object.fromEntries(
     [
       archiveGlyph, arrowDownRightGlyph, arrowRightGlyph, arrowUpRightGlyph, badgeCheckGlyph, bookOpenGlyph, botGlyph, checkGlyph,
-      chevronDownGlyph, circleCheckGlyph, clockGlyph, codeGlyph, downloadGlyph, eyeGlyph, fileTextGlyph, filesGlyph, githubGlyph, globeGlyph,
+      chevronDownGlyph, chevronRightGlyph, circleCheckGlyph, clockGlyph, codeGlyph, copyGlyph, downloadGlyph, eyeGlyph, fileTextGlyph, filesGlyph, githubGlyph, globeGlyph,
       hardDriveGlyph, imageGlyph, keyRoundGlyph, laptopGlyph, layersGlyph, lockGlyph, menuGlyph, moonGlyph, playGlyph, plusGlyph,
       qrCodeGlyph, searchGlyph, shieldGlyph, shieldCheckGlyph, sunGlyph, tableGlyph, terminalGlyph, uploadGlyph, videoGlyph,
     ].map((glyph) => [glyph.name, glyph.svg]),

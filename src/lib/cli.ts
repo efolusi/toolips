@@ -11,16 +11,16 @@ import { RELEASES_URL } from "./addresses";
 import schema from "./cli-fixtures/schema.json";
 
 /** The release whose README, `schema` and `--help` the site was checked against. */
-export const CHECKED_RELEASE = "v1.0.0";
+export const CHECKED_RELEASE = "v1.1.1";
 
 /**
  * The commit of that release in sgnd/toolips. CI checks the released binary by its checksum, and a test keeps this
  * in step with the commit named in ci.yml.
  */
-export const CHECKED_COMMIT = "27ab10a711bd30ba75376202c0af7900d3944b20";
+export const CHECKED_COMMIT = "4f219ee833602ad31158ba7799a764bbc6eda171";
 
 /** The SHA-256 of `toolips_linux_amd64.tar.gz` of that release, from its checksums.txt. CI checks it. */
-export const LINUX_ARCHIVE_SHA256 = "ca5c4a7bde16a6d7e322ceb350780a808f8a0cfd0c88a6d248626bbb99cf5ac9";
+export const LINUX_ARCHIVE_SHA256 = "6e3f099ea5211e6157106a621af3843ed5a1a6e96775b8f8f8b37a316d4fadc5";
 
 /** The licence of the command line (README and LICENSE of the checked release). */
 export const LICENSE_NAME = "AGPL-3.0";
@@ -118,7 +118,7 @@ export const RUNS = {
     ["o", "  },"],
     ["o", '  "meta": {'],
     ["o", '    "contract": 2,'],
-    ["o", '    "version": "v1.0.0",'],
+    ["o", '    "version": "v1.1.1",'],
     ["o", '    "duration_ms": 0'],
     ["o", "  }"],
     ["o", "}"],
@@ -173,7 +173,23 @@ export const SAMPLE_QR = { src: "/samples/toolips-qr.png", width: 296, height: 2
 export const EXIT_ERROR_CODES: readonly (readonly string[])[] = [
   [],
   ["READ_FAILED", "WRITE_FAILED", "HASH_MISMATCH", "CANCELLED", "COMMAND_FAILED"],
-  ["USAGE", "PDF_INVALID", "PDF_TOO_LARGE", "IMAGE_INVALID", "FORMAT_UNSUPPORTED", "QR_TOO_LONG", "JWT_INVALID", "SUM_FILE_INVALID"],
+  [
+    "USAGE",
+    "PDF_INVALID",
+    "PDF_TOO_LARGE",
+    "IMAGE_INVALID",
+    "FORMAT_UNSUPPORTED",
+    "QR_TOO_LONG",
+    "JWT_INVALID",
+    "SUM_FILE_INVALID",
+    "ENCODING_INVALID",
+    "INPUT_TOO_LARGE",
+    "JSON_INVALID",
+    "YAML_INVALID",
+    "CSV_INVALID",
+    "DATA_TOO_COMPLEX",
+    "DATA_UNSUPPORTED",
+  ],
   ["INPUT_NOT_FOUND", "DOMAIN_NOT_FOUND"],
   ["HOST_UNREACHABLE", "TLS_FAILED", "PDF_PASSWORD_WRONG"],
   ["HTTP_DENIED"],
@@ -182,5 +198,25 @@ export const EXIT_ERROR_CODES: readonly (readonly string[])[] = [
   ["OUTPUT_EXISTS"],
 ];
 
+/**
+ * The commands that are experimental in the release the site names (its README, "Stability": a command added after
+ * v1.0.0 may still change in the next minor release). The site marks them on the catalog and on their docs page.
+ */
+export const EXPERIMENTAL: readonly string[] = [
+  "text encode",
+  "text decode",
+  "text hash",
+  "security secret create",
+  "security uuid create",
+  "data json format",
+  "data json check",
+  "data json convert",
+  "data yaml convert",
+  "data csv convert",
+];
+
+/** The flags that are experimental on a command that is not (the same README section). The docs mark them in the flag table. */
+export const EXPERIMENTAL_FLAGS: readonly string[] = ["file hash --key-file"];
+
 /** The command types, in the order the docs list them. */
-export const COMMAND_TYPES = ["document", "image", "file", "network", "security", "agent"] as const;
+export const COMMAND_TYPES = ["document", "image", "file", "data", "text", "network", "security", "agent"] as const;

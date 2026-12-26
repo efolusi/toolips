@@ -32,7 +32,7 @@
   "stripJson": {
     "command": "toolips image strip photo.jpg --to clean.jpg -o json --pretty",
     "exit": 8,
-    "output": "{\n  \"ok\": false,\n  \"command\": \"image.strip\",\n  \"error\": {\n    \"code\": \"OUTPUT_EXISTS\",\n    \"message\": \"clean.jpg already exists\",\n    \"hint\": \"to replace it, run `toolips image strip photo.jpg --to clean.jpg -o json --pretty --overwrite`\"\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v1.0.0\"\n  }\n}"
+    "output": "{\n  \"ok\": false,\n  \"command\": \"image.strip\",\n  \"error\": {\n    \"code\": \"OUTPUT_EXISTS\",\n    \"message\": \"clean.jpg already exists\",\n    \"hint\": \"to replace it, run `toolips image strip photo.jpg --to clean.jpg -o json --pretty --overwrite`\"\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v1.1.1\"\n  }\n}"
   },
   "skill": {
     "command": "toolips agent skill install --dry-run",

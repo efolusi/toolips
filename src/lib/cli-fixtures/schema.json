@@ -38,7 +38,7 @@
         "kind": "skill",
         "verb": "install",
         "use": "toolips agent skill install",
-        "short": "Teach Claude Code, Codex, Cursor and Gemini CLI to use toolips",
+        "short": "Teach Claude Code, Codex, Cursor and Gemini CLI to use Toolips",
         "tier": "person",
         "batch": 1,
         "flags": [
@@ -48,6 +48,211 @@
             "default": "false",
             "usage": "install into the current folder instead of your home folder; an agent may use it",
             "tier_when": "change"
+          }
+        ]
+      },
+      {
+        "path": "data csv convert",
+        "id": "data.csv.convert",
+        "type": "data",
+        "kind": "csv",
+        "verb": "convert",
+        "use": "toolips data csv convert [FILE]",
+        "short": "Convert CSV to JSON or YAML",
+        "tier": "change",
+        "batch": 1,
+        "field": "data",
+        "flags": [
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: json or yaml"
+          },
+          {
+            "name": "minify",
+            "type": "bool",
+            "default": "false",
+            "usage": "write JSON on one line"
+          },
+          {
+            "name": "no-header",
+            "type": "bool",
+            "default": "false",
+            "usage": "the CSV has no header row: rows are lists, not objects"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "data json check",
+        "id": "data.json.check",
+        "type": "data",
+        "kind": "json",
+        "verb": "check",
+        "use": "toolips data json check [FILE]",
+        "short": "Check that a file is valid JSON",
+        "tier": "read",
+        "batch": 1,
+        "field": "data",
+        "flags": []
+      },
+      {
+        "path": "data json convert",
+        "id": "data.json.convert",
+        "type": "data",
+        "kind": "json",
+        "verb": "convert",
+        "use": "toolips data json convert [FILE]",
+        "short": "Convert JSON to YAML or CSV",
+        "tier": "change",
+        "batch": 1,
+        "field": "data",
+        "flags": [
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: yaml or csv"
+          },
+          {
+            "name": "no-header",
+            "type": "bool",
+            "default": "false",
+            "usage": "the CSV has no header row: rows are lists, not objects"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "data json format",
+        "id": "data.json.format",
+        "type": "data",
+        "kind": "json",
+        "verb": "format",
+        "use": "toolips data json format [FILE]",
+        "short": "Pretty-print or minify JSON, and sort its keys",
+        "tier": "change",
+        "batch": 1,
+        "field": "data",
+        "flags": [
+          {
+            "name": "indent",
+            "type": "int",
+            "default": "2",
+            "usage": "spaces per level of JSON, 1 to 8"
+          },
+          {
+            "name": "minify",
+            "type": "bool",
+            "default": "false",
+            "usage": "write JSON on one line"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "sort-keys",
+            "type": "bool",
+            "default": "false",
+            "usage": "sort the keys of every JSON object"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "data yaml convert",
+        "id": "data.yaml.convert",
+        "type": "data",
+        "kind": "yaml",
+        "verb": "convert",
+        "use": "toolips data yaml convert [FILE]",
+        "short": "Convert YAML to JSON or CSV",
+        "tier": "change",
+        "batch": 1,
+        "field": "data",
+        "flags": [
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: json or csv"
+          },
+          {
+            "name": "minify",
+            "type": "bool",
+            "default": "false",
+            "usage": "write JSON on one line"
+          },
+          {
+            "name": "no-header",
+            "type": "bool",
+            "default": "false",
+            "usage": "the CSV has no header row: rows are lists, not objects"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
           }
         ]
       },
@@ -531,6 +736,12 @@
             "type": "string",
             "default": "sha256",
             "usage": "sha256, sha512, sha1 or md5"
+          },
+          {
+            "name": "key-file",
+            "type": "string",
+            "default": "",
+            "usage": "file holding the HMAC key (first line), or - for standard input; the key is never printed"
           }
         ]
       },
@@ -1048,6 +1259,168 @@
         "flags": []
       },
       {
+        "path": "security secret create",
+        "id": "security.secret.create",
+        "type": "security",
+        "kind": "secret",
+        "verb": "create",
+        "use": "toolips security secret create",
+        "short": "Make random secrets for API keys and tokens",
+        "tier": "read",
+        "batch": 1,
+        "field": "security",
+        "flags": [
+          {
+            "name": "bytes",
+            "type": "int",
+            "default": "32",
+            "usage": "random bytes in each secret, 16 to 1024"
+          },
+          {
+            "name": "count",
+            "type": "int",
+            "default": "1",
+            "usage": "how many to make, 1 to 1000"
+          },
+          {
+            "name": "encoding",
+            "type": "string",
+            "default": "base64url",
+            "usage": "the text encoding: base64url, base64, base32, hex"
+          }
+        ]
+      },
+      {
+        "path": "security uuid create",
+        "id": "security.uuid.create",
+        "type": "security",
+        "kind": "uuid",
+        "verb": "create",
+        "use": "toolips security uuid create",
+        "short": "Make random UUIDs (version 4 or 7)",
+        "tier": "read",
+        "batch": 1,
+        "field": "security",
+        "flags": [
+          {
+            "name": "count",
+            "type": "int",
+            "default": "1",
+            "usage": "how many to make, 1 to 1000"
+          },
+          {
+            "name": "version",
+            "type": "int",
+            "default": "4",
+            "usage": "UUID version: 4 (random) or 7 (time, then random)"
+          }
+        ]
+      },
+      {
+        "path": "text decode",
+        "id": "text.decode",
+        "type": "text",
+        "verb": "decode",
+        "use": "toolips text decode [TEXT]",
+        "short": "Decode base64, base32, hex, URL or HTML text",
+        "tier": "change",
+        "batch": 1,
+        "flags": [
+          {
+            "name": "encoding",
+            "type": "string",
+            "default": "base64",
+            "usage": "the text encoding: base64, base64url, base32, hex, url, html"
+          },
+          {
+            "name": "file",
+            "type": "string",
+            "default": "",
+            "usage": "read the input from this file instead of TEXT or stdin"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "text encode",
+        "id": "text.encode",
+        "type": "text",
+        "verb": "encode",
+        "use": "toolips text encode [TEXT]",
+        "short": "Encode text or a file as base64, base32, hex, URL or HTML",
+        "tier": "change",
+        "batch": 1,
+        "flags": [
+          {
+            "name": "encoding",
+            "type": "string",
+            "default": "base64",
+            "usage": "the text encoding: base64, base64url, base32, hex, url, html"
+          },
+          {
+            "name": "file",
+            "type": "string",
+            "default": "",
+            "usage": "read the input from this file instead of TEXT or stdin"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "text hash",
+        "id": "text.hash",
+        "type": "text",
+        "verb": "hash",
+        "use": "toolips text hash [TEXT]",
+        "short": "Print the checksum or HMAC of a text",
+        "tier": "read",
+        "batch": 1,
+        "flags": [
+          {
+            "name": "algo",
+            "type": "string",
+            "default": "sha256",
+            "usage": "sha256, sha512, sha1 or md5"
+          },
+          {
+            "name": "file",
+            "type": "string",
+            "default": "",
+            "usage": "read the input from this file instead of TEXT or stdin"
+          },
+          {
+            "name": "key-file",
+            "type": "string",
+            "default": "",
+            "usage": "file holding the HMAC key (first line), or - for standard input; the key is never printed"
+          }
+        ]
+      },
+      {
         "path": "version",
         "id": "version",
         "verb": "version",
@@ -1061,6 +1434,6 @@
   },
   "meta": {
     "contract": 2,
-    "version": "v1.0.0"
+    "version": "v1.1.1"
   }
 }

@@ -39,6 +39,12 @@ describe("the pages of the retired web product", () => {
     expect(sentTo("/en/pricing/team")).toBe("/en/pricing");
     expect(sentTo("/id/docs/api/keys")).toBe("/id/docs");
     expect(sentTo("/docs/api")).toBe("/docs");
+    expect(sentTo("/en/docs/install/old")).toBe("/en/docs");
+    expect(sentTo("/docs/installer")).toBe("/docs");
+  });
+
+  it("leave every docs page to the page, with or without a language", () => {
+    for (const path of ["/docs/install", "/en/docs/error-codes", "/id/docs/document-pdf-merge"]) expect(sentTo(path), path).toBeNull();
   });
 
   it("leave the pricing and docs pages themselves to the pages", () => {
@@ -61,7 +67,7 @@ describe("the pages of the retired web product", () => {
   });
 
   it("are all temporary (307), because a browser keeps a permanent redirect for good and a page may return", () => {
-    expect(rules).toHaveLength(6);
+    expect(rules).toHaveLength(8);
     for (const rule of rules) expect(rule.permanent, rule.source).toBe(false);
   });
 

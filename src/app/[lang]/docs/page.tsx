@@ -1,7 +1,7 @@
-// The docs page: how a command reads, every command group of the release, the global flags, the exit codes, and
-// where the whole reference is.
+// The docs home: a search over every docs page, how a command reads, every command group of the release with a link
+// to each command's page, the guides and the reference, and where the README is. The global flags and the exit codes
+// have pages of their own now (/docs/output-and-json, /docs/error-codes).
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@efolusi/meridian/data/Table.js";
 import { Button } from "@efolusi/meridian/forms/Button.js";
 import { FeatureCard, FeatureGrid } from "@efolusi/meridian/marketing/FeatureCard.js";
 import { Hero } from "@efolusi/meridian/marketing/Hero.js";
@@ -9,12 +9,16 @@ import { Section, SectionHead } from "@efolusi/meridian/marketing/Section.js";
 import type { Metadata } from "next";
 
 import { Art } from "~/components/Art";
+import { docsHref } from "~/components/docs/Blocks";
+import { DocsSearch } from "~/components/docs/DocsSearch";
 import { Page } from "~/components/Page";
 import { Run } from "~/components/Run";
 import { rich } from "~/components/Text";
 import { AGENTS_URL, README_URL } from "~/lib/addresses";
-import { COMMAND_TYPES, EXIT_ERROR_CODES, RUNS } from "~/lib/cli";
-import { EXIT_CODES, groupCommands, say } from "~/lib/facts";
+import { COMMAND_TYPES, RUNS } from "~/lib/cli";
+import { docsPages, groupName } from "~/lib/docs/docs";
+import { commandSlug } from "~/lib/docs/slugs.mjs";
+import { groupCommands, say } from "~/lib/facts";
 import { dictionaries } from "~/lib/i18n";
 import { pageMetadata } from "~/lib/metadata";
 import { pageLang, type LangParams } from "~/lib/page-lang";
@@ -33,16 +37,20 @@ const GRAMMAR = [
   ["INPUT", ""],
   ["[flags]", "opt"],
 ] as const;
-const GROUP_ICON = { document: "file-text", image: "image", file: "files", network: "globe", security: "key-round", agent: "bot" } as const;
+const GROUP_ICON = { document: "file-text", image: "image", file: "files", data: "table", text: "code", network: "globe", security: "key-round", agent: "bot" } as const;
 const TONES = ["cocoa", "copper", "sand", "olive"] as const;
 
 export default async function DocsPage(props: LangParams) {
   const lang = await pageLang(props);
   const d = dictionaries[lang];
   const t = d.docs;
+  const p = d.docsPages;
+  const pages = docsPages(lang);
+  const items = pages.map((page) => ({ href: docsHref(lang, page.slug), title: page.title, group: groupName(lang, page.group), description: page.description }));
+  const firstSteps = pages.filter((page) => page.group === "start" || page.group === "guides" || page.group === "reference");
   return (
     <Page lang={lang} path="/docs">
-      <Section tone="band-strong" className="hero-band page-band">
+      <Section tone="band-strong" className="hero-band page-band docs-hero">
         <Hero
           align="start"
           title={t.h1}
@@ -52,6 +60,7 @@ export default async function DocsPage(props: LangParams) {
               <Art name="docs" lang={lang} />
             </div>
           }
+          proof={<DocsSearch items={items} labels={p.search} />}
         />
       </Section>
 
@@ -76,7 +85,9 @@ export default async function DocsPage(props: LangParams) {
               <ul className="cmd-list">
                 {groupCommands(type).map((sub) => (
                   <li key={sub}>
-                    toolips {type} {sub}
+                    <a href={docsHref(lang, commandSlug(`${type} ${sub}`))}>
+                      toolips {type} {sub}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -85,68 +96,36 @@ export default async function DocsPage(props: LangParams) {
         </FeatureGrid>
       </Section>
 
-      <Section>
-        <div className="faq-split">
+      <Section id="pages">
+        <SectionHead title={p.allH} />
+        <div className="docs-index">
+          {(["start", "guides", "reference"] as const).map((group) => (
+            <div key={group}>
+              <h3>{groupName(lang, group)}</h3>
+              <ul>
+                {firstSteps
+                  .filter((page) => page.group === group)
+                  .map((page) => (
+                    <li key={page.slug}>
+                      <a href={docsHref(lang, page.slug)}>{page.title}</a>
+                      <span className="t-small">{page.description}</span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
           <div>
-            <SectionHead title={t.flagsH} />
-            <div className="mx">
-              <Table label={t.flagsH} aria-label={t.flagsH} className="stack-table">
-                <TableHeader>
-                  <TableRow>
-                    <TableHead scope="col">{t.flagCol}</TableHead>
-                    <TableHead scope="col">{t.meaningCol}</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {t.flags.map((flag) => (
-                    <TableRow key={flag.flag}>
-                      <TableHead scope="row" className="nw">
-                        <code>{flag.flag}</code>
-                      </TableHead>
-                      <TableCell>{flag.text}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </div>
-          <div id="exit">
-            <SectionHead title={t.exitH} />
-            <div className="mx">
-              <Table label={t.exitH} aria-label={t.exitH} className="stack-table">
-                <TableHeader>
-                  <TableRow>
-                    {t.exitCols.map((col) => (
-                      <TableHead key={col} scope="col">
-                        {col}
-                      </TableHead>
-                    ))}
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {EXIT_CODES.map((code) => (
-                    <TableRow key={code}>
-                      <TableHead scope="row">
-                        <code>{code}</code>
-                      </TableHead>
-                      <TableCell data-h={t.exitCols[1]}>{t.exits[code]}</TableCell>
-                      <TableCell data-h={t.exitCols[2]}>
-                        {EXIT_ERROR_CODES[code]!.length ? (
-                          EXIT_ERROR_CODES[code]!.map((name, i) => (
-                            <span key={name}>
-                              {i ? " " : ""}
-                              <code>{name}</code>
-                            </span>
-                          ))
-                        ) : (
-                          <span className="t-small">-</span>
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+            <h3>{groupName(lang, "builtin")}</h3>
+            <ul>
+              {pages
+                .filter((page) => page.group === "builtin")
+                .map((page) => (
+                  <li key={page.slug}>
+                    <a href={docsHref(lang, page.slug)}>{page.title}</a>
+                    <span className="t-small">{page.description}</span>
+                  </li>
+                ))}
+            </ul>
           </div>
         </div>
       </Section>

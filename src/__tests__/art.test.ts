@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import art from "~/lib/art.json";
-import { drawAll } from "../../scripts/art/art.mjs";
+import { coverFaults, drawAll } from "../../scripts/art/art.mjs";
 
 // The isometric pictures are drawn by scripts/art/art.mjs into src/lib/art.json. The file is what the script draws
 // (no hand edit), and every drawing keeps the rules it was drawn by: every line along a ground axis (30 degrees) or
-// straight up, no two label chips touching, and a name for a screen reader.
+// straight up, no two label chips touching, no chip over another chip's leader line, and a name for a screen reader.
 
 const DRAWINGS = art as Record<string, string>;
 
@@ -56,6 +56,34 @@ describe("the pictures", () => {
         if (ix > 0 && iy > 0) faults.push(`chips ${i} and ${j} touch`);
       }
     }
+    const chips = [...svg.matchAll(/<path class="leader" d="M([-\d.]+) ([-\d.]+) L[-\d.]+ ([-\d.]+)"\/>.*?<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)".*?>([^<]*)<\/text>/g)].map((m) => {
+      const [ax, , ay, x, y, w, h] = m.slice(1, 8).map(Number);
+      return { text: m[8]!, ax: ax!, ay: ay!, x: x!, y: y!, w: w!, h: h! };
+    });
+    expect(chips.length).toBeGreaterThan(1);
+    faults.push(...coverFaults(chips));
     expect(faults).toEqual([]);
+  });
+});
+
+describe("coverFaults", () => {
+  // Two chips side by side; b's leader runs down from its chip at x 150 to y 200.
+  const a = { text: "a", x: 0, y: 100, w: 80, h: 20, ax: 40, ay: 200 };
+  const b = { text: "b", x: 110, y: 0, w: 80, h: 20, ax: 150, ay: 200 };
+
+  it("passes chips that keep clear of each other and of each leader", () => {
+    expect(coverFaults([a, b])).toEqual([]);
+  });
+
+  it("names a chip that covers the leader of another chip", () => {
+    expect(coverFaults([{ ...a, w: 160 }, b])).toEqual(['chip "a" covers the leader of "b"']);
+  });
+
+  it("passes a chip that is wide enough to reach a leader but stands below its end", () => {
+    expect(coverFaults([{ ...a, w: 160, y: 210 }, b])).toEqual([]);
+  });
+
+  it("names two chips that meet", () => {
+    expect(coverFaults([a, { ...b, x: 70, y: 110, ax: 300 }])).toEqual(['chips "a" and "b" meet']);
   });
 });
