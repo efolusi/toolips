@@ -18,7 +18,7 @@ import referenceId from "~/lib/docs/reference-id.json";
 import { docsSlugs, GUIDE_SLUGS } from "~/lib/docs/slugs.mjs";
 import { EXIT_CODES } from "~/lib/facts";
 import { dictionaries, LOCALES } from "~/lib/i18n";
-import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, parseCodes } from "../../scripts/docs-gen.mjs";
+import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BUILD, maskRun, parseCodes, RUN_TIME } from "../../scripts/docs-gen.mjs";
 
 import { pageMeta, readable, renderPage } from "./site-pages";
 
@@ -78,6 +78,16 @@ describe("the real run on each command page", () => {
       if (command.type === "network") expect(ex.output, command.path).toBeNull();
       else expect(ex.output, command.path).toMatch(/\S/);
     }
+  });
+
+  it("is the same file for the same tag: what differs between runs is a marker, and the page says so", async () => {
+    expect(REFERENCE.examples["document pdf show"]!.output).toMatch(new RegExp(`created +${RUN_TIME}\n +modified +${RUN_TIME}`));
+    expect(REFERENCE.examples.version!.output).toBe(`toolips ${REFERENCE.tag} (${GO_BUILD})`);
+    // The token's own times (security jwt show) are fixed in the fixture; only these two outputs change per run.
+    for (const path of ["document pdf show", "version"]) expect(REFERENCE.examples[path]!.output).not.toMatch(/\d{4}-\d\d-\d\dT\d\d:|go1\.\d/);
+    expect(maskRun("version", "toolips v1.0.0 (go1.27.5 darwin/arm64)")).toBe(`toolips v1.0.0 (${GO_BUILD})`);
+    expect(maskRun("document pdf show", "  created   2026-12-26T07:32:33+07:00")).toBe(`  created   ${RUN_TIME}`);
+    for (const lang of LOCALES) expect(await page("version", lang)).toContain(dictionaries[lang].docsPages.cmd.runMasked);
   });
 
   it("agrees with every run of the same command in samples.json", () => {
@@ -323,6 +333,10 @@ describe("code in the docs", () => {
     const source = readFileSync(fileURLToPath(new URL("../components/docs/CopyButton.tsx", import.meta.url)), "utf8");
     expect(source).toContain('className={state === "failed" ? "docs-copy__note t-small" : "sr-only"} role="status"');
     expect(css).toMatch(/\.docs-copy__note\{[^}]*flex-basis:100%/);
+  });
+
+  it("draws links on the dark card of the docs home in the card's text colour (10.47:1 light, 6.01:1 dark)", () => {
+    expect(css).toContain('.ef-feature-card[data-tone="cocoa"] a{color:var(--tone-cocoa-on-fill)}');
   });
 
   it("hides the copy buttons and the search where no script runs: the commands stay selectable, the full list stays", () => {
