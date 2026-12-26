@@ -196,6 +196,7 @@ export function scene(opt) {
     for (let i = 0; i < poly.length; i++) for (let j = 0; j < 4; j++) if (segX(poly[i], poly[(i + 1) % poly.length], rp[j], rp[(j + 1) % 4])) return true;
     return false;
   };
+  const boxesMeet = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
   const placeOrder = (order) => {
     const placed = []; let fails = [], total = 0;
     for (const l of order) {
@@ -208,21 +209,23 @@ export function scene(opt) {
         if (obs.some((pl) => rectHits(r, pl))) { why.obs++; continue; }
         if (linkSegs.some(([a, b]) => rectHits(r, [a, b, [b[0] + 0.01, b[1] + 0.01], [a[0] + 0.01, a[1] + 0.01]]))) { why.link++; continue; }
         if (placed.some((o) => !(r[2] + 2 < o.x || r[0] - 2 > o.x + o.w || r[3] + 2 < o.y || r[1] - 2 > o.y + o.h))) { why.chip++; continue; }
+        // A chip never covers the leader line of a chip placed before it.
+        if (placed.some((o) => o.lead[3] > o.lead[1] && boxesMeet(r, o.lead))) { why.lead++; continue; }
         const lead = [l.ax - 0.5, y + l.h, l.ax + 0.5, l.ay - 6];
         if (placed.some((o) => !(lead[2] < o.x || lead[0] > o.x + o.w || lead[3] < o.y || lead[1] > o.y + o.h))) { why.lead++; continue; }
         if (lead[3] > lead[1] && linkSegs.some(([a, b]) => rectHits(lead, [a, b, [b[0] + 0.01, b[1] + 0.01], [a[0] + 0.01, a[1] + 0.01]]))) { why.link++; continue; }
         const crosses = lead[3] > lead[1] ? obs.filter((pl) => !own.includes(pl) && rectHits(lead, pl)).length : 0;
         const cost = lift + 0.25 * Math.abs(dx - l.dx) + 70 * crosses;
-        if (cost < bestCost) { bestCost = cost; best = { x, y }; }
+        if (cost < bestCost) { bestCost = cost; best = { x, y, lead }; }
       }
       total += bestCost === Infinity ? 1e4 : bestCost;
-      if (!best) { fails.push('no free place for chip ' + JSON.stringify(l.text) + ' ' + JSON.stringify(why)); best = { x: l.ax + l.dx - l.w / 2, y: l.ay - l.lift - l.h }; }
+      if (!best) { fails.push('no free place for chip ' + JSON.stringify(l.text) + ' ' + JSON.stringify(why)); const y = l.ay - l.lift - l.h; best = { x: l.ax + l.dx - l.w / 2, y, lead: [l.ax - 0.5, y + l.h, l.ax + 0.5, l.ay - 6] }; }
       Object.assign(l, best); placed.push(l);
     }
     return { fails, total, pos: order.map((l) => [l, l.x, l.y]) };
   };
   const place = () => {
-    const orders = [labels, [...labels].sort((a, b) => b.ay - a.ay), [...labels].sort((a, b) => a.ay - b.ay), [...labels].sort((a, b) => a.ax - b.ax), [...labels].sort((a, b) => b.ax - a.ax), [...labels].sort((a, b) => b.w - a.w)];
+    const orders = [labels, [...labels].sort((a, b) => b.ay - a.ay), [...labels].sort((a, b) => a.ay - b.ay), [...labels].sort((a, b) => a.ax - b.ax), [...labels].sort((a, b) => b.ax - a.ax), [...labels].sort((a, b) => b.w - a.w), [...labels].sort((a, b) => b.lift - a.lift || a.ax - b.ax)];
     let best = null;
     for (const o of orders) { const r = placeOrder(o); if (!best || r.fails.length < best.fails.length || (r.fails.length === best.fails.length && r.total < best.total)) best = r; }
     for (const [l, x, y] of best.pos) { l.x = x; l.y = y; pts.push([x - 2, y - 2], [x + l.w + 2, y + l.h + 2]); }
@@ -233,6 +236,7 @@ export function scene(opt) {
     if (opt.measure) return '';
     drawLinks();
     place();
+    faults.push(...coverFaults(labels));
     if (faults.length) console.warn('  ' + opt.name + ': ' + faults.join('; '));
     globalThis.__artFaults = (globalThis.__artFaults || 0) + faults.length;
     const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
@@ -396,8 +400,10 @@ const SCENES = {
     const R = s.unit(14, 150, 56, 56, 40);
     blocks.forEach((b) => s.link(R, b, { order: 'xy' }));
     s.label('toolips', R, { mono: true, kind: 'acc' });
-    // seven chips in one row: every second one stands higher, so neighbours do not meet
-    names.forEach((n, i) => s.label(n, blocks[i], { mono: true, lift: i % 2 ? 80 : 16 }));
+    // seven chips in one row. Desktop: every second one stands higher, so neighbours do not meet. Phone: a chip
+    // is wider than the gap between two leaders, so the chips step down with the row of blocks, each a little
+    // lower than the one before it and leaning right, clear of the leader on its left.
+    names.forEach((n, i) => s.label(n, blocks[i], { mono: true, ...(phone ? { lift: 16 + (6 - i) * 20, dx: 25 } : { lift: i % 2 ? 80 : 16 }) }));
     return s.out();
   },
   batch(t, phone, x = {}) {
@@ -417,6 +423,19 @@ const SCENES = {
   },
 };
 
+
+/** The placed chips' faults: a chip that covers the leader line of another chip, or meets another chip. A chip is
+ * {text, x, y, w, h, ax, ay}; its leader runs straight down from (ax, y + h) to (ax, ay). */
+export function coverFaults(chips) {
+  const out = [];
+  chips.forEach((a, i) => chips.forEach((b, j) => {
+    if (i === j) return;
+    const inX = b.ax > a.x && b.ax < a.x + a.w, inY = Math.min(b.ay, a.y + a.h) > Math.max(b.y + b.h, a.y);
+    if (inX && inY) out.push(`chip ${JSON.stringify(a.text)} covers the leader of ${JSON.stringify(b.text)}`);
+    if (i < j && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) out.push(`chips ${JSON.stringify(a.text)} and ${JSON.stringify(b.text)} meet`);
+  }));
+  return out;
+}
 
 export const SCENE_NAMES = Object.keys(SCENES);
 // Two passes: the first measures the drawing; the second scales the world so the drawing (without chips) is as
@@ -444,4 +463,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const all = drawAll();
   writeFileSync(new URL('../../src/lib/art.json', import.meta.url), JSON.stringify(all, null, 1) + '\n');
   console.log('art: wrote', Object.keys(all).length, 'drawings to src/lib/art.json');
+  if (globalThis.__artFaults) { console.error('art:', globalThis.__artFaults, 'faults, see above'); process.exit(1); }
 }
