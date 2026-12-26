@@ -100,9 +100,9 @@
     "file holding the HMAC key (first line), or - for standard input; the key is never printed": "file yang berisi kunci HMAC (baris pertama), atau - untuk standard input; kuncinya tidak pernah dicetak",
     "random bytes in each secret, 16 to 1024": "jumlah byte acak di setiap secret, 16 sampai 1024",
     "how many to make, 1 to 1000": "berapa banyak yang dibuat, 1 sampai 1000",
-    "the text encoding: base64url, base64, base32, hex": "enkode teks: base64url, base64, base32, hex",
+    "the text encoding: base64url, base64, base32, hex": "pengodean teks: base64url, base64, base32, hex",
     "UUID version: 4 (random) or 7 (time, then random)": "versi UUID: 4 (acak) atau 7 (waktu, lalu acak)",
-    "the text encoding: base64, base64url, base32, hex, url, html": "enkode teks: base64, base64url, base32, hex, url, html",
+    "the text encoding: base64, base64url, base32, hex, url, html": "pengodean teks: base64, base64url, base32, hex, url, html",
     "read the input from this file instead of TEXT or stdin": "baca masukan dari file ini, bukan dari TEXT atau stdin"
   }
 }

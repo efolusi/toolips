@@ -215,5 +215,8 @@ export const EXPERIMENTAL: readonly string[] = [
   "data csv convert",
 ];
 
+/** The flags that are experimental on a command that is not (the same README section). The docs mark them in the flag table. */
+export const EXPERIMENTAL_FLAGS: readonly string[] = ["file hash --key-file"];
+
 /** The command types, in the order the docs list them. */
 export const COMMAND_TYPES = ["document", "image", "file", "data", "text", "network", "security", "agent"] as const;
