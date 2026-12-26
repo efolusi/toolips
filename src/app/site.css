@@ -378,14 +378,15 @@ html:not(.mo-js) .cat-bar{display:none}
 .mx .ef-table th{text-transform:none;letter-spacing:0;white-space:normal}
 .mx .ef-table thead th{background:var(--surface-subtle);font-weight:var(--weight-semibold);color:var(--text-primary);white-space:nowrap}
 .mx .ef-table tbody th{font-weight:var(--weight-semibold);color:var(--text-primary);min-width:14rem;text-align:start}
-.mx .ef-table tr:last-child>*{border-bottom:0}
+.mx .ef-table tbody tr:last-child>*{border-bottom:0}
 .mx .ef-table td{color:var(--text-secondary)}
 .mx [data-slot="icon"]{display:inline-flex;vertical-align:-3px;margin-inline-end:var(--space-1)}
 .mx .mx-yes{color:var(--status-success-text)}
 .mx .mx-note{font-size:var(--text-sm)}
 .mx .mx-note [data-slot="icon"]{color:var(--text-muted)}
 .mx .mx-ok{color:var(--status-success-text)}
-@media (hover:hover){.mx-rows .ef-table tbody tr:hover>*{background:var(--accent-subtle)}}
+/* a tinted row keeps its quiet divider in every cell, at least as clear on the tint as the plain one (efolusi/meridian#580) */
+@media (hover:hover){.mx-rows .ef-table tbody tr:hover>*{background:var(--accent-subtle);border-bottom-color:var(--accent-subtle-border)}}
 .every td:nth-child(2){min-width:16rem}
 td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
 .yes,.no,.plain{display:inline-flex;align-items:center;gap:var(--space-2)}
@@ -393,14 +394,14 @@ td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
 @media (max-width:760px){
   .stack-table thead{display:none}
   .stack-table tr{display:grid;padding:var(--space-3) 0;border-bottom:1px solid var(--border-default)}
-  .stack-table :is(td,th){border:0;padding:var(--space-1) var(--space-4);width:auto!important;min-width:0!important}
+  .mx .stack-table :is(td,th){border:0;padding:var(--space-1) var(--space-4);width:auto!important;min-width:0!important}
   .stack-table td[data-h]::before{content:attr(data-h);display:block;font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--text-muted)}
   .stack-table tr:last-child{border-bottom:0}
 }
 
-/* install, centred */
-.install-c{display:grid;justify-items:center;gap:var(--space-6);max-width:46rem;margin:var(--space-8) auto 0}
-.install-c .ef-copyfield,.ef-hero .ef-copyfield{width:100%;max-width:100%;min-width:0}
+/* install, from the start edge under its head */
+.install-block{display:grid;justify-items:start;gap:var(--space-6);max-width:46rem}
+.install-block .ef-copyfield,.ef-hero .ef-copyfield{width:100%;max-width:100%;min-width:0}
 .os-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .os-chip{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-md);font-weight:var(--weight-medium);color:var(--text-secondary)}
 /* Meridian's CopyField copy button is 28 px; a phone gets 44 px */
@@ -410,6 +411,13 @@ td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
 .faq-split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-12);align-items:start}
 .faq-split>div:first-child{display:grid;gap:var(--space-6);justify-items:start}
 @media (max-width:1023px){.faq-split{grid-template-columns:minmax(0,1fr)}}
+/* the uninstall head is shorter than its terminal: centred on it */
+.uninstall-split{align-items:center}
+/* the head of the home questions, then the questions */
+.faq-head{display:grid;gap:var(--space-6);justify-items:start;margin-bottom:var(--space-10)}
+.faq-head .ef-section-head{margin-bottom:0}
+/* pricing: the licence card, then its questions */
+.licence-stack{display:grid;gap:var(--space-10)}
 .faq.ef-acc{display:grid;gap:var(--space-3)}
 .faq .ef-acc__item,.faq .ef-acc__item:first-child{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);transition:border-color 180ms var(--ease-enter)}
 .faq .ef-acc__item[data-state="open"]{border-color:var(--border-strong)}

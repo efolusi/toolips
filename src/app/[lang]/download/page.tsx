@@ -52,19 +52,19 @@ export default async function DownloadPage(props: LangParams) {
       </Section>
 
       <Section>
+        <SectionHead title={t.archivesH} lede={t.archivesLead} />
         <div className="scoop">
           <div>
             <div className="hd">
               <span className="brand-tile">
                 <img src="/brand/windows.svg" width={24} height={24} alt="" />
               </span>
-              <h2 className="t-h3">{t.scoopH}</h2>
+              <h3 className="t-h3">{t.scoopH}</h3>
             </div>
             <p>{rich(lang, t.scoopLead)}</p>
           </div>
           <Run lines={commands(SCOOP_LINES)} host="PowerShell" />
         </div>
-        <SectionHead title={t.archivesH} lede={t.archivesLead} />
         <div className="dl">
           {ARCHIVES.map((archive) => (
             <div className="os" key={archive.os}>
@@ -115,7 +115,7 @@ export default async function DownloadPage(props: LangParams) {
       </Section>
 
       <Section id="uninstall">
-        <div className="faq-split">
+        <div className="faq-split uninstall-split">
           <SectionHead title={t.uninstallH} lede={rich(lang, t.uninstallLead)} />
           <Run lines={commands(UNINSTALL_LINES)} host={`README ${CHECKED_RELEASE}`} size="display" />
         </div>

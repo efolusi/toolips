@@ -595,8 +595,11 @@ export const WORDS = {
       "Add the bucket once, then install. `scoop update toolips` brings the next release, and `scoop uninstall toolips` removes it.",
       "Tambahkan bucket sekali, lalu pasang. `scoop update toolips` membawa rilis berikutnya, dan `scoop uninstall toolips` menghapusnya.",
     ),
-    archivesH: w("The six archives", "Enam arsip"),
-    archivesLead: w("Each archive holds the Toolips binary, the README and the licence.", "Setiap arsip berisi biner Toolips, README, dan lisensi."),
+    archivesH: w("Scoop on Windows, or one of six archives", "Scoop di Windows, atau salah satu dari enam arsip"),
+    archivesLead: w(
+      "Scoop installs and updates Toolips on Windows. Each archive holds the Toolips binary, the README and the licence.",
+      "Scoop memasang dan memperbarui Toolips di Windows. Setiap arsip berisi biner Toolips, README, dan lisensi.",
+    ),
     checkH: w("Check what you downloaded", "Periksa yang Anda unduh"),
     steps: w(
       [
