@@ -140,6 +140,15 @@ describe.each(LOCALES)("where section headings sit, in %s", (lang) => {
     expect(await page("/docs", lang)).not.toContain("uninstall-split");
   });
 
+  it("docs: the docs home and a docs page set no head beside its list", async () => {
+    const home = await page("/docs", lang);
+    expect(home).not.toContain("faq-split");
+    before(section(home, 'id="pages"'), "ef-section-head", 'class="docs-index"');
+    const install = await page("/docs/install", lang);
+    expect(install).not.toContain("faq-split");
+    before(install, 'id="docs-title"', 'class="docs-lead"');
+  });
+
   it("pricing: the licence card stands above its questions", async () => {
     const html = section(await page("/pricing", lang), "licence-stack");
     expect(html).not.toContain("faq-split");
