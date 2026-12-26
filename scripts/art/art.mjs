@@ -1,6 +1,6 @@
 // Isometric pictures of the toolips site (design rounds 1 and 2, 2026-12-23). Own world: a person's computer (a slab), the
 // person at a terminal and an AI agent, the toolips unit (teal), the files it reads and writes, and the edge of
-// the computer that no file crosses. Every part is a fact of toolips v1.0.0 (illustrations.md lists them).
+// the computer that no file crosses. Every part is a fact of Toolips v1.1.1 (illustrations.md lists them).
 // Rules kept while drawing (checked by check-art.mjs and the browser check): links leave the middle of a face,
 // run along the two ground axes with one bend at most, and touch a part at both ends; leaders are vertical;
 // labels are chips drawn last, so nothing covers them; no glyph line runs off an axis.
@@ -255,7 +255,7 @@ const W = {
     safeAlt: 'A second run stops at the out.pdf that is already there with exit 8, and a dry run shows merged.pdf as a dashed outline: nothing is written.',
     person: 'you', needs: 'exit 6: NEEDS_PERSON', home: 'skill for every project', project: 'skill for this folder',
     agentAlt: 'You install the agent skill for the whole computer; your AI agent is stopped there with NEEDS_PERSON and may install it only for the folder it works in.',
-    release: 'GitHub release v1.0.0', check: 'signed checksums.txt', bin: 'toolips on your computer', inst: 'install.sh',
+    release: 'GitHub release v1.1.1', check: 'signed checksums.txt', bin: 'toolips on your computer', inst: 'install.sh',
     dlAlt: 'install.sh downloads the release from GitHub, checks it against the signed checksums.txt, and puts one Toolips file on your computer.',
     cli: 'command line: free', paid: 'paid plan', soon: 'Coming soon',
     priceAlt: 'Two plinths: the command line, free under AGPL-3.0, standing; the paid plan as a dashed outline marked Coming soon.',
@@ -272,7 +272,7 @@ const W = {
     safeAlt: 'Jalan kedua berhenti di out.pdf yang sudah ada dengan exit 8, dan dry run menampilkan merged.pdf sebagai garis putus-putus: tidak ada yang ditulis.',
     person: 'Anda', needs: 'exit 6: NEEDS_PERSON', home: 'skill untuk semua proyek', project: 'skill untuk folder ini',
     agentAlt: 'Anda memasang skill agen untuk seluruh komputer; agen AI Anda dihentikan di sana dengan NEEDS_PERSON dan hanya boleh memasangnya untuk folder tempatnya bekerja.',
-    release: 'rilis GitHub v1.0.0', check: 'checksums.txt bertanda tangan', bin: 'toolips di komputer Anda', inst: 'install.sh',
+    release: 'rilis GitHub v1.1.1', check: 'checksums.txt bertanda tangan', bin: 'toolips di komputer Anda', inst: 'install.sh',
     dlAlt: 'install.sh mengunduh rilis dari GitHub, memeriksanya dengan checksums.txt yang bertanda tangan, lalu memasang satu file Toolips di komputer Anda.',
     cli: 'command line: gratis', paid: 'paket berbayar', soon: 'Segera hadir',
     priceAlt: 'Dua alas: command line, gratis dengan AGPL-3.0, berdiri; paket berbayar sebagai garis putus-putus bertanda Segera hadir.',

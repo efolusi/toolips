@@ -572,10 +572,12 @@ html:not(.mo-js) .docs-copy{display:none}
   .docs-toc{display:block;grid-column:3;grid-row:1;position:sticky;top:var(--space-16);align-self:start}
 }
 .docs-search{position:relative;max-width:36rem}
-/* The docs home hero: heading, lead, then the search (Meridian's proof row). No stretched band: the rows above and
-   below the text take no free space, and the picture is held to the text column's height range. */
+/* The docs home hero: heading, lead, then the search (Meridian's proof row). No stretched band: the picture spanned
+   the three text rows with its own height, taller than the text, and pushed about 150 px of empty band under the
+   search. Now it adds no height of its own (height 0, at least the rows' height) and draws at the text's height. */
+.docs-hero{--section-y:var(--space-20)}
 .docs-hero .ef-hero__inner{grid-template-rows:auto}
-@media (min-width:64rem){.docs-hero .ef-hero__inner{grid-template-rows:repeat(5,auto)}.docs-hero .ef-hero__title{grid-row:1}.docs-hero .ef-hero__sub{grid-row:2}.docs-hero .ef-hero__proof{grid-row:3}.docs-hero .ef-hero__visual{grid-row:1 / 4;align-self:start;max-width:26rem;justify-self:end}}
+@media (min-width:64rem){.docs-hero .ef-hero__inner{grid-template-rows:repeat(5,auto)}.docs-hero .ef-hero__title{grid-row:1}.docs-hero .ef-hero__sub{grid-row:2}.docs-hero .ef-hero__proof{grid-row:3}.docs-hero .ef-hero__visual{grid-row:1 / 4;align-self:stretch;justify-self:end;height:0;min-height:100%}.docs-hero .ef-hero__visual .hero-pic,.docs-hero .ef-hero__visual .art{height:100%}.docs-hero .ef-hero__visual .art svg{height:100%;width:auto}}
 .docs-search__label{display:block;margin-block-end:var(--space-2);font-weight:var(--weight-semibold)}
 .docs-search__field{display:flex;align-items:center;gap:var(--space-2);min-height:var(--control-h-md);padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-card);color:var(--text-muted)}
 .docs-search__field:focus-within{box-shadow:var(--focus-ring)}

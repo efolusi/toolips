@@ -36,6 +36,7 @@ export type CatalogWords = {
   count: string;
   more: string;
   shown: string;
+  experimental: string;
 };
 
 type Filter = "all" | "available" | "soon";
@@ -43,7 +44,8 @@ type Filter = "all" | "available" | "soon";
 const toolText = (kind: CatalogKind, lang: Locale) =>
   kind.tools.map((tool) => `${tool.name[lang]} ${tool.cmd ?? ""}`.toLowerCase());
 
-export function Catalog({ id, lang, docsHref, words }: { id: string; lang: Locale; docsHref: string; words: CatalogWords }) {
+/** `experimental` lists the commands the release marks experimental (EXPERIMENTAL in src/lib/cli.ts); their rows get a badge. */
+export function Catalog({ id, lang, docsHref, words, experimental }: { id: string; lang: Locale; docsHref: string; words: CatalogWords; experimental: readonly string[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [kind, setKind] = useState("");
   const [query, setQuery] = useState("");
@@ -175,11 +177,16 @@ export function Catalog({ id, lang, docsHref, words }: { id: string; lang: Local
                   {k.tools.map((tool, i) =>
                     tool.status === "available" ? (
                       <li key={tool.id} className={i >= PHONE_SHOWN ? "cat-item cat-extra" : "cat-item"} data-state="available" hidden={!tools[i]}>
-                        <a href={`${docsHref}#${tool.cmd!.split(" ")[0]}`}>
+                        <a href={`${docsHref}/${tool.cmd!.split(" ").join("-")}`}>
                           <Icon name="circle-check" size={16} className="cat-ok" />
                           <span className="cat-name">{tool.name[lang]}</span>
                           <code>{tool.cmd}</code>
                         </a>
+                        {experimental.includes(tool.cmd!) ? (
+                          <Badge variant="warning" size="page">
+                            {words.experimental}
+                          </Badge>
+                        ) : null}
                       </li>
                     ) : (
                       <li key={tool.id} className="cat-item cat-soon" data-state="soon" hidden={!tools[i]}>

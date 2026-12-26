@@ -1,18 +1,18 @@
-# toolips
+# Toolips
 
 [![CI](https://github.com/sgnd/toolips/actions/workflows/ci.yml/badge.svg)](https://github.com/sgnd/toolips/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![toolips.efolusi.com](https://img.shields.io/badge/web-toolips.efolusi.com-0a7ea4)](https://toolips.efolusi.com)
 
-**One local command line for your PDFs, images, QR codes and TLS checks. For you and your AI agent.**
+**One local command line for your PDFs, images, QR codes, JSON, YAML and CSV files, and TLS checks. For you and your AI agent.**
 
 To merge two PDFs, shrink a photo or check a certificate, most people
-upload the file to a website. toolips does the same jobs on your own
+upload the file to a website. Toolips does the same jobs on your own
 machine, with one command that you and an AI agent (Claude Code, Codex,
 Cursor, Gemini CLI, your own bot) can both use:
 
-- **Your files stay on your machine.** `document`, `image`, `file` and
-  `security` commands never use the network. `network` commands connect to
+- **Your files stay on your machine.** `document`, `image`, `file`,
+  `data`, `security` and `text` commands never use the network. `network` commands connect to
   the host you name: `network http show` follows redirects to other hosts,
   `network dns show` and `network email check` ask your DNS resolver (or
   `--server`), and `network domain list` asks crt.sh, a public certificate
@@ -23,7 +23,7 @@ Cursor, Gemini CLI, your own bot) can both use:
   to the host and port of a proxy, unless the first request was answered
   from such an address. Through a proxy it refuses a redirect to such an
   address, but any other host name is resolved by the proxy, not by
-  toolips, and is not checked.
+  Toolips, and is not checked.
 - **Nothing is replaced by accident.** `--dry-run` shows what a command
   would write, and an existing file is kept unless you add `--overwrite`.
 - **Readable text for you, JSON for an agent**, with an exit code and a
@@ -34,17 +34,28 @@ Web: [toolips.efolusi.com](https://toolips.efolusi.com).
 
 ## Install
 
+On macOS and Linux (amd64 and arm64):
+
 ```sh
 curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh
 ```
 
 `install.sh` installs a release only when its `checksums.txt` is signed with
-the toolips release key and names the version asked for, and the archive
+the Toolips release key and names the version asked for, and the archive
 matches it. It needs OpenSSL 3 or perl for that check. Without
 `TOOLIPS_VERSION` it refuses a release older than the newest release it
 knows. Ask for an older one by version (`TOOLIPS_VERSION=v0.3.0`); releases
 up to v0.4.0 have no signature, and one installs only with the
 `checksums.txt` it was released with.
+
+On Windows, with [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add sgnd https://github.com/sgnd/scoop-bucket
+scoop install sgnd/toolips
+```
+
+Updates come with `scoop update`, then `scoop update toolips`.
 
 To check a download yourself, use the build provenance of the release
 workflow:
@@ -84,10 +95,10 @@ toolips agent skill install --project  # only for the folder you are in
 toolips agent skill install --dry-run  # show where it would write
 ```
 
-It writes the toolips skill to `~/.claude/skills/toolips/SKILL.md` (Claude
+It writes the Toolips skill to `~/.claude/skills/toolips/SKILL.md` (Claude
 Code) and `~/.agents/skills/toolips/SKILL.md` (Codex, Cursor, Gemini CLI and
 others), and nothing else. It sends nothing anywhere. It adds no guard
-hook, because toolips holds no secrets to guard. Only a person may install for
+hook, because Toolips holds no secrets to guard. Only a person may install for
 the whole computer: an AI agent gets `NEEDS_PERSON` (exit 6) and should ask you
 to run it; `--project` and `--dry-run` are open to an agent. Run it again after an
 update: a changed file is kept as `.bak`. Agents that read no skills can
@@ -115,10 +126,19 @@ use [AGENTS.md](AGENTS.md).
 | `network dns show` | A, AAAA, MX, SPF and DMARC records |
 | `network email check` | MX, SPF and DMARC records, and which are missing, more than one SPF record, or a DMARC policy of p=none |
 | `security jwt show` | A token's header and claims, with readable times; the token is read from a file or stdin |
-| `file hash` | SHA-256 (or SHA-512, SHA-1, MD5) of files |
-| `file check` | Compare files with a `checksums.txt` (`--sum-file`), such as that of a toolips release; name the files you downloaded to check only those (`toolips file check toolips_darwin_arm64.tar.gz --sum-file checksums.txt`) |
-| `agent skill install` | Teach Claude Code, Codex, Cursor and Gemini CLI to use toolips |
-| `version` / `list` / `schema` / `completion` | About toolips, the command list, the full command table as JSON, shell completion |
+| `security secret create` | Random secrets for API keys and tokens: `--bytes` (16 to 1024, default 32) from the system's secure random source, as base64url, base64, base32 or hex (`--count` up to 1000) |
+| `security uuid create` | Random UUIDs, version 4 or 7 (`--version`, `--count` up to 1000) |
+| `text encode / decode` | base64, base64url, base32, hex, URL (percent) encoding and HTML entities, for TEXT, stdin or `--file` (at most 16 MiB); bytes that are not text are written with `--to` |
+| `text hash` | SHA-256 (or SHA-512, SHA-1, MD5) of a text from an argument, stdin or `--file`, or its HMAC with `--key-file`; the key is never printed |
+| `data json format` | Pretty-print JSON (`--indent` 1 to 8, default 2), or `--minify` it to one line; `--sort-keys` sorts the keys of every object. Keys keep their order and numbers their digits (experimental) |
+| `data json check` | Check that the input is one valid JSON value; a mistake is `JSON_INVALID` with its line and column (experimental) |
+| `data json convert` | JSON to YAML or CSV: the target is the extension of `--to` or `--format`. No number is rounded. CSV takes a list of objects (a header of every key) or of lists; `--delimiter`, `--no-header` (experimental) |
+| `data yaml convert` | YAML to JSON or CSV. Anchors and merge keys are expanded within a limit: a "billion laughs" file is `DATA_TOO_COMPLEX` (experimental) |
+| `data csv convert` | CSV to JSON or YAML, one object per row keyed by the header (or one list per row with `--no-header`); cells stay text. Every `data` command reads FILE or stdin, at most 16 MiB and 512 levels deep (experimental) |
+| `file hash` | SHA-256 (or SHA-512, SHA-1, MD5) of files, or their HMAC with `--key-file` |
+| `file check` | Compare files with a `checksums.txt` (`--sum-file`), such as that of a Toolips release; name the files you downloaded to check only those (`toolips file check toolips_darwin_arm64.tar.gz --sum-file checksums.txt`) |
+| `agent skill install` | Teach Claude Code, Codex, Cursor and Gemini CLI to use Toolips |
+| `version` / `list` / `schema` / `completion` | About Toolips, the command list, the full command table as JSON, shell completion |
 
 Global flags: `-o text\|json\|auto`, `--pretty`, `--dry-run` (writes), `--yes`
 (a person's yes; an agent adds it only after you agreed).
@@ -140,7 +160,7 @@ code has one exit code:
 |---|---|---|
 | 0 | ok | none |
 | 1 | local failure | `READ_FAILED`, `WRITE_FAILED`, `HASH_MISMATCH`, `CANCELLED`, `COMMAND_FAILED` |
-| 2 | invalid or usage | `USAGE`, `PDF_INVALID`, `PDF_TOO_LARGE`, `IMAGE_INVALID`, `FORMAT_UNSUPPORTED`, `QR_TOO_LONG`, `JWT_INVALID`, `SUM_FILE_INVALID` |
+| 2 | invalid or usage | `USAGE`, `PDF_INVALID`, `PDF_TOO_LARGE`, `IMAGE_INVALID`, `FORMAT_UNSUPPORTED`, `QR_TOO_LONG`, `JWT_INVALID`, `SUM_FILE_INVALID`, `ENCODING_INVALID`, `INPUT_TOO_LARGE`, `JSON_INVALID`, `YAML_INVALID`, `CSV_INVALID`, `DATA_TOO_COMPLEX`, `DATA_UNSUPPORTED` |
 | 3 | not found | `INPUT_NOT_FOUND`, `DOMAIN_NOT_FOUND` |
 | 4 | unreachable or wrong password | `HOST_UNREACHABLE`, `TLS_FAILED`, `PDF_PASSWORD_WRONG` |
 | 5 | denied or failed on the far side | `HTTP_DENIED` |
@@ -156,11 +176,11 @@ A write goes into a hidden staging folder beside its output
 (`.toolips-stage-*`) and is moved into place only when it is whole. Ctrl-C
 (SIGINT), SIGTERM or SIGHUP stops a run: it removes the files it had not
 finished and answers `CANCELLED` (exit 1); a signal that was ignored when
-toolips started (as `nohup` does) stays ignored. On Windows Ctrl-C and
+Toolips started (as `nohup` does) stays ignored. On Windows Ctrl-C and
 Ctrl-Break do the same, but a file that is still open cannot be removed
-there: when toolips cannot close it first (a PDF that is being written),
+there: when Toolips cannot close it first (a PDF that is being written),
 the answer names the staging folder that is left. Closing the console
-window, logging off or ending the process from outside can stop toolips
+window, logging off or ending the process from outside can stop Toolips
 before it removes anything. A staging folder that a stopped run left
 behind is removed by the next run that writes into the same folder, once
 the staging folder is an hour old.
@@ -182,7 +202,7 @@ comes only in v2.0.0. Scripts and agents can rely on it.
 | Errors | Each error code in the table of [Commands](#commands) keeps its meaning and its exit code, and the exit codes 0 to 8 keep their meaning |
 | Files | An output file that exists is replaced only with `--overwrite`, and an input never; `agent skill install` alone updates its skill file and keeps the old one as `.bak`. `file check` reads `checksums.txt` files as it does now |
 | Agent skill | `agent skill install` writes to the places it names now (see [Connect your AI agent](#connect-your-ai-agent)) |
-| Settings | toolips reads no configuration file |
+| Settings | Toolips reads no configuration file |
 
 What a minor release (1.1.0, 1.2.0) may add: a command, a flag, a field of
 `data` or `meta`, an error code at one of the exit codes 0 to 8. What any
@@ -193,7 +213,10 @@ release may change: the text output for people, help text, and the words of
 A command added after v1.0.0 is experimental in its first minor release:
 this section and the changelog say so, and that command may still change in
 the next minor release. Then it joins this promise. No command is
-experimental in v1.0.0.
+experimental in v1.0.0. Experimental in v1.1.1: `text
+encode`, `decode` and `hash`, `security secret create` and `uuid create`,
+`file hash --key-file`, and the `data` commands (`data json format`,
+`check` and `convert`, `data yaml convert`, `data csv convert`).
 
 ## Size and memory
 
@@ -225,7 +248,8 @@ script, and fails when one is over.
    ```
 
    If you chose another folder, or built from source, `command -v toolips`
-   shows where it is. On Windows, delete `toolips.exe` where you put it.
+   shows where it is. On Windows, delete `toolips.exe` where you put it, or run
+   `scoop uninstall toolips` when Scoop installed it.
 2. Remove the skill folders that `toolips agent skill install` wrote, with
    the `.bak` copies in them:
 
@@ -235,7 +259,7 @@ script, and fails when one is over.
 
    For an install with `--project`, run the same line without `~/` in that
    project folder. On Windows the folders are in `%USERPROFILE%`.
-3. toolips keeps no settings, cache or log. A run that was stopped can leave
+3. Toolips keeps no settings, cache or log. A run that was stopped can leave
    a staging folder named `.toolips-stage-*` beside the file it was
    writing; remove it by hand.
 

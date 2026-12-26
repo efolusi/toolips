@@ -12,7 +12,7 @@ import { PAGES, renderPage } from "./site-pages";
 
 // What search engines and AI assistants read beside the words: one JSON-LD block per page in the shape every Efolusi
 // site shares, and /llms.txt. The expected values come from the shared shape (the company's fixed @id, the holder
-// rule: the command line is made and published by the person who holds it) and the release v1.0.0, not from the code.
+// rule: the command line is made and published by the person who holds it) and the release v1.1.1, not from the code.
 
 const BASE = "https://toolips.efolusi.com";
 const HOLDER = { "@id": "https://efolusi.com/#holder" };
@@ -39,7 +39,7 @@ describe.each(LOCALES)("the structured data in %s", (lang) => {
       inLanguage: lang,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "macOS, Linux, Windows",
-      softwareVersion: "1.0.0",
+      softwareVersion: "1.1.1",
       license: "https://github.com/sgnd/toolips/blob/main/LICENSE",
       sameAs: "https://github.com/sgnd/toolips",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -133,15 +133,15 @@ describe("GET /llms.txt", () => {
     expect(res.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
   });
 
-  it("says what toolips is, who makes it, how to install it, its 30 tools by kind, and where to read more", async () => {
+  it("says what toolips is, who makes it, how to install it, its 40 tools by kind, and where to read more", async () => {
     const text = await llms().text();
     expect(text).toMatch(/^# Toolips\n\n> Merge a PDF/);
     expect(text).toContain("Made and published by Sugeng Agung Suganda.");
     expect(text).toContain("curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh");
-    expect(text).toContain("## The 30 tools of v1.0.0, by kind");
-    expect(AVAILABLE_TOOLS).toHaveLength(30);
+    expect(text).toContain("## The 40 tools of v1.1.1, by kind");
+    expect(AVAILABLE_TOOLS).toHaveLength(40);
     for (const tool of AVAILABLE_TOOLS) expect(text).toContain(`- \`toolips ${tool.cmd}\`: ${tool.name.en}`);
-    for (const kind of ["### Documents and PDFs", "### Images", "### QR codes", "### Checksums", "### Network checks", "### Security tokens"]) expect(text).toContain(kind);
+    for (const kind of ["### Documents and PDFs", "### Images", "### QR codes", "### Checksums", "### Network checks", "### Security", "### Data files"]) expect(text).toContain(kind);
     expect(text).not.toContain("### Media");
     expect(text).toContain(`(${BASE}/en/docs)`);
     expect(text).toContain("(https://github.com/sgnd/toolips#readme)");

@@ -1,8 +1,8 @@
 One local command line for your PDFs, images, QR codes and TLS checks.
 For you and your AI agent.
 
-Private: document, image, file and security commands work on local files
-only and never use the network. Network commands connect to the host you
+Private: document, image, file, data, security and text commands work on
+local files only and never use the network. Network commands connect to the host you
 name; "network http show" follows redirects to other hosts, the DNS commands
 ask your DNS resolver, and "network domain list" asks crt.sh.
 
@@ -17,13 +17,15 @@ Built-ins:
   version     Print the toolips version
 
 Types:
+  data        Format, check and convert JSON, YAML and CSV
   document    Work with PDFs and other documents
   file        Work with files and folders
   image       Work with pictures
   network     Look up hosts, domains and mail setup (connects over the network)
-  security    Read security tokens
+  security    Read security tokens and make secrets and UUIDs
+  text        Encode, decode and hash text
 
-About toolips:
+About Toolips:
   agent       Set up AI agents to use toolips
 
 Flags:

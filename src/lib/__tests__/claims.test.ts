@@ -32,7 +32,7 @@ describe("the lists of src/lib/facts.ts", () => {
   });
 
   it("agents are those the skill install teaches", () => {
-    expect(readme).toContain(`| \`agent skill install\` | Teach ${list("en", AGENTS)} to use toolips |`);
+    expect(readme).toContain(`| \`agent skill install\` | Teach ${list("en", AGENTS)} to use Toolips |`);
   });
 
   it("exit codes are 0 to 8, each with the error codes the README's table gives it", () => {
@@ -73,7 +73,7 @@ describe("the claims of the sentences", () => {
     [en.home.localLead, /never use the network/, help],
     [en.home.localLead, /`network dns show` and `network email check` ask your DNS resolver/, readme],
     [en.home.localLead, /`network domain list` asks crt\.sh/, readme],
-    [en.home.localPoints[2]!.body, /toolips keeps no settings, cache or log/, readme],
+    [en.home.localPoints[2]!.body, /Toolips keeps no settings, cache or log/, readme],
     [en.home.safeLead, /An existing output stops with exit 8 unless you add `--overwrite`/, readme],
     [en.home.skillBody, /an AI agent gets `NEEDS_PERSON` \(exit 6\)/, readme],
     [en.home.skillBody, /`--project` and `--dry-run` are open to an agent/, readme],

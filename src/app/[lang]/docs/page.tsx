@@ -37,7 +37,7 @@ const GRAMMAR = [
   ["INPUT", ""],
   ["[flags]", "opt"],
 ] as const;
-const GROUP_ICON = { document: "file-text", image: "image", file: "files", network: "globe", security: "key-round", agent: "bot" } as const;
+const GROUP_ICON = { document: "file-text", image: "image", file: "files", data: "table", text: "code", network: "globe", security: "key-round", agent: "bot" } as const;
 const TONES = ["cocoa", "copper", "sand", "olive"] as const;
 
 export default async function DocsPage(props: LangParams) {

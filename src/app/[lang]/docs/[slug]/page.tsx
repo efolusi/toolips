@@ -2,14 +2,17 @@
 // command of the release the reference was made from (src/lib/docs/reference.json). Every page is built at build time.
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@efolusi/meridian/data/Table.js";
+import { Badge } from "@efolusi/meridian/display/Badge.js";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Blocks, CommandBlock, OutputBlock, Prose } from "~/components/docs/Blocks";
 import { DocsShell, type Heading } from "~/components/docs/DocsShell";
+import samples from "~/lib/cli-fixtures/samples.json";
 import { codesOfExit, commandShort, docsPage, flagUsage, REFERENCE, type Command, type DocsPage, type Flag } from "~/lib/docs/docs";
 import { GUIDES, type GuideSlug } from "~/lib/docs/guides";
 import { docsSlugs } from "~/lib/docs/slugs.mjs";
+import { EXPERIMENTAL } from "~/lib/cli";
 import { EXIT_CODES, say } from "~/lib/facts";
 import { dictionaries, isLocale, type Locale } from "~/lib/i18n";
 import { pageMetadata } from "~/lib/metadata";
@@ -122,6 +125,14 @@ function commandArticle(lang: Locale, command: Command) {
     headings,
     body: (
       <>
+        {EXPERIMENTAL.includes(command.path) ? (
+          <p className="docs-exp">
+            <Badge variant="warning" size="page">
+              {t.experimental}
+            </Badge>{" "}
+            {say(lang, t.experimentalLine)}
+          </p>
+        ) : null}
         <section aria-labelledby="usage">
           <h2 id="usage">{t.usageH}</h2>
           <OutputBlock lang={lang} text={command.use} />
@@ -176,21 +187,9 @@ function commandArticle(lang: Locale, command: Command) {
   };
 }
 
-/** The failure the output page shows: a real run of the release (src/lib/cli-fixtures/samples.json, stripJson). */
-const FAIL_COMMAND = "toolips image strip photo.jpg --to clean.jpg -o json --pretty";
-const FAIL_OUTPUT = `{
-  "ok": false,
-  "command": "image.strip",
-  "error": {
-    "code": "OUTPUT_EXISTS",
-    "message": "clean.jpg already exists",
-    "hint": "to replace it, run \`toolips image strip photo.jpg --to clean.jpg -o json --pretty --overwrite\`"
-  },
-  "meta": {
-    "contract": 2,
-    "version": "v1.0.0"
-  }
-}`;
+/** The failure the output page shows: a real run of the release the site names (src/lib/cli-fixtures/samples.json). */
+const FAIL_COMMAND = samples.stripJson.command;
+const FAIL_OUTPUT = samples.stripJson.output;
 
 function outputArticle(lang: Locale) {
   const t = dictionaries[lang].docsPages.output;
