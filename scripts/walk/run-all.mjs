@@ -6,7 +6,7 @@
 // Build first, the way the deploy does: pnpm exec opennextjs-cloudflare build && node scripts/csp-hashes.mjs
 // The pictures (state-shots.mjs) are not a gate: their exit code is logged, not counted.
 import { spawn } from "node:child_process";
-import { mkdirSync, openSync, rmSync } from "node:fs";
+import { mkdirSync, openSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -60,6 +60,8 @@ try {
     const code = await run(check, [base, String(CHROME_PORT)], join(out, `${check}.log`));
     if (code !== 0) failed++;
     console.log(`${code === 0 ? "ok  " : "FAIL"} ${check} (exit ${code})`);
+    // a failing check prints its failing lines here, so the CI log shows why without the artifact
+    if (code !== 0) for (const line of readFileSync(join(out, `${check}.log`), "utf8").split("\n").filter((l) => /^FAIL|Error/.test(l)).slice(0, 30)) console.log(`     ${line}`);
   }
   const shots = await run("state-shots", [base, String(CHROME_PORT), join(out, "pictures")], join(out, "state-shots.log"));
   console.log(`pictures: state-shots exit ${shots} (not a gate)`);
