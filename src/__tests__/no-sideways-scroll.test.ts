@@ -11,6 +11,6 @@ const css = strip(readFileSync(fileURLToPath(new URL("../app/site.css", import.m
 describe("no sideways scroll", () => {
   it("keeps the install column inside the screen", () => {
     expect(css).toMatch(/\n\.install-block\{display:grid;grid-template-columns:minmax\(0,1fr\);/);
-    expect(css).toMatch(/\n\.install-block>\.ef-btn\{max-width:100%;height:auto;min-height:var\(--tap-min\);white-space:normal;/);
+    expect(css).toMatch(/\n\.install-block>\.ef-btn\{max-width:100%;height:auto;min-height:var\(--tap-min\);padding-block:var\(--space-2\);white-space:normal;/);
   });
 });
