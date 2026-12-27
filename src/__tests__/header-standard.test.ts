@@ -226,4 +226,8 @@ describe("header standard: first frame, current page, phone menu, icon size, fol
     for (const c of contents) expect(c).toMatch(/ \/ ""$/);
     expect(css).toMatch(/\.mnav nav a\{[^}]*min-height:calc\(var\(--space-12\) \+ var\(--space-1\)\)/);
   });
+  it("shows a close icon and the close name while the phone menu is open", () => {
+    expect(header).toMatch(/aria-label=\{open \? t\.menuClose : t\.menuOpen\} aria-expanded=\{open\}/);
+    expect(header).toMatch(/<Icon name=\{open \? "x" : "menu"\} size=\{20\} \/>/);
+  });
 });

@@ -52,6 +52,7 @@ import { tableGlyph } from "@efolusi/meridian/icons/table.js";
 import { terminalGlyph } from "@efolusi/meridian/icons/terminal.js";
 import { uploadGlyph } from "@efolusi/meridian/icons/upload.js";
 import { videoGlyph } from "@efolusi/meridian/icons/video.js";
+import { xGlyph } from "@efolusi/meridian/icons/x.js";
 
 const lucide = (paths: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
@@ -63,7 +64,7 @@ export const ICONS: Record<string, string> = {
       archiveGlyph, arrowDownRightGlyph, arrowRightGlyph, arrowUpRightGlyph, badgeCheckGlyph, bookOpenGlyph, botGlyph, checkGlyph,
       chevronDownGlyph, chevronRightGlyph, circleCheckGlyph, clockGlyph, codeGlyph, copyGlyph, downloadGlyph, eyeGlyph, fileTextGlyph, filesGlyph, githubGlyph, globeGlyph,
       hardDriveGlyph, imageGlyph, keyRoundGlyph, laptopGlyph, layersGlyph, lockGlyph, menuGlyph, moonGlyph, playGlyph, plusGlyph,
-      qrCodeGlyph, searchGlyph, shieldGlyph, shieldCheckGlyph, sunGlyph, tableGlyph, terminalGlyph, uploadGlyph, videoGlyph,
+      qrCodeGlyph, searchGlyph, shieldGlyph, shieldCheckGlyph, sunGlyph, tableGlyph, terminalGlyph, uploadGlyph, videoGlyph, xGlyph,
     ].map((glyph) => [glyph.name, glyph.svg]),
   ),
   "arrow-left-right": lucide('<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>'),
