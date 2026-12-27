@@ -95,7 +95,7 @@ describe("header, to the product-site header standard (2026-12-26)", () => {
   });
 
   it("phone below the fold: the bar keeps the logo and the menu; the menu holds the links, Download full width, then the three tools in one row", () => {
-    expect(css).toMatch(/@media \(max-width:859px\)\{\.nav-links,\.head-actions>\.hide-s\{display:none\}html\.mo-js \.menu-btn\{display:inline-flex\}/);
+    expect(css).toMatch(/@media \(max-width:868px\)\{\.nav-links,\.head-actions>\.hide-s\{display:none\}html\.mo-js \.menu-btn\{display:inline-flex\}/);
     const mnav = header.slice(header.indexOf('className="mnav" id="mnav"'));
     const order = ["<nav", 'className="head-dl" fullWidth', '<div className="mnav-tools">{tools}</div>'].map((c) => mnav.indexOf(c));
     expect(order.every((at) => at > 0)).toBe(true);
@@ -216,7 +216,7 @@ describe("header standard: first frame, current page, phone menu, icon size, fol
 
   it("the fold is written once: one max-width media query in the stylesheet", () => {
     expect(css.match(/@media \(max-width:\d+px\)\{\.nav-links/g)).toHaveLength(1);
-    expect(css.match(/@media \(max-width:859px\)/g)).toHaveLength(1);
+    expect(css.match(/@media \(max-width:868px\)/g)).toHaveLength(1);
     expect(header).not.toMatch(/\b8[56]\dpx|\b8[56]\d px/);
   });
   it("keeps tooltip text out of accessible names and gives menu rows 52 px", () => {
