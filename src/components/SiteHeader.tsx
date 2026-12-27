@@ -148,7 +148,7 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
             {t.nav.download}
           </Button>
           <button ref={menu} className="menu-btn" type="button" aria-label={open ? t.menuClose : t.menuOpen} aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
-            <Icon name="menu" size={20} />
+            <Icon name={open ? "x" : "menu"} size={20} />
           </button>
         </div>
       </div>
