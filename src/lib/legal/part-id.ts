@@ -11,7 +11,7 @@ const links = { terms: LEGAL_PATHS.terms.id, privacy: LEGAL_PATHS.privacy.id };
 
 export const termsPart: LegalPart = {
   links,
-  updated: "2026-12-26",
+  updated: "2026-12-27",
   meta: {
     title: "Ketentuan layanan · Toolips",
     description: "Ketentuan untuk command line Toolips dan situs web ini.",
@@ -31,7 +31,7 @@ export const termsPart: LegalPart = {
       head: "Toolips",
       blocks: [
         "Toolips adalah command line untuk PDF, gambar, kode QR, dan pemeriksaan TLS Anda. Toolips berjalan di komputer Anda sendiri sehingga bagian [Perangkat lunak yang berjalan di perangkat Anda](#device) berlaku untuknya. Kami tidak menjalankan layanan Toolips untuk Anda, dan Anda tidak perlu mendaftar kepada kami untuk memakai Toolips.",
-        "Perintah `document`, `image`, `file`, dan `security` bekerja pada berkas di perangkat Anda dan tidak pernah memakai jaringan. Perintah `network` terhubung ke host yang Anda sebut. Lihat [Perintah jaringan](#network). Toolips tidak menyimpan pengaturan, cache, atau log.",
+        "Perintah `document`, `image`, `file`, dan `security` bekerja pada file di perangkat Anda dan tidak pernah memakai jaringan. Perintah `network` terhubung ke host yang Anda sebut. Lihat [Perintah jaringan](#network). Toolips tidak menyimpan pengaturan, cache, atau log.",
         "Kode sumbernya diterbitkan oleh Sugeng Agung Suganda di bawah GNU Affero General Public License versi 3 (AGPL-3.0). Lisensi komersial tersedia untuk pemakaian yang tidak cocok dengan AGPL. Lihat [Lisensi open source](#licences).",
       ],
     },
@@ -69,7 +69,7 @@ export const termsPart: LegalPart = {
 
 export const privacyPart: LegalPart = {
   links,
-  updated: "2026-12-26",
+  updated: "2026-12-27",
   meta: {
     title: "Pemberitahuan privasi · Toolips",
     description: "Data pribadi yang ditangani command line Toolips dan situs web ini.",
@@ -88,7 +88,7 @@ export const privacyPart: LegalPart = {
       id: "toolips",
       head: "Toolips",
       blocks: [
-        "Toolips berjalan di perangkat Anda sehingga bagian [Perangkat lunak di perangkat Anda](#device) berlaku untuknya. Kami tidak menerima data apa pun yang ditanganinya: baik berkas Anda, hasil tulisan perintahnya, maupun host yang Anda periksa.",
+        "Toolips berjalan di perangkat Anda sehingga bagian [Perangkat lunak di perangkat Anda](#device) berlaku untuknya. Kami tidak menerima data apa pun yang ditanganinya: baik file Anda, hasil tulisan perintahnya, maupun host yang Anda periksa.",
         "Toolips tidak mengirim data pemakaian. Perintah `document`, `image`, `file`, dan `security` tidak pernah memakai jaringan. Hanya perintah `network` yang terhubung ke komputer lain, dan hanya saat Anda menjalankannya. Lihat [Perintah jaringan](#network).",
         "Baris pemasangan mengunduh rilis dari GitHub dan memeriksa checksum-nya. GitHub menangani unduhan itu menurut pemberitahuan privasinya sendiri.",
       ],
@@ -104,7 +104,7 @@ export const privacyPart: LegalPart = {
       id: "deletion",
       head: "Menghapus data Anda",
       blocks: [
-        "Command line Toolips tidak memberi kami data tentang Anda sehingga tidak ada yang perlu kami hapus darinya. Untuk menghapus apa yang ditulis Toolips, hapus berkas hasil di tempat Anda menyimpannya, program itu sendiri, dan map skill yang ditulis `toolips agent skill install`: `~/.claude/skills/toolips` dan `~/.agents/skills/toolips`. Untuk pemasangan dengan `--project`, map yang sama ada di dalam map proyek itu. Perintah yang dihentikan di tengah jalan dapat meninggalkan map bernama `.toolips-stage-*` di samping berkas yang sedang ditulisnya.",
+        "Command line Toolips tidak memberi kami data tentang Anda sehingga tidak ada yang perlu kami hapus darinya. Untuk menghapus apa yang ditulis Toolips, hapus file hasil di tempat Anda menyimpannya, program itu sendiri, dan map skill yang ditulis `toolips agent skill install`: `~/.claude/skills/toolips` dan `~/.agents/skills/toolips`. Untuk pemasangan dengan `--project`, map yang sama ada di dalam map proyek itu. Perintah yang dihentikan di tengah jalan dapat meninggalkan map bernama `.toolips-stage-*` di samping file yang sedang ditulisnya.",
         `Bila Anda pernah menulis kepada kami, pesan Anda kami simpan selama diperlukan untuk menjawab Anda dan untuk mencatat surat-menyurat itu. Dasar pemrosesan: kepentingan yang sah. Anda dapat meminta kami menghapusnya: [${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).`,
       ],
     },

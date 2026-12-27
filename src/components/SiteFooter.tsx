@@ -11,7 +11,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
   const f = t.footer;
   const page = (path: string) => localizedPath(lang, path);
   const columns: [string, [string, string][]][] = [
-    [f.product, [[page("/"), f.overview], [page("/tools"), t.chrome.nav.tools], [page("/pricing"), t.chrome.nav.pricing], [page("/compare"), t.chrome.nav.compare], [page("/download"), t.chrome.nav.download]]],
+    [f.product, [[page("/"), f.overview], [page("/tools"), f.tools], [page("/pricing"), t.chrome.nav.pricing], [page("/compare"), t.chrome.nav.compare], [page("/download"), t.chrome.nav.download]]],
     [f.docs, [[page("/docs"), f.docsHome], [page("/docs#groups"), f.commands], [page("/docs/error-codes"), f.exitCodes], [README_URL, "README"]]],
     [f.source, [[REPO_URL, f.onGitHub], [RELEASES_URL, f.releases], [CHANGELOG_URL, f.changelog], [LICENSE_URL, f.license]]],
     [f.legal, [[page("/terms"), f.terms], [page("/privacy"), f.privacy], [page("/data-deletion"), f.deletion]]],

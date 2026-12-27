@@ -68,7 +68,7 @@ export default async function PricingPage(props: LangParams) {
               ))}
             </ul>
             <Button href={localizedPath(lang, "/download")} shape="pill" size="lg" iconLeft="download">
-              {d.chrome.install}
+              {d.chrome.nav.download}
             </Button>
           </FeatureCard>
           <FeatureCard tone="sand" icon="layers" title={t.paid} body={t.paidSub} as="h2" badge={<Badge variant="soon" size="page" lang={lang} />}>
@@ -88,7 +88,7 @@ export default async function PricingPage(props: LangParams) {
       </Section>
 
       <Section tone="band">
-        <div className="faq-split">
+        <div className="licence-stack">
           <Card size="page">
             <CardHeader>
               <CardTitle as="h2" size="display">

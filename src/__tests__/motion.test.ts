@@ -7,8 +7,8 @@ import { LOCALES } from "~/lib/i18n";
 import { PAGES, renderPage } from "./site-pages";
 
 // The site's motion: no page shows a button that starts or pauses it. Motion that starts by itself comes to rest
-// within five seconds on its finished frame and plays again when pointed at or scrolled back to; the strip under the
-// home hero stands still and moves only under the pointer; reduced motion shows the finished frame.
+// within five seconds on its finished frame and plays again when pointed at or scrolled back to; reduced motion shows
+// the finished frame. No page has a moving strip of words (Meridian's Marquee): it was taken off the home page.
 
 const css = readFileSync(fileURLToPath(new URL("../app/site.css", import.meta.url)), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const PLAY_OR_PAUSE = /aria-label="[^"]*\b(pause|play|stop|start|jeda|putar|hentikan|mulai)\b[^"]*"/gi;
@@ -16,18 +16,14 @@ const PLAY_OR_PAUSE = /aria-label="[^"]*\b(pause|play|stop|start|jeda|putar|hent
 describe.each(LOCALES)("no page in %s shows a control that starts or pauses motion", (lang) => {
   it.each(Object.keys(PAGES).map((p) => p || "/"))("%s", async (path) => {
     const html = await renderPage(path === "/" ? "" : path, lang);
-    // Meridian 2.18.0's Marquee always writes its pause button; the stylesheet never shows it. No other one exists.
-    const controls = [...html.matchAll(/<button\b[^>]*>/g)].map((m) => m[0]).filter((tag) => PLAY_OR_PAUSE.test(tag) || /ef-marquee__pause/.test(tag));
-    for (const tag of controls) expect(tag, tag).toMatch(/class="ef-marquee__pause"/);
-    expect(controls.length).toBeLessThanOrEqual(1);
+    expect(html.match(/<button\b[^>]*>/g)?.filter((tag) => tag.search(PLAY_OR_PAUSE) >= 0) ?? []).toEqual([]);
+    expect(html).not.toMatch(/ef-marquee/);
   });
 });
 
 describe("the motion of the stylesheet", () => {
-  it("never shows the Marquee's pause button, and moves the strip only under the pointer", () => {
-    expect(css).toContain(".ef-marquee__pause{display:none}");
-    expect(css).toContain(".ef-marquee .ef-marquee__track{animation-play-state:paused}");
-    expect(css).toContain("@media (hover:hover) and (prefers-reduced-motion:no-preference){.ef-marquee:hover .ef-marquee__track{animation-play-state:running}}");
+  it("has no rule left for the moving strip", () => {
+    expect(css).not.toMatch(/marquee/i);
   });
 
   it("runs no animation for ever: every one ends within five seconds on its finished frame", () => {

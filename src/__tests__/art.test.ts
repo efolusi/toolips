@@ -83,7 +83,14 @@ describe("coverFaults", () => {
     expect(coverFaults([{ ...a, w: 160, y: 210 }, b])).toEqual([]);
   });
 
+  it("names a leader that meets a rounded end of its own chip", () => {
+    // radius 10: the straight bottom edge of a runs from x 10 to x 70
+    expect(coverFaults([{ ...a, ax: 8 }, b])).toEqual(['the leader of "a" meets a rounded end of its chip']);
+    expect(coverFaults([{ ...a, ax: 72 }, b])).toEqual(['the leader of "a" meets a rounded end of its chip']);
+    expect(coverFaults([{ ...a, ax: 10 }, b])).toEqual([]);
+  });
+
   it("names two chips that meet", () => {
-    expect(coverFaults([a, { ...b, x: 70, y: 110, ax: 300 }])).toEqual(['chips "a" and "b" meet']);
+    expect(coverFaults([a, { ...b, x: 70, y: 110, ax: 110 }])).toEqual(['chips "a" and "b" meet']);
   });
 });

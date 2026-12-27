@@ -62,7 +62,7 @@ export default async function ToolsPage(props: LangParams) {
           actions={
             <>
               <Button href={localizedPath(lang, "/download")} shape="pill" size="lg" iconLeft="download">
-                {d.chrome.install}
+                {d.chrome.nav.download}
               </Button>
               <Button href={localizedPath(lang, "/docs")} shape="pill" size="lg" variant="secondary" iconLeft="book-open">
                 {d.chrome.readDocs}
