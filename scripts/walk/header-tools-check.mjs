@@ -130,7 +130,7 @@ for (const w of widths) {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: phone });
   await send("Emulation.setTouchEmulationEnabled", { enabled: phone });
   for (const theme of themes) {
-    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }] });
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }] });
     for (const p of pages) {
       const lang = p.slice(1);
       const want = WORDS[lang];

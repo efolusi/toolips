@@ -22,7 +22,7 @@ await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, dev
 await send("Emulation.setScriptExecutionDisabled", { value: true });
 for (const lang of ["en", "id"]) {
   for (const theme of ["light", "dark"]) {
-    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }] });
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }] });
     await send("Page.navigate", { url: `${base}/${lang}` });
     await sleep(2000);
     const r = await send("Runtime.evaluate", { returnByValue: true, expression: `JSON.stringify([...document.querySelector(".site-header .head-actions .theme-btn").querySelectorAll(":scope > span")].filter((s) => getComputedStyle(s).display !== "none").map((s) => s.textContent.trim()))` });

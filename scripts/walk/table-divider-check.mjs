@@ -79,7 +79,7 @@ for (const lang of ["en", "id"]) {
 
 let bad = 0, tables = 0;
 for (const theme of themes) {
-  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }] });
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }] });
   for (const w of widths) {
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
     for (const p of [...new Set(pages)]) {

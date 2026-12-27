@@ -50,7 +50,7 @@ for (const w of widths) {
   // a desktop window at both widths, so hover styles apply (they sit under @media (hover:hover))
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
   for (const theme of themes) {
-    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }, { name: "prefers-reduced-motion", value: "reduce" }] });
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }, { name: "prefers-reduced-motion", value: "reduce" }] });
     for (const lang of langs) {
       const where = `${w}px ${theme} ${lang}`;
 

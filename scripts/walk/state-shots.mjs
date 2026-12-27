@@ -39,7 +39,7 @@ const shots = [
 
 for (const s of shots) {
   await send("Emulation.setDeviceMetricsOverride", { width: s.w, height: 900, deviceScaleFactor: 2, mobile: s.w < 600 });
-  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: s.scheme }] });
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: s.scheme }] });
   await send("Page.navigate", { url: base + s.path });
   await sleep(3000);
   let note = "at rest";
