@@ -10,7 +10,8 @@
     "deploy": "opennextjs-cloudflare build && node scripts/csp-hashes.mjs && opennextjs-cloudflare deploy",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "walk": "node scripts/walk/run-all.mjs"
   },
   "dependencies": {
     "@efolusi/meridian": "2.18.0",

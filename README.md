@@ -74,6 +74,21 @@ pnpm test
 pnpm preview    # builds with OpenNext, writes the CSP hashes and serves it with wrangler, the way Cloudflare runs it
 ```
 
+### Walk the built site in a browser
+
+The walk checks what unit tests cannot see: the header tools, the theme in the first painted frame, the header fold
+against its CSS breakpoint, no sideways scroll on every top page at 320, 390, 430 and 1440 px, heading edges, chip
+gaps, table dividers, look details and joining lines. CI runs it in the job `browser-checks`.
+
+```bash
+pnpm exec opennextjs-cloudflare build && node scripts/csp-hashes.mjs   # build as the deploy does
+pnpm walk                                                              # preview on 127.0.0.1:8787, then every check
+```
+
+It needs Google Chrome or Chromium (`CHROME_PATH` picks one). Each check is a file in `scripts/walk/` that exits 1 on a
+fault; `pnpm walk` writes one log per check and light and dark pictures to `walk-results/`, and exits 1 when any
+check fails. `pnpm walk --base <url>` walks a site that already runs.
+
 ## Moving the site to a newer release of the command line
 
 The site names one release (`CHECKED_RELEASE` and `CHECKED_COMMIT` in `src/lib/cli.ts`). To move it:

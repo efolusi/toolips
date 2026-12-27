@@ -1,0 +1,73 @@
+// run-all.mjs: the walk. Starts the local preview of the built site and one headless Chrome (chrome.mjs), runs every
+// check against them, writes one log per check, takes the light and dark pictures, and exits 1 when any check fails.
+// Usage: node scripts/walk/run-all.mjs [--base <url>] [--out <folder>]
+//   --base  walk a site that already runs (no preview is started); default: start the preview on 127.0.0.1:8787
+//   --out   where the logs and pictures go; default: walk-results/
+// Build first, the way the deploy does: pnpm exec opennextjs-cloudflare build && node scripts/csp-hashes.mjs
+// The pictures (state-shots.mjs) are not a gate: their exit code is logged, not counted.
+import { spawn } from "node:child_process";
+import { mkdirSync, openSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { startChrome } from "./chrome.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..", "..");
+const { values } = parseArgs({ options: { base: { type: "string" }, out: { type: "string", default: "walk-results" } } });
+const out = join(root, values.out);
+mkdirSync(out, { recursive: true });
+const PREVIEW_PORT = 8787, CHROME_PORT = 9333;
+const CHECKS = [
+  "header-tools-check", "theme-first-frame-check", "fold-probe", "page-width-check", "heading-edge-check",
+  "chip-gap-check", "table-divider-check", "look-details-check", "connector-lines-check",
+];
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const run = (script, args, log) => new Promise((resolve) => {
+  const fd = openSync(log, "w");
+  const child = spawn(process.execPath, [join(here, `${script}.mjs`), ...args], { cwd: root, stdio: ["ignore", fd, fd] });
+  child.on("exit", (code, signal) => resolve(code ?? (signal ? 1 : 0)));
+});
+
+let preview = null, chrome = null;
+const stop = () => {
+  // The preview runs in its own process group (pnpm, the OpenNext CLI and wrangler): stop that group by its PID.
+  if (preview?.exitCode === null) { try { process.kill(-preview.pid, "SIGTERM"); } catch { /* gone */ } }
+  if (chrome) { chrome.child.kill(); rmSync(chrome.profile, { recursive: true, force: true }); }
+};
+process.on("SIGINT", () => { stop(); process.exit(130); });
+
+let base = values.base;
+let failed = 0;
+try {
+  if (!base) {
+    base = `http://127.0.0.1:${PREVIEW_PORT}`;
+    const fd = openSync(join(out, "preview.log"), "w");
+    preview = spawn("pnpm", ["exec", "opennextjs-cloudflare", "preview", "--port", String(PREVIEW_PORT), "--ip", "127.0.0.1"],
+      { cwd: root, stdio: ["ignore", fd, fd], detached: true });
+    let up = false;
+    for (let i = 0; i < 180 && !up; i++) {
+      if (preview.exitCode !== null) throw new Error(`the preview stopped with code ${preview.exitCode}; see preview.log`);
+      try { up = (await fetch(`${base}/en`)).ok; } catch { /* not up yet */ }
+      if (!up) await sleep(1000);
+    }
+    if (!up) throw new Error("the preview did not answer /en within 180 s; see preview.log");
+  }
+  chrome = await startChrome(CHROME_PORT, join(out, "chrome.log"));
+  console.log(`walk: ${base}, Chrome on port ${CHROME_PORT}, logs in ${values.out}/`);
+  for (const check of CHECKS) {
+    const code = await run(check, [base, String(CHROME_PORT)], join(out, `${check}.log`));
+    if (code !== 0) failed++;
+    console.log(`${code === 0 ? "ok  " : "FAIL"} ${check} (exit ${code})`);
+  }
+  const shots = await run("state-shots", [base, String(CHROME_PORT), join(out, "pictures")], join(out, "state-shots.log"));
+  console.log(`pictures: state-shots exit ${shots} (not a gate)`);
+} catch (e) {
+  console.error(`walk: ${e.message}`);
+  failed++;
+} finally {
+  stop();
+}
+console.log(failed ? `walk: ${failed} check(s) fail` : "walk: every check passes");
+process.exit(failed ? 1 : 0);
