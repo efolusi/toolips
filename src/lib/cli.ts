@@ -11,16 +11,16 @@ import { RELEASES_URL } from "./addresses";
 import schema from "./cli-fixtures/schema.json";
 
 /** The release whose README, `schema` and `--help` the site was checked against. */
-export const CHECKED_RELEASE = "v1.1.1";
+export const CHECKED_RELEASE = "v1.2.0";
 
 /**
  * The commit of that release in sgnd/toolips. CI checks the released binary by its checksum, and a test keeps this
  * in step with the commit named in ci.yml.
  */
-export const CHECKED_COMMIT = "4f219ee833602ad31158ba7799a764bbc6eda171";
+export const CHECKED_COMMIT = "93a9241861449dd56268bb68850c386c1da1818e";
 
 /** The SHA-256 of `toolips_linux_amd64.tar.gz` of that release, from its checksums.txt. CI checks it. */
-export const LINUX_ARCHIVE_SHA256 = "6e3f099ea5211e6157106a621af3843ed5a1a6e96775b8f8f8b37a316d4fadc5";
+export const LINUX_ARCHIVE_SHA256 = "a8abc0b57ec1f70c94e806d357250de0f8fcf63c8de6bcdcf6c8f13da6504072";
 
 /** The licence of the command line (README and LICENSE of the checked release). */
 export const LICENSE_NAME = "AGPL-3.0";
@@ -100,7 +100,7 @@ export const RUNS = {
   ],
   strip: [
     ["c", "toolips image strip photo.jpg --to clean.jpg"],
-    ["s", "ok      photo.jpg  clean.jpg"],
+    ["s", "ok      photo.jpg  clean.jpg  (no metadata found)"],
     ["c", "toolips image strip photo.jpg --to clean.jpg"],
     ["d", "Error: clean.jpg already exists"],
     ["i", "Hint: to replace it, run `toolips image strip photo.jpg --to clean.jpg --overwrite`"],
@@ -118,7 +118,7 @@ export const RUNS = {
     ["o", "  },"],
     ["o", '  "meta": {'],
     ["o", '    "contract": 2,'],
-    ["o", '    "version": "v1.1.1",'],
+    ["o", '    "version": "v1.2.0",'],
     ["o", '    "duration_ms": 0'],
     ["o", "  }"],
     ["o", "}"],
@@ -154,7 +154,7 @@ export const RUNS = {
 /** What the hero's agent ran, with what each run printed: the PDF it made, and the photo without its location. */
 export const HERO_CALLS = [
   { summary: "document pdf merge a.pdf b.pdf --to out.pdf", result: "out.pdf" },
-  { summary: "image strip photo.jpg --to clean.jpg", result: "ok      photo.jpg  clean.jpg" },
+  { summary: "image strip photo.jpg --to clean.jpg", result: "ok      photo.jpg  clean.jpg  (no metadata found)" },
 ] as const;
 
 /** What `toolips document pdf show out.pdf` printed for the merged file. */

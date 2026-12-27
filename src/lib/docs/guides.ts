@@ -75,7 +75,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "check",
           h: "Check that it works",
-          blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.1.1`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
+          blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.2.0`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
         },
         {
           id: "uninstall",
@@ -117,7 +117,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "check",
           h: "Periksa apakah sudah jalan",
-          blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.1.1`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
+          blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.2.0`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
         },
         {
           id: "uninstall",
@@ -238,7 +238,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "strip",
           h: "Remove the location from a photo",
-          blocks: [{ p: "A photo can hold where and when it was taken (EXIF and GPS). To write a copy without it:" }, { cmd: STRIP }, { out: "ok      photo.jpg  clean.jpg" }],
+          blocks: [{ p: "A photo can hold where and when it was taken (EXIF and GPS). To write a copy without it:" }, { cmd: STRIP }, { out: "ok      photo.jpg  clean.jpg  (no metadata found)" }],
         },
         {
           id: "qr",
@@ -269,7 +269,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "strip",
           h: "Hapus lokasi dari foto",
-          blocks: [{ p: "Foto bisa menyimpan tempat dan waktu pengambilannya (EXIF dan GPS). Untuk menulis salinan tanpa data itu:" }, { cmd: STRIP }, { out: "ok      photo.jpg  clean.jpg" }],
+          blocks: [{ p: "Foto bisa menyimpan tempat dan waktu pengambilannya (EXIF dan GPS). Untuk menulis salinan tanpa data itu:" }, { cmd: STRIP }, { out: "ok      photo.jpg  clean.jpg  (no metadata found)" }],
         },
         {
           id: "qr",
@@ -428,7 +428,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "tls",
           h: "When does the certificate expire?",
-          blocks: [{ cmd: TLS }, { out: TLS_OUT }],
+          blocks: [{ cmd: TLS }, { out: TLS_OUT }, { p: "The host may also be `host:port` or an `https://` URL. A port there that differs from `--port` is `USAGE`." }],
         },
         {
           id: "mail",
@@ -446,7 +446,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
                 "Certificates logged for a domain: [network domain list](network-domain-list)",
               ],
             },
-            { p: "A host that does not answer in time fails with `HOST_TIMEOUT` (exit 7). On the TLS, DNS and mail checks, `--timeout` gives it longer." },
+            { p: "A host that does not answer in time fails with `HOST_TIMEOUT` (exit 7). On the TLS, DNS, mail and certificate log checks, `--timeout` gives it longer." },
           ],
         },
       ],
@@ -459,7 +459,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "tls",
           h: "Kapan sertifikatnya kedaluwarsa?",
-          blocks: [{ cmd: TLS }, { out: TLS_OUT }],
+          blocks: [{ cmd: TLS }, { out: TLS_OUT }, { p: "Host juga boleh ditulis `host:port` atau URL `https://`. Port di sana yang berbeda dari `--port` adalah `USAGE`." }],
         },
         {
           id: "mail",
@@ -477,7 +477,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
                 "Sertifikat yang tercatat untuk sebuah domain: [network domain list](network-domain-list)",
               ],
             },
-            { p: "Host yang tidak menjawab tepat waktu gagal dengan `HOST_TIMEOUT` (exit 7). Pada pemeriksaan TLS, DNS, dan email, `--timeout` memberinya waktu lebih lama." },
+            { p: "Host yang tidak menjawab tepat waktu gagal dengan `HOST_TIMEOUT` (exit 7). Pada pemeriksaan TLS, DNS, email, dan log sertifikat, `--timeout` memberinya waktu lebih lama." },
           ],
         },
       ],
@@ -568,7 +568,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
                 "`USAGE`: a flag or an argument is wrong. Add `--help` to the command",
                 "`INPUT_NOT_FOUND`: check the file name and the folder you are in",
                 "`PDF_PASSWORD_WRONG`: the PDF needs a password. Use `document pdf decrypt` with `--password-file`",
-                "`HOST_TIMEOUT`: the host did not answer in time. Try again, or add `--timeout` to a TLS, DNS or mail check",
+                "`HOST_TIMEOUT`: the host did not answer in time. Try again, or add `--timeout` to a TLS, DNS, mail or certificate log check",
                 "`NEEDS_PERSON`: an agent asked for something only a person may run. Run it yourself",
               ],
             },
@@ -601,7 +601,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
                 "`USAGE`: ada flag atau argumen yang salah. Tambahkan `--help` pada perintahnya",
                 "`INPUT_NOT_FOUND`: periksa nama file dan folder tempat Anda berada",
                 "`PDF_PASSWORD_WRONG`: PDF itu perlu kata sandi. Pakai `document pdf decrypt` dengan `--password-file`",
-                "`HOST_TIMEOUT`: host tidak menjawab tepat waktu. Coba lagi, atau tambahkan `--timeout` pada pemeriksaan TLS, DNS, atau email",
+                "`HOST_TIMEOUT`: host tidak menjawab tepat waktu. Coba lagi, atau tambahkan `--timeout` pada pemeriksaan TLS, DNS, email, atau log sertifikat",
                 "`NEEDS_PERSON`: agen meminta sesuatu yang hanya boleh dijalankan orang. Jalankan sendiri",
               ],
             },

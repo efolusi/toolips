@@ -23,7 +23,7 @@ import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BU
 import { pageMeta, readable, renderPage } from "./site-pages";
 
 // The docs: a page per command made from the command line at a tag, the error codes from the same tag, and guides
-// written by hand in both languages. Expected values come from the release the site names (v1.1.1) as the site already checks it
+// written by hand in both languages. Expected values come from the release the site names (v1.2.0) as the site already checks it
 // (src/lib/cli-fixtures, src/lib/cli.ts), not from the docs code.
 
 const BASE = "https://toolips.efolusi.com";
@@ -353,7 +353,8 @@ describe("code in the docs", () => {
    */
   const readmeExperimental = () => {
     const readme = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/readme.md", import.meta.url)), "utf8").replace(/\s+/g, " ");
-    const start = readme.indexOf(`Experimental in ${CHECKED_RELEASE}:`);
+    // The sentence names the minor release that added the commands (v1.2.0 still says "Experimental in v1.1.1").
+    const start = readme.search(/Experimental in v\d+\.\d+\.\d+:/);
     expect(start).toBeGreaterThan(-1);
     const sentence = readme.slice(start, readme.indexOf(". ", start));
     const items: string[] = [];
