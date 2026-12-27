@@ -23,7 +23,9 @@ export function findChrome() {
 // Starts the browser on a DevTools port and waits until the port answers. Returns { child, port, profile }.
 export async function startChrome(port, logFile) {
   const profile = mkdtempSync(join(tmpdir(), "walk-chrome-"));
-  const args = ["--headless=new", "--hide-scrollbars", "--use-mock-keychain", "--password-store=basic",
+  // a server with no mouse reports hover:none, so (hover:hover) styles never apply; report a fine pointer that hovers,
+  // as a desktop browser does (Blink hover type 2 = hover, pointer type 4 = fine)
+  const args = ["--headless=new", "--hide-scrollbars", "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4", "--use-mock-keychain", "--password-store=basic",
     `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check"];
   // A CI runner gives no user namespace for Chrome's sandbox; the walk only opens the local preview of this site.
   if (process.platform === "linux" && process.env.CI) args.push("--no-sandbox");
