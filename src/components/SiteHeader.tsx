@@ -2,8 +2,9 @@
 
 // The header of every page, to the product-site header standard (Meridian notes, 2026-12-26): the logo, four pages,
 // the language switch, the theme switch, the GitHub icon and the filled Download button (no Download nav link).
-// Below 860 px the pages, Download and the three tools move into a menu that the menu button opens; Escape closes it and puts
-// the focus back on the button. The theme switch stores the reader's choice (src/lib/theme-script.ts reads it).
+// Below the fold (the one @media (max-width:...) of the header in src/app/site.css) the pages, Download and the three tools
+// move into a menu that the menu button opens; opening it moves focus to its first link, Escape closes it and puts the focus
+// back on the button. The theme switch stores the reader's choice (src/lib/theme-script.ts reads it).
 
 import { Button } from "@efolusi/meridian/forms/Button.js";
 import { Icon } from "@efolusi/meridian/icons/Icon.js";
@@ -40,12 +41,11 @@ function currentTheme(): "light" | "dark" {
 export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: string; words: Dictionary["chrome"] }) {
   const other = otherLocale(lang);
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   const menu = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const [tipOff, setTipOff] = useState(false);
   const tip = (event: TipEvent) => setTipOff((hidden) => tipHidden(hidden, event));
 
-  useEffect(() => setTheme(currentTheme()), []);
   // Escape hides the GitHub tooltip wherever focus is, as long as the tooltip may be showing (hover or focus).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -56,6 +56,8 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
   }, []);
   useEffect(() => {
     if (!open) return undefined;
+    // focus() after a key press shows the ring (:focus-visible), after a pointer click it does not: the browser decides.
+    panel.current?.querySelector("a")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -77,7 +79,6 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
     } catch {
       // Private windows may refuse storage; the switch still holds for this page.
     }
-    setTheme(next);
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-trans")));
   };
 
@@ -88,7 +89,7 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
   ));
 
   // Language, theme and GitHub, each with a name and a tooltip (hover and keyboard focus, Escape hides it). The bar
-  // shows them from 860 px; the phone menu shows the same three in one row under Download.
+  // shows them above the fold; the phone menu shows the same three in one row under Download.
   const tipEvents = {
     "data-tip-off": tipOff ? "" : undefined,
     onMouseEnter: () => tip("pointer-enter"),
@@ -96,7 +97,6 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
     onMouseLeave: () => tip("pointer-leave"),
     onBlur: () => tip("blur"),
   };
-  const themeName = theme === "dark" ? t.themeLight : t.themeDark;
   const tools = (
     <>
       {/* On the 404 the switch leads to the other language's home page: its 404 is no page to open. */}
@@ -112,9 +112,18 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
         <Icon name="globe" size={20} />
         <span aria-hidden="true">{t.otherShort}</span>
       </LocaleSwitchLink>
-      <button className="icon-btn theme-btn tip hide-s" type="button" aria-label={themeName} data-tip={themeName} onClick={switchTheme} {...tipEvents}>
-        <Icon name="moon" size={20} className="moon" />
-        <Icon name="sun" size={20} className="sun" />
+      {/* Both pairs are in the markup; CSS on html[data-theme] (set before first paint) shows the one for the theme a click
+          switches to, so the first frame is right without waiting for hydration. The hidden pair is display:none, so its
+          name leaves the accessibility tree with it; the tooltip reads the matching data attribute. */}
+      <button className="icon-btn theme-btn tip hide-s" type="button" data-tip-dark={t.themeDark} data-tip-light={t.themeLight} onClick={switchTheme} {...tipEvents}>
+        <span className="to-dark">
+          <Icon name="moon" size={20} />
+          <span className="sr-only">{t.themeDark}</span>
+        </span>
+        <span className="to-light">
+          <Icon name="sun" size={20} />
+          <span className="sr-only">{t.themeLight}</span>
+        </span>
       </button>
       {/* The icon alone, in the theme switch's box. */}
       <a className="icon-btn gh-btn tip hide-s" href={REPO_URL} aria-label="GitHub" data-tip="GitHub" {...tipEvents}>
@@ -143,7 +152,7 @@ export function SiteHeader({ lang, path, words: t }: { lang: Locale; path: strin
           </button>
         </div>
       </div>
-      <div className="mnav" id="mnav" hidden={!open}>
+      <div ref={panel} className="mnav" id="mnav" hidden={!open}>
         <div className="wrap">
           <nav aria-label={t.mainNav}>{links}</nav>
           <div className="mnav-actions">
