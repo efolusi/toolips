@@ -76,11 +76,11 @@ describe("a field with an input inside", () => {
       expect(rules.some((r) => r.selectors.includes(`${field} input:focus-visible`) && r.body === "box-shadow:none;outline:none"), field).toBe(true);
       expect(rules.some((r) => r.selectors.includes(`${field} input`) && /outline:none/.test(r.body)), field).toBe(true);
     }
-    // one line: the field's own border steps aside while the ring shows outside it
+    // one line, as on Meridian's own fields (2.20.1): the border takes the ring colour and a flush 1px ring sits on it
     for (const field of fields) {
-      expect(rules.some((r) => r.selectors.includes(`${field}:focus-within`) && /border-color:transparent;box-shadow:var\(--focus-ring\)/.test(r.body)), field).toBe(true);
+      expect(rules.some((r) => r.selectors.includes(`${field}:focus-within`) && r.body === "border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)"), field).toBe(true);
     }
-    expect(rules.filter((r) => r.selectors.some((x) => /:focus-within$/.test(x)) && /--focus-ring/.test(r.body)).every((r) => /border-color:transparent/.test(r.body))).toBe(true);
+    expect(rules.filter((r) => r.selectors.some((x) => /:focus-within$/.test(x)) && /--focus-ring/.test(r.body)).every((r) => /box-shadow:var\(--focus-ring-field\)/.test(r.body))).toBe(true);
     // the ring the rest of the page uses still applies to every other element
     expect(css).toContain(":focus-visible{outline:none;box-shadow:var(--focus-ring);");
   });

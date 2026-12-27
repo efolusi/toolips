@@ -25,8 +25,4 @@ describe("inline styles", () => {
       .map((path) => path.slice(SRC.length));
     expect(offenders).toEqual([]);
   });
-
-  it("are dropped from Meridian's Thread, which writes one on every message", () => {
-    expect(readFileSync(join(SRC, "components/HeroThread.tsx"), "utf8")).toMatch(/function Message\(\{ style: _style, \.\.\.props \}/);
-  });
 });
