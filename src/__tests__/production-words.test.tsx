@@ -57,14 +57,10 @@ const FORMAL_ID = /berkas|\bmap\b|peramban|cadangan|(?:pu|memu)lihkan|luring|bas
 // The Toolips part of the legal text changes only in the next legal version, with the owner's yes. Until then these
 // phrases of it keep their words; each must still be in the legal text, so the list fails once the text changes.
 const LEGAL_WAITS = [
-  "bekerja pada berkas di perangkat Anda",
-  "baik berkas Anda",
-  "hapus berkas hasil",
   "dan map skill",
   "map yang sama",
   "di dalam map proyek",
   "meninggalkan map bernama",
-  "di samping berkas yang",
 ];
 const formalHits = (text: string) => outsideBase(LEGAL_WAITS.reduce((rest, phrase) => rest.split(phrase).join(" "), text), FORMAL_ID);
 
