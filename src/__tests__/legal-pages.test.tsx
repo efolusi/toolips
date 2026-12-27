@@ -71,13 +71,12 @@ describe("the copies of the base text", () => {
     expect(LEGAL_VERSION).toBe("2026-12-25");
   });
 
-  it("date the Toolips part 2026-12-26 in both languages, so each page shows that day", () => {
-    for (const part of [partEn, partId]) {
-      expect([part.termsPart.updated, part.privacyPart.updated]).toEqual(["2026-12-26", "2026-12-26"]);
-    }
+  it("date the Toolips part by the day its own text last changed: English 2026-12-26, Indonesian 2026-12-27", () => {
+    expect([partEn.termsPart.updated, partEn.privacyPart.updated]).toEqual(["2026-12-26", "2026-12-26"]);
+    expect([partId.termsPart.updated, partId.privacyPart.updated]).toEqual(["2026-12-27", "2026-12-27"]);
     for (const name of LEGAL_PAGES) {
       expect(LEGAL_DOCS[name].en.metaLine).toContain("Last updated 26 December 2026");
-      expect(LEGAL_DOCS[name].id.metaLine).toContain("Terakhir diperbarui 26 Desember 2026");
+      expect(LEGAL_DOCS[name].id.metaLine).toContain("Terakhir diperbarui 27 Desember 2026");
     }
   });
 
