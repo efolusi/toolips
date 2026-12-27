@@ -1159,6 +1159,12 @@
             "type": "string",
             "default": "",
             "usage": "CT API base URL (default https://crt.sh/)"
+          },
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "30s",
+            "usage": "how long the command may run"
           }
         ]
       },
@@ -1434,6 +1440,6 @@
   },
   "meta": {
     "contract": 2,
-    "version": "v1.1.1"
+    "version": "v1.2.0"
   }
 }

@@ -1,7 +1,7 @@
 {
-  "tag": "v1.1.1",
-  "commit": "4f219ee833602ad31158ba7799a764bbc6eda171",
-  "date": "2026-12-26",
+  "tag": "v1.2.0",
+  "commit": "93a9241861449dd56268bb68850c386c1da1818e",
+  "date": "2026-12-27",
   "global_flags": [
     {
       "name": "dry-run",
@@ -1159,6 +1159,12 @@
           "type": "string",
           "default": "",
           "usage": "CT API base URL (default https://crt.sh/)"
+        },
+        {
+          "name": "timeout",
+          "type": "duration",
+          "default": "30s",
+          "usage": "how long the command may run"
         }
       ]
     },
@@ -1685,7 +1691,7 @@
     },
     "image strip": {
       "command": "toolips image strip photo.jpg --to clean.jpg",
-      "output": "ok      photo.jpg  clean.jpg"
+      "output": "ok      photo.jpg  clean.jpg  (no metadata found)"
     },
     "image qr create": {
       "command": "toolips image qr create https://toolips.efolusi.com --to toolips.png",
@@ -1809,7 +1815,7 @@
     },
     "version": {
       "command": "toolips version",
-      "output": "toolips v1.1.1 (<Go version and system of the build>)"
+      "output": "toolips v1.2.0 (<Go version and system of the build>)"
     },
     "network dns show": {
       "command": "toolips network dns show efolusi.com",
