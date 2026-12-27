@@ -183,15 +183,15 @@ button:disabled{cursor:not-allowed}
 .theme-btn .to-dark,.theme-btn .to-light{display:inline-flex}
 .theme-btn .to-light,[data-theme="dark"] .theme-btn .to-dark{display:none}
 [data-theme="dark"] .theme-btn .to-light{display:inline-flex}
-.theme-btn.tip::after{content:attr(data-tip-dark)}
-[data-theme="dark"] .theme-btn.tip::after{content:attr(data-tip-light)}
+.theme-btn.tip::after{content:attr(data-tip-dark) / ""}
+[data-theme="dark"] .theme-btn.tip::after{content:attr(data-tip-light) / ""}
 /* if storage threw before data-theme was set, the page follows the system theme, and so does the switch */
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .theme-btn .to-dark{display:none}:root:not([data-theme]) .theme-btn .to-light{display:inline-flex}:root:not([data-theme]) .theme-btn.tip::after{content:attr(data-tip-light)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .theme-btn .to-dark{display:none}:root:not([data-theme]) .theme-btn .to-light{display:inline-flex}:root:not([data-theme]) .theme-btn.tip::after{content:attr(data-tip-light) / ""}}
 /* the theme switch only works with a script, so it shows only with one */
 html:not(.mo-js) .theme-btn{display:none}
 /* each header tool shows its name as a tooltip on hover and on keyboard focus (a title shows on hover only) */
 .tip{position:relative}
-.tip::after{content:attr(data-tip);position:absolute;top:100%;border-top:var(--space-1) solid transparent;background-clip:padding-box;inset-inline-start:50%;translate:-50% 0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--text-primary);color:var(--surface-page);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;opacity:0;transition:opacity var(--dur-fast) var(--ease-enter)}
+.tip::after{content:attr(data-tip) / "";position:absolute;top:100%;border-top:var(--space-1) solid transparent;background-clip:padding-box;inset-inline-start:50%;translate:-50% 0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--text-primary);color:var(--surface-page);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;opacity:0;transition:opacity var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.tip:hover::after{opacity:1}}
 .tip:focus-visible::after{opacity:1}
 /* hidden it takes no pointer, so it cannot hold a hover; shown, the pointer can move onto it (the clear top border bridges the gap); Escape hides it */
@@ -200,7 +200,7 @@ html:not(.mo-js) .theme-btn{display:none}
 .mnav{border-top:1px solid var(--border-default);background:var(--surface-page);padding:var(--space-4) 0 var(--space-6);max-height:calc(100dvh - var(--space-16) - var(--space-3));overflow-y:auto}
 .mnav[hidden]{display:none}
 .mnav nav{display:grid}
-.mnav nav a{color:var(--text-primary);text-decoration:none;font-size:var(--text-xl);font-weight:var(--weight-medium);min-height:var(--space-12);display:flex;align-items:center;border-bottom:1px solid var(--border-default)}
+.mnav nav a{color:var(--text-primary);text-decoration:none;font-size:var(--text-xl);font-weight:var(--weight-medium);min-height:calc(var(--space-12) + var(--space-1));display:flex;align-items:center;border-bottom:1px solid var(--border-default)}
 .mnav nav a[aria-current="page"]{color:var(--text-primary);font-weight:var(--weight-semibold)}
 .mnav-actions{display:grid;gap:var(--space-3);margin-top:var(--space-6)}
 .mnav-tools{display:flex;gap:var(--space-2)}

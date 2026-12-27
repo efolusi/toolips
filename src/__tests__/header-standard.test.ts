@@ -105,7 +105,7 @@ describe("header, to the product-site header standard (2026-12-26)", () => {
   });
 
   it("tooltips on hover and keyboard focus, hoverable, hidden by Escape", () => {
-    expect(css).toMatch(/\n\.tip::after\{content:attr\(data-tip\);position:absolute;top:100%;border-top:var\(--space-1\) solid transparent;background-clip:padding-box;[^}]*opacity:0/);
+    expect(css).toMatch(/\n\.tip::after\{content:attr\(data-tip\) \/ "";position:absolute;top:100%;border-top:var\(--space-1\) solid transparent;background-clip:padding-box;[^}]*opacity:0/);
     expect(css.match(/\n\.tip::after\{[^}]*\}/)?.[0]).not.toMatch(/pointer-events:none/);
     expect(css).toMatch(/@media \(hover:hover\)\{\.tip:hover::after\{opacity:1\}\}/);
     expect(css).toMatch(/\n\.tip:focus-visible::after\{opacity:1\}/);
@@ -180,10 +180,10 @@ describe("header standard: first frame, current page, phone menu, icon size, fol
   it("theme: CSS on html[data-theme] shows the pair for the theme a click switches to, no state that corrects after hydration", () => {
     expect(rule(".theme-btn .to-light,[data-theme=\"dark\"] .theme-btn .to-dark")).toBe("display:none");
     expect(rule("[data-theme=\"dark\"] .theme-btn .to-light")).toBe("display:inline-flex");
-    expect(rule(".theme-btn.tip::after")).toBe("content:attr(data-tip-dark)");
-    expect(rule("[data-theme=\"dark\"] .theme-btn.tip::after")).toBe("content:attr(data-tip-light)");
+    expect(rule(".theme-btn.tip::after")).toBe('content:attr(data-tip-dark) / ""');
+    expect(rule("[data-theme=\"dark\"] .theme-btn.tip::after")).toBe('content:attr(data-tip-light) / ""');
     // the general tooltip rule comes later with less weight, so it cannot overwrite the theme button's text
-    expect(css.indexOf("\n.tip::after{content:attr(data-tip)")).toBeGreaterThan(css.indexOf("\n.theme-btn.tip::after"));
+    expect(css.indexOf("\n.tip::after{content:attr(data-tip) / \"\"")).toBeGreaterThan(css.indexOf("\n.theme-btn.tip::after"));
     expect(header).not.toMatch(/setTheme|useState<"light" \| "dark">/);
     expect(css).toMatch(/\nhtml:not\(\.mo-js\) \.theme-btn\{display:none\}/);
   });
@@ -218,5 +218,12 @@ describe("header standard: first frame, current page, phone menu, icon size, fol
     expect(css.match(/@media \(max-width:\d+px\)\{\.nav-links/g)).toHaveLength(1);
     expect(css.match(/@media \(max-width:859px\)/g)).toHaveLength(1);
     expect(header).not.toMatch(/\b8[56]\dpx|\b8[56]\d px/);
+  });
+  it("keeps tooltip text out of accessible names and gives menu rows 52 px", () => {
+    // generated ::after text joins a name computed from content; the empty alt text keeps the theme name read once
+    const contents = [...css.matchAll(/content:attr\(data-tip[^)]*\)[^;}]*/g)].map((m) => m[0]);
+    expect(contents.length).toBeGreaterThan(0);
+    for (const c of contents) expect(c).toMatch(/ \/ ""$/);
+    expect(css).toMatch(/\.mnav nav a\{[^}]*min-height:calc\(var\(--space-12\) \+ var\(--space-1\)\)/);
   });
 });
