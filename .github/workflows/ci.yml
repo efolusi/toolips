@@ -52,3 +52,29 @@ jobs:
           pnpm exec opennextjs-cloudflare build
           node scripts/csp-hashes.mjs || { find .open-next/cache -maxdepth 4 | head -60; exit 1; }
 
+
+  browser-checks:
+    # The walk (scripts/walk/run-all.mjs) on the site built as the deploy builds it, in the runner's Google Chrome.
+    runs-on: ubuntu-latest
+    # the full walk took 27 minutes of a 30-minute limit on its first run; it was cut during the last check
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26.13.1
+      - run: npm install -g pnpm@11.24.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec opennextjs-cloudflare build
+      - run: node scripts/csp-hashes.mjs
+      - run: google-chrome --version
+      - run: pnpm walk
+      - name: Keep the logs and the light and dark pictures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: walk-results
+          path: walk-results/
+          retention-days: 14
