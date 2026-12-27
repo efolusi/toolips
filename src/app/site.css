@@ -162,10 +162,10 @@ button:disabled{cursor:not-allowed}
 .tl-logo__ink{fill:var(--tl-logo-ink)}
 /* the menu stands at the left, 32 px after the wordmark (the bar's gap and this margin); the tools stand at the right */
 .nav-links{display:flex;gap:var(--space-1);margin-inline-start:var(--space-2)}
-.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:var(--text-md);font-weight:var(--weight-medium);padding:10px 14px;border-radius:var(--radius-sm);min-height:var(--control-h-md);display:inline-flex;align-items:center;transition-property:color,background-color;transition-duration:var(--dur-fast)}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:var(--text-md);font-weight:var(--weight-medium);padding:10px 14px;border-radius:var(--radius-md);min-height:var(--control-h-md);display:inline-flex;align-items:center;transition-property:color,background-color;transition-duration:var(--dur-fast)}
 @media (hover:hover){.nav-links a:hover{color:var(--text-primary);background:var(--surface-sunken)}}
-.nav-links a[aria-current="page"]{color:var(--text-primary);font-weight:var(--weight-semibold);box-shadow:inset 0 -2px 0 var(--accent-edge);border-radius:var(--radius-sm) var(--radius-sm) 0 0}
-.nav-links a[aria-current="page"]:focus-visible{box-shadow:inset 0 -2px 0 var(--accent-edge),var(--focus-ring)}
+/* the current page: a light rounded ground only, no underline and no bar */
+.nav-links a[aria-current="page"]{background:var(--surface-sunken);border-radius:var(--radius-md);color:var(--text-primary)}
 .cat-all{display:flex;justify-content:center;margin-top:var(--space-6)}
 .head-actions{display:flex;align-items:center;gap:var(--space-2);margin-inline-start:auto}
 /* the header tools (header standard, 2026-12-26): 44 px boxes, a 1 px control edge, corner --radius-md, 20 px icons */
@@ -175,10 +175,18 @@ button:disabled{cursor:not-allowed}
 .icon-btn{width:var(--tap-min)}
 .lang-btn{padding:0 10px}
 .site-header .head-dl{height:var(--tap-min);padding-inline:var(--space-4);border-radius:var(--radius-md)}
+/* Meridian's Button draws its icon at 16 or 18 px: the standard's 20 px sizes the icon's wrapper span and its svg */
+.site-header .head-dl [data-slot="icon"]{display:inline-flex;align-items:center;justify-content:center;width:var(--icon-lg);height:var(--icon-lg)}
+.site-header .head-dl [data-slot="icon"] svg{width:var(--icon-lg);height:var(--icon-lg)}
 .menu-btn{display:none}
-.icon-btn .sun{display:none}
-[data-theme="dark"] .icon-btn .sun{display:inline-flex}[data-theme="dark"] .icon-btn .moon{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .icon-btn .sun{display:inline-flex}:root:not([data-theme="light"]) .icon-btn .moon{display:none}}
+/* the theme switch shows the theme a click switches to: the moon and its name on a light page, the sun on a dark one */
+.theme-btn .to-dark,.theme-btn .to-light{display:inline-flex}
+.theme-btn .to-light,[data-theme="dark"] .theme-btn .to-dark{display:none}
+[data-theme="dark"] .theme-btn .to-light{display:inline-flex}
+.theme-btn.tip::after{content:attr(data-tip-dark)}
+[data-theme="dark"] .theme-btn.tip::after{content:attr(data-tip-light)}
+/* if storage threw before data-theme was set, the page follows the system theme, and so does the switch */
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .theme-btn .to-dark{display:none}:root:not([data-theme]) .theme-btn .to-light{display:inline-flex}:root:not([data-theme]) .theme-btn.tip::after{content:attr(data-tip-light)}}
 /* the theme switch only works with a script, so it shows only with one */
 html:not(.mo-js) .theme-btn{display:none}
 /* each header tool shows its name as a tooltip on hover and on keyboard focus (a title shows on hover only) */
@@ -189,19 +197,19 @@ html:not(.mo-js) .theme-btn{display:none}
 /* hidden it takes no pointer, so it cannot hold a hover; shown, the pointer can move onto it (the clear top border bridges the gap); Escape hides it */
 .tip:not(:hover):not(:focus-visible)::after{visibility:hidden}
 .tip[data-tip-off]::after{opacity:0;visibility:hidden}
-.mnav{border-top:1px solid var(--border-default);background:var(--surface-page);padding:var(--space-4) 0 var(--space-6)}
+.mnav{border-top:1px solid var(--border-default);background:var(--surface-page);padding:var(--space-4) 0 var(--space-6);max-height:calc(100dvh - var(--space-16) - var(--space-3));overflow-y:auto}
 .mnav[hidden]{display:none}
 .mnav nav{display:grid}
 .mnav nav a{color:var(--text-primary);text-decoration:none;font-size:var(--text-xl);font-weight:var(--weight-medium);min-height:var(--space-12);display:flex;align-items:center;border-bottom:1px solid var(--border-default)}
-.mnav nav a[aria-current="page"]{color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
+.mnav nav a[aria-current="page"]{color:var(--text-primary);font-weight:var(--weight-semibold)}
 .mnav-actions{display:grid;gap:var(--space-3);margin-top:var(--space-6)}
 .mnav-tools{display:flex;gap:var(--space-2)}
 .mnav-tools .hide-s{display:inline-flex}
 .mnav-tools .theme-btn{display:inline-flex}
 html:not(.mo-js) .mnav-tools .theme-btn{display:none}
-@media (max-width:859px){.nav-links,.head-actions>.hide-s{display:none}html.mo-js .menu-btn{display:inline-flex}html:not(.mo-js) .head-actions>.lang-btn{display:inline-flex}}
-/* without a script the menu cannot open, so the phone header keeps its links in a row that scrolls */
-@media (max-width:859px){html:not(.mo-js) .nav-links{display:flex;overflow-x:auto;margin-inline-start:0}html:not(.mo-js) .bar{flex-wrap:wrap}}
+/* the fold: the header's one breakpoint (a custom property cannot stand in a media query, so it is written once, here).
+   Without a script the menu cannot open, so the phone header keeps its links in a row that scrolls. */
+@media (max-width:859px){.nav-links,.head-actions>.hide-s{display:none}html.mo-js .menu-btn{display:inline-flex}html:not(.mo-js) .head-actions>.lang-btn{display:inline-flex}html:not(.mo-js) .nav-links{display:flex;overflow-x:auto;margin-inline-start:0}html:not(.mo-js) .bar{flex-wrap:wrap}}
 
 /* brand tiles: a real logo on a light tile in both themes */
 .brand-tile{display:inline-flex;align-items:center;justify-content:center;width:var(--space-10);height:var(--space-10);border-radius:var(--radius-md-minus);background:var(--sand-25);border:1px solid var(--sand-200);flex-shrink:0}

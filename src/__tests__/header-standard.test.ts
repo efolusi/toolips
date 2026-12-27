@@ -50,8 +50,11 @@ describe("header, to the product-site header standard (2026-12-26)", () => {
     expect([id.otherShort, id.otherName, id.otherTip]).toEqual(["EN", "English (EN)", "English"]);
   });
 
-  it("theme: the name is the tooltip, in both languages", () => {
-    expect(themeButton).toMatch(/aria-label=\{themeName\} data-tip=\{themeName\}/);
+  it("theme: both pairs in the markup, each name its own tooltip, in both languages", () => {
+    expect(themeButton).toMatch(/data-tip-dark=\{t\.themeDark\} data-tip-light=\{t\.themeLight\}/);
+    expect(themeButton).not.toMatch(/aria-label/);
+    expect(themeButton).toMatch(/<span className="to-dark">\s*<Icon name="moon" size=\{20\} \/>\s*<span className="sr-only">\{t\.themeDark\}<\/span>\s*<\/span>/);
+    expect(themeButton).toMatch(/<span className="to-light">\s*<Icon name="sun" size=\{20\} \/>\s*<span className="sr-only">\{t\.themeLight\}<\/span>\s*<\/span>/);
     expect([en.themeDark, en.themeLight, id.themeDark, id.themeLight]).toEqual(["Switch to dark theme", "Switch to light theme", "Ganti ke tema gelap", "Ganti ke tema terang"]);
   });
 
@@ -91,9 +94,9 @@ describe("header, to the product-site header standard (2026-12-26)", () => {
     expect(css).toMatch(/\n\.head-actions\{display:flex;align-items:center;gap:var\(--space-2\)/);
   });
 
-  it("phone below 860 px: the bar keeps the logo and the menu; the menu holds the links, Download full width, then the three tools in one row", () => {
+  it("phone below the fold: the bar keeps the logo and the menu; the menu holds the links, Download full width, then the three tools in one row", () => {
     expect(css).toMatch(/@media \(max-width:859px\)\{\.nav-links,\.head-actions>\.hide-s\{display:none\}html\.mo-js \.menu-btn\{display:inline-flex\}/);
-    const mnav = header.slice(header.indexOf('<div className="mnav"'));
+    const mnav = header.slice(header.indexOf('className="mnav" id="mnav"'));
     const order = ["<nav", 'className="head-dl" fullWidth', '<div className="mnav-tools">{tools}</div>'].map((c) => mnav.indexOf(c));
     expect(order.every((at) => at > 0)).toBe(true);
     expect([...order].sort((x, y) => x - y)).toEqual(order);
@@ -168,5 +171,52 @@ describe("one word for one action", () => {
     expect(dictionaries.en.chrome.nav.download).toBe("Download");
     expect(dictionaries.id.chrome.nav.download).toBe("Unduh");
     expect(`${dictionaries.en.home.installMore} ${dictionaries.id.home.installMore}`).not.toMatch(/Install|Pasang/);
+  });
+});
+
+describe("header standard: first frame, current page, phone menu, icon size, fold", () => {
+  const rule = (selector: string) => css.match(new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\{([^}]*)\\}`))?.[1] ?? "";
+
+  it("theme: CSS on html[data-theme] shows the pair for the theme a click switches to, no state that corrects after hydration", () => {
+    expect(rule(".theme-btn .to-light,[data-theme=\"dark\"] .theme-btn .to-dark")).toBe("display:none");
+    expect(rule("[data-theme=\"dark\"] .theme-btn .to-light")).toBe("display:inline-flex");
+    expect(rule(".theme-btn.tip::after")).toBe("content:attr(data-tip-dark)");
+    expect(rule("[data-theme=\"dark\"] .theme-btn.tip::after")).toBe("content:attr(data-tip-light)");
+    // the general tooltip rule comes later with less weight, so it cannot overwrite the theme button's text
+    expect(css.indexOf("\n.tip::after{content:attr(data-tip)")).toBeGreaterThan(css.indexOf("\n.theme-btn.tip::after"));
+    expect(header).not.toMatch(/setTheme|useState<"light" \| "dark">/);
+    expect(css).toMatch(/\nhtml:not\(\.mo-js\) \.theme-btn\{display:none\}/);
+  });
+
+  it("desktop nav: the current page has a light rounded ground only, no underline and no bar", () => {
+    const current = rule(".nav-links a[aria-current=\"page\"]");
+    expect(current).toBe("background:var(--surface-sunken);border-radius:var(--radius-md);color:var(--text-primary)");
+    expect(css).not.toMatch(/\.nav-links a\[aria-current="page"\][^{]*\{[^}]*(box-shadow|border-bottom|text-decoration)/);
+    expect(header).toMatch(/aria-current=\{page === path[^\n]*\? "page" : undefined\}/);
+  });
+
+  it("phone menu: the current row is semibold in the primary text colour, not the accent", () => {
+    expect(rule(".mnav nav a[aria-current=\"page\"]")).toBe("color:var(--text-primary);font-weight:var(--weight-semibold)");
+  });
+
+  it("phone menu: opening it moves focus to its first link; the panel is as tall as its content and scrolls under the bar", () => {
+    const open = header.slice(header.indexOf("if (!open) return undefined;"));
+    expect(open).toMatch(/^if \(!open\) return undefined;\s*\/\/[^\n]*\n\s*panel\.current\?\.querySelector\("a"\)\?\.focus\(\);/);
+    expect(header).toMatch(/<div ref=\{panel\} className="mnav" id="mnav" hidden=\{!open\}>/);
+    const mnav = rule(".mnav");
+    expect(mnav).not.toMatch(/(^|;)(height|min-height|position|inset|top|bottom):/);
+    // the header is sticky; a panel taller than the screen scrolls inside, so the bar with the close button stays in view
+    expect(mnav).toMatch(/max-height:calc\(100dvh - var\(--space-16\) - var\(--space-3\)\);overflow-y:auto/);
+  });
+
+  it("download: the icon's wrapper span and its svg are 20 px, centred", () => {
+    expect(rule(".site-header .head-dl [data-slot=\"icon\"]")).toBe("display:inline-flex;align-items:center;justify-content:center;width:var(--icon-lg);height:var(--icon-lg)");
+    expect(rule(".site-header .head-dl [data-slot=\"icon\"] svg")).toBe("width:var(--icon-lg);height:var(--icon-lg)");
+  });
+
+  it("the fold is written once: one max-width media query in the stylesheet", () => {
+    expect(css.match(/@media \(max-width:\d+px\)\{\.nav-links/g)).toHaveLength(1);
+    expect(css.match(/@media \(max-width:859px\)/g)).toHaveLength(1);
+    expect(header).not.toMatch(/\b8[56]\dpx|\b8[56]\d px/);
   });
 });
