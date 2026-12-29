@@ -149,7 +149,7 @@ function commandArticle(lang: Locale, command: Command) {
           <h2 id="run">{t.runH}</h2>
           {example.output === null ? (
             <>
-              <p>{example.engine ? rich(lang, t.runEngine) : t.runNetwork}</p>
+              <p>{example.engine ? rich(lang, t.runEngine, { engine: command.needs! }) : t.runNetwork}</p>
               <CommandBlock lang={lang} command={example.command} id="run-cmd" />
             </>
           ) : (

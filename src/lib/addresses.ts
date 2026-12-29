@@ -21,6 +21,8 @@ export const SECURITY_EMAIL = "security@efolusi.com";
 
 /** The source of the command line, and its files a page links to. */
 export const REPO_URL = "https://github.com/sgnd/toolips";
+/** Where a reader reports a problem or asks a question in the open. */
+export const ISSUES_URL = `${REPO_URL}/issues`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 export const COMMERCIAL_LICENSE_URL = `${REPO_URL}/blob/main/COMMERCIAL_LICENSE.md`;

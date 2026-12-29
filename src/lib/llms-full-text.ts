@@ -5,7 +5,7 @@
 
 import { docsPages, codesOfExit, flagUsage, REFERENCE, type Command } from "./docs/docs";
 import { GUIDES, type Block, type GuideSlug } from "./docs/guides";
-import { EXIT_CODES } from "./facts";
+import { EXIT_CODES, say } from "./facts";
 import { dictionaries } from "./i18n";
 import { llmsText } from "./llms-text";
 import { localizedPath } from "./locale-routing";
@@ -38,7 +38,7 @@ function commandPage(command: Command): string[] {
     ...(flags.length ? ["Flags:", "", ...flags, ""] : []),
     ...(example
       ? example.output === null
-        ? [example.engine ? dictionaries.en.docsPages.cmd.runEngine : "This command reaches the network, so the docs show the command only:", "", "```sh", example.command, "```", ""]
+        ? [example.engine ? say("en", dictionaries.en.docsPages.cmd.runEngine, { engine: command.needs! }) : "This command reaches the network, so the docs show the command only:", "", "```sh", example.command, "```", ""]
         : [`A real run of ${REFERENCE.tag}:`, "", "```sh", example.command, "```", "", "```text", example.output, "```", ""]
       : []),
   ];
