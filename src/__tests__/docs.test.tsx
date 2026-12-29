@@ -16,7 +16,7 @@ import { codesOfExit, docsPages, pieces, REFERENCE } from "~/lib/docs/docs";
 import { GUIDES, GUIDES_UPDATED, type Block } from "~/lib/docs/guides";
 import referenceId from "~/lib/docs/reference-id.json";
 import { docsSlugs, GUIDE_SLUGS } from "~/lib/docs/slugs.mjs";
-import { EXIT_CODES } from "~/lib/facts";
+import { EXIT_CODES, say } from "~/lib/facts";
 import { dictionaries, LOCALES } from "~/lib/i18n";
 import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BUILD, maskRun, parseCodes, RUN_TIME } from "../../scripts/docs-gen.mjs";
 
@@ -109,7 +109,7 @@ describe("the real run on each command page", () => {
       const markup = await page(command.path.split(" ").join("-"), lang);
       const section = /<section aria-labelledby="run">([\s\S]*?)<\/section>/.exec(markup)![1]!;
       expect(section.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"), command.path).toContain(ex.command);
-      if (ex.engine) expect(section.replace(/<[^>]*>/g, ""), command.path).toContain(dictionaries[lang].docsPages.cmd.runEngine.replace(/`/g, ""));
+      if (ex.engine) expect(section.replace(/<[^>]*>/g, ""), command.path).toContain(say(lang, dictionaries[lang].docsPages.cmd.runEngine, { engine: command.needs! }).replace(/`/g, ""));
       else if (ex.output === null) expect(section).toContain(dictionaries[lang].docsPages.cmd.runNetwork);
       else expect(section).toContain('class="docs-out"');
     }

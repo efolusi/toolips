@@ -1,7 +1,7 @@
-// The footer of every page: the brand line, four columns of links and the company line.
+// The footer of every page: the brand line, four columns of links (help and contact among them) and the company line.
 
 import { ToolipsMark } from "~/components/ToolipsMark";
-import { CHANGELOG_URL, LICENSE_URL, README_URL, RELEASES_URL, REPO_URL } from "~/lib/addresses";
+import { CHANGELOG_URL, CONTACT_EMAIL, ISSUES_URL, LICENSE_URL, README_URL, RELEASES_URL, REPO_URL } from "~/lib/addresses";
 import { say } from "~/lib/facts";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
@@ -13,7 +13,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
   const columns: [string, [string, string][]][] = [
     [f.product, [[page("/"), f.overview], [page("/tools"), f.tools], [page("/pricing"), t.chrome.nav.pricing], [page("/compare"), t.chrome.nav.compare], [page("/download"), t.chrome.nav.download]]],
     [f.docs, [[page("/docs"), f.docsHome], [page("/docs#groups"), f.commands], [page("/docs/error-codes"), f.exitCodes], [README_URL, "README"]]],
-    [f.source, [[REPO_URL, f.onGitHub], [RELEASES_URL, f.releases], [CHANGELOG_URL, f.changelog], [LICENSE_URL, f.license]]],
+    [f.source, [[REPO_URL, f.onGitHub], [RELEASES_URL, f.releases], [CHANGELOG_URL, f.changelog], [LICENSE_URL, f.license], [ISSUES_URL, f.issue], [`mailto:${CONTACT_EMAIL}`, say(lang, f.email)]]],
     [f.legal, [[page("/terms"), f.terms], [page("/privacy"), f.privacy], [page("/data-deletion"), f.deletion]]],
   ];
   return (

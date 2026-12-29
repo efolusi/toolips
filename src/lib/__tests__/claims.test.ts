@@ -1,10 +1,17 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { ARCHIVES, EXIT_ERROR_CODES, INSTALL_LINE, UNINSTALL_LINES } from "../cli";
-import { AGENTS, CPUS, EXIT_CODES, list, PLATFORMS, say, SYSTEMS } from "../facts";
+import { SiteFooter } from "../../components/SiteFooter";
+import { CONTACT_EMAIL, ISSUES_URL } from "../addresses";
+import { GUIDES } from "../docs/guides";
+import { ARCHIVES, BUILT_INS, COMMAND_TYPES, COMMANDS, EXIT_ERROR_CODES, EXPERIMENTAL, INSTALL_LINE, UNINSTALL_LINES } from "../cli";
+import { REFERENCE } from "../docs/docs";
+import { AGENTS, AVAILABLE_TOOLS, COMING, CPUS, EXIT_CODES, list, PLATFORMS, say, SYSTEMS } from "../facts";
 import { dictionaries } from "../i18n";
+import { termsPart as termsEn } from "../legal/part-en";
+import { termsPart as termsId } from "../legal/part-id";
 
 // Every fact the site states about the command line, held to its proof: the README, `--help` and install.sh of
 // the release the site names (src/lib/cli-fixtures). A sentence that names a fact names it as a token
@@ -16,6 +23,7 @@ const readme = flat(read("../cli-fixtures/readme.md"));
 const help = flat(read("../cli-fixtures/help.txt"));
 const install = read("../cli-fixtures/install.txt");
 const en = dictionaries.en;
+const skill = flat(read("../cli-fixtures/skill.json").replace(/\\n/g, " "));
 
 describe("the lists of src/lib/facts.ts", () => {
   it("platforms and processors are those install.sh installs for", () => {
@@ -84,10 +92,74 @@ describe("the claims of the sentences", () => {
     [en.home.skillBody, /`--project` and `--dry-run` are open to an agent/, readme],
     [en.home.mxCells.bak, /keeps the old one as `\.bak`/, readme],
     [en.pricing.freeItems[4]!, /stays the same in every 1\.x release/, readme],
+    [en.pricing.freeItems[4]!, /that command may still change in the next minor release/, readme],
+    [en.docsPages.cmd.experimentalLine, /that command may still change in the next minor release/, readme],
+    [en.home.localLead, /`document`, `image`, `video`, `audio`, `file`, `data`, `security`, `text`, `time` and `number` commands never use the network/, readme],
+    [en.home.localLead, /`engine install` downloads only the engine you name, over https from the address pinned in Toolips, after you say yes/, readme],
+    [en.docsPages.cmd.outputText, /`ok`, `command`, `data`, `error` \(`code`, `message`, `hint`\) and `meta`/, readme],
+    [en.docsPages.cmd.tiers.confirm, /You add `--yes` only after the human agreed \(`CONFIRM_REQUIRED`, exit 6\)/, skill],
+    [en.docs.flags[3]!.text, /add `--yes` only after the human agreed/, skill],
+    [en.compare.rows[7]!.toolips[1]!, /to PDF, DOCX, ODT or RTF, the format of the `--to` extension, through LibreOffice \(experimental\)/, readme],
   ];
 
   it.each(claims.map(([sentence, proof, source], i) => [i, sentence, proof, source] as const))("%s: %s", (_i, sentence, proof, source) => {
     expect(say("en", sentence).length).toBeGreaterThan(10);
     expect(source).toMatch(proof);
+  });
+});
+
+describe("the counts and lists a page shows add up", () => {
+  it("the commands of `toolips schema` are the tools, `agent skill install` and the commands that run Toolips itself", () => {
+    expect(AVAILABLE_TOOLS.length + 1 + BUILT_INS.length).toBe(COMMANDS.length);
+    expect(say("en", en.home.nums[0]!.hint)).toContain(`lists ${COMMANDS.length} commands: these ${AVAILABLE_TOOLS.length} tools, \`agent skill install\`, and ${BUILT_INS.length} commands`);
+  });
+
+  it("the rules table names its six groups as six of the docs' command groups", () => {
+    expect(Object.keys(en.docs.groups)).toEqual([...COMMAND_TYPES]);
+    expect(say("en", en.home.mxLead)).toContain(`one of the ${COMMAND_TYPES.length} command groups`);
+    for (const row of en.home.mxRows) expect(row.cells).toHaveLength(6);
+  });
+
+  it("an engine command names the engine to install, the one `toolips schema` gives it", () => {
+    const engines = REFERENCE.commands.filter((c) => REFERENCE.examples[c.path]?.engine);
+    expect(engines.length).toBeGreaterThan(0);
+    for (const c of engines) {
+      expect(COMMANDS.find((s) => s.path === c.path)?.needs, c.path).toBe(c.needs);
+      expect(say("en", en.docsPages.cmd.runEngine, { engine: c.needs! })).toContain(`toolips engine install ${c.needs}`);
+    }
+    expect(REFERENCE.commands.find((c) => c.path === "document word convert")?.needs).toBe("libreoffice");
+  });
+
+  it("the compare page and the catalog agree that Office to PDF is available, as experimental", () => {
+    for (const path of ["document word convert", "document sheet convert", "document slide convert"]) {
+      expect(AVAILABLE_TOOLS.some((t) => t.cmd === path), path).toBe(true);
+      expect(EXPERIMENTAL, path).toContain(path);
+    }
+    expect(en.compare.rows[7]!.toolips[0]).toBe("yes");
+    expect(dictionaries.id.compare.rows[7]!.toolips[0]).toBe("yes");
+  });
+
+  it("every confirm and person tier of `toolips schema` has its sentence on the command page", () => {
+    const tiers = new Set(COMMANDS.map((c) => c.tier));
+    for (const tier of tiers) if (tier !== "read" && tier !== "change") expect(Object.keys(en.docsPages.cmd.tiers), tier).toContain(tier);
+  });
+
+  it("pricing names what is coming in the words of the terms (the terms are not changed here)", () => {
+    expect(say("en", en.pricing.description)).toContain("A web app, apps for Mac, iPhone and iPad, and a hosted service are coming soon");
+    expect(JSON.stringify(termsEn)).toContain(`${say("en", "{Coming}")} are coming soon`);
+    expect(JSON.stringify(termsId)).toContain(`${say("id", "{Coming}")} segera hadir`);
+    expect(en.pricing.paidItems.map((i) => i.toLowerCase().split(/[,:]/)[0])).toEqual(["a web app", "apps for mac", "a hosted service"]);
+    expect(COMING.en).toHaveLength(en.pricing.paidItems.length);
+  });
+
+  it("every page's footer and the troubleshooting page name the place for help: the issues and the mailbox", () => {
+    for (const lang of ["en", "id"] as const) {
+      const footer = renderToStaticMarkup(SiteFooter({ lang }));
+      expect(footer).toContain(`href="${ISSUES_URL}"`);
+      expect(footer).toContain(`href="mailto:${CONTACT_EMAIL}"`);
+      const help = GUIDES.troubleshooting[lang].sections.at(-1)!;
+      expect(JSON.stringify(help.blocks)).toContain(CONTACT_EMAIL);
+      expect(JSON.stringify(help.blocks)).toContain(ISSUES_URL.replace("https://", ""));
+    }
   });
 });

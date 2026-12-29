@@ -61,11 +61,13 @@ export const WORDS = {
     docsHome: w("Docs home", "Beranda dokumentasi"),
     commands: w("Commands", "Perintah"),
     exitCodes: w("Exit codes", "Kode exit"),
-    source: w("Source", "Sumber"),
+    source: w("Source and help", "Sumber dan bantuan"),
     onGitHub: w("Toolips on GitHub", "Toolips di GitHub"),
     releases: w("Releases", "Rilis"),
     changelog: w("Changelog", "Catatan perubahan"),
     license: w("License", "Lisensi"),
+    issue: w("Open an issue", "Buka issue"),
+    email: w("Email {email}", "Email {email}"),
     legal: w("Legal", "Legal"),
     terms: w("Terms", "Ketentuan"),
     privacy: w("Privacy", "Privasi"),
@@ -104,8 +106,8 @@ export const WORDS = {
     ),
     localH: w("Your files stay where they are", "File tetap di tempatnya"),
     localLead: w(
-      "The document, image, file and security commands do not touch the network. The network commands reach only what they name: the host you type, your DNS resolver, or crt.sh for certificate logs.",
-      "Perintah document, image, file, dan security tidak menyentuh jaringan. Perintah network hanya menghubungi yang disebutnya: host yang Anda ketik, resolver DNS Anda, atau crt.sh untuk log sertifikat.",
+      "The document, image, video, audio, file, data, security, text, time and number commands never use the network. `engine install` downloads only the engine you name, after you say yes. The network and web commands reach only what they name: the host you type, your DNS resolver, or crt.sh for certificate logs.",
+      "Perintah document, image, video, audio, file, data, security, text, time, dan number tidak pernah memakai jaringan. `engine install` hanya mengunduh engine yang Anda sebut, setelah Anda setuju. Perintah network dan web hanya menghubungi yang disebutnya: host yang Anda ketik, resolver DNS Anda, atau crt.sh untuk log sertifikat.",
     ),
     localPoints: w(
       [
@@ -122,12 +124,12 @@ export const WORDS = {
     numH: w("Toolips {version} in three numbers", "Toolips {version} dalam tiga angka"),
     nums: w(
       [
-        { label: "tools", hint: "from merging PDFs to reading a JWT; with `agent skill install` and three built-ins, `toolips schema` lists {commands} commands" },
+        { label: "tools", hint: "from merging PDFs to reading a JWT; `toolips schema` lists {commands} commands: these {n} tools, `agent skill install`, and {builtIns} commands that run Toolips itself (snippets, settings, engines, `list`, `schema`, `status` and `version`)" },
         { label: "exit codes", hint: "0 to {lastExit}, one meaning each, the same in every 1.x release" },
         { label: "uploads", hint: "by the document, image, file and security commands" },
       ],
       [
-        { label: "alat", hint: "dari menggabungkan PDF sampai membaca JWT; bersama `agent skill install` dan tiga perintah bawaan, `toolips schema` mencatat {commands} perintah" },
+        { label: "alat", hint: "dari menggabungkan PDF sampai membaca JWT; `toolips schema` mencatat {commands} perintah: {n} alat ini, `agent skill install`, dan {builtIns} perintah untuk Toolips sendiri (snippet, pengaturan, engine, `list`, `schema`, `status`, dan `version`)" },
         { label: "kode exit", hint: "0 sampai {lastExit}, satu arti masing-masing, sama di setiap rilis 1.x" },
         { label: "unggahan", hint: "oleh perintah document, image, file, dan security" },
       ],
@@ -160,8 +162,11 @@ export const WORDS = {
       "`toolips agent skill install` writes one skill file for {agents} and sends nothing. Installing for the whole computer takes a person: an agent that tries gets `NEEDS_PERSON`. It may still install into its own folder with `--project`.",
       "`toolips agent skill install` menulis satu file skill untuk {agents} tanpa mengirim apa pun. Pemasangan untuk seluruh komputer butuh orang: agen yang mencoba mendapat `NEEDS_PERSON`. Agen tetap boleh memasangnya di foldernya sendiri dengan `--project`.",
     ),
-    mxH: w("The same rules in every command", "Aturan yang sama di setiap perintah"),
-    mxLead: w("Learn them once. They hold for every type of command in {version}.", "Pelajari sekali. Aturan ini berlaku untuk setiap jenis perintah di {version}."),
+    mxH: w("The same rules in six command groups", "Aturan yang sama di enam kelompok perintah"),
+    mxLead: w(
+      "Learn them once. Each column is one of the {groups} command groups of {version}; the docs list every group.",
+      "Pelajari sekali. Setiap kolom adalah satu dari {groups} kelompok perintah di {version}; dokumentasi mencantumkan semua kelompok.",
+    ),
     mxRule: w("Rule", "Aturan"),
     mxRows: w(
       [
@@ -266,8 +271,8 @@ export const WORDS = {
   pricing: {
     title: w("Pricing: the command line is free · Toolips", "Harga: command line gratis · Toolips"),
     description: w(
-      "The Toolips command line is free and open source under {license}. A paid plan with apps and a hosted service is coming soon.",
-      "Command line Toolips gratis dan open source dengan {license}. Paket berbayar dengan aplikasi dan layanan yang di-host segera hadir.",
+      "The Toolips command line is free and open source under {license}. {Coming} are coming soon.",
+      "Command line Toolips gratis dan open source dengan {license}. {Coming} segera hadir.",
     ),
     h1: w("Free command line. Paid plan coming soon.", "Command line gratis. Paket berbayar segera hadir."),
     lead: w("Every command on this site is in the free command line, under {license}, at home and at work.", "Setiap perintah di situs ini ada di command line gratis, dengan {license}, di rumah maupun di kantor."),
@@ -280,21 +285,21 @@ export const WORDS = {
         "Readable text for you, `-o json` for your AI agent",
         "The agent skill for {agents}",
         "{systems}, each on amd64 and arm64",
-        "Stable commands, flags, JSON and exit codes in every 1.x release",
+        "A stable command keeps its name, flags, JSON and exit codes in every 1.x release; one marked Experimental may still change in the next minor release",
       ],
       [
         "Semua perintah: PDF, gambar, kode QR, checksum, TLS, HTTP, DNS, catatan email, dan JWT",
         "Teks yang mudah dibaca untuk Anda, `-o json` untuk agen AI Anda",
         "Skill agen untuk {agents}",
         "{systems}, masing-masing untuk amd64 dan arm64",
-        "Perintah, flag, JSON, dan kode exit stabil di setiap rilis 1.x",
+        "Perintah stabil tetap dengan nama, flag, JSON, dan kode exit yang sama di setiap rilis 1.x; perintah bertanda Eksperimental masih bisa berubah di rilis minor berikutnya",
       ],
     ),
     paid: w("Paid plan", "Paket berbayar"),
     paidSub: w("For more than the terminal", "Untuk lebih dari terminal"),
     paidItems: w(
-      ["Apps for Mac, iPhone and iPad, for big files, batches and offline work", "A hosted service: an API, teams, and heavy AI work a device cannot do itself"],
-      ["Aplikasi untuk Mac, iPhone, dan iPad, untuk file besar, kumpulan file, dan kerja offline", "Layanan yang di-host: API, tim, dan pekerjaan AI berat yang tidak sanggup dikerjakan perangkat"],
+      ["A web app", "Apps for Mac, iPhone and iPad, for big files, batches and offline work", "A hosted service: an API, teams, and heavy AI work a device cannot do itself"],
+      ["Aplikasi web", "Aplikasi untuk Mac, iPhone, dan iPad, untuk file besar, kumpulan file, dan kerja offline", "Layanan daring: API, tim, dan pekerjaan AI berat yang tidak sanggup dikerjakan perangkat"],
     ),
     watch: w("Watch the releases on GitHub", "Ikuti rilis di GitHub"),
     commercialH: w("A commercial licence", "Lisensi komersial"),
@@ -339,7 +344,7 @@ export const WORDS = {
         { what: "From a script or an AI agent", toolips: ["yes", "`-o json`, exit codes 0 to {lastExit}, an agent skill"], online: ["plain", "Depends on the website"] },
         { what: "An existing file", toolips: ["yes", "Kept unless you add `--overwrite`"], online: ["plain", "You download a new copy"] },
         { what: "Price", toolips: ["yes", "Free, {license}"], online: ["plain", "Depends on the website"] },
-        { what: "Word, Excel and PowerPoint to PDF", toolips: ["soon", ""], online: ["plain", "Depends on the website"] },
+        { what: "Word, Excel and PowerPoint to PDF", toolips: ["yes", "Since {version}, experimental, with the LibreOffice engine"], online: ["plain", "Depends on the website"] },
       ],
       [
         { what: "Ke mana file pergi", toolips: ["yes", "Tetap di komputer Anda"], online: ["no", "Diunggah ke server situs itu"] },
@@ -349,7 +354,7 @@ export const WORDS = {
         { what: "Dari skrip atau agen AI", toolips: ["yes", "`-o json`, kode exit 0 sampai {lastExit}, skill agen"], online: ["plain", "Tergantung situsnya"] },
         { what: "File yang sudah ada", toolips: ["yes", "Tetap ada kecuali Anda menambahkan `--overwrite`"], online: ["plain", "Anda mengunduh salinan baru"] },
         { what: "Harga", toolips: ["yes", "Gratis, {license}"], online: ["plain", "Tergantung situsnya"] },
-        { what: "Word, Excel, dan PowerPoint ke PDF", toolips: ["soon", ""], online: ["plain", "Tergantung situsnya"] },
+        { what: "Word, Excel, dan PowerPoint ke PDF", toolips: ["yes", "Sejak {version}, eksperimental, dengan engine LibreOffice"], online: ["plain", "Tergantung situsnya"] },
       ],
     ),
     whenH: w("Which one fits the job", "Mana yang cocok untuk tugasnya"),
@@ -407,7 +412,7 @@ export const WORDS = {
         { flag: "-o text|json|auto", text: "The output: text for a person, JSON for an agent; auto picks JSON when stdout is a pipe" },
         { flag: "--pretty", text: "Pretty-print JSON" },
         { flag: "--dry-run", text: "Show what would be written, change nothing" },
-        { flag: "--yes", text: "A person said yes; an agent never adds it on its own" },
+        { flag: "--yes", text: "Answers yes to the question Toolips asks before some steps, such as a download or a scan. Toolips cannot tell who added it" },
         { flag: "--to, --to-dir", text: "One output file, or a folder for many results" },
         { flag: "--overwrite", text: "Replace an output that exists; an input is never replaced" },
       ],
@@ -415,7 +420,7 @@ export const WORDS = {
         { flag: "-o text|json|auto", text: "Keluaran: teks untuk orang, JSON untuk agen; auto memilih JSON bila stdout berupa pipe" },
         { flag: "--pretty", text: "JSON yang rapi" },
         { flag: "--dry-run", text: "Tampilkan yang akan ditulis, tanpa mengubah apa pun" },
-        { flag: "--yes", text: "Seseorang sudah setuju; agen tidak pernah menambahkannya sendiri" },
+        { flag: "--yes", text: "Menjawab ya untuk pertanyaan Toolips sebelum beberapa langkah, seperti unduhan atau pemindaian. Toolips tidak bisa tahu siapa yang menambahkannya" },
         { flag: "--to, --to-dir", text: "Satu file keluaran, atau folder untuk banyak hasil" },
         { flag: "--overwrite", text: "Ganti keluaran yang sudah ada; masukan tidak pernah diganti" },
       ],
@@ -470,17 +475,24 @@ export const WORDS = {
       usageH: w("Usage", "Cara pakai"),
       experimental: w("Experimental", "Eksperimental"),
       experimentalLine: w(
-        "This command is new in {version}. It may still change in the next minor release, then it joins the stability promise.",
-        "Perintah ini baru di {version}. Perintah ini masih bisa berubah di rilis minor berikutnya, lalu masuk ke janji stabilitas.",
+        "This command is new in {version} and may still change in the next minor release. Then it is stable: its name, flags, JSON and exit codes stay the same in every 1.x release.",
+        "Perintah ini baru di {version} dan masih bisa berubah di rilis minor berikutnya. Setelah itu perintah ini stabil: nama, flag, JSON, dan kode exit-nya tetap sama di setiap rilis 1.x.",
       ),
       tierH: w("What it may change", "Apa yang boleh diubah"),
       tiers: {
-        read: w("It only reads. It writes no file.", "Perintah ini hanya membaca. Tidak ada file yang ditulis."),
+        read: w("Tier `read` in `toolips schema`: it only reads. It writes no file.", "Tingkat `read` di `toolips schema`: perintah ini hanya membaca. Tidak ada file yang ditulis."),
         change: w(
-          "It writes a new file. A file that exists stays unless you add `--overwrite`, and an input is never replaced.",
-          "Perintah ini menulis file baru. File yang sudah ada tetap aman kecuali Anda menambahkan `--overwrite`, dan file masukan tidak pernah diganti.",
+          "Tier `change` in `toolips schema`: it writes a new file. A file that exists stays unless you add `--overwrite`, and an input is never replaced.",
+          "Tingkat `change` di `toolips schema`: perintah ini menulis file baru. File yang sudah ada tetap aman kecuali Anda menambahkan `--overwrite`, dan file masukan tidak pernah diganti.",
         ),
-        person: w("Only a person may run it for the whole computer. An agent gets `NEEDS_PERSON` (exit 6).", "Hanya orang yang boleh menjalankannya untuk seluruh komputer. Agen mendapat `NEEDS_PERSON` (exit 6)."),
+        confirm: w(
+          "Tier `confirm` in `toolips schema`: it may ask before it goes on. A person answers y. An agent gets `CONFIRM_REQUIRED` (exit 6) and should ask you; `--yes` answers the question, and Toolips cannot tell whether you or the agent added it.",
+          "Tingkat `confirm` di `toolips schema`: perintah ini bisa bertanya dulu sebelum lanjut. Orang menjawab y. Agen mendapat `CONFIRM_REQUIRED` (exit 6) dan sebaiknya bertanya kepada Anda; `--yes` menjawab pertanyaan itu, dan Toolips tidak bisa tahu apakah Anda atau agen yang menambahkannya.",
+        ),
+        person: w(
+          "Tier `person` in `toolips schema`: only a person may run it for the whole computer. An agent gets `NEEDS_PERSON` (exit 6), and `--yes` does not lift it.",
+          "Tingkat `person` di `toolips schema`: hanya orang yang boleh menjalankannya untuk seluruh komputer. Agen mendapat `NEEDS_PERSON` (exit 6), dan `--yes` tidak membukanya.",
+        ),
       },
       runH: w("A real run", "Hasil nyata"),
       runText: w("A real run of Toolips {tag}:", "Hasil nyata Toolips {tag}:"),
@@ -489,8 +501,8 @@ export const WORDS = {
         "Perintah ini memakai jaringan, jadi dokumentasi hanya menampilkan perintahnya, tanpa keluaran. Jalankan untuk melihat jawaban bagi host Anda.",
       ),
       runEngine: w(
-        "This command works with an engine, an outside program that Toolips downloads only when you run `toolips engine install NAME`, and checks against the size and SHA-256 pinned in Toolips before the program can run. Its output depends on the engine and your system, so the docs show the command only.",
-        "Perintah ini bekerja dengan engine, program luar yang diunduh Toolips hanya saat Anda menjalankan `toolips engine install NAME`, lalu diperiksa dengan ukuran dan SHA-256 yang tertanam di Toolips sebelum program itu bisa berjalan. Keluarannya bergantung pada engine dan sistem Anda, jadi dokumentasi hanya menampilkan perintahnya.",
+        "This command works with an engine, an outside program that Toolips downloads only when you run `toolips engine install {engine}`, and checks against the size and SHA-256 pinned in Toolips before the program can run. Its output depends on the engine and your system, so the docs show the command only.",
+        "Perintah ini bekerja dengan engine, program luar yang diunduh Toolips hanya saat Anda menjalankan `toolips engine install {engine}`, lalu diperiksa dengan ukuran dan SHA-256 yang tertanam di Toolips sebelum program itu bisa berjalan. Keluarannya bergantung pada engine dan sistem Anda, jadi dokumentasi hanya menampilkan perintahnya.",
       ),
       runMasked: w(
         "A part in angle brackets differs on every run or computer, so the docs show a marker in its place.",
@@ -509,8 +521,8 @@ export const WORDS = {
       flagCols: w(["Flag", "Type", "Default", "What it does"], ["Flag", "Jenis", "Bawaan", "Fungsinya"]),
       outputH: w("Output", "Keluaran"),
       outputText: w(
-        "At a terminal it prints text for a person. With `-o json` it prints one JSON object: see [output and JSON](output-and-json).",
-        "Di terminal, perintah ini mencetak teks untuk orang. Dengan `-o json`, perintah ini mencetak satu objek JSON: lihat [keluaran dan JSON](output-and-json).",
+        "At a terminal it prints text for a person. With `-o json` it prints one JSON object with `ok`, `command`, `data`, `error` and `meta`: [output and JSON](output-and-json) explains each field and shows a failure in full. This page shows the text only; add `-o json --pretty` to see its `data`.",
+        "Di terminal, perintah ini mencetak teks untuk orang. Dengan `-o json`, perintah ini mencetak satu objek JSON berisi `ok`, `command`, `data`, `error`, dan `meta`: [keluaran dan JSON](output-and-json) menjelaskan setiap isinya dan menampilkan satu kegagalan secara utuh. Halaman ini hanya menampilkan teksnya; tambahkan `-o json --pretty` untuk melihat `data`-nya.",
       ),
       results: w(
         "It takes several inputs and gives one result per input in `data.results`. One input that fails does not stop the others.",
@@ -522,14 +534,14 @@ export const WORDS = {
         "Kegagalan dijawab dengan kode error dan kode exit. Semua kode ada di [kode error](error-codes).",
       ),
       description: w(
-        "{short}. The usage of toolips {path}, every flag with its default, and what it prints as text and as JSON.",
-        "{short}. Cara pakai toolips {path}, setiap flag beserta nilai bawaannya, dan apa yang dicetaknya sebagai teks dan JSON.",
+        "{short}. The usage of toolips {path}, every flag with its default, and what it prints.",
+        "{short}. Cara pakai toolips {path}, setiap flag beserta nilai bawaannya, dan apa yang dicetaknya.",
       ),
       descriptionLong: w(
-        "{short}. How to run toolips {path}, each of its flags with the default value, what it prints as text and JSON, and the errors it returns.",
-        "{short}. Cara menjalankan toolips {path}, setiap flag beserta nilai bawaannya, apa yang dicetaknya sebagai teks dan JSON, serta error yang mungkin muncul.",
+        "{short}. How to run toolips {path}, each of its flags with the default value, what it prints, and the errors it returns.",
+        "{short}. Cara menjalankan toolips {path}, setiap flag beserta nilai bawaannya, apa yang dicetaknya, serta error yang mungkin muncul.",
       ),
-      descriptionShort: w("{short}. Usage, flags with defaults, and output as text and JSON of toolips {path}.", "{short}. Cara pakai, flag dan nilai bawaannya, serta keluaran teks dan JSON toolips {path}."),
+      descriptionShort: w("{short}. Usage, flags with defaults, and the output of toolips {path}.", "{short}. Cara pakai, flag dan nilai bawaannya, serta keluaran toolips {path}."),
       descriptionMin: w("{short}. The flags, the output and the errors of toolips {path}.", "{short}. Flag, keluaran, dan error toolips {path}."),
     },
     output: {

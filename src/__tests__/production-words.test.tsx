@@ -50,8 +50,8 @@ describe.each(LOCALES)("the words of every page (%s)", (lang) => {
     for (const pair of Object.values(ERROR_WORDS)) expect(hits(pair[lang])).toEqual([]);
   });
 
-  it("marks what is not built yet as Coming soon, on the home, tools, pricing and compare pages", async () => {
-    for (const path of ["", "/tools", "/pricing", "/compare"]) {
+  it("marks what is not built yet as Coming soon, on the home, tools and pricing pages", async () => {
+    for (const path of ["", "/tools", "/pricing"]) {
       expect(words(await renderPage(path, lang)), path || "/").toContain(lang === "en" ? "Coming soon" : "Segera hadir");
     }
   });

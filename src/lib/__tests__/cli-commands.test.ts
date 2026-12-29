@@ -139,7 +139,7 @@ const ERROR_CODES = REFERENCE.codes.map((c) => c.code);
 
 describe("the inline code of the words", () => {
   // Words that are neither a command nor a flag.
-  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips", ...JSON_NAMES, ...ERROR_CODES]);
+  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips", ...JSON_NAMES, ...ERROR_CODES, ...REFERENCE.commands.map((c) => c.tier)]);
   const inlineCode = (lang: (typeof LOCALES)[number]) => leaves(dictionaries[lang]).flatMap((text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? ""));
 
   it.each(LOCALES)("is a real command, type, command path, flag or a known name (%s)", (lang) => {

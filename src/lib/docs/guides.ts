@@ -509,7 +509,10 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           h: "What an agent may do",
           blocks: [
             { p: "Only a person may install for the whole computer. An agent gets `NEEDS_PERSON` (exit 6) and should ask you." },
-            { p: "An agent never adds `--yes` on its own. It reads `-o json` and branches on `error.code`. See [output and JSON](output-and-json)." },
+            {
+              p: "Before some steps, such as an engine download, a scan of another host or replacing more than three files, Toolips asks first. An agent gets `CONFIRM_REQUIRED` (exit 6) and should ask you. `--yes` answers the question, and Toolips cannot tell whether you or the agent added it: the skill tells the agent to add it only after you agreed.",
+            },
+            { p: "An agent reads `-o json` and branches on `error.code`. See [output and JSON](output-and-json)." },
             { p: "Run the install again after an update. A changed skill file is kept as `.bak`." },
           ],
         },
@@ -540,7 +543,10 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           h: "Yang boleh dilakukan agen",
           blocks: [
             { p: "Hanya orang yang boleh memasang untuk seluruh komputer. Agen mendapat `NEEDS_PERSON` (exit 6) dan sebaiknya bertanya kepada Anda." },
-            { p: "Agen tidak pernah menambahkan `--yes` sendiri. Agen membaca `-o json` dan bercabang pada `error.code`. Lihat [keluaran dan JSON](output-and-json)." },
+            {
+              p: "Sebelum beberapa langkah, seperti mengunduh engine, memindai host lain, atau mengganti lebih dari tiga file, Toolips bertanya dulu. Agen mendapat `CONFIRM_REQUIRED` (exit 6) dan sebaiknya bertanya kepada Anda. `--yes` menjawab pertanyaan itu, dan Toolips tidak bisa tahu apakah Anda atau agen yang menambahkannya: skill meminta agen menambahkannya hanya setelah Anda setuju.",
+            },
+            { p: "Agen membaca `-o json` dan bercabang pada `error.code`. Lihat [keluaran dan JSON](output-and-json)." },
             { p: "Jalankan pemasangan lagi setelah pembaruan. File skill yang berubah disimpan sebagai `.bak`." },
           ],
         },
@@ -579,6 +585,11 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           h: "A run you stopped",
           blocks: [{ p: "Ctrl-C stops a run. Toolips removes the files it had not finished and answers `CANCELLED` (exit 1)." }],
         },
+        {
+          id: "help",
+          h: "Still stuck",
+          blocks: [{ p: "Write to hi@efolusi.com, or open an issue at github.com/sgnd/toolips/issues. Both links are in the footer of every page." }],
+        },
       ],
     },
     id: {
@@ -611,6 +622,11 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           id: "stopped",
           h: "Proses yang Anda hentikan",
           blocks: [{ p: "Ctrl-C menghentikan proses. Toolips menghapus file yang belum selesai dan menjawab `CANCELLED` (exit 1)." }],
+        },
+        {
+          id: "help",
+          h: "Masih buntu",
+          blocks: [{ p: "Kirim email ke hi@efolusi.com, atau buka issue di github.com/sgnd/toolips/issues. Kedua tautannya ada di footer setiap halaman." }],
         },
       ],
     },

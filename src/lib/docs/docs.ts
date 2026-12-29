@@ -10,7 +10,7 @@ import referenceId from "./reference-id.json";
 import { commandSlug, GUIDE_SLUGS, REFERENCE_SLUGS } from "./slugs.mjs";
 
 export type Flag = { name: string; shorthand?: string; type: string; default: string; usage: string; tier_when?: string };
-export type Command = { path: string; id: string; type?: string; use: string; short: string; tier: string; results?: boolean; flags: Flag[] };
+export type Command = { path: string; id: string; type?: string; use: string; short: string; tier: string; results?: boolean; needs?: string; flags: Flag[] };
 export type ErrorCode = { code: string; exit: number };
 
 /** What the generator wrote: the tag and commit it read, and what that binary printed. */

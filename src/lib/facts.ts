@@ -5,8 +5,9 @@
 // src/lib/__tests__/claims.test.ts checks each fact against the release the site names: its README, `--help`,
 // `toolips schema` and install.sh at its commit (src/lib/cli-fixtures).
 
+import { CONTACT_EMAIL } from "./addresses";
 import { AVAILABLE_TOOLS } from "./catalog";
-import { AGENT_COMMAND, CHECKED_RELEASE, COMMANDS, LICENSE_NAME, type COMMAND_TYPES } from "./cli";
+import { AGENT_COMMAND, BUILT_INS, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, LICENSE_NAME } from "./cli";
 import { fill } from "./fill";
 import type { Locale } from "./locales";
 
@@ -23,6 +24,13 @@ export const SYSTEMS = ["darwin (macOS)", "linux", "windows"] as const;
 
 /** The agents `toolips agent skill install` teaches (README, Commands table). */
 export const AGENTS = ["Claude Code", "Codex", "Cursor", "Gemini CLI"] as const;
+
+/** What is coming soon beside the command line: the one list the pricing page names, in the words the terms use
+    (src/lib/legal; a test holds the two equal). */
+export const COMING = {
+  en: ["a web app", "apps for Mac, iPhone and iPad", "a hosted service"],
+  id: ["aplikasi web", "aplikasi untuk Mac, iPhone, dan iPad", "layanan daring"],
+} as const;
 
 /** The exit codes of the release, 0 to the last (README, "Exit codes"). */
 export const EXIT_CODES = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const;
@@ -52,6 +60,11 @@ export function facts(lang: Locale): Record<string, string | number> {
   return {
     n: AVAILABLE_TOOLS.length,
     commands: COMMANDS.length,
+    builtIns: BUILT_INS.length,
+    groups: COMMAND_TYPES.length,
+    // The items hold commas, so the last one is set apart as the terms write it: ", and" and ", serta".
+    Coming: upperFirst(`${COMING[lang].slice(0, -1).join(", ")}, ${lang === "en" ? "and" : "serta"} ${COMING[lang].at(-1)}`),
+    email: CONTACT_EMAIL,
     lastExit: EXIT_CODES[EXIT_CODES.length - 1]!,
     version: CHECKED_RELEASE,
     plainVersion: CHECKED_RELEASE.replace(/^v/, ""),
@@ -61,6 +74,10 @@ export function facts(lang: Locale): Record<string, string | number> {
     cpus: list(lang, CPUS),
     systems: list(lang, SYSTEMS),
   };
+}
+
+function upperFirst(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /** A sentence of the site with its facts filled in. */

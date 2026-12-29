@@ -57,6 +57,8 @@ export type SchemaCommand = {
   short: string;
   tier: string;
   results?: boolean;
+  /** The engine the command runs, which `engine install` downloads. */
+  needs?: string;
 };
 
 /** Every command of the checked release, as `toolips schema` lists it. */
