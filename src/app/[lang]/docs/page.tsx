@@ -41,17 +41,20 @@ const GROUP_ICON = {
   document: "file-text",
   image: "image",
   file: "files",
+  archive: "archive",
   data: "table",
   text: "code",
   time: "clock",
   number: "layers",
   video: "video",
+  audio: "play",
   network: "globe",
   web: "book-open",
   security: "key-round",
   agent: "bot",
   snippet: "play",
   config: "terminal",
+  engine: "download",
 } as const;
 const TONES = ["cocoa", "copper", "sand", "olive"] as const;
 

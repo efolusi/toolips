@@ -42,7 +42,10 @@ const EXIT_NAMES = {
  * book.epub, dmarc.xml, message.eml) and INPUTS below; the rest are made by earlier runs. `show: false` makes an input the page does not show. A command that also has a
  * run in src/lib/cli-fixtures/samples.json uses that run's command, so the two agree (a test compares them).
  * Network commands are never run here, so the generator reaches no host: their page shows the command and says it
- * has no output. `env` adds to the environment (the skill's dry run names the home folder as the site shows it).
+ * has no output. A command that runs an engine (ffmpeg or LibreOffice, installed with `toolips engine install`) is not
+ * run either: its output depends on the engine and the system, so its page shows the command and says why
+ * (`engine: true`). `engine list` and `engine test` say what is installed on the computer of the run, so they are
+ * shown the same way. `env` adds to the environment (the skill's dry run names the home folder as the site shows it).
  */
 export const EXAMPLES = [
   { args: ["image", "merge", "photo.png", "photo.png", "photo.png", "photo.png", "--to", "four.pdf"] },
@@ -158,9 +161,30 @@ export const EXAMPLES = [
   { args: ["config", "show"] },
   { args: ["config", "set", "pretty", "true"] },
   { args: ["config", "get", "pretty"] },
+  { args: ["archive", "create", "photo.png", "notes.md", "--to", "files.zip"] },
+  { args: ["archive", "list", "files.zip"] },
+  { args: ["archive", "check", "files.zip"] },
+  { args: ["archive", "convert", "files.zip", "--to", "files.tar.gz"] },
+  { args: ["archive", "extract", "files.tar.gz", "--to-dir", "unpacked"] },
+  { args: ["engine", "uninstall", "ffmpeg"] },
+  { args: ["status"] },
   { args: ["list"] },
   { args: ["schema"] },
   { args: ["version"] },
+  { engine: true, args: ["engine", "list"] },
+  { engine: true, args: ["engine", "test", "ffmpeg"] },
+  { engine: true, args: ["video", "convert", "talk.mov", "--to", "talk.mp4"] },
+  { engine: true, args: ["video", "compress", "talk.mp4", "--to", "small.mp4"] },
+  { engine: true, args: ["video", "trim", "talk.mp4", "--start", "00:10", "--end", "00:40", "--to", "part.mp4"] },
+  { engine: true, args: ["video", "extract", "talk.mp4", "--to", "talk.m4a"] },
+  { engine: true, args: ["video", "show", "talk.mp4"] },
+  { engine: true, args: ["audio", "convert", "talk.wav", "--to", "talk.mp3"] },
+  { engine: true, args: ["audio", "compress", "talk.mp3", "--bitrate", "96", "--to", "small.mp3"] },
+  { engine: true, args: ["audio", "trim", "talk.mp3", "--start", "00:10", "--end", "00:40", "--to", "part.mp3"] },
+  { engine: true, args: ["document", "word", "convert", "report.docx", "--to", "report.pdf"] },
+  { engine: true, args: ["document", "sheet", "convert", "sales.xlsx", "--to", "sales.pdf"] },
+  { engine: true, args: ["document", "slide", "convert", "talk.pptx", "--to", "talk.pdf"] },
+  { engine: true, args: ["document", "pdf", "convert", "four.pdf", "--to", "four.docx"] },
   { network: true, args: ["network", "dns", "show", "efolusi.com"] },
   { network: true, args: ["network", "domain", "list", "efolusi.com"] },
   { network: true, args: ["network", "email", "check", "efolusi.com"] },
@@ -176,6 +200,7 @@ export const EXAMPLES = [
   { network: true, args: ["web", "page", "extract", "https://toolips.efolusi.com"] },
   { network: true, args: ["web", "page", "check", "https://toolips.efolusi.com"] },
   { network: true, args: ["web", "site", "list", "https://toolips.efolusi.com"] },
+  { network: true, args: ["engine", "install", "ffmpeg"] },
 ];
 
 /**
@@ -278,6 +303,10 @@ function runExamples(bin, work, paths) {
     if (!path) throw new Error(`example names no command: ${ex.args.join(" ")}`);
     if (ex.network) {
       examples[path] = { command: commandLine(ex.args), output: null };
+      continue;
+    }
+    if (ex.engine) {
+      examples[path] = { command: commandLine(ex.args), output: null, engine: true };
       continue;
     }
     // file check reads the checksum list file hash writes, made before its run.

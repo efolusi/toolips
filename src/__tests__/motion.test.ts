@@ -11,7 +11,8 @@ import { PAGES, renderPage } from "./site-pages";
 // the finished frame. No page has a moving strip of words (Meridian's Marquee): it was taken off the home page.
 
 const css = readFileSync(fileURLToPath(new URL("../app/site.css", import.meta.url)), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-const PLAY_OR_PAUSE = /aria-label="[^"]*\b(pause|play|stop|start|jeda|putar|hentikan|mulai)\b[^"]*"/gi;
+// A flag such as `--start` in a copy button's command is not a word of the label.
+const PLAY_OR_PAUSE = /aria-label="[^"]*(?<![-\w])(pause|play|stop|start|jeda|putar|hentikan|mulai)\b[^"]*"/gi;
 
 describe.each(LOCALES)("no page in %s shows a control that starts or pauses motion", (lang) => {
   it.each(Object.keys(PAGES).map((p) => p || "/"))("%s", async (path) => {

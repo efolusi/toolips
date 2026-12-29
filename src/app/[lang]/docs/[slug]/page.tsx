@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 
 import { Blocks, CommandBlock, OutputBlock, Prose } from "~/components/docs/Blocks";
 import { DocsShell, type Heading } from "~/components/docs/DocsShell";
+import { rich } from "~/components/Text";
 import samples from "~/lib/cli-fixtures/samples.json";
 import { codesOfExit, commandShort, docsPage, flagUsage, REFERENCE, type Command, type DocsPage, type Flag } from "~/lib/docs/docs";
 import { GUIDES, type GuideSlug } from "~/lib/docs/guides";
@@ -148,7 +149,7 @@ function commandArticle(lang: Locale, command: Command) {
           <h2 id="run">{t.runH}</h2>
           {example.output === null ? (
             <>
-              <p>{t.runNetwork}</p>
+              <p>{example.engine ? rich(lang, t.runEngine) : t.runNetwork}</p>
               <CommandBlock lang={lang} command={example.command} id="run-cmd" />
             </>
           ) : (

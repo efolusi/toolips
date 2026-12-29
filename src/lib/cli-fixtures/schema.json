@@ -52,6 +52,297 @@
         ]
       },
       {
+        "path": "archive check",
+        "id": "archive.check",
+        "type": "archive",
+        "verb": "check",
+        "use": "toolips archive check ARCHIVE",
+        "short": "Read an archive whole and flag entries that leave its folder",
+        "tier": "read",
+        "batch": 2,
+        "field": "archive",
+        "flags": []
+      },
+      {
+        "path": "archive convert",
+        "id": "archive.convert",
+        "type": "archive",
+        "verb": "convert",
+        "use": "toolips archive convert ARCHIVE --to ARCHIVE",
+        "short": "Write an archive again as zip, tar or tar.gz",
+        "tier": "change",
+        "batch": 2,
+        "field": "archive",
+        "flags": [
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "archive create",
+        "id": "archive.create",
+        "type": "archive",
+        "verb": "create",
+        "use": "toolips archive create FILE|FOLDER [...] --to ARCHIVE",
+        "short": "Pack files and folders into a zip, tar or tar.gz",
+        "tier": "change",
+        "batch": 1,
+        "field": "archive",
+        "flags": [
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "archive extract",
+        "id": "archive.extract",
+        "type": "archive",
+        "verb": "extract",
+        "use": "toolips archive extract ARCHIVE",
+        "short": "Unpack an archive into a folder, never outside it",
+        "tier": "change",
+        "batch": 1,
+        "field": "archive",
+        "flags": [
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to-dir",
+            "type": "string",
+            "default": "",
+            "usage": "the folder for many results; each takes its input's name"
+          }
+        ]
+      },
+      {
+        "path": "archive list",
+        "id": "archive.list",
+        "type": "archive",
+        "verb": "list",
+        "use": "toolips archive list ARCHIVE",
+        "short": "List the entries of an archive",
+        "tier": "read",
+        "batch": 1,
+        "field": "archive",
+        "flags": []
+      },
+      {
+        "path": "audio compress",
+        "id": "audio.compress",
+        "type": "audio",
+        "verb": "compress",
+        "use": "toolips audio compress FILE --to FILE",
+        "short": "Make audio smaller at a lower bitrate",
+        "tier": "change",
+        "needs": "ffmpeg",
+        "batch": 1,
+        "field": "audio",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "bitrate",
+            "type": "int",
+            "default": "96",
+            "usage": "kbit/s of the sound, 32 to 320"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
+        "path": "audio convert",
+        "id": "audio.convert",
+        "type": "audio",
+        "verb": "convert",
+        "use": "toolips audio convert FILE --to FILE",
+        "short": "Convert audio, or the sound of a video, to MP3, M4A, WAV, FLAC or Ogg",
+        "tier": "change",
+        "needs": "ffmpeg",
+        "batch": 1,
+        "field": "audio",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
+        "path": "audio trim",
+        "id": "audio.trim",
+        "type": "audio",
+        "verb": "trim",
+        "use": "toolips audio trim FILE --to FILE",
+        "short": "Keep the part of an audio file between two times",
+        "tier": "change",
+        "needs": "ffmpeg",
+        "batch": 1,
+        "field": "audio",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "default": "",
+            "usage": "where the part ends (default: the end)"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "start",
+            "type": "string",
+            "default": "",
+            "usage": "where the part starts (default: the beginning)"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
         "path": "config get",
         "id": "config.get",
         "type": "config",
@@ -1277,6 +1568,64 @@
         ]
       },
       {
+        "path": "document pdf convert",
+        "id": "document.pdf.convert",
+        "type": "document",
+        "kind": "pdf",
+        "verb": "convert",
+        "use": "toolips document pdf convert FILE --to FILE",
+        "short": "Convert a PDF to an editable Word or OpenDocument file",
+        "tier": "change",
+        "needs": "libreoffice",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
         "path": "document pdf crop",
         "id": "document.pdf.crop",
         "type": "document",
@@ -1896,6 +2245,228 @@
             "usage": "the file to write; its extension names the format"
           }
         ]
+      },
+      {
+        "path": "document sheet convert",
+        "id": "document.sheet.convert",
+        "type": "document",
+        "kind": "sheet",
+        "verb": "convert",
+        "use": "toolips document sheet convert FILE --to FILE",
+        "short": "Convert an Excel or OpenDocument spreadsheet to PDF or the other",
+        "tier": "change",
+        "needs": "libreoffice",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
+        "path": "document slide convert",
+        "id": "document.slide.convert",
+        "type": "document",
+        "kind": "slide",
+        "verb": "convert",
+        "use": "toolips document slide convert FILE --to FILE",
+        "short": "Convert a PowerPoint or OpenDocument presentation to PDF or the other",
+        "tier": "change",
+        "needs": "libreoffice",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
+        "path": "document word convert",
+        "id": "document.word.convert",
+        "type": "document",
+        "kind": "word",
+        "verb": "convert",
+        "use": "toolips document word convert FILE --to FILE",
+        "short": "Convert a Word, OpenDocument or RTF document to PDF or another of them",
+        "tier": "change",
+        "needs": "libreoffice",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
+        "path": "engine install",
+        "id": "engine.install",
+        "type": "engine",
+        "verb": "install",
+        "use": "toolips engine install NAME",
+        "short": "Download and check an engine such as ffmpeg, after asking once",
+        "tier": "confirm",
+        "batch": 1,
+        "field": "engine",
+        "flags": []
+      },
+      {
+        "path": "engine list",
+        "id": "engine.list",
+        "type": "engine",
+        "verb": "list",
+        "use": "toolips engine list",
+        "short": "List the engines Toolips can install and where each is found",
+        "tier": "read",
+        "batch": 1,
+        "field": "engine",
+        "flags": []
+      },
+      {
+        "path": "engine test",
+        "id": "engine.test",
+        "type": "engine",
+        "verb": "test",
+        "use": "toolips engine test NAME",
+        "short": "Run the engine that commands use and print its version",
+        "tier": "read",
+        "batch": 1,
+        "field": "engine",
+        "flags": []
+      },
+      {
+        "path": "engine uninstall",
+        "id": "engine.uninstall",
+        "type": "engine",
+        "verb": "uninstall",
+        "use": "toolips engine uninstall NAME",
+        "short": "Remove an engine that Toolips installed",
+        "tier": "change",
+        "batch": 1,
+        "field": "engine",
+        "flags": []
       },
       {
         "path": "file check",
@@ -3246,6 +3817,16 @@
         "flags": []
       },
       {
+        "path": "status",
+        "id": "status",
+        "verb": "status",
+        "use": "toolips status",
+        "short": "List the long runs of engine commands and their state",
+        "tier": "read",
+        "batch": 1,
+        "flags": []
+      },
+      {
         "path": "text create",
         "id": "text.create",
         "type": "text",
@@ -3637,6 +4218,239 @@
         "flags": []
       },
       {
+        "path": "video compress",
+        "id": "video.compress",
+        "type": "video",
+        "verb": "compress",
+        "use": "toolips video compress FILE --to FILE",
+        "short": "Make a video smaller as H.264 in MP4, MKV or MOV",
+        "tier": "change",
+        "needs": "ffmpeg",
+        "batch": 1,
+        "field": "video",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "crf",
+            "type": "int",
+            "default": "26",
+            "usage": "H.264 quality, 18 (sharp, large) to 35 (soft, small)"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
+        "path": "video convert",
+        "id": "video.convert",
+        "type": "video",
+        "verb": "convert",
+        "use": "toolips video convert FILE --to FILE",
+        "short": "Convert a video to MP4, MKV, WebM, MOV, AVI or GIF",
+        "tier": "change",
+        "needs": "ffmpeg",
+        "batch": 1,
+        "field": "video",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
+        "path": "video extract",
+        "id": "video.extract",
+        "type": "video",
+        "verb": "extract",
+        "use": "toolips video extract FILE --to FILE",
+        "short": "Take the sound or one frame out of a video",
+        "tier": "change",
+        "needs": "ffmpeg",
+        "batch": 1,
+        "field": "video",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "default": "",
+            "usage": "where the sound ends"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "start",
+            "type": "string",
+            "default": "",
+            "usage": "where the sound starts, or the time of the frame"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
+        "path": "video show",
+        "id": "video.show",
+        "type": "video",
+        "verb": "show",
+        "use": "toolips video show FILE",
+        "short": "Show the format, length and streams of a video or audio file",
+        "tier": "read",
+        "needs": "ffmpeg",
+        "batch": 1,
+        "field": "video",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
+          }
+        ]
+      },
+      {
         "path": "video subtitle convert",
         "id": "video.subtitle.convert",
         "type": "video",
@@ -3705,6 +4519,75 @@
             "type": "string",
             "default": "",
             "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "video trim",
+        "id": "video.trim",
+        "type": "video",
+        "verb": "trim",
+        "use": "toolips video trim FILE --to FILE",
+        "short": "Keep the part of a video between two times",
+        "tier": "change",
+        "needs": "ffmpeg",
+        "batch": 1,
+        "field": "video",
+        "flags": [
+          {
+            "name": "attach",
+            "type": "string",
+            "default": "",
+            "usage": "come back to the long run with this ID: wait for it and print its answer"
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "default": "",
+            "usage": "where the part ends (default: the end)"
+          },
+          {
+            "name": "offset",
+            "type": "int",
+            "default": "0",
+            "usage": "with --attach: read the run's log from this byte on"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "remove",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: remove an ended run and its log"
+          },
+          {
+            "name": "start",
+            "type": "string",
+            "default": "",
+            "usage": "where the part starts (default: the beginning)"
+          },
+          {
+            "name": "stop",
+            "type": "bool",
+            "default": "false",
+            "usage": "with --attach: stop the run"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "wait",
+            "type": "duration",
+            "default": "1m30s",
+            "usage": "how long the command waits for a long run before it answers with the run's ID"
           }
         ]
       },
@@ -3798,6 +4681,6 @@
   },
   "meta": {
     "contract": 2,
-    "version": "v1.3.0"
+    "version": "v1.4.0"
   }
 }

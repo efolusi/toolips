@@ -38,7 +38,7 @@ function commandPage(command: Command): string[] {
     ...(flags.length ? ["Flags:", "", ...flags, ""] : []),
     ...(example
       ? example.output === null
-        ? ["This command reaches the network, so the docs show the command only:", "", "```sh", example.command, "```", ""]
+        ? [example.engine ? dictionaries.en.docsPages.cmd.runEngine : "This command reaches the network, so the docs show the command only:", "", "```sh", example.command, "```", ""]
         : [`A real run of ${REFERENCE.tag}:`, "", "```sh", example.command, "```", "", "```text", example.output, "```", ""]
       : []),
   ];

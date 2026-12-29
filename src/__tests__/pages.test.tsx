@@ -69,7 +69,8 @@ describe.each(cases)("%s in %s", (path, lang) => {
 
   it("is in its own language: the other language's words never show", async () => {
     const other = dictionaries[lang === "en" ? "id" : "en"].chrome;
-    const words = readable(await page(path, lang));
+    // What a command printed (a <pre> block) is the command line's own English, in both languages.
+    const words = readable((await page(path, lang)).replace(/<pre\b[\s\S]*?<\/pre>/g, ""));
     expect(words).toContain(dictionaries[lang].footer.tag);
     for (const phrase of [other.nav.download, other.readDocs, other.copyLabel]) expect(words).not.toContain(phrase);
   });
