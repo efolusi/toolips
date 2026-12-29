@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import robots from "~/app/robots";
+import { GET as robots } from "~/app/robots.txt/route";
 import sitemap from "~/app/sitemap";
 import { NOT_FOUND_PAGE } from "~/lib/routes.mjs";
 import { pagePaths } from "~/lib/page-paths.mjs";
@@ -35,9 +35,9 @@ describe("the sitemap", () => {
 });
 
 describe("robots", () => {
-  it("allows the whole site but the framework's error route and the health check, and names the sitemap", () => {
-    const r = robots();
-    expect(r.rules).toEqual([{ userAgent: "*", allow: "/", disallow: ["/_global-error", "/healthz"] }]);
-    expect(r.sitemap).toBe(`${BASE}/sitemap.xml`);
+  it("allows the whole site but the framework's error route and the health check, and names the sitemap", async () => {
+    const text = await robots().text();
+    expect(text).toContain("User-agent: *\nAllow: /\nDisallow: /_global-error\nDisallow: /healthz\n");
+    expect(text).toContain(`Sitemap: ${BASE}/sitemap.xml`);
   });
 });

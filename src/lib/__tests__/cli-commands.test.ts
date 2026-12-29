@@ -2,12 +2,13 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { liveCli, liveSamples } from "../../../scripts/cli-fixtures.mjs";
-import { CHECKED_COMMIT, CHECKED_RELEASE, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, RUNS, type RunLine } from "../cli";
+import { liveCli, liveSamples, liveSkill } from "../../../scripts/cli-fixtures.mjs";
+import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, RUNS, type RunLine } from "../cli";
 import { REFERENCE } from "../docs/docs";
 import { AVAILABLE_TOOLS, groupCommands } from "../facts";
 import { dictionaries, LOCALES } from "../i18n";
 import samples from "../cli-fixtures/samples.json";
+import skill from "../cli-fixtures/skill.json";
 
 // What the site may say about the command line, checked against the command line itself: `toolips schema` and
 // `toolips --help` of the release the site names (src/lib/cli-fixtures, written by scripts/cli-fixtures.mjs), and,
@@ -91,7 +92,7 @@ describe("the command lines on the site", () => {
 
   it("in the catalog and the docs groups are commands of the release", () => {
     for (const tool of AVAILABLE_TOOLS) expect(commands.some((c) => c.path === tool.cmd), tool.cmd).toBe(true);
-    for (const type of ["document", "image", "file", "network", "security", "agent"] as const) {
+    for (const type of COMMAND_TYPES) {
       expect(groupCommands(type).map((sub) => `${type} ${sub}`).sort(), type).toEqual(commands.filter((c) => c.type === type).map((c) => c.path).sort());
     }
   });
@@ -203,6 +204,11 @@ describe.skipIf(!CLI_DIR)("against the released command line", () => {
     const { outputs, qr } = liveSamples(CLI_DIR ?? "");
     expect(outputs).toEqual(samples);
     expect(Buffer.compare(qr, readFileSync(fileURLToPath(new URL("../../../public/samples/toolips-qr.png", import.meta.url))))).toBe(0);
+  });
+
+  it("installs the agent skill the site serves, byte for byte", () => {
+    expect(liveSkill(CLI_DIR ?? "")).toBe(skill.text);
+    expect(skill.version).toBe(CHECKED_RELEASE);
   });
 
   it("has the install line of the site in its README", () => {

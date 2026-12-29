@@ -1,5 +1,6 @@
-// The command line as the page sees it: `toolips schema`, `toolips --help` and
-// the README of the release the page names (CHECKED_RELEASE in src/lib/cli.ts).
+// The command line as the page sees it: `toolips schema`, `toolips --help`, the
+// README and the agent skill of the release the page names (CHECKED_RELEASE in
+// src/lib/cli.ts).
 // install.sh is not in a release: src/lib/cli-fixtures/install.txt is
 // `git show <CHECKED_COMMIT>:install.sh` of sgnd/toolips.
 //
@@ -11,6 +12,7 @@
 // release (CI does), checks that the files are what that binary prints.
 
 import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -34,6 +36,20 @@ export function liveCli(dir) {
     help: run(dir, ["--help"]),
     readme: readFileSync(join(dir, "README.md"), "utf8"),
   };
+}
+
+/**
+ * The agent skill the release installs: `toolips agent skill install --project` in a new private folder, which writes
+ * the SKILL.md built into the binary. The site serves it under /.well-known/agent-skills/ (src/lib/agent-skills.ts).
+ */
+export function liveSkill(dir) {
+  const work = mkdtempSync(join(tmpdir(), "toolips-skill-"));
+  try {
+    execFileSync(join(resolve(dir), "toolips"), ["agent", "skill", "install", "--project", "-o", "json"], { cwd: work, encoding: "utf8", env: { ...process.env, NO_COLOR: "1" } });
+    return readFileSync(join(work, ".agents", "skills", "toolips", "SKILL.md"), "utf8");
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
 }
 
 /**
@@ -116,6 +132,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(join(FIXTURES, "schema.json"), `${JSON.stringify(schema, null, 2)}\n`);
   writeFileSync(join(FIXTURES, "help.txt"), help);
   writeFileSync(join(FIXTURES, "readme.md"), readmeUpToLicense(readme));
+  const skill = liveSkill(dir);
+  const sha256 = createHash("sha256").update(skill, "utf8").digest("hex");
+  writeFileSync(join(FIXTURES, "skill.json"), `${JSON.stringify({ version: schema.meta.version, sha256, text: skill }, null, 2)}\n`);
   const { outputs, qr } = liveSamples(dir);
   writeFileSync(join(FIXTURES, "samples.json"), `${JSON.stringify(outputs, null, 2)}\n`);
   mkdirSync(dirname(SAMPLE_QR), { recursive: true });
