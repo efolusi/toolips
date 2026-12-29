@@ -8,6 +8,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { frames, navigate } from "./wait.mjs";
 const [base, port] = process.argv.slice(2);
 if (!base || !port) { console.error("usage: node fold-probe.mjs <base url> <devtools port>"); process.exit(2); }
 const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "app", "site.css"), "utf8");
@@ -15,7 +16,6 @@ const breakpoint = css.match(/@media \(max-width:(\d+)px\)\{\.nav-links/);
 if (!breakpoint) { console.error("fold-probe: no header breakpoint (@media (max-width:Npx){.nav-links) in src/app/site.css"); process.exit(2); }
 const WANT = Number(breakpoint[1]) + 1;
 const MIN_GAP = 16;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
@@ -39,12 +39,11 @@ let bad = 0;
 await send("Page.enable");
 for (const lang of ["en", "id"]) {
   await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 800, deviceScaleFactor: 1, mobile: false });
-  await send("Page.navigate", { url: `${base}/${lang}` });
-  await sleep(2500);
+  await navigate(send, `${base}/${lang}`);
   let fold = null, firstFail = null;
   for (let w = 1200; w >= 860; w--) {
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: 800, deviceScaleFactor: 1, mobile: false });
-    await sleep(30);
+    await frames(send);
     const v = JSON.parse((await send("Runtime.evaluate", { expression: READ, returnByValue: true })).result.value);
     const fits = !v.folded && !v.scroll && !v.overlap && v.oneRow && v.gap >= MIN_GAP;
     if (!fits) { firstFail = { w, ...v }; break; }

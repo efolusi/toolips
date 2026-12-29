@@ -20,15 +20,27 @@ export function findChrome() {
   throw new Error("no Chrome or Chromium found: set CHROME_PATH");
 }
 
-// Starts the browser on a DevTools port and waits until the port answers. Returns { child, port, profile }.
-export async function startChrome(port, logFile) {
-  const profile = mkdtempSync(join(tmpdir(), "walk-chrome-"));
-  // a server with no mouse reports hover:none, so (hover:hover) styles never apply; report a fine pointer that hovers,
-  // as a desktop browser does (Blink hover type 2 = hover, pointer type 4 = fine)
+/** Whether a base URL is the local preview of this site. */
+export const isLocal = (base) => ["127.0.0.1", "localhost", "[::1]"].includes(new URL(base).hostname);
+
+/**
+ * The flags Chrome starts with. A server with no mouse reports hover:none, so (hover:hover) styles never apply; report
+ * a fine pointer that hovers, as a desktop browser does (Blink hover type 2 = hover, pointer type 4 = fine); the touch
+ * pass emulates its phone per tab (wait.mjs). A CI runner gives no user namespace for Chrome's sandbox: it is switched
+ * off only when the walk opens the local preview of this site (`local`), also when --base names it. A site on the
+ * network keeps the sandbox, and Chrome fails to start rather than run without it.
+ */
+export function chromeArgs(port, profile, { local = false, platform = process.platform, ci = !!process.env.CI } = {}) {
   const args = ["--headless=new", "--hide-scrollbars", "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4", "--use-mock-keychain", "--password-store=basic",
     `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check"];
-  // A CI runner gives no user namespace for Chrome's sandbox; the walk only opens the local preview of this site.
-  if (process.platform === "linux" && process.env.CI) args.push("--no-sandbox");
+  if (platform === "linux" && ci && local) args.push("--no-sandbox");
+  return args;
+}
+
+// Starts the browser on a DevTools port and waits until the port answers. Returns { child, port, profile }.
+export async function startChrome(port, logFile, { local = false } = {}) {
+  const profile = mkdtempSync(join(tmpdir(), "walk-chrome-"));
+  const args = chromeArgs(port, profile, { local });
   const out = logFile ? openSync(logFile, "a") : "ignore";
   const child = spawn(findChrome(), [...args, "about:blank"], { stdio: ["ignore", out, out] });
   for (let i = 0; i < 100; i++) {

@@ -2,6 +2,7 @@
 // item stands below the lead, not beside it, at 390 and 1440 px, in both languages.
 // Usage: node heading-edge-check.mjs <base url> <devtools port of the Chrome that chrome.mjs starts>
 // Prints one line per page, section and width; exits 1 on a fault.
+import { emulateInput, navigate, walkWidths } from "./wait.mjs";
 const [base, port] = process.argv.slice(2);
 if (!base || !port) { console.error("usage: node heading-edge-check.mjs <base url> <devtools port>"); process.exit(2); }
 // head: the title block; lede: the lead (may be absent); item: the first item of the list under it.
@@ -13,9 +14,8 @@ const SECTIONS = [
   { path: "/docs/install", name: "docs page head", scope: ".docs-article", head: "#docs-title", lede: ".docs-lead", item: ".docs-lead ~ *" },
 ];
 const LANGS = ["en", "id"];
-const WIDTHS = [390, 1440];
+const WIDTHS = walkWidths([390, 1440]);
 let bad = 0;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
@@ -33,13 +33,14 @@ const measure = (s) => `(() => {
   return JSON.stringify({ head: box(${JSON.stringify(s.head)}), lede: box(${JSON.stringify(s.lede)}), item: box(${JSON.stringify(s.item)}) });
 })()`;
 await send("Page.enable");
+await emulateInput(send);
 for (const w of WIDTHS) {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
   for (const lang of LANGS) {
     let last = "";
     for (const s of SECTIONS) {
       const url = `${base}/${lang}${s.path === "/" ? "" : s.path}`;
-      if (url !== last) { await send("Page.navigate", { url }); await sleep(2500); last = url; }
+      if (url !== last) { await navigate(send, url); last = url; }
       const r = await send("Runtime.evaluate", { expression: measure(s), returnByValue: true });
       const v = JSON.parse(r.result.value);
       const faults = [];

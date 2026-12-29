@@ -3,9 +3,10 @@
 // Usage: node chip-gap-check.mjs <base url> <devtools port of the Chrome that chrome.mjs starts>
 // Pages at 390 and 1440 px, light and dark. The text side is its last line box: the last client rect of a Range over the
 // text, grown by its half-leading to the line-height. One line per pair; exit 1 when a gap is more than 1 px under its minimum.
+import { emulateInput, navigate, walkWidths } from "./wait.mjs";
 const [base, port] = process.argv.slice(2);
 const pages = ["/en", "/id", "/en/tools", "/id/tools", "/en/pricing", "/id/pricing", "/en/download", "/id/download", "/en/docs", "/id/docs", "/en/docs/text-encode", "/id/docs/text-encode", "/en/docs/install"];
-const widths = [390, 1440];
+const widths = walkWidths([390, 1440]);
 const themes = ["light", "dark"];
 // Each pair: a name, the selector of the control, and how to find the text or heading it is measured against.
 // text: "prev" takes the control's previous element sibling (or the parent's, for a control first in its box);
@@ -63,7 +64,6 @@ const measure = `(() => {
   return JSON.stringify(out);
 })()`;
 let bad = 0;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
@@ -76,12 +76,11 @@ ws.addEventListener("message", (e) => {
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 await send("Page.enable");
 for (const theme of themes) {
-  await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }] });
+  await emulateInput(send, [{ name: "prefers-color-scheme", value: theme }]);
   for (const w of widths) {
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
     for (const p of pages) {
-      await send("Page.navigate", { url: base + p });
-      await sleep(2500);
+      await navigate(send, base + p);
       const r = await send("Runtime.evaluate", { expression: measure, returnByValue: true });
       const rows = JSON.parse(r.result.value);
       if (!rows.length) console.log(`--   ${theme} ${w}px ${p}: no pair on this page`);
