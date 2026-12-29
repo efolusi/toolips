@@ -29,16 +29,19 @@ const CHECKS = [
 const TOUCH_CHECKS = ["header-tools-check", "page-width-check", "heading-edge-check", "chip-gap-check"];
 /** The longest one check may run; the whole walk has 50 minutes in CI (ci.yml, browser-checks). */
 const CHECK_TIMEOUT_MS = 5 * 60 * 1000;
+/** Checks that open every docs page in both themes and widths need longer; they get their own limit. */
+const LONG_CHECKS = { "table-divider-check": 20 * 60 * 1000 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const run = (script, args, log, env = {}) => new Promise((resolve) => {
   const fd = openSync(log, "w");
   const child = spawn(process.execPath, [join(here, `${script}.mjs`), ...args], { cwd: root, stdio: ["ignore", fd, fd], env: { ...process.env, ...env } });
   let timedOut = false;
-  const timer = setTimeout(() => { timedOut = true; child.kill("SIGKILL"); }, CHECK_TIMEOUT_MS);
+  const limit = LONG_CHECKS[script] ?? CHECK_TIMEOUT_MS;
+  const timer = setTimeout(() => { timedOut = true; child.kill("SIGKILL"); }, limit);
   child.on("exit", (code, signal) => {
     clearTimeout(timer);
-    if (timedOut) appendFileSync(log, `FAIL ${script} stopped: it ran longer than ${CHECK_TIMEOUT_MS / 60000} minutes\n`);
+    if (timedOut) appendFileSync(log, `FAIL ${script} stopped: it ran longer than ${limit / 60000} minutes\n`);
     resolve(timedOut ? 124 : code ?? (signal ? 1 : 0));
   });
 });
