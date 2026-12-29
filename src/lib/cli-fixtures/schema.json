@@ -52,6 +52,103 @@
         ]
       },
       {
+        "path": "config get",
+        "id": "config.get",
+        "type": "config",
+        "verb": "get",
+        "use": "toolips config get KEY",
+        "short": "Print one setting",
+        "tier": "read",
+        "batch": 2,
+        "flags": []
+      },
+      {
+        "path": "config set",
+        "id": "config.set",
+        "type": "config",
+        "verb": "set",
+        "use": "toolips config set KEY VALUE",
+        "short": "Set one setting",
+        "tier": "change",
+        "batch": 2,
+        "flags": []
+      },
+      {
+        "path": "config show",
+        "id": "config.show",
+        "type": "config",
+        "verb": "show",
+        "use": "toolips config show",
+        "short": "Show every setting and the file they are kept in",
+        "tier": "read",
+        "batch": 2,
+        "flags": []
+      },
+      {
+        "path": "data csv check",
+        "id": "data.csv.check",
+        "type": "data",
+        "kind": "csv",
+        "verb": "check",
+        "use": "toolips data csv check [FILE]",
+        "short": "Check that a file is valid CSV, listing every bad row",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "limit",
+            "type": "int",
+            "default": "100",
+            "usage": "the most items to show; 0 is no limit; 100 unless given"
+          },
+          {
+            "name": "no-header",
+            "type": "bool",
+            "default": "false",
+            "usage": "the CSV has no header row: rows are lists, not objects"
+          }
+        ]
+      },
+      {
+        "path": "data csv compare",
+        "id": "data.csv.compare",
+        "type": "data",
+        "kind": "csv",
+        "verb": "compare",
+        "use": "toolips data csv compare FILE FILE",
+        "short": "List the differences between two CSV files",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "key",
+            "type": "string",
+            "default": "",
+            "usage": "the CSV column that names each row, to match rows by it"
+          },
+          {
+            "name": "no-header",
+            "type": "bool",
+            "default": "false",
+            "usage": "the CSV has no header row: rows are lists, not objects"
+          }
+        ]
+      },
+      {
         "path": "data csv convert",
         "id": "data.csv.convert",
         "type": "data",
@@ -79,7 +176,7 @@
             "name": "minify",
             "type": "bool",
             "default": "false",
-            "usage": "write JSON on one line"
+            "usage": "write the result on one line"
           },
           {
             "name": "no-header",
@@ -103,6 +200,216 @@
         ]
       },
       {
+        "path": "data csv create",
+        "id": "data.csv.create",
+        "type": "data",
+        "kind": "csv",
+        "verb": "create",
+        "use": "toolips data csv create [SCHEMA]",
+        "short": "Make sample CSV rows from a JSON Schema",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "count",
+            "type": "int",
+            "default": "10",
+            "usage": "how many to make, 1 to 1000; 10 unless given"
+          },
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "no-header",
+            "type": "bool",
+            "default": "false",
+            "usage": "the CSV has no header row: rows are lists, not objects"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "seed",
+            "type": "string",
+            "default": "",
+            "usage": "start the random values from this whole number, to make the same data again"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "data csv edit",
+        "id": "data.csv.edit",
+        "type": "data",
+        "kind": "csv",
+        "verb": "edit",
+        "use": "toolips data csv edit [FILE]",
+        "short": "Keep, drop, reorder or rename CSV columns",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "columns",
+            "type": "string",
+            "default": "",
+            "usage": "the CSV columns to keep, in order, separated by commas"
+          },
+          {
+            "name": "crlf",
+            "type": "bool",
+            "default": "false",
+            "usage": "end each CSV line with \\r\\n instead of \\n"
+          },
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "drop",
+            "type": "string",
+            "default": "",
+            "usage": "the CSV columns to leave out, separated by commas"
+          },
+          {
+            "name": "no-header",
+            "type": "bool",
+            "default": "false",
+            "usage": "the CSV has no header row: rows are lists, not objects"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "rename",
+            "type": "stringArray",
+            "default": "[]",
+            "usage": "rename a CSV column: OLD=NEW"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "to-delimiter",
+            "type": "string",
+            "default": "",
+            "usage": "the character between CSV fields in the result: one character, or tab; the input's unless given"
+          }
+        ]
+      },
+      {
+        "path": "data csv format",
+        "id": "data.csv.format",
+        "type": "data",
+        "kind": "csv",
+        "verb": "format",
+        "use": "toolips data csv format [FILE]",
+        "short": "Write CSV again with even quoting, separator and line ends",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "crlf",
+            "type": "bool",
+            "default": "false",
+            "usage": "end each CSV line with \\r\\n instead of \\n"
+          },
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "to-delimiter",
+            "type": "string",
+            "default": "",
+            "usage": "the character between CSV fields in the result: one character, or tab; the input's unless given"
+          }
+        ]
+      },
+      {
+        "path": "data csv split",
+        "id": "data.csv.split",
+        "type": "data",
+        "kind": "csv",
+        "verb": "split",
+        "use": "toolips data csv split [FILE]",
+        "short": "Split CSV into files of N rows, each with the header",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "delimiter",
+            "type": "string",
+            "default": ",",
+            "usage": "the character between CSV fields: one character, or tab"
+          },
+          {
+            "name": "no-header",
+            "type": "bool",
+            "default": "false",
+            "usage": "the CSV has no header row: rows are lists, not objects"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "rows",
+            "type": "int",
+            "default": "0",
+            "usage": "the data rows in each file"
+          },
+          {
+            "name": "to-dir",
+            "type": "string",
+            "default": "",
+            "usage": "the folder for many results; each takes its input's name"
+          }
+        ]
+      },
+      {
         "path": "data json check",
         "id": "data.json.check",
         "type": "data",
@@ -112,6 +419,19 @@
         "short": "Check that a file is valid JSON",
         "tier": "read",
         "batch": 1,
+        "field": "data",
+        "flags": []
+      },
+      {
+        "path": "data json compare",
+        "id": "data.json.compare",
+        "type": "data",
+        "kind": "json",
+        "verb": "compare",
+        "use": "toolips data json compare FILE FILE",
+        "short": "List the differences between two JSON files",
+        "tier": "read",
+        "batch": 2,
         "field": "data",
         "flags": []
       },
@@ -161,6 +481,45 @@
         ]
       },
       {
+        "path": "data json create",
+        "id": "data.json.create",
+        "type": "data",
+        "kind": "json",
+        "verb": "create",
+        "use": "toolips data json create [SCHEMA]",
+        "short": "Make sample JSON that fits a JSON Schema",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "count",
+            "type": "int",
+            "default": "0",
+            "usage": "how many to make, 1 to 1000; without it, one value"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "seed",
+            "type": "string",
+            "default": "",
+            "usage": "start the random values from this whole number, to make the same data again"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
         "path": "data json format",
         "id": "data.json.format",
         "type": "data",
@@ -176,13 +535,13 @@
             "name": "indent",
             "type": "int",
             "default": "2",
-            "usage": "spaces per level of JSON, 1 to 8"
+            "usage": "spaces per level, 1 to 8"
           },
           {
             "name": "minify",
             "type": "bool",
             "default": "false",
-            "usage": "write JSON on one line"
+            "usage": "write the result on one line"
           },
           {
             "name": "overwrite",
@@ -204,6 +563,261 @@
             "usage": "the file to write; its extension names the format"
           }
         ]
+      },
+      {
+        "path": "data json query",
+        "id": "data.json.query",
+        "type": "data",
+        "kind": "json",
+        "verb": "query",
+        "use": "toolips data json query QUERY [FILE]",
+        "short": "Select values from JSON with JSONPath",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "0s",
+            "usage": "how long the command may run; 0 (the default) is no limit"
+          }
+        ]
+      },
+      {
+        "path": "data json show",
+        "id": "data.json.show",
+        "type": "data",
+        "kind": "json",
+        "verb": "show",
+        "use": "toolips data json show [FILE]",
+        "short": "Show the shape of JSON: top, depth, keys and value counts",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": []
+      },
+      {
+        "path": "data toml check",
+        "id": "data.toml.check",
+        "type": "data",
+        "kind": "toml",
+        "verb": "check",
+        "use": "toolips data toml check [FILE]",
+        "short": "Check that a file is valid TOML",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": []
+      },
+      {
+        "path": "data toml convert",
+        "id": "data.toml.convert",
+        "type": "data",
+        "kind": "toml",
+        "verb": "convert",
+        "use": "toolips data toml convert [FILE]",
+        "short": "Convert TOML to JSON or YAML",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: json or yaml"
+          },
+          {
+            "name": "minify",
+            "type": "bool",
+            "default": "false",
+            "usage": "write the result on one line"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "data toml format",
+        "id": "data.toml.format",
+        "type": "data",
+        "kind": "toml",
+        "verb": "format",
+        "use": "toolips data toml format [FILE]",
+        "short": "Write TOML again in one layout",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "indent",
+            "type": "int",
+            "default": "2",
+            "usage": "spaces per level of a sub-table, 0 to 8"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "data xml check",
+        "id": "data.xml.check",
+        "type": "data",
+        "kind": "xml",
+        "verb": "check",
+        "use": "toolips data xml check [FILE]",
+        "short": "Check that a file is well-formed XML",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": []
+      },
+      {
+        "path": "data xml convert",
+        "id": "data.xml.convert",
+        "type": "data",
+        "kind": "xml",
+        "verb": "convert",
+        "use": "toolips data xml convert [FILE]",
+        "short": "Convert XML to JSON or YAML",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: json or yaml"
+          },
+          {
+            "name": "minify",
+            "type": "bool",
+            "default": "false",
+            "usage": "write the result on one line"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "data xml format",
+        "id": "data.xml.format",
+        "type": "data",
+        "kind": "xml",
+        "verb": "format",
+        "use": "toolips data xml format [FILE]",
+        "short": "Indent or minify XML",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "indent",
+            "type": "int",
+            "default": "2",
+            "usage": "spaces per level, 1 to 8"
+          },
+          {
+            "name": "minify",
+            "type": "bool",
+            "default": "false",
+            "usage": "write the result on one line"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "data xml query",
+        "id": "data.xml.query",
+        "type": "data",
+        "kind": "xml",
+        "verb": "query",
+        "use": "toolips data xml query XPATH [FILE]",
+        "short": "Select from XML with XPath",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "0s",
+            "usage": "how long the command may run; 0 (the default) is no limit"
+          }
+        ]
+      },
+      {
+        "path": "data yaml check",
+        "id": "data.yaml.check",
+        "type": "data",
+        "kind": "yaml",
+        "verb": "check",
+        "use": "toolips data yaml check [FILE]",
+        "short": "Check that a file is valid YAML",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": []
+      },
+      {
+        "path": "data yaml compare",
+        "id": "data.yaml.compare",
+        "type": "data",
+        "kind": "yaml",
+        "verb": "compare",
+        "use": "toolips data yaml compare FILE FILE",
+        "short": "List the differences between two YAML files",
+        "tier": "read",
+        "batch": 2,
+        "field": "data",
+        "flags": []
       },
       {
         "path": "data yaml convert",
@@ -233,7 +847,7 @@
             "name": "minify",
             "type": "bool",
             "default": "false",
-            "usage": "write JSON on one line"
+            "usage": "write the result on one line"
           },
           {
             "name": "no-header",
@@ -257,6 +871,385 @@
         ]
       },
       {
+        "path": "data yaml format",
+        "id": "data.yaml.format",
+        "type": "data",
+        "kind": "yaml",
+        "verb": "format",
+        "use": "toolips data yaml format [FILE]",
+        "short": "Write YAML again with even indentation",
+        "tier": "change",
+        "batch": 2,
+        "field": "data",
+        "flags": [
+          {
+            "name": "indent",
+            "type": "int",
+            "default": "2",
+            "usage": "spaces per level, 2 to 8"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "document ebook read",
+        "id": "document.ebook.read",
+        "type": "document",
+        "kind": "ebook",
+        "verb": "read",
+        "use": "toolips document ebook read FILE",
+        "short": "Read the details, chapters and text of an EPUB book",
+        "tier": "read",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "text",
+            "type": "bool",
+            "default": "false",
+            "usage": "add the book's text as Markdown"
+          }
+        ]
+      },
+      {
+        "path": "document html convert",
+        "id": "document.html.convert",
+        "type": "document",
+        "kind": "html",
+        "verb": "convert",
+        "use": "toolips document html convert [FILE]",
+        "short": "Convert HTML to Markdown",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: markdown"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "document html format",
+        "id": "document.html.format",
+        "type": "document",
+        "kind": "html",
+        "verb": "format",
+        "use": "toolips document html format [FILE]",
+        "short": "Pretty-print or minify HTML",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "indent",
+            "type": "int",
+            "default": "2",
+            "usage": "spaces per level, 0 to 8"
+          },
+          {
+            "name": "minify",
+            "type": "bool",
+            "default": "false",
+            "usage": "write the result on one line"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "document html read",
+        "id": "document.html.read",
+        "type": "document",
+        "kind": "html",
+        "verb": "read",
+        "use": "toolips document html read [FILE]",
+        "short": "List the title, headings, links and images of an HTML file",
+        "tier": "read",
+        "batch": 2,
+        "field": "document",
+        "flags": []
+      },
+      {
+        "path": "document mail extract",
+        "id": "document.mail.extract",
+        "type": "document",
+        "kind": "mail",
+        "verb": "extract",
+        "use": "toolips document mail extract FILE",
+        "short": "Save the attachments of a mail message",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "name",
+            "type": "stringArray",
+            "default": "[]",
+            "usage": "save only the attachment of this name; more than once for several"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to-dir",
+            "type": "string",
+            "default": "",
+            "usage": "the folder for many results; each takes its input's name"
+          }
+        ]
+      },
+      {
+        "path": "document mail read",
+        "id": "document.mail.read",
+        "type": "document",
+        "kind": "mail",
+        "verb": "read",
+        "use": "toolips document mail read FILE",
+        "short": "Read the header, text and attachments of a mail message",
+        "tier": "read",
+        "batch": 2,
+        "field": "document",
+        "flags": []
+      },
+      {
+        "path": "document markdown convert",
+        "id": "document.markdown.convert",
+        "type": "document",
+        "kind": "markdown",
+        "verb": "convert",
+        "use": "toolips document markdown convert [FILE]",
+        "short": "Convert Markdown to HTML",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: html"
+          },
+          {
+            "name": "fragment",
+            "type": "bool",
+            "default": "false",
+            "usage": "write the body's content only, without <html>, <head> and <body>"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "",
+            "usage": "the title of the HTML document; the first heading unless given"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "document markdown format",
+        "id": "document.markdown.format",
+        "type": "document",
+        "kind": "markdown",
+        "verb": "format",
+        "use": "toolips document markdown format [FILE]",
+        "short": "Write Markdown again in one style",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "document pdf attachment extract",
+        "id": "document.pdf.attachment.extract",
+        "type": "document",
+        "kind": "pdf",
+        "area": "attachment",
+        "verb": "extract",
+        "use": "toolips document pdf attachment extract FILE",
+        "short": "Save the files embedded in a PDF",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "name",
+            "type": "stringArray",
+            "default": "[]",
+            "usage": "save only the attachment of this name; more than once for several"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to-dir",
+            "type": "string",
+            "default": "",
+            "usage": "the folder for many results; each takes its input's name"
+          }
+        ]
+      },
+      {
+        "path": "document pdf attachment list",
+        "id": "document.pdf.attachment.list",
+        "type": "document",
+        "kind": "pdf",
+        "area": "attachment",
+        "verb": "list",
+        "use": "toolips document pdf attachment list FILE",
+        "short": "List the files embedded in a PDF",
+        "tier": "read",
+        "batch": 2,
+        "field": "document",
+        "flags": []
+      },
+      {
+        "path": "document pdf bookmark edit",
+        "id": "document.pdf.bookmark.edit",
+        "type": "document",
+        "kind": "pdf",
+        "area": "bookmark",
+        "verb": "edit",
+        "use": "toolips document pdf bookmark edit FILE --from FILE",
+        "short": "Replace or add the bookmarks of a PDF from a JSON file",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "add",
+            "type": "bool",
+            "default": "false",
+            "usage": "add the bookmarks after the ones the PDF has, instead of replacing them"
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "default": "",
+            "usage": "a JSON file of what to write into the input, or - for standard input; the JSON file of bookmarks; required"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "document pdf bookmark list",
+        "id": "document.pdf.bookmark.list",
+        "type": "document",
+        "kind": "pdf",
+        "area": "bookmark",
+        "verb": "list",
+        "use": "toolips document pdf bookmark list FILE",
+        "short": "List the bookmarks of a PDF",
+        "tier": "read",
+        "batch": 2,
+        "field": "document",
+        "flags": []
+      },
+      {
+        "path": "document pdf check",
+        "id": "document.pdf.check",
+        "type": "document",
+        "kind": "pdf",
+        "verb": "check",
+        "use": "toolips document pdf check FILE [FILE...]",
+        "short": "Check that PDFs follow the specification and their signatures hold",
+        "tier": "read",
+        "batch": 2,
+        "field": "document",
+        "results": true,
+        "flags": [
+          {
+            "name": "strict",
+            "type": "bool",
+            "default": "false",
+            "usage": "hold the file to the PDF specification"
+          }
+        ]
+      },
+      {
         "path": "document pdf compress",
         "id": "document.pdf.compress",
         "type": "document",
@@ -274,6 +1267,45 @@
             "default": "false",
             "usage": "replace an output file that exists; the input is never replaced",
             "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "document pdf crop",
+        "id": "document.pdf.crop",
+        "type": "document",
+        "kind": "pdf",
+        "verb": "crop",
+        "use": "toolips document pdf crop FILE --margin MARGIN",
+        "short": "Cut a margin off the pages of a PDF",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "margin",
+            "type": "string",
+            "default": "",
+            "usage": "what to cut off each side: 1 to 4 numbers in points, or percentages; required"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "pages",
+            "type": "string",
+            "default": "",
+            "usage": "page selection such as 1-3,5, even, odd or l for the last page; without it every page is cropped"
           },
           {
             "name": "to",
@@ -431,6 +1463,54 @@
         ]
       },
       {
+        "path": "document pdf form edit",
+        "id": "document.pdf.form.edit",
+        "type": "document",
+        "kind": "pdf",
+        "area": "form",
+        "verb": "edit",
+        "use": "toolips document pdf form edit FILE --from FILE",
+        "short": "Fill the form of a PDF from a JSON file",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "from",
+            "type": "string",
+            "default": "",
+            "usage": "a JSON file of what to write into the input, or - for standard input; the JSON file of field values; required"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "document pdf form show",
+        "id": "document.pdf.form.show",
+        "type": "document",
+        "kind": "pdf",
+        "area": "form",
+        "verb": "show",
+        "use": "toolips document pdf form show FILE",
+        "short": "List the fields of the form of a PDF",
+        "tier": "read",
+        "batch": 2,
+        "field": "document",
+        "flags": []
+      },
+      {
         "path": "document pdf image extract",
         "id": "document.pdf.image.extract",
         "type": "document",
@@ -455,6 +1535,27 @@
             "type": "string",
             "default": "",
             "usage": "the folder for many results; each takes its input's name"
+          }
+        ]
+      },
+      {
+        "path": "document pdf image list",
+        "id": "document.pdf.image.list",
+        "type": "document",
+        "kind": "pdf",
+        "area": "image",
+        "verb": "list",
+        "use": "toolips document pdf image list FILE",
+        "short": "List the pictures inside a PDF",
+        "tier": "read",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "pages",
+            "type": "string",
+            "default": "",
+            "usage": "page selection such as 1-3,5, even, odd or l for the last page; without it every page is listed"
           }
         ]
       },
@@ -615,6 +1716,51 @@
         ]
       },
       {
+        "path": "document pdf resize",
+        "id": "document.pdf.resize",
+        "type": "document",
+        "kind": "pdf",
+        "verb": "resize",
+        "use": "toolips document pdf resize FILE",
+        "short": "Set the pages of a PDF to one paper size, or scale them",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "factor",
+            "type": "float64",
+            "default": "0",
+            "usage": "make the pages this many times as large, above 0 and at most 10"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "pages",
+            "type": "string",
+            "default": "",
+            "usage": "page selection such as 1-3,5, even, odd or l for the last page; without it every page is resized"
+          },
+          {
+            "name": "paper",
+            "type": "string",
+            "default": "",
+            "usage": "set every page to this paper size, such as A4 or Letter"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
         "path": "document pdf rotate",
         "id": "document.pdf.rotate",
         "type": "document",
@@ -701,6 +1847,57 @@
         ]
       },
       {
+        "path": "document pdf strip",
+        "id": "document.pdf.strip",
+        "type": "document",
+        "kind": "pdf",
+        "verb": "strip",
+        "use": "toolips document pdf strip FILE",
+        "short": "Remove metadata, annotations, scripts and empty pages from a PDF",
+        "tier": "change",
+        "batch": 2,
+        "field": "document",
+        "flags": [
+          {
+            "name": "annotations",
+            "type": "bool",
+            "default": "false",
+            "usage": "remove comments, links and other annotations; form fields stay"
+          },
+          {
+            "name": "empty-pages",
+            "type": "bool",
+            "default": "false",
+            "usage": "remove pages that draw nothing"
+          },
+          {
+            "name": "metadata",
+            "type": "bool",
+            "default": "false",
+            "usage": "remove the document information and the XMP metadata"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "scripts",
+            "type": "bool",
+            "default": "false",
+            "usage": "remove JavaScript and launch actions"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
         "path": "file check",
         "id": "file.check",
         "type": "file",
@@ -742,6 +1939,165 @@
             "type": "string",
             "default": "",
             "usage": "file holding the HMAC key (first line), or - for standard input; the key is never printed"
+          }
+        ]
+      },
+      {
+        "path": "image barcode create",
+        "id": "image.barcode.create",
+        "type": "image",
+        "area": "barcode",
+        "verb": "create",
+        "use": "toolips image barcode create TEXT",
+        "short": "Make a Code 128 or EAN-13 barcode picture",
+        "tier": "change",
+        "batch": 2,
+        "flags": [
+          {
+            "name": "height",
+            "type": "int",
+            "default": "80",
+            "usage": "height in pixels, at most 2000"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "default": "code128",
+            "usage": "the barcode: code128 or ean13"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "scale",
+            "type": "int",
+            "default": "2",
+            "usage": "pixels per module (image width at most 8192)"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "image chart create",
+        "id": "image.chart.create",
+        "type": "image",
+        "area": "chart",
+        "verb": "create",
+        "use": "toolips image chart create [FILE]",
+        "short": "Draw a bar, line or pie chart from CSV as SVG or PNG",
+        "tier": "change",
+        "batch": 2,
+        "field": "image",
+        "flags": [
+          {
+            "name": "height",
+            "type": "int",
+            "default": "480",
+            "usage": "height in pixels, 100 to 4000"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "default": "bar",
+            "usage": "the chart: bar, line or pie"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "default": "",
+            "usage": "a title above the chart"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "width",
+            "type": "int",
+            "default": "800",
+            "usage": "width in pixels, 100 to 4000"
+          }
+        ]
+      },
+      {
+        "path": "image color convert",
+        "id": "image.color.convert",
+        "type": "image",
+        "area": "color",
+        "verb": "convert",
+        "use": "toolips image color convert COLOR",
+        "short": "Write a colour as hex, RGB, HSL and CMYK",
+        "tier": "read",
+        "batch": 2,
+        "flags": []
+      },
+      {
+        "path": "image color extract",
+        "id": "image.color.extract",
+        "type": "image",
+        "area": "color",
+        "verb": "extract",
+        "use": "toolips image color extract FILE",
+        "short": "List the main colours of a picture",
+        "tier": "read",
+        "batch": 2,
+        "field": "image",
+        "flags": [
+          {
+            "name": "colors",
+            "type": "int",
+            "default": "5",
+            "usage": "how many colours to list, 1 to 32"
+          }
+        ]
+      },
+      {
+        "path": "image compare",
+        "id": "image.compare",
+        "type": "image",
+        "verb": "compare",
+        "use": "toolips image compare FILE FILE",
+        "short": "Compare two pictures pixel by pixel",
+        "tier": "read",
+        "batch": 2,
+        "field": "image",
+        "flags": [
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "threshold",
+            "type": "int",
+            "default": "0",
+            "usage": "the channel difference, 0 to 254, that still counts as the same"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
           }
         ]
       },
@@ -926,6 +2282,39 @@
         ]
       },
       {
+        "path": "image icon create",
+        "id": "image.icon.create",
+        "type": "image",
+        "area": "icon",
+        "verb": "create",
+        "use": "toolips image icon create FILE",
+        "short": "Make an ICO icon file from a picture",
+        "tier": "change",
+        "batch": 2,
+        "field": "image",
+        "flags": [
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "sizes",
+            "type": "string",
+            "default": "16,32,48,64,128,256",
+            "usage": "the sides in pixels, 1 to 256, separated by commas"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
         "path": "image merge",
         "id": "image.merge",
         "type": "image",
@@ -988,6 +2377,19 @@
             "usage": "the file to write; its extension names the format"
           }
         ]
+      },
+      {
+        "path": "image qr read",
+        "id": "image.qr.read",
+        "type": "image",
+        "area": "qr",
+        "verb": "read",
+        "use": "toolips image qr read FILE",
+        "short": "Read the text of a clean QR code picture",
+        "tier": "read",
+        "batch": 2,
+        "field": "image",
+        "flags": []
       },
       {
         "path": "image resize",
@@ -1117,6 +2519,32 @@
         "flags": []
       },
       {
+        "path": "network dns check",
+        "id": "network.dns.check",
+        "type": "network",
+        "kind": "dns",
+        "verb": "check",
+        "use": "toolips network dns check DOMAIN",
+        "short": "Check the name servers, zone transfer and DNSSEC of a domain",
+        "tier": "read",
+        "batch": 2,
+        "field": "network",
+        "flags": [
+          {
+            "name": "server",
+            "type": "string",
+            "default": "",
+            "usage": "DNS server to ask, as host or host:port (default: the system resolver)"
+          },
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "10s",
+            "usage": "how long the command may run"
+          }
+        ]
+      },
+      {
         "path": "network dns show",
         "id": "network.dns.show",
         "type": "network",
@@ -1126,6 +2554,32 @@
         "short": "Show the DNS records of a domain",
         "tier": "read",
         "batch": 1,
+        "field": "network",
+        "flags": [
+          {
+            "name": "server",
+            "type": "string",
+            "default": "",
+            "usage": "DNS server to ask, as host or host:port (default: the system resolver)"
+          },
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "10s",
+            "usage": "how long the command may run"
+          }
+        ]
+      },
+      {
+        "path": "network domain check",
+        "id": "network.domain.check",
+        "type": "network",
+        "kind": "domain",
+        "verb": "check",
+        "use": "toolips network domain check DOMAIN",
+        "short": "Say whether a domain name is still free, from DNS",
+        "tier": "read",
+        "batch": 2,
         "field": "network",
         "flags": [
           {
@@ -1195,6 +2649,81 @@
         ]
       },
       {
+        "path": "network email read",
+        "id": "network.email.read",
+        "type": "network",
+        "kind": "email",
+        "verb": "read",
+        "use": "toolips network email read FILE",
+        "short": "Read the header of a message or a DMARC report",
+        "tier": "read",
+        "batch": 2,
+        "field": "network",
+        "flags": []
+      },
+      {
+        "path": "network email test",
+        "id": "network.email.test",
+        "type": "network",
+        "kind": "email",
+        "verb": "test",
+        "use": "toolips network email test HOST",
+        "short": "Test a mail server: greeting, STARTTLS, certificate, relay",
+        "tier": "read",
+        "batch": 2,
+        "field": "network",
+        "flags": [
+          {
+            "name": "helo",
+            "type": "string",
+            "default": "localhost",
+            "usage": "the name toolips gives in EHLO"
+          },
+          {
+            "name": "port",
+            "type": "string",
+            "default": "25",
+            "usage": "TCP port: 25, 587, or 465 with --tls"
+          },
+          {
+            "name": "recipient",
+            "type": "string",
+            "default": "",
+            "usage": "with --send: the recipient address"
+          },
+          {
+            "name": "relay",
+            "type": "bool",
+            "default": "false",
+            "usage": "check whether the server relays for anyone; nothing is sent"
+          },
+          {
+            "name": "send",
+            "type": "bool",
+            "default": "false",
+            "usage": "send one short test message; needs --sender and --recipient"
+          },
+          {
+            "name": "sender",
+            "type": "string",
+            "default": "",
+            "usage": "with --send: the sender address"
+          },
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "10s",
+            "usage": "how long the command may run"
+          },
+          {
+            "name": "tls",
+            "type": "bool",
+            "default": "false",
+            "usage": "speak TLS from the first byte (port 465), not STARTTLS"
+          }
+        ]
+      },
+      {
         "path": "network http show",
         "id": "network.http.show",
         "type": "network",
@@ -1206,6 +2735,84 @@
         "batch": 1,
         "field": "network",
         "flags": []
+      },
+      {
+        "path": "network ip list",
+        "id": "network.ip.list",
+        "type": "network",
+        "kind": "ip",
+        "verb": "list",
+        "use": "toolips network ip list [RANGE]",
+        "short": "List the devices on a local network",
+        "tier": "confirm",
+        "batch": 2,
+        "field": "network",
+        "flags": [
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "1s",
+            "usage": "how long the command may run"
+          }
+        ]
+      },
+      {
+        "path": "network port list",
+        "id": "network.port.list",
+        "type": "network",
+        "kind": "port",
+        "verb": "list",
+        "use": "toolips network port list HOST",
+        "short": "List the open TCP ports of one host",
+        "tier": "confirm",
+        "batch": 2,
+        "field": "network",
+        "flags": [
+          {
+            "name": "ports",
+            "type": "string",
+            "default": "",
+            "usage": "the ports to ask, such as 22,80,8000-8100 (default: common ports)"
+          },
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "1s",
+            "usage": "how long the command may run"
+          }
+        ]
+      },
+      {
+        "path": "network route show",
+        "id": "network.route.show",
+        "type": "network",
+        "kind": "route",
+        "verb": "show",
+        "use": "toolips network route show HOST",
+        "short": "Show the route to a host, hop by hop",
+        "tier": "read",
+        "batch": 2,
+        "field": "network",
+        "flags": [
+          {
+            "name": "hops",
+            "type": "int",
+            "default": "30",
+            "usage": "the most hops to take, 1 to 64"
+          },
+          {
+            "name": "probes",
+            "type": "int",
+            "default": "3",
+            "usage": "echo requests for each hop, 1 to 10"
+          },
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "1s",
+            "usage": "how long the command may run"
+          }
+        ]
       },
       {
         "path": "network tls check",
@@ -1234,6 +2841,38 @@
         ]
       },
       {
+        "path": "number convert",
+        "id": "number.convert",
+        "type": "number",
+        "verb": "convert",
+        "use": "toolips number convert NUMBER",
+        "short": "Write a number in other bases and as a Roman numeral",
+        "tier": "read",
+        "batch": 2,
+        "field": "number",
+        "flags": [
+          {
+            "name": "base",
+            "type": "int",
+            "default": "0",
+            "usage": "read NUMBER in this base, 2 to 36; without it the way it is written says"
+          }
+        ]
+      },
+      {
+        "path": "number unit convert",
+        "id": "number.unit.convert",
+        "type": "number",
+        "area": "unit",
+        "verb": "convert",
+        "use": "toolips number unit convert QUANTITY [UNIT]",
+        "short": "Convert a quantity to other units",
+        "tier": "read",
+        "batch": 2,
+        "field": "number",
+        "flags": []
+      },
+      {
         "path": "schema",
         "id": "schema",
         "verb": "schema",
@@ -1252,6 +2891,109 @@
         ]
       },
       {
+        "path": "security certificate check",
+        "id": "security.certificate.check",
+        "type": "security",
+        "kind": "certificate",
+        "verb": "check",
+        "use": "toolips security certificate check [FILE]",
+        "short": "Check the dates, chain, host and key of a certificate file",
+        "tier": "read",
+        "batch": 2,
+        "field": "security",
+        "flags": [
+          {
+            "name": "days",
+            "type": "int",
+            "default": "0",
+            "usage": "fail when a certificate ends within this many days; 0 checks only that it is valid now"
+          },
+          {
+            "name": "host",
+            "type": "string",
+            "default": "",
+            "usage": "the host name or IP address the first certificate must name"
+          },
+          {
+            "name": "password-file",
+            "type": "string",
+            "default": "",
+            "usage": "file holding the password, or - for standard input"
+          },
+          {
+            "name": "private-key",
+            "type": "string",
+            "default": "",
+            "usage": "file holding the private key (PEM or DER) to match with the first certificate"
+          }
+        ]
+      },
+      {
+        "path": "security certificate convert",
+        "id": "security.certificate.convert",
+        "type": "security",
+        "kind": "certificate",
+        "verb": "convert",
+        "use": "toolips security certificate convert [FILE]",
+        "short": "Convert a certificate between PEM, DER and PKCS#12",
+        "tier": "change",
+        "batch": 2,
+        "field": "security",
+        "flags": [
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: pem, der, pfx"
+          },
+          {
+            "name": "include-key",
+            "type": "bool",
+            "default": "false",
+            "usage": "write the private keys too (PEM only), in a file of mode 0600 (on Windows: the folder's access rules)"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "password-file",
+            "type": "string",
+            "default": "",
+            "usage": "file holding the password, or - for standard input"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "security certificate show",
+        "id": "security.certificate.show",
+        "type": "security",
+        "kind": "certificate",
+        "verb": "show",
+        "use": "toolips security certificate show [FILE]",
+        "short": "Show the certificates of a PEM, DER or PKCS#12 file",
+        "tier": "read",
+        "batch": 2,
+        "field": "security",
+        "flags": [
+          {
+            "name": "password-file",
+            "type": "string",
+            "default": "",
+            "usage": "file holding the password, or - for standard input"
+          }
+        ]
+      },
+      {
         "path": "security jwt show",
         "id": "security.jwt.show",
         "type": "security",
@@ -1263,6 +3005,64 @@
         "batch": 1,
         "field": "security",
         "flags": []
+      },
+      {
+        "path": "security password check",
+        "id": "security.password.check",
+        "type": "security",
+        "kind": "password",
+        "verb": "check",
+        "use": "toolips security password check",
+        "short": "Score how strong a password is, or check it against a hash",
+        "tier": "read",
+        "batch": 2,
+        "field": "security",
+        "flags": [
+          {
+            "name": "hash-file",
+            "type": "string",
+            "default": "",
+            "usage": "file holding a bcrypt or Argon2id hash to check the password against, or - for standard input"
+          },
+          {
+            "name": "password-file",
+            "type": "string",
+            "default": "",
+            "usage": "file holding the password, or - for standard input"
+          }
+        ]
+      },
+      {
+        "path": "security password hash",
+        "id": "security.password.hash",
+        "type": "security",
+        "kind": "password",
+        "verb": "hash",
+        "use": "toolips security password hash",
+        "short": "Hash a password with Argon2id or bcrypt",
+        "tier": "read",
+        "batch": 2,
+        "field": "security",
+        "flags": [
+          {
+            "name": "algorithm",
+            "type": "string",
+            "default": "argon2id",
+            "usage": "the hash: argon2id or bcrypt"
+          },
+          {
+            "name": "cost",
+            "type": "int",
+            "default": "12",
+            "usage": "the bcrypt cost, 10 to 16"
+          },
+          {
+            "name": "password-file",
+            "type": "string",
+            "default": "",
+            "usage": "file holding the password, or - for standard input"
+          }
+        ]
       },
       {
         "path": "security secret create",
@@ -1323,6 +3123,153 @@
         ]
       },
       {
+        "path": "snippet create",
+        "id": "snippet.create",
+        "type": "snippet",
+        "verb": "create",
+        "use": "toolips snippet create NAME --step STEP [--step STEP...]",
+        "short": "Save a chain of Toolips commands under a name",
+        "tier": "change",
+        "batch": 2,
+        "field": "snippet",
+        "flags": [
+          {
+            "name": "description",
+            "type": "string",
+            "default": "",
+            "usage": "a line that says what the snippet is for"
+          },
+          {
+            "name": "step",
+            "type": "stringArray",
+            "default": "[]",
+            "usage": "one command of the snippet, as typed after toolips; give it once per step, in order"
+          }
+        ]
+      },
+      {
+        "path": "snippet edit",
+        "id": "snippet.edit",
+        "type": "snippet",
+        "verb": "edit",
+        "use": "toolips snippet edit NAME",
+        "short": "Change the steps or description of a saved snippet",
+        "tier": "change",
+        "batch": 2,
+        "field": "snippet",
+        "flags": [
+          {
+            "name": "description",
+            "type": "string",
+            "default": "",
+            "usage": "a line that says what the snippet is for"
+          },
+          {
+            "name": "step",
+            "type": "stringArray",
+            "default": "[]",
+            "usage": "one command of the snippet, as typed after toolips; give it once per step, in order"
+          }
+        ]
+      },
+      {
+        "path": "snippet exec",
+        "id": "snippet.exec",
+        "type": "snippet",
+        "verb": "exec",
+        "use": "toolips snippet exec NAME [INPUT...]",
+        "short": "Run a saved snippet on files, or on each new file of a folder",
+        "tier": "confirm",
+        "batch": 2,
+        "field": "snippet",
+        "flags": [
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "0s",
+            "usage": "how long the command may run; 0 is no limit"
+          },
+          {
+            "name": "watch",
+            "type": "string",
+            "default": "",
+            "usage": "run on each new file of this folder until Ctrl-C or --timeout"
+          }
+        ]
+      },
+      {
+        "path": "snippet list",
+        "id": "snippet.list",
+        "type": "snippet",
+        "verb": "list",
+        "use": "toolips snippet list",
+        "short": "List the saved snippets",
+        "tier": "read",
+        "batch": 2,
+        "field": "snippet",
+        "flags": []
+      },
+      {
+        "path": "snippet remove",
+        "id": "snippet.remove",
+        "type": "snippet",
+        "verb": "remove",
+        "use": "toolips snippet remove NAME",
+        "short": "Remove a saved snippet",
+        "tier": "change",
+        "batch": 2,
+        "field": "snippet",
+        "flags": []
+      },
+      {
+        "path": "snippet rename",
+        "id": "snippet.rename",
+        "type": "snippet",
+        "verb": "rename",
+        "use": "toolips snippet rename NAME NEW-NAME",
+        "short": "Give a saved snippet a new name",
+        "tier": "change",
+        "batch": 2,
+        "field": "snippet",
+        "flags": []
+      },
+      {
+        "path": "snippet show",
+        "id": "snippet.show",
+        "type": "snippet",
+        "verb": "show",
+        "use": "toolips snippet show NAME",
+        "short": "Show the steps, tier and file of a saved snippet",
+        "tier": "read",
+        "batch": 2,
+        "field": "snippet",
+        "flags": []
+      },
+      {
+        "path": "text create",
+        "id": "text.create",
+        "type": "text",
+        "verb": "create",
+        "use": "toolips text create KIND",
+        "short": "Make lorem ipsum text or ULIDs",
+        "tier": "read",
+        "batch": 2,
+        "flags": [
+          {
+            "name": "count",
+            "type": "int",
+            "default": "1",
+            "usage": "how many to make, 1 to 1000"
+          },
+          {
+            "name": "words",
+            "type": "int",
+            "default": "50",
+            "usage": "words of lorem text, 1 to 10000"
+          }
+        ]
+      },
+      {
         "path": "text decode",
         "id": "text.decode",
         "type": "text",
@@ -1356,6 +3303,67 @@
             "type": "string",
             "default": "",
             "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "text edit",
+        "id": "text.edit",
+        "type": "text",
+        "verb": "edit",
+        "use": "toolips text edit [TEXT]",
+        "short": "Replace, tidy, sort or deduplicate the lines of a text",
+        "tier": "change",
+        "batch": 2,
+        "flags": [
+          {
+            "name": "file",
+            "type": "string",
+            "default": "",
+            "usage": "read the input from this file instead of TEXT or stdin"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "replace",
+            "type": "string",
+            "default": "",
+            "usage": "a regular expression (RE2) whose matches are replaced"
+          },
+          {
+            "name": "sort",
+            "type": "bool",
+            "default": "false",
+            "usage": "sort the lines by their bytes"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          },
+          {
+            "name": "trim",
+            "type": "bool",
+            "default": "false",
+            "usage": "trim each line, make runs of spaces one space, drop extra blank lines"
+          },
+          {
+            "name": "unique",
+            "type": "bool",
+            "default": "false",
+            "usage": "keep the first of lines that repeat"
+          },
+          {
+            "name": "with",
+            "type": "string",
+            "default": "",
+            "usage": "the text that replaces each match"
           }
         ]
       },
@@ -1427,6 +3435,198 @@
         ]
       },
       {
+        "path": "text query",
+        "id": "text.query",
+        "type": "text",
+        "verb": "query",
+        "use": "toolips text query PATTERN [TEXT]",
+        "short": "Find what a regular expression matches in a text",
+        "tier": "read",
+        "batch": 2,
+        "flags": [
+          {
+            "name": "file",
+            "type": "string",
+            "default": "",
+            "usage": "read the input from this file instead of TEXT or stdin"
+          },
+          {
+            "name": "ignore-case",
+            "type": "bool",
+            "default": "false",
+            "usage": "match upper and lower case alike"
+          },
+          {
+            "name": "limit",
+            "type": "int",
+            "default": "1000",
+            "usage": "the most items to show; 0 is no limit"
+          }
+        ]
+      },
+      {
+        "path": "text split",
+        "id": "text.split",
+        "type": "text",
+        "verb": "split",
+        "use": "toolips text split [TEXT]",
+        "short": "Cut a long text into parts by lines, size or headings",
+        "tier": "change",
+        "batch": 2,
+        "flags": [
+          {
+            "name": "bytes",
+            "type": "int",
+            "default": "0",
+            "usage": "the most bytes in each part"
+          },
+          {
+            "name": "file",
+            "type": "string",
+            "default": "",
+            "usage": "read the input from this file instead of TEXT or stdin"
+          },
+          {
+            "name": "headings",
+            "type": "bool",
+            "default": "false",
+            "usage": "start a new part at each Markdown heading"
+          },
+          {
+            "name": "lines",
+            "type": "int",
+            "default": "0",
+            "usage": "lines in each part"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to-dir",
+            "type": "string",
+            "default": "",
+            "usage": "the folder for many results; each takes its input's name"
+          },
+          {
+            "name": "tokens",
+            "type": "int",
+            "default": "0",
+            "usage": "about the most tokens in each part, a token taken as 4 characters"
+          }
+        ]
+      },
+      {
+        "path": "time compare",
+        "id": "time.compare",
+        "type": "time",
+        "verb": "compare",
+        "use": "toolips time compare TIME TIME",
+        "short": "Show the difference between two times",
+        "tier": "read",
+        "batch": 2,
+        "field": "time",
+        "flags": [
+          {
+            "name": "in",
+            "type": "string",
+            "default": "local",
+            "usage": "the time zone a time without an offset is read in"
+          }
+        ]
+      },
+      {
+        "path": "time convert",
+        "id": "time.convert",
+        "type": "time",
+        "verb": "convert",
+        "use": "toolips time convert TIME",
+        "short": "Write a time in another zone or form",
+        "tier": "read",
+        "batch": 2,
+        "field": "time",
+        "flags": [
+          {
+            "name": "format",
+            "type": "string",
+            "default": "rfc3339",
+            "usage": "the format to write where --to does not say it: rfc3339, rfc1123, datetime, date, unix, unix-ms"
+          },
+          {
+            "name": "in",
+            "type": "string",
+            "default": "local",
+            "usage": "the time zone a time without an offset is read in"
+          },
+          {
+            "name": "zone",
+            "type": "stringArray",
+            "default": "[]",
+            "usage": "a time zone: an IANA name such as Asia/Jakarta, UTC, local or an offset such as +07:00; may be given more than once"
+          }
+        ]
+      },
+      {
+        "path": "time cron show",
+        "id": "time.cron.show",
+        "type": "time",
+        "area": "cron",
+        "verb": "show",
+        "use": "toolips time cron show SCHEDULE",
+        "short": "Say when a cron schedule runs, and list its next runs",
+        "tier": "read",
+        "batch": 2,
+        "field": "time",
+        "flags": [
+          {
+            "name": "count",
+            "type": "int",
+            "default": "5",
+            "usage": "how many to make, 1 to 1000: the next runs to list"
+          },
+          {
+            "name": "since",
+            "type": "string",
+            "default": "",
+            "usage": "list the runs after this time instead of after now"
+          },
+          {
+            "name": "zone",
+            "type": "stringArray",
+            "default": "[]",
+            "usage": "a time zone: an IANA name such as Asia/Jakarta, UTC, local or an offset such as +07:00; the zone the schedule runs in"
+          }
+        ]
+      },
+      {
+        "path": "time show",
+        "id": "time.show",
+        "type": "time",
+        "verb": "show",
+        "use": "toolips time show [TIME]",
+        "short": "Show a time in several zones, with its Unix time",
+        "tier": "read",
+        "batch": 2,
+        "field": "time",
+        "flags": [
+          {
+            "name": "in",
+            "type": "string",
+            "default": "local",
+            "usage": "the time zone a time without an offset is read in"
+          },
+          {
+            "name": "zone",
+            "type": "stringArray",
+            "default": "[]",
+            "usage": "a time zone: an IANA name such as Asia/Jakarta, UTC, local or an offset such as +07:00; may be given more than once"
+          }
+        ]
+      },
+      {
         "path": "version",
         "id": "version",
         "verb": "version",
@@ -1435,11 +3635,169 @@
         "tier": "read",
         "batch": 1,
         "flags": []
+      },
+      {
+        "path": "video subtitle convert",
+        "id": "video.subtitle.convert",
+        "type": "video",
+        "area": "subtitle",
+        "verb": "convert",
+        "use": "toolips video subtitle convert [FILE]",
+        "short": "Convert subtitles between SRT and WebVTT",
+        "tier": "change",
+        "batch": 2,
+        "field": "video",
+        "flags": [
+          {
+            "name": "format",
+            "type": "string",
+            "default": "",
+            "usage": "the format to write where --to does not say it: srt or vtt"
+          },
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "video subtitle edit",
+        "id": "video.subtitle.edit",
+        "type": "video",
+        "area": "subtitle",
+        "verb": "edit",
+        "use": "toolips video subtitle edit [FILE]",
+        "short": "Shift or stretch the times of subtitles",
+        "tier": "change",
+        "batch": 2,
+        "field": "video",
+        "flags": [
+          {
+            "name": "overwrite",
+            "type": "bool",
+            "default": "false",
+            "usage": "replace an output file that exists; the input is never replaced",
+            "tier_when": "confirm"
+          },
+          {
+            "name": "shift",
+            "type": "duration",
+            "default": "0s",
+            "usage": "move every cue by this time, such as 1.5s or -500ms"
+          },
+          {
+            "name": "stretch",
+            "type": "string",
+            "default": "",
+            "usage": "multiply every time by this number or fraction, such as 25/23.976"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "default": "",
+            "usage": "the file to write; its extension names the format"
+          }
+        ]
+      },
+      {
+        "path": "web page check",
+        "id": "web.page.check",
+        "type": "web",
+        "kind": "page",
+        "verb": "check",
+        "use": "toolips web page check URL",
+        "short": "Check the title, headings, images and headers of a web page",
+        "tier": "read",
+        "batch": 2,
+        "field": "web",
+        "flags": [
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "10s",
+            "usage": "how long the command may run"
+          }
+        ]
+      },
+      {
+        "path": "web page extract",
+        "id": "web.page.extract",
+        "type": "web",
+        "kind": "page",
+        "verb": "extract",
+        "use": "toolips web page extract URL",
+        "short": "List the links, images, headings and meta data of a web page",
+        "tier": "read",
+        "batch": 2,
+        "field": "web",
+        "flags": [
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "10s",
+            "usage": "how long the command may run"
+          }
+        ]
+      },
+      {
+        "path": "web page read",
+        "id": "web.page.read",
+        "type": "web",
+        "kind": "page",
+        "verb": "read",
+        "use": "toolips web page read URL",
+        "short": "Read a web page as Markdown",
+        "tier": "read",
+        "batch": 2,
+        "field": "web",
+        "flags": [
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "10s",
+            "usage": "how long the command may run"
+          }
+        ]
+      },
+      {
+        "path": "web site list",
+        "id": "web.site.list",
+        "type": "web",
+        "kind": "site",
+        "verb": "list",
+        "use": "toolips web site list URL",
+        "short": "List the pages of a site from its sitemap or links",
+        "tier": "read",
+        "batch": 2,
+        "field": "web",
+        "flags": [
+          {
+            "name": "max-pages",
+            "type": "int",
+            "default": "20",
+            "usage": "the most pages to list, 1 to 1000 (more than 20 needs --yes)"
+          },
+          {
+            "name": "timeout",
+            "type": "duration",
+            "default": "10s",
+            "usage": "how long the command may run"
+          }
+        ]
       }
     ]
   },
   "meta": {
     "contract": 2,
-    "version": "v1.2.0"
+    "version": "v1.3.0"
   }
 }

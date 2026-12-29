@@ -144,6 +144,196 @@
      }
     },
     {
+     "id": "pdf-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf check",
+     "name": {
+      "en": "Check a PDF and its signatures",
+      "id": "Periksa PDF dan tanda tangannya"
+     }
+    },
+    {
+     "id": "pdf-resize",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf resize",
+     "name": {
+      "en": "Set pages to a paper size",
+      "id": "Ubah halaman ke ukuran kertas"
+     }
+    },
+    {
+     "id": "pdf-crop",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf crop",
+     "name": {
+      "en": "Crop the margins of pages",
+      "id": "Potong margin halaman"
+     }
+    },
+    {
+     "id": "pdf-strip",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf strip",
+     "name": {
+      "en": "Remove metadata, scripts and empty pages",
+      "id": "Hapus metadata, skrip, dan halaman kosong"
+     }
+    },
+    {
+     "id": "pdf-image-list",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf image list",
+     "name": {
+      "en": "List the pictures inside a PDF",
+      "id": "Daftar gambar di dalam PDF"
+     }
+    },
+    {
+     "id": "pdf-bookmark-list",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf bookmark list",
+     "name": {
+      "en": "List bookmarks",
+      "id": "Daftar bookmark"
+     }
+    },
+    {
+     "id": "pdf-bookmark-edit",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf bookmark edit",
+     "name": {
+      "en": "Edit bookmarks",
+      "id": "Ubah bookmark"
+     }
+    },
+    {
+     "id": "pdf-attachment-list",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf attachment list",
+     "name": {
+      "en": "List attached files",
+      "id": "Daftar file lampiran"
+     }
+    },
+    {
+     "id": "pdf-attachment-extract",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf attachment extract",
+     "name": {
+      "en": "Save attached files",
+      "id": "Simpan file lampiran"
+     }
+    },
+    {
+     "id": "pdf-form-show",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf form show",
+     "name": {
+      "en": "Show a PDF form",
+      "id": "Lihat formulir PDF"
+     }
+    },
+    {
+     "id": "pdf-form-edit",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document pdf form edit",
+     "name": {
+      "en": "Fill a PDF form",
+      "id": "Isi formulir PDF"
+     }
+    },
+    {
+     "id": "md-format",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document markdown format",
+     "name": {
+      "en": "Tidy Markdown",
+      "id": "Rapikan Markdown"
+     }
+    },
+    {
+     "id": "md-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document markdown convert",
+     "name": {
+      "en": "Markdown to HTML",
+      "id": "Markdown ke HTML"
+     }
+    },
+    {
+     "id": "html-read",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document html read",
+     "name": {
+      "en": "Headings and links of an HTML file",
+      "id": "Heading dan tautan file HTML"
+     }
+    },
+    {
+     "id": "html-format",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document html format",
+     "name": {
+      "en": "Tidy or minify HTML",
+      "id": "Rapikan atau padatkan HTML"
+     }
+    },
+    {
+     "id": "html-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document html convert",
+     "name": {
+      "en": "HTML to Markdown",
+      "id": "HTML ke Markdown"
+     }
+    },
+    {
+     "id": "mail-read",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document mail read",
+     "name": {
+      "en": "Read a mail message (.eml)",
+      "id": "Baca pesan email (.eml)"
+     }
+    },
+    {
+     "id": "mail-extract",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document mail extract",
+     "name": {
+      "en": "Save mail attachments",
+      "id": "Simpan lampiran email"
+     }
+    },
+    {
+     "id": "ebook-read",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "document ebook read",
+     "name": {
+      "en": "Read an EPUB book",
+      "id": "Baca buku EPUB"
+     }
+    },
+    {
      "id": "office-to-pdf",
      "status": "soon",
      "source": "scope",
@@ -257,6 +447,66 @@
      }
     },
     {
+     "id": "img-compare",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image compare",
+     "name": {
+      "en": "Compare two pictures",
+      "id": "Bandingkan dua gambar"
+     }
+    },
+    {
+     "id": "img-barcode",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image barcode create",
+     "name": {
+      "en": "Make a barcode",
+      "id": "Buat barcode"
+     }
+    },
+    {
+     "id": "img-icon",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image icon create",
+     "name": {
+      "en": "Make an ICO icon",
+      "id": "Buat ikon ICO"
+     }
+    },
+    {
+     "id": "img-chart",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image chart create",
+     "name": {
+      "en": "Bar, line or pie charts",
+      "id": "Diagram batang, garis, atau lingkaran"
+     }
+    },
+    {
+     "id": "img-color-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image color convert",
+     "name": {
+      "en": "Convert colours: hex, RGB, HSL, CMYK",
+      "id": "Konversi warna: hex, RGB, HSL, CMYK"
+     }
+    },
+    {
+     "id": "img-color-extract",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image color extract",
+     "name": {
+      "en": "The main colours of a picture",
+      "id": "Warna utama sebuah gambar"
+     }
+    },
+    {
      "status": "soon",
      "source": "scope",
      "more": true,
@@ -288,6 +538,16 @@
      "name": {
       "en": "Make a QR code",
       "id": "Buat kode QR"
+     }
+    },
+    {
+     "id": "qr-read",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image qr read",
+     "name": {
+      "en": "Read a QR code",
+      "id": "Baca kode QR"
      }
     },
     {
@@ -364,8 +624,8 @@
     "id": "Pemeriksaan jaringan"
    },
    "line": {
-    "en": "Look at a certificate, a site's headers, DNS and mail records.",
-    "id": "Periksa sertifikat, header situs, DNS, dan catatan email."
+    "en": "Look at a certificate, a site's headers and pages, DNS and mail records.",
+    "id": "Periksa sertifikat, header dan halaman situs, catatan DNS, dan email."
    },
    "tools": [
     {
@@ -419,6 +679,116 @@
      }
     },
     {
+     "id": "net-dns-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "network dns check",
+     "name": {
+      "en": "Name servers and DNSSEC",
+      "id": "Name server dan DNSSEC"
+     }
+    },
+    {
+     "id": "net-domain-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "network domain check",
+     "name": {
+      "en": "Is a domain name free",
+      "id": "Apakah nama domain tersedia"
+     }
+    },
+    {
+     "id": "net-email-read",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "network email read",
+     "name": {
+      "en": "Mail headers and DMARC reports",
+      "id": "Header email dan laporan DMARC"
+     }
+    },
+    {
+     "id": "net-email-test",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "network email test",
+     "name": {
+      "en": "Test a mail server",
+      "id": "Uji server email"
+     }
+    },
+    {
+     "id": "net-ip-list",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "network ip list",
+     "name": {
+      "en": "Devices on a local network",
+      "id": "Perangkat di jaringan lokal"
+     }
+    },
+    {
+     "id": "net-port-list",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "network port list",
+     "name": {
+      "en": "Open ports of a host",
+      "id": "Port terbuka sebuah host"
+     }
+    },
+    {
+     "id": "net-route",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "network route show",
+     "name": {
+      "en": "The route to a host",
+      "id": "Rute ke sebuah host"
+     }
+    },
+    {
+     "id": "web-page-read",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "web page read",
+     "name": {
+      "en": "Read a web page as Markdown",
+      "id": "Baca halaman web sebagai Markdown"
+     }
+    },
+    {
+     "id": "web-page-extract",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "web page extract",
+     "name": {
+      "en": "Links, images and meta data of a page",
+      "id": "Tautan, gambar, dan metadata halaman"
+     }
+    },
+    {
+     "id": "web-page-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "web page check",
+     "name": {
+      "en": "Check a web page",
+      "id": "Periksa halaman web"
+     }
+    },
+    {
+     "id": "web-site-list",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "web site list",
+     "name": {
+      "en": "List the pages of a site",
+      "id": "Daftar halaman sebuah situs"
+     }
+    },
+    {
      "status": "soon",
      "source": "scope",
      "more": true,
@@ -438,8 +808,8 @@
     "id": "Keamanan"
    },
    "line": {
-    "en": "Read a token, or make a UUID or a strong secret, without sending anything anywhere.",
-    "id": "Baca token, atau buat UUID dan secret yang kuat, tanpa mengirim apa pun ke mana pun."
+    "en": "Read a token or a certificate, check a password, or make a UUID or a strong secret, without sending anything anywhere.",
+    "id": "Baca token atau sertifikat, periksa kata sandi, atau buat UUID atau secret yang kuat, tanpa mengirim apa pun ke mana pun."
    },
    "tools": [
     {
@@ -473,6 +843,56 @@
      }
     },
     {
+     "id": "password-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security password check",
+     "name": {
+      "en": "How strong is a password",
+      "id": "Seberapa kuat kata sandi"
+     }
+    },
+    {
+     "id": "password-hash",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security password hash",
+     "name": {
+      "en": "Hash a password",
+      "id": "Buat hash kata sandi"
+     }
+    },
+    {
+     "id": "cert-show",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security certificate show",
+     "name": {
+      "en": "Read a certificate file",
+      "id": "Baca file sertifikat"
+     }
+    },
+    {
+     "id": "cert-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security certificate check",
+     "name": {
+      "en": "Check a certificate file",
+      "id": "Periksa file sertifikat"
+     }
+    },
+    {
+     "id": "cert-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security certificate convert",
+     "name": {
+      "en": "PEM, DER and PKCS#12",
+      "id": "PEM, DER, dan PKCS#12"
+     }
+    },
+    {
      "status": "soon",
      "source": "scope",
      "more": true,
@@ -492,8 +912,8 @@
     "id": "File data"
    },
    "line": {
-    "en": "Tidy, check and convert JSON, CSV and YAML, and encode or decode text.",
-    "id": "Rapikan, periksa, dan konversi JSON, CSV, dan YAML, serta mengodekan atau mendekode teks."
+    "en": "Tidy, check, query and convert JSON, YAML, XML, TOML and CSV; edit text, times and numbers.",
+    "id": "Rapikan, periksa, kueri, dan konversi JSON, YAML, XML, TOML, dan CSV; olah teks, waktu, dan angka."
    },
    "tools": [
     {
@@ -567,6 +987,306 @@
      }
     },
     {
+     "id": "json-show",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data json show",
+     "name": {
+      "en": "The shape of JSON",
+      "id": "Bentuk JSON"
+     }
+    },
+    {
+     "id": "json-query",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data json query",
+     "name": {
+      "en": "Query JSON with JSONPath",
+      "id": "Kueri JSON dengan JSONPath"
+     }
+    },
+    {
+     "id": "json-compare",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data json compare",
+     "name": {
+      "en": "Compare two JSON files",
+      "id": "Bandingkan dua file JSON"
+     }
+    },
+    {
+     "id": "json-create",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data json create",
+     "name": {
+      "en": "JSON that fits a schema",
+      "id": "JSON sesuai schema"
+     }
+    },
+    {
+     "id": "yaml-format",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data yaml format",
+     "name": {
+      "en": "Tidy YAML",
+      "id": "Rapikan YAML"
+     }
+    },
+    {
+     "id": "yaml-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data yaml check",
+     "name": {
+      "en": "Check that YAML is valid",
+      "id": "Periksa apakah YAML valid"
+     }
+    },
+    {
+     "id": "yaml-compare",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data yaml compare",
+     "name": {
+      "en": "Compare two YAML files",
+      "id": "Bandingkan dua file YAML"
+     }
+    },
+    {
+     "id": "xml-format",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data xml format",
+     "name": {
+      "en": "Tidy or minify XML",
+      "id": "Rapikan atau padatkan XML"
+     }
+    },
+    {
+     "id": "xml-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data xml check",
+     "name": {
+      "en": "Check that XML is well formed",
+      "id": "Periksa apakah XML tersusun benar"
+     }
+    },
+    {
+     "id": "xml-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data xml convert",
+     "name": {
+      "en": "XML to JSON or YAML",
+      "id": "XML ke JSON atau YAML"
+     }
+    },
+    {
+     "id": "xml-query",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data xml query",
+     "name": {
+      "en": "Query XML with XPath",
+      "id": "Kueri XML dengan XPath"
+     }
+    },
+    {
+     "id": "toml-format",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data toml format",
+     "name": {
+      "en": "Tidy TOML",
+      "id": "Rapikan TOML"
+     }
+    },
+    {
+     "id": "toml-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data toml check",
+     "name": {
+      "en": "Check that TOML is valid",
+      "id": "Periksa apakah TOML valid"
+     }
+    },
+    {
+     "id": "toml-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data toml convert",
+     "name": {
+      "en": "TOML to JSON or YAML",
+      "id": "TOML ke JSON atau YAML"
+     }
+    },
+    {
+     "id": "csv-format",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data csv format",
+     "name": {
+      "en": "Tidy CSV",
+      "id": "Rapikan CSV"
+     }
+    },
+    {
+     "id": "csv-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data csv check",
+     "name": {
+      "en": "Check CSV, row by row",
+      "id": "Periksa CSV, baris demi baris"
+     }
+    },
+    {
+     "id": "csv-edit",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data csv edit",
+     "name": {
+      "en": "Keep, drop or rename columns",
+      "id": "Simpan, buang, atau ganti nama kolom"
+     }
+    },
+    {
+     "id": "csv-split",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data csv split",
+     "name": {
+      "en": "Split CSV into files of N rows",
+      "id": "Pecah CSV jadi file berisi N baris"
+     }
+    },
+    {
+     "id": "csv-compare",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data csv compare",
+     "name": {
+      "en": "Compare two CSV files",
+      "id": "Bandingkan dua file CSV"
+     }
+    },
+    {
+     "id": "csv-create",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "data csv create",
+     "name": {
+      "en": "CSV rows from a schema",
+      "id": "Baris CSV dari schema"
+     }
+    },
+    {
+     "id": "text-edit",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "text edit",
+     "name": {
+      "en": "Replace, sort or tidy text",
+      "id": "Ganti, urutkan, atau rapikan teks"
+     }
+    },
+    {
+     "id": "text-query",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "text query",
+     "name": {
+      "en": "Find matches of a regular expression",
+      "id": "Cari cocokan regular expression"
+     }
+    },
+    {
+     "id": "text-split",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "text split",
+     "name": {
+      "en": "Cut a long text into parts",
+      "id": "Potong teks panjang jadi beberapa bagian"
+     }
+    },
+    {
+     "id": "text-create",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "text create",
+     "name": {
+      "en": "Lorem ipsum and ULIDs",
+      "id": "Lorem ipsum dan ULID"
+     }
+    },
+    {
+     "id": "time-show",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "time show",
+     "name": {
+      "en": "A time in several zones",
+      "id": "Waktu di beberapa zona"
+     }
+    },
+    {
+     "id": "time-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "time convert",
+     "name": {
+      "en": "Convert a time",
+      "id": "Konversi waktu"
+     }
+    },
+    {
+     "id": "time-compare",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "time compare",
+     "name": {
+      "en": "The difference between two times",
+      "id": "Selisih dua waktu"
+     }
+    },
+    {
+     "id": "cron-show",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "time cron show",
+     "name": {
+      "en": "Read a cron schedule",
+      "id": "Baca jadwal cron"
+     }
+    },
+    {
+     "id": "number-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "number convert",
+     "name": {
+      "en": "Number bases and Roman numerals",
+      "id": "Basis bilangan dan angka Romawi"
+     }
+    },
+    {
+     "id": "unit-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "number unit convert",
+     "name": {
+      "en": "Convert units",
+      "id": "Konversi satuan"
+     }
+    },
+    {
      "status": "soon",
      "source": "scope",
      "more": true,
@@ -586,10 +1306,30 @@
     "id": "Media"
    },
    "line": {
-    "en": "Video and sound files.",
-    "id": "File video dan suara."
+    "en": "Subtitles for video files.",
+    "id": "Subtitle untuk file video."
    },
    "tools": [
+    {
+     "id": "subtitle-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "video subtitle convert",
+     "name": {
+      "en": "Subtitles: SRT and WebVTT",
+      "id": "Subtitle: SRT dan WebVTT"
+     }
+    },
+    {
+     "id": "subtitle-edit",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "video subtitle edit",
+     "name": {
+      "en": "Shift subtitle times",
+      "id": "Geser waktu subtitle"
+     }
+    },
     {
      "status": "soon",
      "source": "scope",

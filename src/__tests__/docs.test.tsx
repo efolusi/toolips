@@ -8,7 +8,7 @@ import sitemap from "~/app/sitemap";
 import { IconSet } from "~/components/icons/IconSet";
 import { CopyButton } from "~/components/docs/CopyButton";
 import { DocsSearch, matchItems, SearchOption, type SearchItem } from "~/components/docs/DocsSearch";
-import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, EXPERIMENTAL, EXPERIMENTAL_FLAGS, EXIT_ERROR_CODES, RUNS } from "~/lib/cli";
+import { BUILT_INS, CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, EXPERIMENTAL, EXPERIMENTAL_FLAGS, EXIT_ERROR_CODES, RUNS } from "~/lib/cli";
 import samples from "~/lib/cli-fixtures/samples.json";
 import schema from "~/lib/cli-fixtures/schema.json";
 import { codeLine, wordChunks } from "~/lib/docs/code-text";
@@ -23,7 +23,7 @@ import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BU
 import { pageMeta, readable, renderPage } from "./site-pages";
 
 // The docs: a page per command made from the command line at a tag, the error codes from the same tag, and guides
-// written by hand in both languages. Expected values come from the release the site names (v1.2.0) as the site already checks it
+// written by hand in both languages. Expected values come from the release the site names (v1.3.0) as the site already checks it
 // (src/lib/cli-fixtures, src/lib/cli.ts), not from the docs code.
 
 const BASE = "https://toolips.efolusi.com";
@@ -75,8 +75,10 @@ describe("the real run on each command page", () => {
       expect(examplePath(ex.command.replace(/^toolips /, "").split(" "), paths), ex.command).toBe(command.path);
       const shown = EXAMPLES.find((e) => !("show" in e && e.show === false) && commandLine(e.args) === ex.command);
       expect(shown, `${ex.command} is not a run of scripts/docs-gen.mjs`).toBeDefined();
-      if (command.type === "network") expect(ex.output, command.path).toBeNull();
+      // A command that reaches the network has no output; `network email read` reads a file, so it has one.
+      if ("network" in shown! && shown.network) expect(ex.output, command.path).toBeNull();
       else expect(ex.output, command.path).toMatch(/\S/);
+      if (command.type === "network" || command.type === "web") expect(ex.output === null, command.path).toBe(command.path !== "network email read");
     }
   });
 
@@ -290,7 +292,7 @@ describe.each(LOCALES)("each docs page as built (%s)", (lang) => {
   it("says no private word: no row number of a work list, no note path, no local path but the one the skill run shows", async () => {
     for (const slug of ["", ...SLUGS]) {
       const text = `${readable(await page(slug, lang))} ${JSON.stringify(await pageMeta(slug ? `/docs/${slug}` : "/docs", lang))}`;
-      expect(text, slug).not.toMatch(/\b[A-Z]\d{2,4}\b(?!-)|\/Users\/(?!you\/)|\bnotes\/(?:personal|business|clients)\//);
+      expect(text, slug).not.toMatch(/(?<!\d{4}-)\b[A-Z]\d{2,4}\b(?!-)|\/Users\/(?!you\/)|\bnotes\/(?:personal|business|clients)\//);
     }
   });
 });
@@ -347,24 +349,30 @@ describe("code in the docs", () => {
   });
 
   /**
-   * The list the released README gives under "Stability": "Experimental in vX.Y.Z: `text encode`, `decode` and
-   * `hash`, ...". A short item shares the leading words of the item before it (`decode` after `text encode` is
-   * `text decode`); a lone group name (`data` in "the `data` commands") names no command.
+   * The list the released README gives under "Stability" for the release the site names: "Experimental in vX.Y.Z:
+   * `data json show`, `query` and ...". A short item shares the leading words of the item before it: the longest
+   * of them that makes a real command or flag of the release (`query` after `data json show` is `data json query`,
+   * `image list` after `document pdf strip` is `document pdf image list`). A lone group name names no command.
    */
   const readmeExperimental = () => {
     const readme = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/readme.md", import.meta.url)), "utf8").replace(/\s+/g, " ");
-    // The sentence names the minor release that added the commands (v1.2.0 still says "Experimental in v1.1.1").
-    const start = readme.search(/Experimental in v\d+\.\d+\.\d+:/);
+    const start = readme.indexOf(`Experimental in ${CHECKED_RELEASE}:`);
     expect(start).toBeGreaterThan(-1);
     const sentence = readme.slice(start, readme.indexOf(". ", start));
+    const real = new Set(REFERENCE.commands.flatMap((c) => [c.path, ...c.flags.map((f) => `${c.path} --${f.name}`)]));
     const items: string[] = [];
     let previous: string[] = [];
     for (const [, item] of sentence.matchAll(/`([^`]+)`/g)) {
       const words = item!.split(" ");
       if (words.length === 1 && (COMMAND_TYPES as readonly string[]).includes(words[0]!)) continue;
-      const full = (COMMAND_TYPES as readonly string[]).includes(words[0]!) ? words : [...previous.slice(0, previous.length - words.length), ...words];
-      items.push(full.join(" "));
-      previous = full;
+      // A full path starts with a command type; any other item takes leading words first (`list` after `snippet exec`
+      // is `snippet list`, not the built-in `list`).
+      const shared = previous.map((_, k) => [...previous.slice(0, previous.length - 1 - k), ...words]);
+      const candidates = (COMMAND_TYPES as readonly string[]).includes(words[0]!) ? [words, ...shared] : [...shared, words];
+      const full = candidates.find((c) => real.has(c.join(" ")));
+      expect(full, item).toBeDefined();
+      items.push(full!.join(" "));
+      previous = full!;
     }
     return items;
   };
@@ -384,7 +392,9 @@ describe("code in the docs", () => {
       expect(marked, command.path).toBe(experimental.includes(command.path));
     }
     const tools = await renderPage("/tools", lang);
-    expect(tools.split(`>${dictionaries[lang].catalog.experimental}</span>`).length - 1).toBe(experimental.length);
+    // snippet and config are about Toolips itself (BUILT_INS): their docs pages carry the mark, the catalog has no row for them
+    const inCatalog = experimental.filter((path) => !(BUILT_INS as readonly string[]).includes(path));
+    expect(tools.split(`>${dictionaries[lang].catalog.experimental}</span>`).length - 1).toBe(inCatalog.length);
   });
 
   it.each(LOCALES)("marks each experimental flag, and only those, in its command's flag table (%s)", async (lang) => {
