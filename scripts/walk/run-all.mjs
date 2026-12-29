@@ -28,7 +28,7 @@ const CHECKS = [
 /** The checks that matter on a touch phone: the phone menu and its targets, no sideways scroll, edges and chips. */
 const TOUCH_CHECKS = ["header-tools-check", "page-width-check", "heading-edge-check", "chip-gap-check"];
 /** The longest one check may run; the whole walk has 50 minutes in CI (ci.yml, browser-checks). */
-const CHECK_TIMEOUT_MS = 15 * 60 * 1000;
+const CHECK_TIMEOUT_MS = 5 * 60 * 1000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const run = (script, args, log, env = {}) => new Promise((resolve) => {

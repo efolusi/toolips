@@ -38,5 +38,8 @@ describe("the checks", () => {
     expect(wait).toContain('{ name: "hover", value: "none" }');
     expect(wait).toContain('{ name: "pointer", value: "coarse" }');
     expect(wait).toContain("TOUCH ? [390] : widths");
+    // a scroll-driven animation (Meridian's table fade) runs as long as its scroller exists: rest counts time-based ones only
+    expect(wait).toContain("a.timeline instanceof DocumentTimeline");
+    expect(runAll).toContain("const CHECK_TIMEOUT_MS = 5 * 60 * 1000;");
   });
 });

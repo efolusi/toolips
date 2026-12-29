@@ -37,8 +37,12 @@ export async function until(send, expression, what, timeout = TIMEOUT_MS) {
 /** Two animation frames: the styles of the last change are applied and painted. */
 export const frames = (send) => until(send, "new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))", "two animation frames");
 
-/** In the page: every finite CSS transition and animation has ended (an endless one never does, so it is left out). */
-export const AT_REST = `document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getComputedTiming().endTime === Infinity)`;
+/**
+ * In the page: every time-based CSS transition and animation that ends has ended. Left out: an endless one, and a
+ * scroll-driven one (Meridian's table fade, `animation-timeline: scroll()`), which stays "running" as long as its
+ * scroller exists and moves only when the page scrolls, never with time.
+ */
+export const AT_REST = `document.getAnimations().every((a) => !(a.timeline instanceof DocumentTimeline) || a.playState !== "running" || a.effect?.getComputedTiming().endTime === Infinity)`;
 
 /** The page has come to rest after a change: two frames, no transition running, two frames. */
 export async function settled(send) {

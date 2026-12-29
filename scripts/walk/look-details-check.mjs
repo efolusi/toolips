@@ -131,11 +131,11 @@ for (const w of widths) {
 
       // 5. lone (the catalog is on this page)
       const lone = await evaluate(async () => {
-        // the filter's change has come to rest: two frames, every finite transition ended, two frames (wait.mjs)
+        // the filter's change has come to rest: two frames, every finite time-based transition ended, two frames (wait.mjs)
         const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const rest = async () => {
           await frames();
-          await Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => null)));
+          await Promise.all(document.getAnimations().filter((a) => a.timeline instanceof DocumentTimeline && a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => null)));
           await frames();
         };
         const grid = document.querySelector(".cat-grid");
