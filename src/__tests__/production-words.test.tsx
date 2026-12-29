@@ -61,7 +61,7 @@ describe.each(LOCALES)("the words of every page (%s)", (lang) => {
 // browser, backup, restore, offline, database, plugin, invoice. So no Indonesian page holds the formal words for them.
 // "map" counts only as a whole word; "pulihkan" counts in every form (pulihkan, dipulihkan, memulihkan, whose p drops), "pemulihan" does not.
 const FORMAL_ID = /berkas|\bmap\b|peramban|cadangan|(?:pu|memu)lihkan|luring|basis data|pengaya|faktur/i;
-// The Toolips part of the legal text changes only in the next legal version, with the owner's yes. Until then these
+// The Toolips part of the legal text changes only in the next legal version, by a separate decision. Until then these
 // phrases of it keep their words; each must still be in the legal text, so the list fails once the text changes.
 const LEGAL_WAITS = [
   "dan map skill",
