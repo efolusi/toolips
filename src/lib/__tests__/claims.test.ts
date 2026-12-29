@@ -163,3 +163,23 @@ describe("the counts and lists a page shows add up", () => {
     }
   });
 });
+
+// The person tier: every sentence that names NEEDS_PERSON for the whole-computer install says what is checked and
+// what is not told apart, in the words of the command line's `agent skill install --help` (from the release after
+// v1.4.0; the fixture of v1.4.0 does not hold them yet).
+describe("the person tier", () => {
+  const sources = flat(read("../words.ts") + read("../docs/guides.ts"));
+  const pairs: [string, string][] = [
+    ["Toolips counts its caller as a person only when standard input is a terminal, no agent variable it knows is set, and no agent program it knows runs above it.", "A program that gives itself a terminal and controls its own environment is not told apart from a person: Toolips asks for no password or fingerprint."],
+    ["Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya.", "Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari."],
+  ];
+  it("says which callers it stops and which it cannot tell apart, in English and Indonesian", () => {
+    for (const [check, limit] of pairs) {
+      expect(sources.split(check).length - 1, check).toBe(3);
+      expect(sources.split(limit).length - 1, limit).toBe(3);
+    }
+  });
+  it("no sentence says only a person may run it", () => {
+    expect(sources).not.toMatch(/only a person may (run|install)|something only a person|hanya orang yang boleh|hanya boleh dijalankan orang/i);
+  });
+});

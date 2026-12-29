@@ -93,8 +93,8 @@ export const WORDS = {
       ask: w("Make a.pdf and b.pdf one file, then strip the location from photo.jpg.", "Gabungkan a.pdf dan b.pdf, lalu hapus lokasi di photo.jpg."),
       confirm: w("Install the Toolips skill for every project?", "Pasang skill Toolips untuk semua proyek?"),
       confirmBody: w(
-        "An agent gets NEEDS_PERSON here. The install for the whole computer is yours to run.",
-        "Agen mendapat NEEDS_PERSON di sini. Pemasangan untuk seluruh komputer adalah keputusan Anda.",
+        "An agent that Toolips recognises, or a run without a terminal, gets NEEDS_PERSON here. The install for the whole computer is yours to run.",
+        "Agen yang dikenali Toolips, atau proses tanpa terminal, mendapat NEEDS_PERSON di sini. Pemasangan untuk seluruh komputer adalah keputusan Anda.",
       ),
       ran: w("Run by you", "Dijalankan oleh Anda"),
     },
@@ -159,8 +159,8 @@ export const WORDS = {
     sameCmd: w("same command", "perintah sama"),
     skillH: w("Teach your agent once", "Ajari agen Anda sekali"),
     skillBody: w(
-      "`toolips agent skill install` writes one skill file for {agents} and sends nothing. Installing for the whole computer takes a person: an agent that tries gets `NEEDS_PERSON`. It may still install into its own folder with `--project`.",
-      "`toolips agent skill install` menulis satu file skill untuk {agents} tanpa mengirim apa pun. Pemasangan untuk seluruh komputer butuh orang: agen yang mencoba mendapat `NEEDS_PERSON`. Agen tetap boleh memasangnya di foldernya sendiri dengan `--project`.",
+      "`toolips agent skill install` writes one skill file for {agents} and sends nothing. Installing for the whole computer is for a person. Toolips counts its caller as a person only when standard input is a terminal, no agent variable it knows is set, and no agent program it knows runs above it. Any other caller gets `NEEDS_PERSON`. A program that gives itself a terminal and controls its own environment is not told apart from a person: Toolips asks for no password or fingerprint. It may still install into its own folder with `--project`.",
+      "`toolips agent skill install` menulis satu file skill untuk {agents} tanpa mengirim apa pun. Pemasangan untuk seluruh komputer adalah untuk orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON`. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari. Agen tetap boleh memasangnya di foldernya sendiri dengan `--project`.",
     ),
     mxH: w("The same rules in six command groups", "Aturan yang sama di enam kelompok perintah"),
     mxLead: w(
@@ -490,8 +490,8 @@ export const WORDS = {
           "Tingkat `confirm` di `toolips schema`: perintah ini bisa bertanya dulu sebelum lanjut. Orang menjawab y. Agen mendapat `CONFIRM_REQUIRED` (exit 6) dan sebaiknya bertanya kepada Anda; `--yes` menjawab pertanyaan itu, dan Toolips tidak bisa tahu apakah Anda atau agen yang menambahkannya.",
         ),
         person: w(
-          "Tier `person` in `toolips schema`: only a person may run it for the whole computer. An agent gets `NEEDS_PERSON` (exit 6), and `--yes` does not lift it.",
-          "Tingkat `person` di `toolips schema`: hanya orang yang boleh menjalankannya untuk seluruh komputer. Agen mendapat `NEEDS_PERSON` (exit 6), dan `--yes` tidak membukanya.",
+          "Tier `person` in `toolips schema`: for the whole computer it is for a person. Toolips counts its caller as a person only when standard input is a terminal, no agent variable it knows is set, and no agent program it knows runs above it. Any other caller gets `NEEDS_PERSON` (exit 6), and `--yes` does not lift it. A program that gives itself a terminal and controls its own environment is not told apart from a person: Toolips asks for no password or fingerprint.",
+          "Tingkat `person` di `toolips schema`: untuk seluruh komputer, perintah ini untuk orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON` (exit 6), dan `--yes` tidak membukanya. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari.",
         ),
       },
       runH: w("A real run", "Hasil nyata"),

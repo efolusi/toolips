@@ -508,7 +508,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           id: "rules",
           h: "What an agent may do",
           blocks: [
-            { p: "Only a person may install for the whole computer. An agent gets `NEEDS_PERSON` (exit 6) and should ask you." },
+            { p: "Installing for the whole computer is for a person. Toolips counts its caller as a person only when standard input is a terminal, no agent variable it knows is set, and no agent program it knows runs above it. Any other caller gets `NEEDS_PERSON` (exit 6) and should ask you. A program that gives itself a terminal and controls its own environment is not told apart from a person: Toolips asks for no password or fingerprint." },
             {
               p: "Before some steps, such as an engine download, a scan of another host or replacing more than three files, Toolips asks first. An agent gets `CONFIRM_REQUIRED` (exit 6) and should ask you. `--yes` answers the question, and Toolips cannot tell whether you or the agent added it: the skill tells the agent to add it only after you agreed.",
             },
@@ -542,7 +542,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           id: "rules",
           h: "Yang boleh dilakukan agen",
           blocks: [
-            { p: "Hanya orang yang boleh memasang untuk seluruh komputer. Agen mendapat `NEEDS_PERSON` (exit 6) dan sebaiknya bertanya kepada Anda." },
+            { p: "Pemasangan untuk seluruh komputer adalah untuk orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON` (exit 6) dan sebaiknya bertanya kepada Anda. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari." },
             {
               p: "Sebelum beberapa langkah, seperti mengunduh engine, memindai host lain, atau mengganti lebih dari tiga file, Toolips bertanya dulu. Agen mendapat `CONFIRM_REQUIRED` (exit 6) dan sebaiknya bertanya kepada Anda. `--yes` menjawab pertanyaan itu, dan Toolips tidak bisa tahu apakah Anda atau agen yang menambahkannya: skill meminta agen menambahkannya hanya setelah Anda setuju.",
             },
@@ -575,7 +575,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
                 "`INPUT_NOT_FOUND`: check the file name and the folder you are in",
                 "`PDF_PASSWORD_WRONG`: the PDF needs a password. Use `document pdf decrypt` with `--password-file`",
                 "`HOST_TIMEOUT`: the host did not answer in time. Try again, or add `--timeout` to a TLS, DNS, mail or certificate log check",
-                "`NEEDS_PERSON`: an agent asked for something only a person may run. Run it yourself",
+                "`NEEDS_PERSON`: a caller Toolips does not count as a person (a recognised agent, or a run without a terminal) asked for a step that is for a person. Run it yourself",
               ],
             },
           ],
@@ -613,7 +613,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
                 "`INPUT_NOT_FOUND`: periksa nama file dan folder tempat Anda berada",
                 "`PDF_PASSWORD_WRONG`: PDF itu perlu kata sandi. Pakai `document pdf decrypt` dengan `--password-file`",
                 "`HOST_TIMEOUT`: host tidak menjawab tepat waktu. Coba lagi, atau tambahkan `--timeout` pada pemeriksaan TLS, DNS, email, atau log sertifikat",
-                "`NEEDS_PERSON`: agen meminta sesuatu yang hanya boleh dijalankan orang. Jalankan sendiri",
+                "`NEEDS_PERSON`: pemanggil yang tidak dianggap orang oleh Toolips (agen yang dikenali, atau proses tanpa terminal) meminta langkah yang untuk orang. Jalankan sendiri",
               ],
             },
           ],
