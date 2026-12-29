@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import robots from "~/app/robots";
+import { GET as robots } from "~/app/robots.txt/route";
 import sitemap, { SITEMAP_PAGES } from "~/app/sitemap";
 import { LOCALES } from "~/lib/i18n";
 import { NOT_FOUND_PAGE } from "~/lib/routes.mjs";
@@ -60,9 +60,9 @@ describe("the sitemap", () => {
     }
   });
 
-  it("is named by robots.txt, which closes nothing public", () => {
-    const r = robots();
-    expect(r.sitemap).toBe(`${BASE}/sitemap.xml`);
-    expect(r.rules).toEqual([{ userAgent: "*", allow: "/", disallow: ["/_global-error", "/healthz"] }]);
+  it("is named by robots.txt, which closes nothing public", async () => {
+    const text = await robots().text();
+    expect(text).toContain(`Sitemap: ${BASE}/sitemap.xml`);
+    expect(text.match(/^Disallow: .+$/gm)?.every((line) => line === "Disallow: /_global-error" || line === "Disallow: /healthz")).toBe(true);
   });
 });

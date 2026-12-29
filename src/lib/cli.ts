@@ -11,16 +11,16 @@ import { RELEASES_URL } from "./addresses";
 import schema from "./cli-fixtures/schema.json";
 
 /** The release whose README, `schema` and `--help` the site was checked against. */
-export const CHECKED_RELEASE = "v1.2.0";
+export const CHECKED_RELEASE = "v1.3.0";
 
 /**
  * The commit of that release in sgnd/toolips. CI checks the released binary by its checksum, and a test keeps this
  * in step with the commit named in ci.yml.
  */
-export const CHECKED_COMMIT = "93a9241861449dd56268bb68850c386c1da1818e";
+export const CHECKED_COMMIT = "47df2558972e4e8e65186e41e18b8a64e267bfb7";
 
 /** The SHA-256 of `toolips_linux_amd64.tar.gz` of that release, from its checksums.txt. CI checks it. */
-export const LINUX_ARCHIVE_SHA256 = "a8abc0b57ec1f70c94e806d357250de0f8fcf63c8de6bcdcf6c8f13da6504072";
+export const LINUX_ARCHIVE_SHA256 = "77c0a14ea8d4e1c617ee33d37ad78a5e2dc990e92cea90221a82ab200fad858a";
 
 /** The licence of the command line (README and LICENSE of the checked release). */
 export const LICENSE_NAME = "AGPL-3.0";
@@ -41,7 +41,7 @@ export const INSTALL_LINE = "curl -fsSL https://raw.githubusercontent.com/sgnd/t
 export const SCOOP_LINES = ["scoop bucket add sgnd https://github.com/sgnd/scoop-bucket", "scoop install sgnd/toolips"] as const;
 
 /** The two lines of the README's Uninstall section. */
-export const UNINSTALL_LINES = ["rm -f /usr/local/bin/toolips ~/.local/bin/toolips", "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips"] as const;
+export const UNINSTALL_LINES = ["rm -f /usr/local/bin/toolips ~/.local/bin/toolips", "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips", 'rm -rf ~/.config/toolips "$HOME/Library/Application Support/toolips"'] as const;
 
 /** The six archives of the release, by the system the site names them for. */
 export const ARCHIVES = [
@@ -62,8 +62,23 @@ export type SchemaCommand = {
 /** Every command of the checked release, as `toolips schema` lists it. */
 export const COMMANDS: readonly SchemaCommand[] = schema.data.commands as SchemaCommand[];
 
-/** The built-in commands every command line has: they are not tools. */
-export const BUILT_INS = ["list", "schema", "version"] as const;
+/** The commands about Toolips itself: the built-ins every command line has, its settings and its saved snippets. They
+    are not tools: the docs list them, the catalog and the tools table do not. */
+export const BUILT_INS = [
+  "list",
+  "schema",
+  "version",
+  "config get",
+  "config set",
+  "config show",
+  "snippet create",
+  "snippet edit",
+  "snippet exec",
+  "snippet list",
+  "snippet remove",
+  "snippet rename",
+  "snippet show",
+] as const;
 
 /** The command that teaches an AI agent; a command of the release, shown in the agent section rather than the catalog. */
 export const AGENT_COMMAND = "agent skill install";
@@ -118,7 +133,7 @@ export const RUNS = {
     ["o", "  },"],
     ["o", '  "meta": {'],
     ["o", '    "contract": 2,'],
-    ["o", '    "version": "v1.2.0",'],
+    ["o", '    "version": "v1.3.0",'],
     ["o", '    "duration_ms": 0'],
     ["o", "  }"],
     ["o", "}"],
@@ -173,28 +188,12 @@ export const SAMPLE_QR = { src: "/samples/toolips-qr.png", width: 296, height: 2
 export const EXIT_ERROR_CODES: readonly (readonly string[])[] = [
   [],
   ["READ_FAILED", "WRITE_FAILED", "HASH_MISMATCH", "CANCELLED", "COMMAND_FAILED"],
-  [
-    "USAGE",
-    "PDF_INVALID",
-    "PDF_TOO_LARGE",
-    "IMAGE_INVALID",
-    "FORMAT_UNSUPPORTED",
-    "QR_TOO_LONG",
-    "JWT_INVALID",
-    "SUM_FILE_INVALID",
-    "ENCODING_INVALID",
-    "INPUT_TOO_LARGE",
-    "JSON_INVALID",
-    "YAML_INVALID",
-    "CSV_INVALID",
-    "DATA_TOO_COMPLEX",
-    "DATA_UNSUPPORTED",
-  ],
-  ["INPUT_NOT_FOUND", "DOMAIN_NOT_FOUND"],
-  ["HOST_UNREACHABLE", "TLS_FAILED", "PDF_PASSWORD_WRONG"],
-  ["HTTP_DENIED"],
+  ["USAGE", "PDF_INVALID", "PDF_TOO_LARGE", "IMAGE_INVALID", "FORMAT_UNSUPPORTED", "QR_TOO_LONG", "JWT_INVALID", "SUM_FILE_INVALID", "ENCODING_INVALID", "INPUT_TOO_LARGE", "JSON_INVALID", "YAML_INVALID", "CSV_INVALID", "XML_INVALID", "TOML_INVALID", "DATA_TOO_COMPLEX", "DATA_UNSUPPORTED", "SUBTITLE_INVALID", "CERTIFICATE_INVALID", "CERTIFICATE_CHECK_FAILED", "CERTIFICATE_KEY_MISMATCH", "PASSWORD_HASH_INVALID", "PDF_SIGNATURE_INVALID"],
+  ["INPUT_NOT_FOUND", "DOMAIN_NOT_FOUND", "ENGINE_MISSING"],
+  ["HOST_UNREACHABLE", "TLS_FAILED", "PDF_PASSWORD_WRONG", "PASSWORD_WRONG"],
+  ["HTTP_DENIED", "SMTP_FAILED"],
   ["NEEDS_PERSON", "CONFIRM_REQUIRED"],
-  ["HOST_TIMEOUT"],
+  ["HOST_TIMEOUT", "QUERY_TIMEOUT"],
   ["OUTPUT_EXISTS"],
 ];
 
@@ -203,20 +202,94 @@ export const EXIT_ERROR_CODES: readonly (readonly string[])[] = [
  * v1.0.0 may still change in the next minor release). The site marks them on the catalog and on their docs page.
  */
 export const EXPERIMENTAL: readonly string[] = [
-  "text encode",
-  "text decode",
-  "text hash",
-  "security secret create",
-  "security uuid create",
-  "data json format",
-  "data json check",
-  "data json convert",
-  "data yaml convert",
-  "data csv convert",
+  "data json show",
+  "data json query",
+  "data json compare",
+  "data json create",
+  "data yaml format",
+  "data yaml check",
+  "data yaml compare",
+  "data xml format",
+  "data xml check",
+  "data xml convert",
+  "data xml query",
+  "data toml format",
+  "data toml check",
+  "data toml convert",
+  "text edit",
+  "text query",
+  "text split",
+  "text create",
+  "video subtitle convert",
+  "video subtitle edit",
+  "time show",
+  "time convert",
+  "time compare",
+  "time cron show",
+  "number convert",
+  "number unit convert",
+  "data csv format",
+  "data csv check",
+  "data csv edit",
+  "data csv split",
+  "data csv compare",
+  "data csv create",
+  "security password check",
+  "security password hash",
+  "security certificate show",
+  "security certificate check",
+  "security certificate convert",
+  "document pdf check",
+  "document pdf resize",
+  "document pdf crop",
+  "document pdf strip",
+  "document pdf image list",
+  "document pdf bookmark list",
+  "document pdf bookmark edit",
+  "document pdf attachment list",
+  "document pdf attachment extract",
+  "document pdf form show",
+  "document pdf form edit",
+  "network dns check",
+  "network domain check",
+  "network ip list",
+  "network port list",
+  "network route show",
+  "network email read",
+  "network email test",
+  "web page read",
+  "web page extract",
+  "web page check",
+  "web site list",
+  "image compare",
+  "image qr read",
+  "image barcode create",
+  "image icon create",
+  "image chart create",
+  "image color convert",
+  "image color extract",
+  "document markdown convert",
+  "document markdown format",
+  "document html read",
+  "document html convert",
+  "document html format",
+  "document mail read",
+  "document mail extract",
+  "document ebook read",
+  "snippet create",
+  "snippet edit",
+  "snippet exec",
+  "snippet list",
+  "snippet show",
+  "snippet rename",
+  "snippet remove",
+  "config get",
+  "config set",
+  "config show",
 ];
 
 /** The flags that are experimental on a command that is not (the same README section). The docs mark them in the flag table. */
-export const EXPERIMENTAL_FLAGS: readonly string[] = ["file hash --key-file"];
+export const EXPERIMENTAL_FLAGS: readonly string[] = [];
 
 /** The command types, in the order the docs list them. */
-export const COMMAND_TYPES = ["document", "image", "file", "data", "text", "network", "security", "agent"] as const;
+export const COMMAND_TYPES = ["document", "image", "file", "data", "text", "time", "number", "video", "network", "web", "security", "agent", "snippet", "config"] as const;

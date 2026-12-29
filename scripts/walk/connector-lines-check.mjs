@@ -15,6 +15,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { navigate } from "./wait.mjs";
 
 const [base, port, site = join(dirname(fileURLToPath(import.meta.url)), "..", "..")] = process.argv.slice(2);
 if (!base || !port) { console.error("usage: node connector-lines-check.mjs <base url> <devtools port> [site checkout]"); process.exit(2); }
@@ -51,7 +52,6 @@ for (const [name, svg] of Object.entries(art)) {
 }
 
 // 2. the pages, in the browser
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
@@ -120,8 +120,7 @@ for (const theme of themes) {
   for (const w of widths) {
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
     for (const p of pages) {
-      await send("Page.navigate", { url: base + p });
-      await sleep(2500);
+      await navigate(send, base + p);
       const r = await send("Runtime.evaluate", { expression: `JSON.stringify((${probe.toString()})())`, returnByValue: true });
       if (!r?.result?.value) { report(false, `${theme} ${w}px ${p}: the page did not answer`); continue; }
       for (const c of JSON.parse(r.result.value)) report(c.ok, `${theme} ${w}px ${p}: ${c.text}`);

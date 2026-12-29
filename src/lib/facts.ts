@@ -29,7 +29,9 @@ export const EXIT_CODES = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 /** The commands of one type, in the catalog's order, without the type: `pdf merge` for `document pdf merge`. */
 export function groupCommands(type: (typeof COMMAND_TYPES)[number]): string[] {
-  const paths = type === "agent" ? [AGENT_COMMAND] : AVAILABLE_TOOLS.map((tool) => tool.cmd!).filter((cmd) => cmd.startsWith(`${type} `));
+  if (type === "agent") return [AGENT_COMMAND.slice(type.length + 1)];
+  // snippet and config are about Toolips itself, not tools of the catalog: their commands come from the release.
+  const paths = type === "snippet" || type === "config" ? COMMANDS.filter((c) => c.type === type).map((c) => c.path) : AVAILABLE_TOOLS.map((tool) => tool.cmd!).filter((cmd) => cmd.startsWith(`${type} `));
   return paths.map((path) => path.slice(type.length + 1));
 }
 

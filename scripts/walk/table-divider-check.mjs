@@ -7,12 +7,12 @@
 // highlighted column or a row under the pointer) it is drawn, and its contrast on that background is at least the
 // contrast of the plain divider on a plain cell in the same table (efolusi/meridian#580). Prints one line per table and
 // exits 1 on a fault. The docs pages are taken from the links of /en/docs and /id/docs.
+import { navigate, settled } from "./wait.mjs";
 const [base, port] = process.argv.slice(2);
 if (!base || !port) { console.error("usage: node table-divider-check.mjs <base url> <devtools port>"); process.exit(2); }
 const fixed = ["/en", "/id", "/en/compare", "/id/compare", "/en/tools", "/id/tools", "/en/pricing", "/id/pricing", "/en/privacy", "/id/privacy", "/en/terms", "/id/terms", "/en/data-deletion", "/id/data-deletion"];
 const widths = [390, 1440];
 const themes = ["light", "dark"];
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
@@ -71,8 +71,7 @@ const measure = `(() => {
 
 const pages = [...fixed];
 for (const lang of ["en", "id"]) {
-  await send("Page.navigate", { url: `${base}/${lang}/docs` });
-  await sleep(2500);
+  await navigate(send, `${base}/${lang}/docs`);
   const links = await evaluate(`JSON.stringify([...new Set([...document.querySelectorAll('a[href^="/${lang}/docs/"]')].map((a) => a.getAttribute("href").split("#")[0]))])`);
   pages.push(`/${lang}/docs`, ...JSON.parse(links || "[]"));
 }
@@ -83,8 +82,7 @@ for (const theme of themes) {
   for (const w of widths) {
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 600 });
     for (const p of [...new Set(pages)]) {
-      await send("Page.navigate", { url: base + p });
-      await sleep(2000);
+      await navigate(send, base + p);
       await evaluate(`document.documentElement.setAttribute("data-theme", "${theme}")`);
       const states = [["rest", null]];
       const count = await evaluate(`document.querySelectorAll("table").length`);
@@ -96,7 +94,7 @@ for (const theme of themes) {
           if (!box) continue;
           const { x, y } = JSON.parse(box);
           await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
-          await sleep(300);
+          await settled(send);
         }
         const all = JSON.parse(await evaluate(`JSON.stringify(${measure})`));
         const list = state === "hover" ? [all[k]] : all;

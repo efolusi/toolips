@@ -12,12 +12,12 @@
 // Equal means within 1 px. Prints one line per check and exits 1 on a fault. Reduced motion is emulated, so no
 // entrance transform moves a box while it is measured.
 import { decodePng } from "./png.mjs";
+import { navigate, settled } from "./wait.mjs";
 const [base, port] = process.argv.slice(2);
 const widths = [390, 1440];
 const themes = ["light", "dark"];
 const langs = ["en", "id"];
 let bad = 0;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
@@ -39,10 +39,9 @@ const report = (ok, name, where, detail) => {
 const near = (a, b) => Math.abs(a - b) <= 1;
 
 async function open(path, theme) {
-  await send("Page.navigate", { url: base + path });
-  await sleep(2500);
+  await navigate(send, base + path);
   await evaluate((t) => { document.documentElement.setAttribute("data-theme", t); }, theme);
-  await sleep(200);
+  await settled(send);
 }
 
 await send("Page.enable");
@@ -84,7 +83,7 @@ for (const w of widths) {
       if (!row) report(false, "hover", where, "no shown row with an Experimental tag");
       else {
         await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: row.x, y: row.y });
-        await sleep(300);
+        await settled(send);
         const h = await evaluate(() => {
           const a = document.querySelector(".cat-item a:hover");
           if (!a || !a.querySelector(".cat-flag")) return { error: "the row is not under the pointer" };
@@ -132,6 +131,13 @@ for (const w of widths) {
 
       // 5. lone (the catalog is on this page)
       const lone = await evaluate(async () => {
+        // the filter's change has come to rest: two frames, every finite time-based transition ended, two frames (wait.mjs)
+        const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const rest = async () => {
+          await frames();
+          await Promise.all(document.getAnimations().filter((a) => a.timeline instanceof DocumentTimeline && a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => null)));
+          await frames();
+        };
         const grid = document.querySelector(".cat-grid");
         const track = () => {
           const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length, gap = parseFloat(getComputedStyle(grid).columnGap);
@@ -141,11 +147,11 @@ for (const w of widths) {
         const out = { track: track(), full: Math.max(...full) - Math.min(...full), alone: [] };
         for (const chip of [...document.querySelectorAll(".cat-kind")]) {
           chip.click();
-          await new Promise((r) => setTimeout(r, 300));
+          await rest();
           const shown = [...grid.querySelectorAll(".cat-cell")].filter((c) => !c.hidden);
           if (shown.length === 1) out.alone.push([shown[0].dataset.kind, shown[0].getBoundingClientRect().width]);
           chip.click();
-          await new Promise((r) => setTimeout(r, 300));
+          await rest();
         }
         return out;
       });

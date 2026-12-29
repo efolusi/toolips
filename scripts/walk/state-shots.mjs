@@ -2,6 +2,7 @@
 // Usage: node state-shots.mjs <base url> <devtools port of the Chrome that chrome.mjs starts> <out folder>
 // Each shot: a path, a width, a colour scheme, and an optional action before the picture.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { navigate, settled } from "./wait.mjs";
 const [base, port, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
@@ -11,7 +12,6 @@ let id = 0;
 const pending = new Map();
 ws.addEventListener("message", (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); } });
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const evaluate = async (expression) => (await send("Runtime.evaluate", { expression, returnByValue: true })).result?.value;
 await send("Page.enable");
 
@@ -40,14 +40,13 @@ const shots = [
 for (const s of shots) {
   await send("Emulation.setDeviceMetricsOverride", { width: s.w, height: 900, deviceScaleFactor: 2, mobile: s.w < 600 });
   await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: s.scheme }] });
-  await send("Page.navigate", { url: base + s.path });
-  await sleep(3000);
+  await navigate(send, base + s.path);
   let note = "at rest";
   if (s.hover) {
     const c = await centre(s.hover);
-    if (c) { await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: c.x, y: c.y }); await sleep(400); note = "hover"; } else note = "hover target not found";
+    if (c) { await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: c.x, y: c.y }); await settled(send); note = "hover"; } else note = "hover target not found";
   }
-  if (s.scrollTo) { const c = await centre(s.scrollTo); note = c ? "scrolled to" : "target not found"; await sleep(300); }
+  if (s.scrollTo) { const c = await centre(s.scrollTo); note = c ? "scrolled to" : "target not found"; await settled(send); }
   if (s.focus) {
     // Keyboard focus: Tab until the field holds focus, so :focus-visible applies as for a keyboard user.
     let ok = false;
@@ -56,12 +55,12 @@ for (const s of shots) {
       await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
       ok = await evaluate(`document.activeElement && document.activeElement.matches(${JSON.stringify(s.focus)})`);
     }
-    await sleep(300);
+    await settled(send);
     note = ok ? "keyboard focus" : "focus target not reached";
   }
   if (s.click) {
     const c = await centre(s.click);
-    if (c) { for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: c.x, y: c.y, button: "left", clickCount: 1 }); await sleep(500); note = "menu open"; } else note = "menu button not found";
+    if (c) { for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: c.x, y: c.y, button: "left", clickCount: 1 }); await settled(send); note = "menu open"; } else note = "menu button not found";
   }
   const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!s.full });
   writeFileSync(`${out}/${s.name}.png`, Buffer.from(shot.data, "base64"));

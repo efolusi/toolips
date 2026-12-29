@@ -38,8 +38,8 @@ const EXIT_NAMES = {
 
 /**
  * One example per command, run in this order in one private folder at a terminal, as a person sees it. The input
- * files are the fixtures of the CLI's own end-to-end check at the tag (scripts/e2e/testdata: photo.png, token.jwt);
- * the rest are made by earlier runs. `show: false` makes an input the page does not show. A command that also has a
+ * files are the fixtures of the CLI's own end-to-end check at the tag (scripts/e2e/testdata: photo.png, token.jwt,
+ * book.epub, dmarc.xml, message.eml) and INPUTS below; the rest are made by earlier runs. `show: false` makes an input the page does not show. A command that also has a
  * run in src/lib/cli-fixtures/samples.json uses that run's command, so the two agree (a test compares them).
  * Network commands are never run here, so the generator reaches no host: their page shows the command and says it
  * has no output. `env` adds to the environment (the skill's dry run names the home folder as the site shows it).
@@ -83,6 +83,81 @@ export const EXAMPLES = [
   { args: ["data", "json", "convert", "data.json", "--to", "data.yaml"] },
   { args: ["data", "yaml", "convert", "data.yaml", "--to", "data-again.json"] },
   { args: ["data", "csv", "convert", "data.csv", "--to", "data-csv.json"] },
+  { args: ["data", "json", "show", "data.json"] },
+  { args: ["data", "json", "query", "$.name", "data.json"] },
+  { args: ["data", "json", "compare", "data.json", "other.json"] },
+  { args: ["data", "json", "create", "schema.json", "--count", "2", "--seed", "1"] },
+  { show: false, args: ["data", "json", "convert", "other.json", "--to", "other.yaml"] },
+  { args: ["data", "yaml", "format", "data.yaml"] },
+  { args: ["data", "yaml", "check", "data.yaml"] },
+  { args: ["data", "yaml", "compare", "data.yaml", "other.yaml"] },
+  { args: ["data", "xml", "format", "books.xml"] },
+  { args: ["data", "xml", "check", "books.xml"] },
+  { args: ["data", "xml", "convert", "books.xml", "--to", "books.json"] },
+  { args: ["data", "xml", "query", "//book/title", "books.xml"] },
+  { args: ["data", "toml", "format", "app.toml"] },
+  { args: ["data", "toml", "check", "app.toml"] },
+  { args: ["data", "toml", "convert", "app.toml", "--to", "app.json"] },
+  { args: ["data", "csv", "format", "data.csv"] },
+  { args: ["data", "csv", "check", "data.csv"] },
+  { args: ["data", "csv", "edit", "data.csv", "--rename", "city=town", "--to", "edited.csv"] },
+  { args: ["data", "csv", "split", "data.csv", "--rows", "1", "--to-dir", "rows"] },
+  { args: ["data", "csv", "compare", "data.csv", "edited.csv"] },
+  { args: ["data", "csv", "create", "schema.json", "--count", "2", "--seed", "1"] },
+  { args: ["text", "edit", "hello world", "--replace", "o", "--with", "0"] },
+  { args: ["text", "query", "o", "hello world"] },
+  { args: ["text", "split", "--file", "notes.md", "--headings"] },
+  { args: ["text", "create", "lorem", "--words", "8"] },
+  { args: ["document", "pdf", "check", "four.pdf"] },
+  { args: ["document", "pdf", "resize", "four.pdf", "--paper", "A4", "--to", "a4.pdf"] },
+  { args: ["document", "pdf", "crop", "four.pdf", "--margin", "10", "--to", "cropped.pdf"] },
+  { args: ["document", "pdf", "strip", "four.pdf", "--to", "stripped.pdf"] },
+  { args: ["document", "pdf", "image", "list", "four.pdf"] },
+  { args: ["document", "pdf", "bookmark", "edit", "four.pdf", "--from", "bookmarks.json", "--to", "marked.pdf"] },
+  { args: ["document", "pdf", "bookmark", "list", "marked.pdf"] },
+  { args: ["document", "pdf", "attachment", "list", "four.pdf"] },
+  { args: ["document", "pdf", "attachment", "extract", "four.pdf", "--to-dir", "attachments"] },
+  { args: ["document", "pdf", "form", "show", "form.pdf"] },
+  { args: ["document", "pdf", "form", "edit", "form.pdf", "--from", "form.json", "--to", "filled.pdf"] },
+  { args: ["document", "markdown", "format", "notes.md"] },
+  { args: ["document", "markdown", "convert", "notes.md", "--to", "notes.html"] },
+  { args: ["document", "html", "read", "notes.html"] },
+  { args: ["document", "html", "format", "notes.html"] },
+  { args: ["document", "html", "convert", "notes.html", "--to", "notes-again.md"] },
+  { args: ["document", "mail", "read", "message.eml"] },
+  { args: ["document", "mail", "extract", "message.eml", "--to-dir", "mail"] },
+  { args: ["document", "ebook", "read", "book.epub"] },
+  { args: ["image", "compare", "photo.png", "gray.png"] },
+  { args: ["image", "qr", "read", "toolips.png"] },
+  { args: ["image", "barcode", "create", "TOOLIPS-1", "--to", "barcode.png"] },
+  { args: ["image", "icon", "create", "photo.png", "--to", "icon.ico"] },
+  { args: ["image", "chart", "create", "sales.csv", "--to", "chart.svg"] },
+  { args: ["image", "color", "convert", "#3366cc"] },
+  { args: ["image", "color", "extract", "photo.png", "--colors", "3"] },
+  { args: ["video", "subtitle", "convert", "talk.srt", "--to", "talk.vtt"] },
+  { args: ["video", "subtitle", "edit", "talk.srt", "--shift", "2s", "--to", "later.srt"] },
+  { args: ["time", "show", "2026-12-29T10:00:00Z", "--zone", "Asia/Jakarta"] },
+  { args: ["time", "convert", "2026-12-29T10:00:00Z", "--zone", "Asia/Jakarta"] },
+  { args: ["time", "compare", "2026-01-01", "2026-12-29", "--in", "UTC"] },
+  { args: ["time", "cron", "show", "0 9 * * 1-5", "--since", "2026-12-29T00:00:00Z", "--count", "3", "--zone", "UTC"] },
+  { args: ["number", "convert", "255"] },
+  { args: ["number", "unit", "convert", "5 km", "mi"] },
+  { args: ["security", "password", "check", "--password-file", "password.txt"] },
+  { args: ["security", "password", "hash", "--password-file", "password.txt"] },
+  { args: ["security", "certificate", "show", "site.crt"] },
+  { args: ["security", "certificate", "check", "site.crt", "--host", "example.com"] },
+  { args: ["security", "certificate", "convert", "site.crt", "--format", "der", "--to", "site.der"] },
+  { args: ["network", "email", "read", "dmarc.xml"] },
+  { args: ["snippet", "create", "sum", "--step", "file hash", "--description", "checksum of files"] },
+  { args: ["snippet", "list"] },
+  { args: ["snippet", "show", "sum"] },
+  { args: ["snippet", "edit", "sum", "--description", "SHA-256 of files"] },
+  { args: ["snippet", "exec", "sum", "photo.png"] },
+  { args: ["snippet", "rename", "sum", "checksum"] },
+  { args: ["snippet", "remove", "checksum"] },
+  { args: ["config", "show"] },
+  { args: ["config", "set", "pretty", "true"] },
+  { args: ["config", "get", "pretty"] },
   { args: ["list"] },
   { args: ["schema"] },
   { args: ["version"] },
@@ -91,24 +166,88 @@ export const EXAMPLES = [
   { network: true, args: ["network", "email", "check", "efolusi.com"] },
   { network: true, args: ["network", "http", "show", "https://toolips.efolusi.com"] },
   { network: true, args: ["network", "tls", "check", "toolips.efolusi.com"] },
+  { network: true, args: ["network", "dns", "check", "efolusi.com"] },
+  { network: true, args: ["network", "domain", "check", "efolusi.com"] },
+  { network: true, args: ["network", "email", "test", "mail.example.com"] },
+  { network: true, args: ["network", "ip", "list", "192.168.1.0/24"] },
+  { network: true, args: ["network", "port", "list", "toolips.efolusi.com"] },
+  { network: true, args: ["network", "route", "show", "toolips.efolusi.com"] },
+  { network: true, args: ["web", "page", "read", "https://toolips.efolusi.com"] },
+  { network: true, args: ["web", "page", "extract", "https://toolips.efolusi.com"] },
+  { network: true, args: ["web", "page", "check", "https://toolips.efolusi.com"] },
+  { network: true, args: ["web", "site", "list", "https://toolips.efolusi.com"] },
 ];
+
+/**
+ * The input files of the examples added in v1.3.0, written by hand: small enough to read on the page. site.crt is a
+ * self-signed certificate for example.com, made once with openssl (no private key is kept anywhere), valid to 2036.
+ */
+export const INPUTS = {
+  "other.json": '{"id":1,"name":"a, b","tags":["x","y"]}\n',
+  "schema.json": '{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer","minimum":0,"maximum":99}},"required":["name","age"]}\n',
+  "books.xml": '<?xml version="1.0"?>\n<books><book id="1"><title>Go</title></book><book id="2"><title>Rust</title></book></books>\n',
+  "app.toml": 'title = "Toolips"\n[owner]\nname = "ann"\n',
+  "notes.md": "# Notes\n\nSome *text*  here.\n\n## Part two\n\nMore text.\n",
+  "sales.csv": "label,value\nmon,3\ntue,5\nwed,2\n",
+  "talk.srt": "1\n00:00:01,000 --> 00:00:03,000\nHello\n\n2\n00:00:04,000 --> 00:00:06,000\nWorld\n",
+  "bookmarks.json": '[{"title":"Start","page":1},{"title":"End","page":4}]\n',
+  "form.json": '{"name":"Ann"}\n',
+  "site.crt": `-----BEGIN CERTIFICATE-----
+MIIBeTCCAR6gAwIBAgIUB8ZaCwERSzpT9LYbuPsjHeFuMlgwCgYIKoZIzj0EAwIw
+FjEUMBIGA1UEAwwLZXhhbXBsZS5jb20wHhcNMjYxMjI4MjMzNTMzWhcNMzYxMjI1
+MjMzNTMzWjAWMRQwEgYDVQQDDAtleGFtcGxlLmNvbTBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABORemJCn+gPE11CsAnIh+0plqiwwHxn+Nd3iXqS42t4FSW/oDDzF
+iUWFdBS5cuHsC1gI+XXPy0RT5bvgAKZAIvyjSjBIMB0GA1UdDgQWBBSSIRumIeHT
+TfnDnNqtyFGzmqVLhTAPBgNVHRMBAf8EBTADAQH/MBYGA1UdEQQPMA2CC2V4YW1w
+bGUuY29tMAoGCCqGSM49BAMCA0kAMEYCIQD4OaclXONZsJcmXi6qgrRwtD9wBhsx
+Fgh32AuHhZN8gwIhAOhyqscg2OoEOpSA8lh/JflFDAl9M6qv3RF6KwoFIo0L
+-----END CERTIFICATE-----
+`,
+};
+
+/** A one-page PDF with one empty text field, `name`: the form that `document pdf form show` and `edit` read. */
+export function formPdf() {
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [4 0 R] /DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv 5 0 R >> >> >> >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Annots [4 0 R] >>",
+    "<< /Type /Annot /Subtype /Widget /FT /Tx /T (name) /Rect [20 150 200 170] /P 3 0 R /DA (/Helv 12 Tf 0 g) /F 4 >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+  ];
+  let out = "%PDF-1.7\n";
+  const offsets = objects.map((body, i) => {
+    const at = out.length;
+    out += `${i + 1} 0 obj\n${body}\nendobj\n`;
+    return at;
+  });
+  const xref = out.length;
+  out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}`;
+  out += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return out;
+}
 
 /** What stands in an output where a second run would print something else. */
 export const RUN_TIME = "<time of the run>";
 export const GO_BUILD = "<Go version and system of the build>";
 export const RANDOM = "<a new random value>";
+export const DAYS_LEFT = "<days left on the day of the run>";
+export const SETTINGS_FOLDER = "<the settings folder of your system>";
 
 /**
  * An output as the reference keeps it: the parts that differ between two runs of the same tag replaced by a fixed
  * marker, so the same tag always gives the same file. `document pdf show` prints when the PDF was made, `version`
  * the Go version and system of the computer that built it, `security uuid create` and `security secret create` a new
- * random value.
+ * random value, `security password hash` a new salt, `security certificate show` the days left on the day of the run, and
+ * `snippet` and `config show` the settings folder of the computer.
  */
 export function maskRun(path, output) {
   if (path === "document pdf show") return output.replace(/^(\s+(?:created|modified)\s+)\S+$/gm, `$1${RUN_TIME}`);
   // A new UUID or secret is random on every run: each value line is the marker.
   if (path === "security uuid create" || path === "security secret create") return output.replace(/^\S+$/gm, RANDOM);
   if (path === "version") return output.replace(/\(go[^)]*\)/, `(${GO_BUILD})`);
+  if (path === "security password hash") return output.replace(/^\$argon2id\$\S+$/gm, RANDOM);
+  if (path === "security certificate show") return output.replace(/^(\s+state\s+)\d+ days left$/m, `$1${DAYS_LEFT}`);
+  if (path.startsWith("snippet ") || path === "config show") return output.replace(/^file: .+$/gm, `file: ${SETTINGS_FOLDER}`);
   return output;
 }
 
@@ -129,6 +268,11 @@ function runExamples(bin, work, paths) {
   // The data files of the CLI's own end-to-end check at v1.1.1 (scripts/e2e.sh), byte for byte.
   writeFileSync(join(work, "data.json"), '{"id":12345678901234567890,"name":"a, b","tags":["x"]}\n');
   writeFileSync(join(work, "data.csv"), 'name,city\nann,"New\nYork"\n');
+  for (const [name, text] of Object.entries(INPUTS)) writeFileSync(join(work, name), text);
+  writeFileSync(join(work, "form.pdf"), formPdf());
+  // snippet and config keep their files in the settings folder under HOME: a private one, inside the work folder.
+  const home = join(work, "home");
+  mkdirSync(home);
   for (const ex of EXAMPLES) {
     const path = examplePath(ex.args, paths);
     if (!path) throw new Error(`example names no command: ${ex.args.join(" ")}`);
@@ -141,7 +285,7 @@ function runExamples(bin, work, paths) {
     const result = spawnSync("python3", ["-c", AT_A_TERMINAL, bin, ...ex.args], {
       cwd: work,
       encoding: "utf8",
-      env: { ...process.env, NO_COLOR: "1", TERM: "dumb", ...(ex.env ?? {}) },
+      env: { ...process.env, NO_COLOR: "1", TERM: "dumb", HOME: home, ...(ex.env ?? {}) },
     });
     if (result.status !== 0) throw new Error(`example failed (exit ${result.status}): ${commandLine(ex.args)}\n${result.stdout}`);
     if (ex.show !== false) examples[path] = { command: commandLine(ex.args), output: maskRun(path, printed(result.stdout)) };
@@ -210,7 +354,7 @@ function main() {
     const run = (...args) => execFileSync(bin, [...args, "-o", "json"], { encoding: "utf8", cwd: work, env: { ...process.env, NO_COLOR: "1" } });
     const fixtures = join(work, "run");
     mkdirSync(fixtures);
-    for (const name of ["photo.png", "token.jwt"]) copyFileSync(join(src, "scripts", "e2e", "testdata", name), join(fixtures, name));
+    for (const name of ["photo.png", "token.jwt", "book.epub", "dmarc.xml", "message.eml"]) copyFileSync(join(src, "scripts", "e2e", "testdata", name), join(fixtures, name));
     const paths = JSON.parse(run("schema")).data.commands.map((c) => c.path);
     const reference = buildReference({
       examples: runExamples(bin, fixtures, paths),

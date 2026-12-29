@@ -18,9 +18,16 @@ const BANNED =
 // example" in its plain sense, not about the product (server-render.tsx, outsideBase).
 const hits = (text: string) => outsideBase(text, BANNED);
 
-// Code names that must stay, and why. None of them is text a reader sees: the address of the QR code the release
-// wrote (src/lib/cli.ts, SAMPLE_QR).
-const ALLOWED_CODE = [/\/samples\/toolips-qr\.png/g];
+// Code names that must stay, and why: the address of the QR code the release wrote (src/lib/cli.ts, SAMPLE_QR); the
+// names RFC 2606 keeps for documentation (example.com, .net, .org), which the release's own test files and the runs
+// on the command pages use; and the two descriptions the release prints for `data json create` and `data csv create`,
+// which the reference shows as printed.
+const ALLOWED_CODE = [
+  /\/samples\/toolips-qr\.png/g,
+  /\b[\w.-]*example\.(?:com|net|org)\b/g,
+  /Make sample JSON that fits a JSON Schema/g,
+  /Make sample CSV rows from a JSON Schema/g,
+];
 const words = (markup: string) => ALLOWED_CODE.reduce((rest, code) => rest.replace(code, " "), readable(markup));
 
 describe.each(LOCALES)("the words of every page (%s)", (lang) => {
@@ -33,7 +40,7 @@ describe.each(LOCALES)("the words of every page (%s)", (lang) => {
   it("the titles and descriptions say none of them either", async () => {
     for (const path of Object.keys(PAGES)) {
       const meta = await pageMeta(path, lang);
-      const text = JSON.stringify([meta.title, meta.description]);
+      const text = ALLOWED_CODE.reduce((rest, code) => rest.replace(code, " "), JSON.stringify([meta.title, meta.description]));
       expect(hits(text), path).toEqual([]);
     }
   });

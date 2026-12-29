@@ -3,9 +3,9 @@
 // With script execution off, and the system theme light and then dark, it reads which icon pair of the theme
 // button CSS shows: on a dark page the sun with the light-theme name, on a light page the moon with the dark name.
 // It reads the bar copy of the button (the phone menu holds a second one). The button itself may be hidden without script; the pair inside it is what the first painted frame holds.
+import { navigate } from "./wait.mjs";
 const [base, port] = process.argv.slice(2);
 const want = { en: { light: "Switch to dark theme", dark: "Switch to light theme" }, id: { light: "Ganti ke tema gelap", dark: "Ganti ke tema terang" } };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
@@ -23,8 +23,7 @@ await send("Emulation.setScriptExecutionDisabled", { value: true });
 for (const lang of ["en", "id"]) {
   for (const theme of ["light", "dark"]) {
     await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }] });
-    await send("Page.navigate", { url: `${base}/${lang}` });
-    await sleep(2000);
+    await navigate(send, `${base}/${lang}`, { rest: false });
     const r = await send("Runtime.evaluate", { returnByValue: true, expression: `JSON.stringify([...document.querySelector(".site-header .head-actions .theme-btn").querySelectorAll(":scope > span")].filter((s) => getComputedStyle(s).display !== "none").map((s) => s.textContent.trim()))` });
     const shown = JSON.parse(r.result.value ?? "[]");
     const ok = shown.length === 1 && shown[0] === want[lang][theme];

@@ -14,14 +14,13 @@
 // Prints one line per check and exits 1 on a fault.
 const [base, port] = process.argv.slice(2);
 const pages = ["/en", "/id"];
-const widths = [1440, 390];
+const widths = walkWidths([1440, 390]);
 const themes = ["light", "dark"];
 const WORDS = {
   en: { nav: ["Product", "Pricing", "Compare", "Docs"], lang: ["ID", "Bahasa Indonesia (ID)", "Bahasa Indonesia"], theme: { light: "Switch to dark theme", dark: "Switch to light theme" }, dl: "Download", menu: "Open menu", close: "Close menu" },
   id: { nav: ["Produk", "Harga", "Perbandingan", "Dokumentasi"], lang: ["EN", "English (EN)", "English"], theme: { light: "Ganti ke tema gelap", dark: "Ganti ke tema terang" }, dl: "Unduh", menu: "Buka menu", close: "Tutup menu" },
 };
 let bad = 0;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r, { once: true }));
@@ -81,18 +80,19 @@ async function checkTips(at, scope, escapeHides = true) {
     await send("Runtime.evaluate", { expression: `[...document.querySelectorAll("${sel}")].find((e) => e.getBoundingClientRect().width > 0)?.focus()` });
     await key("Tab", "Tab", 9, 8);
     await key("Tab", "Tab", 9);
-    await sleep(250);
+    await settled(send);
     const on = await evaluate(tipState(sel));
     check(on && on.shown && on.text.length > 2, `${at}: ${cls} tooltip ${on ? on.text : "missing"} shown on focus`);
     if (!escapeHides) continue;
     await escape();
-    await sleep(250);
+    await settled(send);
     const off = await evaluate(tipState(sel));
     check(off && !off.shown && off.focused, `${at}: ${cls} tooltip hidden after Escape, focus kept`);
   }
 }
 
 import { decodePng } from "./png.mjs";
+import { INPUT_MEDIA, navigate, settled, walkWidths } from "./wait.mjs";
 const lab = ([r, g, b]) => {
   const l = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
   const [R, G, B] = [l(r), l(g), l(b)];
@@ -114,7 +114,7 @@ async function checkGround(at, w) {
   })()`);
   check(spot && spot.under, `${at}: a dark block sits under the header`);
   if (!spot) return;
-  await sleep(300);
+  await settled(send);
   const xs = [0.03, 0.25, 0.5, 0.75, 0.97].map((f) => Math.round(w * f));
   const shot = await send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: spot.y, width: w, height: 1, scale: 1 }, captureBeyondViewport: false });
   const row = decodePng(Buffer.from(shot.data, "base64"))[0];
@@ -130,14 +130,13 @@ for (const w of widths) {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: phone });
   await send("Emulation.setTouchEmulationEnabled", { enabled: phone });
   for (const theme of themes) {
-    await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }] });
+    await send("Emulation.setEmulatedMedia", { features: [...INPUT_MEDIA, { name: "prefers-color-scheme", value: theme }] });
     for (const p of pages) {
       const lang = p.slice(1);
       const want = WORDS[lang];
       const dl = `/${lang}/download`;
       const at = `${w}px ${theme} ${p}`;
-      await send("Page.navigate", { url: base + p });
-      await sleep(2500);
+      await navigate(send, base + p);
       const v = await evaluate(READ_BAR);
 
       // 1. nav
@@ -180,14 +179,14 @@ for (const w of widths) {
         const BTN = `JSON.stringify((() => { const b = document.querySelector(".menu-btn"); return { name: b.getAttribute("aria-label"), expanded: b.getAttribute("aria-expanded"), svg: (b.querySelector("svg") || {}).innerHTML || "" }; })())`;
         const closedBtn = await evaluate(BTN);
         await send("Runtime.evaluate", { expression: `document.querySelector(".menu-btn").click()` });
-        await sleep(300);
+        await settled(send);
         const openBtn = await evaluate(BTN);
         // the standard: while open, the button shows a close (X) icon, is named "Close menu" / "Tutup menu" and says aria-expanded
         // Meridian's x glyph is the two paths "M18 6 6 18" and "m6 6 12 12"
         const isX = (svg) => /d="M18 6 6 18"/.test(svg || "") && /d="m6 6 12 12"/.test(svg || "");
         check(openBtn && openBtn.name === want.close && openBtn.expanded === "true" && isX(openBtn.svg) && !isX(closedBtn.svg),
           `${at}: open menu button "${openBtn?.name}", aria-expanded ${openBtn?.expanded}, icon ${isX(openBtn?.svg) ? "X" : "not X"} (closed: ${isX(closedBtn?.svg) ? "X" : "menu"})`);
-        await sleep(400);
+        await settled(send);
         const m = await evaluate(READ_MENU);
         check(m, `${at}: the menu opens`);
         if (m) {
@@ -205,7 +204,7 @@ for (const w of widths) {
 
       if (phone) {
         await send("Runtime.evaluate", { expression: `document.querySelector(".menu-btn[aria-expanded='true']")?.click()` });
-        await sleep(300);
+        await settled(send);
         const back = await evaluate(`JSON.stringify((() => { const b = document.querySelector(".menu-btn"); return { name: b.getAttribute("aria-label"), expanded: b.getAttribute("aria-expanded"), svg: (b.querySelector("svg") || {}).innerHTML || "" }; })())`);
         const x = /d="M18 6 6 18"/.test(back?.svg || "");
         check(back && back.name === want.menu && back.expanded === "false" && !x, `${at}: closed again: "${back?.name}", aria-expanded ${back?.expanded}, icon ${x ? "X" : "menu"}`);
