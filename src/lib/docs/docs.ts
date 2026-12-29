@@ -14,10 +14,10 @@ export type Command = { path: string; id: string; type?: string; use: string; sh
 export type ErrorCode = { code: string; exit: number };
 
 /** What the generator wrote: the tag and commit it read, and what that binary printed. */
-export const REFERENCE = reference as { tag: string; commit: string; date: string; global_flags: Flag[]; commands: Command[]; codes: ErrorCode[]; examples: Record<string, { command: string; output: string | null }> };
+export const REFERENCE = reference as { tag: string; commit: string; date: string; global_flags: Flag[]; commands: Command[]; codes: ErrorCode[]; examples: Record<string, { command: string; output: string | null; engine?: true }> };
 
 /** The groups of the side list, in order. A command type is its own group, the built-ins come last. */
-export const COMMAND_GROUPS = ["document", "image", "file", "data", "text", "time", "number", "video", "network", "web", "security", "agent", "snippet", "config", "builtin"] as const;
+export const COMMAND_GROUPS = ["document", "image", "file", "archive", "data", "text", "time", "number", "video", "audio", "network", "web", "security", "agent", "snippet", "config", "engine", "builtin"] as const;
 export type DocsGroup = "start" | "guides" | "reference" | (typeof COMMAND_GROUPS)[number];
 export const DOCS_GROUPS: readonly DocsGroup[] = ["start", "guides", "reference", ...COMMAND_GROUPS];
 

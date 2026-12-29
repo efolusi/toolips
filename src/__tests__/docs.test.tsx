@@ -23,7 +23,7 @@ import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BU
 import { pageMeta, readable, renderPage } from "./site-pages";
 
 // The docs: a page per command made from the command line at a tag, the error codes from the same tag, and guides
-// written by hand in both languages. Expected values come from the release the site names (v1.3.0) as the site already checks it
+// written by hand in both languages. Expected values come from the release the site names (v1.4.0) as the site already checks it
 // (src/lib/cli-fixtures, src/lib/cli.ts), not from the docs code.
 
 const BASE = "https://toolips.efolusi.com";
@@ -68,15 +68,15 @@ describe("the reference", () => {
 describe("the real run on each command page", () => {
   const paths = REFERENCE.commands.map((c) => c.path);
 
-  it("is one run per command, made by the generator at the tag, network commands without output", () => {
+  it("is one run per command, made by the generator at the tag, network and engine commands without output", () => {
     expect(Object.keys(REFERENCE.examples).sort()).toEqual([...paths].sort());
     for (const command of REFERENCE.commands) {
       const ex = REFERENCE.examples[command.path]!;
       expect(examplePath(ex.command.replace(/^toolips /, "").split(" "), paths), ex.command).toBe(command.path);
       const shown = EXAMPLES.find((e) => !("show" in e && e.show === false) && commandLine(e.args) === ex.command);
       expect(shown, `${ex.command} is not a run of scripts/docs-gen.mjs`).toBeDefined();
-      // A command that reaches the network has no output; `network email read` reads a file, so it has one.
-      if ("network" in shown! && shown.network) expect(ex.output, command.path).toBeNull();
+      // A command that reaches the network or runs an engine has no output; `network email read` reads a file, so it has one.
+      if (("network" in shown! && shown.network) || ("engine" in shown! && shown.engine)) expect(ex.output, command.path).toBeNull();
       else expect(ex.output, command.path).toMatch(/\S/);
       if (command.type === "network" || command.type === "web") expect(ex.output === null, command.path).toBe(command.path !== "network email read");
     }
@@ -109,7 +109,8 @@ describe("the real run on each command page", () => {
       const markup = await page(command.path.split(" ").join("-"), lang);
       const section = /<section aria-labelledby="run">([\s\S]*?)<\/section>/.exec(markup)![1]!;
       expect(section.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"), command.path).toContain(ex.command);
-      if (ex.output === null) expect(section).toContain(dictionaries[lang].docsPages.cmd.runNetwork);
+      if (ex.engine) expect(section.replace(/<[^>]*>/g, ""), command.path).toContain(dictionaries[lang].docsPages.cmd.runEngine.replace(/`/g, ""));
+      else if (ex.output === null) expect(section).toContain(dictionaries[lang].docsPages.cmd.runNetwork);
       else expect(section).toContain('class="docs-out"');
     }
   });

@@ -22,7 +22,8 @@ describe("the sitemap", () => {
   it("does not list `/`, which only redirects, nor a page of the retired product", () => {
     expect(urls).not.toContain(BASE);
     expect(urls).not.toContain(`${BASE}/`);
-    for (const url of urls) expect(url).not.toMatch(/blog|account|status|not-found/);
+    // `/docs/status` is the page of the command `toolips status`, not a page of the retired product.
+    for (const url of urls) expect(url).not.toMatch(/\/(?:en|id)\/(?:blog|account|status)(?:\/|$)|not-found/);
   });
 
   it("names the other language and the language chooser as alternates of every page", () => {

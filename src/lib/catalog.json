@@ -1,5 +1,5 @@
 {
- "_about": "The Toolips catalog: the pages read it, so a tool joins without a redesign. Eight kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or scope (a kind of file the product covers, not built yet). No tool name is invented: a kind's road ahead is one row, 'And many more'. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
+ "_about": "The Toolips catalog: the pages read it, so a tool joins without a redesign. Nine kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or scope (a kind of file the product covers, not built yet). No tool name is invented: a kind's road ahead is one row, 'And many more'. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
  "kinds": [
   {
    "id": "documents",
@@ -334,12 +334,43 @@
      }
     },
     {
-     "id": "office-to-pdf",
-     "status": "soon",
-     "source": "scope",
+     "id": "word-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "document word convert",
      "name": {
-      "en": "Word, Excel and PowerPoint to PDF",
-      "id": "Word, Excel, dan PowerPoint ke PDF"
+      "en": "Word, ODT and RTF to PDF and back",
+      "id": "Word, ODT, dan RTF ke PDF dan sebaliknya"
+     }
+    },
+    {
+     "id": "sheet-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "document sheet convert",
+     "name": {
+      "en": "Excel and ODS to PDF and back",
+      "id": "Excel dan ODS ke PDF dan sebaliknya"
+     }
+    },
+    {
+     "id": "slide-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "document slide convert",
+     "name": {
+      "en": "PowerPoint and ODP to PDF and back",
+      "id": "PowerPoint dan ODP ke PDF dan sebaliknya"
+     }
+    },
+    {
+     "id": "pdf-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "document pdf convert",
+     "name": {
+      "en": "PDF to an editable Word or ODT file",
+      "id": "PDF ke file Word atau ODT yang bisa diedit"
      }
     },
     {
@@ -1306,8 +1337,8 @@
     "id": "Media"
    },
    "line": {
-    "en": "Subtitles for video files.",
-    "id": "Subtitle untuk file video."
+    "en": "Convert, shrink and trim video and sound, and fix subtitles.",
+    "id": "Konversi, kecilkan, dan potong video dan suara, serta rapikan subtitle."
    },
    "tools": [
     {
@@ -1331,6 +1362,86 @@
      }
     },
     {
+     "id": "video-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video convert",
+     "name": {
+      "en": "Convert a video, or make a GIF",
+      "id": "Konversi video, atau buat GIF"
+     }
+    },
+    {
+     "id": "video-compress",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video compress",
+     "name": {
+      "en": "Make a video smaller",
+      "id": "Kecilkan video"
+     }
+    },
+    {
+     "id": "video-trim",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video trim",
+     "name": {
+      "en": "Keep part of a video",
+      "id": "Ambil sebagian video"
+     }
+    },
+    {
+     "id": "video-extract",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video extract",
+     "name": {
+      "en": "Take the sound or a frame out",
+      "id": "Ambil suara atau satu frame"
+     }
+    },
+    {
+     "id": "video-show",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video show",
+     "name": {
+      "en": "Show length, format and streams",
+      "id": "Lihat durasi, format, dan stream"
+     }
+    },
+    {
+     "id": "audio-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "audio convert",
+     "name": {
+      "en": "Convert sound to MP3, M4A, WAV, FLAC or Ogg",
+      "id": "Konversi suara ke MP3, M4A, WAV, FLAC, atau Ogg"
+     }
+    },
+    {
+     "id": "audio-compress",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "audio compress",
+     "name": {
+      "en": "Make a sound file smaller",
+      "id": "Kecilkan file suara"
+     }
+    },
+    {
+     "id": "audio-trim",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "audio trim",
+     "name": {
+      "en": "Keep part of a sound file",
+      "id": "Ambil sebagian file suara"
+     }
+    },
+    {
      "status": "soon",
      "source": "scope",
      "more": true,
@@ -1339,6 +1450,80 @@
       "id": "Dan masih banyak lagi"
      },
      "id": "media-more"
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "icon": "archive",
+   "name": {
+    "en": "Archives",
+    "id": "Arsip"
+   },
+   "line": {
+    "en": "Pack, check and unpack zip, tar and tar.gz, never outside the folder.",
+    "id": "Kemas, periksa, dan bongkar zip, tar, dan tar.gz, tidak pernah di luar foldernya."
+   },
+   "tools": [
+    {
+     "id": "archive-create",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive create",
+     "name": {
+      "en": "Pack files into a zip or tar",
+      "id": "Kemas file ke zip atau tar"
+     }
+    },
+    {
+     "id": "archive-list",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive list",
+     "name": {
+      "en": "List what an archive holds",
+      "id": "Daftar isi arsip"
+     }
+    },
+    {
+     "id": "archive-check",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive check",
+     "name": {
+      "en": "Check an archive is whole and safe",
+      "id": "Periksa arsip utuh dan aman"
+     }
+    },
+    {
+     "id": "archive-extract",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive extract",
+     "name": {
+      "en": "Unpack into a folder",
+      "id": "Bongkar ke sebuah folder"
+     }
+    },
+    {
+     "id": "archive-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive convert",
+     "name": {
+      "en": "Turn one archive format into another",
+      "id": "Ubah satu format arsip ke format lain"
+     }
+    },
+    {
+     "status": "soon",
+     "source": "scope",
+     "more": true,
+     "name": {
+      "en": "And many more",
+      "id": "Dan masih banyak lagi"
+     },
+     "id": "archives-more"
     }
    ]
   }

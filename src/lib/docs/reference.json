@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.0",
-  "commit": "47df2558972e4e8e65186e41e18b8a64e267bfb7",
+  "tag": "v1.4.0",
+  "commit": "b62adc58c0c0c9a00dcbfc0ee588192292c2e530",
   "date": "2026-12-29",
   "global_flags": [
     {
@@ -48,6 +48,297 @@
           "default": "false",
           "usage": "install into the current folder instead of your home folder; an agent may use it",
           "tier_when": "change"
+        }
+      ]
+    },
+    {
+      "path": "archive check",
+      "id": "archive.check",
+      "type": "archive",
+      "verb": "check",
+      "use": "toolips archive check ARCHIVE",
+      "short": "Read an archive whole and flag entries that leave its folder",
+      "tier": "read",
+      "batch": 2,
+      "field": "archive",
+      "flags": []
+    },
+    {
+      "path": "archive convert",
+      "id": "archive.convert",
+      "type": "archive",
+      "verb": "convert",
+      "use": "toolips archive convert ARCHIVE --to ARCHIVE",
+      "short": "Write an archive again as zip, tar or tar.gz",
+      "tier": "change",
+      "batch": 2,
+      "field": "archive",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "archive create",
+      "id": "archive.create",
+      "type": "archive",
+      "verb": "create",
+      "use": "toolips archive create FILE|FOLDER [...] --to ARCHIVE",
+      "short": "Pack files and folders into a zip, tar or tar.gz",
+      "tier": "change",
+      "batch": 1,
+      "field": "archive",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "archive extract",
+      "id": "archive.extract",
+      "type": "archive",
+      "verb": "extract",
+      "use": "toolips archive extract ARCHIVE",
+      "short": "Unpack an archive into a folder, never outside it",
+      "tier": "change",
+      "batch": 1,
+      "field": "archive",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "to-dir",
+          "type": "string",
+          "default": "",
+          "usage": "the folder for many results; each takes its input's name"
+        }
+      ]
+    },
+    {
+      "path": "archive list",
+      "id": "archive.list",
+      "type": "archive",
+      "verb": "list",
+      "use": "toolips archive list ARCHIVE",
+      "short": "List the entries of an archive",
+      "tier": "read",
+      "batch": 1,
+      "field": "archive",
+      "flags": []
+    },
+    {
+      "path": "audio compress",
+      "id": "audio.compress",
+      "type": "audio",
+      "verb": "compress",
+      "use": "toolips audio compress FILE --to FILE",
+      "short": "Make audio smaller at a lower bitrate",
+      "tier": "change",
+      "needs": "ffmpeg",
+      "batch": 1,
+      "field": "audio",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "bitrate",
+          "type": "int",
+          "default": "96",
+          "usage": "kbit/s of the sound, 32 to 320"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
+      "path": "audio convert",
+      "id": "audio.convert",
+      "type": "audio",
+      "verb": "convert",
+      "use": "toolips audio convert FILE --to FILE",
+      "short": "Convert audio, or the sound of a video, to MP3, M4A, WAV, FLAC or Ogg",
+      "tier": "change",
+      "needs": "ffmpeg",
+      "batch": 1,
+      "field": "audio",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
+      "path": "audio trim",
+      "id": "audio.trim",
+      "type": "audio",
+      "verb": "trim",
+      "use": "toolips audio trim FILE --to FILE",
+      "short": "Keep the part of an audio file between two times",
+      "tier": "change",
+      "needs": "ffmpeg",
+      "batch": 1,
+      "field": "audio",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "default": "",
+          "usage": "where the part ends (default: the end)"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "default": "",
+          "usage": "where the part starts (default: the beginning)"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
         }
       ]
     },
@@ -1277,6 +1568,64 @@
       ]
     },
     {
+      "path": "document pdf convert",
+      "id": "document.pdf.convert",
+      "type": "document",
+      "kind": "pdf",
+      "verb": "convert",
+      "use": "toolips document pdf convert FILE --to FILE",
+      "short": "Convert a PDF to an editable Word or OpenDocument file",
+      "tier": "change",
+      "needs": "libreoffice",
+      "batch": 2,
+      "field": "document",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
       "path": "document pdf crop",
       "id": "document.pdf.crop",
       "type": "document",
@@ -1896,6 +2245,228 @@
           "usage": "the file to write; its extension names the format"
         }
       ]
+    },
+    {
+      "path": "document sheet convert",
+      "id": "document.sheet.convert",
+      "type": "document",
+      "kind": "sheet",
+      "verb": "convert",
+      "use": "toolips document sheet convert FILE --to FILE",
+      "short": "Convert an Excel or OpenDocument spreadsheet to PDF or the other",
+      "tier": "change",
+      "needs": "libreoffice",
+      "batch": 2,
+      "field": "document",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
+      "path": "document slide convert",
+      "id": "document.slide.convert",
+      "type": "document",
+      "kind": "slide",
+      "verb": "convert",
+      "use": "toolips document slide convert FILE --to FILE",
+      "short": "Convert a PowerPoint or OpenDocument presentation to PDF or the other",
+      "tier": "change",
+      "needs": "libreoffice",
+      "batch": 2,
+      "field": "document",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
+      "path": "document word convert",
+      "id": "document.word.convert",
+      "type": "document",
+      "kind": "word",
+      "verb": "convert",
+      "use": "toolips document word convert FILE --to FILE",
+      "short": "Convert a Word, OpenDocument or RTF document to PDF or another of them",
+      "tier": "change",
+      "needs": "libreoffice",
+      "batch": 2,
+      "field": "document",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
+      "path": "engine install",
+      "id": "engine.install",
+      "type": "engine",
+      "verb": "install",
+      "use": "toolips engine install NAME",
+      "short": "Download and check an engine such as ffmpeg, after asking once",
+      "tier": "confirm",
+      "batch": 1,
+      "field": "engine",
+      "flags": []
+    },
+    {
+      "path": "engine list",
+      "id": "engine.list",
+      "type": "engine",
+      "verb": "list",
+      "use": "toolips engine list",
+      "short": "List the engines Toolips can install and where each is found",
+      "tier": "read",
+      "batch": 1,
+      "field": "engine",
+      "flags": []
+    },
+    {
+      "path": "engine test",
+      "id": "engine.test",
+      "type": "engine",
+      "verb": "test",
+      "use": "toolips engine test NAME",
+      "short": "Run the engine that commands use and print its version",
+      "tier": "read",
+      "batch": 1,
+      "field": "engine",
+      "flags": []
+    },
+    {
+      "path": "engine uninstall",
+      "id": "engine.uninstall",
+      "type": "engine",
+      "verb": "uninstall",
+      "use": "toolips engine uninstall NAME",
+      "short": "Remove an engine that Toolips installed",
+      "tier": "change",
+      "batch": 1,
+      "field": "engine",
+      "flags": []
     },
     {
       "path": "file check",
@@ -3246,6 +3817,16 @@
       "flags": []
     },
     {
+      "path": "status",
+      "id": "status",
+      "verb": "status",
+      "use": "toolips status",
+      "short": "List the long runs of engine commands and their state",
+      "tier": "read",
+      "batch": 1,
+      "flags": []
+    },
+    {
       "path": "text create",
       "id": "text.create",
       "type": "text",
@@ -3637,6 +4218,239 @@
       "flags": []
     },
     {
+      "path": "video compress",
+      "id": "video.compress",
+      "type": "video",
+      "verb": "compress",
+      "use": "toolips video compress FILE --to FILE",
+      "short": "Make a video smaller as H.264 in MP4, MKV or MOV",
+      "tier": "change",
+      "needs": "ffmpeg",
+      "batch": 1,
+      "field": "video",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "crf",
+          "type": "int",
+          "default": "26",
+          "usage": "H.264 quality, 18 (sharp, large) to 35 (soft, small)"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
+      "path": "video convert",
+      "id": "video.convert",
+      "type": "video",
+      "verb": "convert",
+      "use": "toolips video convert FILE --to FILE",
+      "short": "Convert a video to MP4, MKV, WebM, MOV, AVI or GIF",
+      "tier": "change",
+      "needs": "ffmpeg",
+      "batch": 1,
+      "field": "video",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
+      "path": "video extract",
+      "id": "video.extract",
+      "type": "video",
+      "verb": "extract",
+      "use": "toolips video extract FILE --to FILE",
+      "short": "Take the sound or one frame out of a video",
+      "tier": "change",
+      "needs": "ffmpeg",
+      "batch": 1,
+      "field": "video",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "default": "",
+          "usage": "where the sound ends"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "default": "",
+          "usage": "where the sound starts, or the time of the frame"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
+      "path": "video show",
+      "id": "video.show",
+      "type": "video",
+      "verb": "show",
+      "use": "toolips video show FILE",
+      "short": "Show the format, length and streams of a video or audio file",
+      "tier": "read",
+      "needs": "ffmpeg",
+      "batch": 1,
+      "field": "video",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
+        }
+      ]
+    },
+    {
       "path": "video subtitle convert",
       "id": "video.subtitle.convert",
       "type": "video",
@@ -3705,6 +4519,75 @@
           "type": "string",
           "default": "",
           "usage": "the file to write; its extension names the format"
+        }
+      ]
+    },
+    {
+      "path": "video trim",
+      "id": "video.trim",
+      "type": "video",
+      "verb": "trim",
+      "use": "toolips video trim FILE --to FILE",
+      "short": "Keep the part of a video between two times",
+      "tier": "change",
+      "needs": "ffmpeg",
+      "batch": 1,
+      "field": "video",
+      "flags": [
+        {
+          "name": "attach",
+          "type": "string",
+          "default": "",
+          "usage": "come back to the long run with this ID: wait for it and print its answer"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "default": "",
+          "usage": "where the part ends (default: the end)"
+        },
+        {
+          "name": "offset",
+          "type": "int",
+          "default": "0",
+          "usage": "with --attach: read the run's log from this byte on"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "remove",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: remove an ended run and its log"
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "default": "",
+          "usage": "where the part starts (default: the beginning)"
+        },
+        {
+          "name": "stop",
+          "type": "bool",
+          "default": "false",
+          "usage": "with --attach: stop the run"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format"
+        },
+        {
+          "name": "wait",
+          "type": "duration",
+          "default": "1m30s",
+          "usage": "how long the command waits for a long run before it answers with the run's ID"
         }
       ]
     },
@@ -3805,6 +4688,26 @@
         "description": "Set up AI agents to use toolips"
       },
       {
+        "command": "archive",
+        "contains": [
+          "check",
+          "convert",
+          "create",
+          "extract",
+          "list"
+        ],
+        "description": "Pack, list, check, convert and unpack zip, tar and tar.gz archives"
+      },
+      {
+        "command": "audio",
+        "contains": [
+          "compress",
+          "convert",
+          "trim"
+        ],
+        "description": "Work with sound files"
+      },
+      {
         "command": "completion",
         "contains": [
           "bash",
@@ -3841,9 +4744,22 @@
           "html",
           "mail",
           "markdown",
-          "pdf"
+          "pdf",
+          "sheet",
+          "slide",
+          "word"
         ],
         "description": "Work with PDFs and other documents"
+      },
+      {
+        "command": "engine",
+        "contains": [
+          "install",
+          "list",
+          "test",
+          "uninstall"
+        ],
+        "description": "Install the outside programs some commands run, such as ffmpeg"
       },
       {
         "command": "file",
@@ -3928,6 +4844,10 @@
         "description": "Save chains of Toolips commands and run them"
       },
       {
+        "command": "status",
+        "description": "List the long runs of engine commands and their state"
+      },
+      {
         "command": "text",
         "contains": [
           "create",
@@ -3957,7 +4877,12 @@
       {
         "command": "video",
         "contains": [
-          "subtitle"
+          "compress",
+          "convert",
+          "extract",
+          "show",
+          "subtitle",
+          "trim"
         ],
         "description": "Work with video files"
       },
@@ -4065,6 +4990,14 @@
       "exit": 2
     },
     {
+      "code": "ARCHIVE_INVALID",
+      "exit": 2
+    },
+    {
+      "code": "ARCHIVE_UNSAFE",
+      "exit": 2
+    },
+    {
       "code": "INPUT_NOT_FOUND",
       "exit": 3
     },
@@ -4115,6 +5048,10 @@
     {
       "code": "CONFIRM_REQUIRED",
       "exit": 6
+    },
+    {
+      "code": "RUN_WAIT_TIMEOUT",
+      "exit": 7
     },
     {
       "code": "OUTPUT_EXISTS",
@@ -4582,17 +5519,115 @@
       "command": "toolips config get pretty",
       "output": "pretty = true (set)"
     },
+    "archive create": {
+      "command": "toolips archive create photo.png notes.md --to files.zip",
+      "output": "files.zip\npacked 2 entries"
+    },
+    "archive list": {
+      "command": "toolips archive list files.zip",
+      "output": "files.zip: 2 entries, 12878 bytes unpacked\n  file     0644        12825  photo.png\n  file     0644           53  notes.md"
+    },
+    "archive check": {
+      "command": "toolips archive check files.zip",
+      "output": "files.zip: 2 entries read whole, 12878 bytes unpacked"
+    },
+    "archive convert": {
+      "command": "toolips archive convert files.zip --to files.tar.gz",
+      "output": "files.tar.gz\nwrote 2 entries"
+    },
+    "archive extract": {
+      "command": "toolips archive extract files.tar.gz --to-dir unpacked",
+      "output": "unpacked/photo.png\nunpacked/notes.md"
+    },
+    "engine uninstall": {
+      "command": "toolips engine uninstall ffmpeg",
+      "output": "ffmpeg is not installed by Toolips; nothing to remove"
+    },
+    "status": {
+      "command": "toolips status",
+      "output": "no runs"
+    },
     "list": {
       "command": "toolips list",
-      "output": "agent       Set up AI agents to use toolips (skill)\ncompletion  Generate the autocompletion script for the specified shell (bash, fish, powershell, zsh)\nconfig      Read and change the settings of Toolips (get, set, show)\ndata        Format, check, query, compare and convert JSON, YAML, XML, TOML and CSV (csv, json, toml, xml, yaml)\ndocument    Work with PDFs and other documents (ebook, html, mail, markdown, pdf)\nfile        Work with files and folders (check, hash)\nimage       Work with pictures (barcode, chart, color, compare, compress, convert, crop, edit, icon, merge, qr, resize, rotate, strip)\nlist        List the commands\nnetwork     Look up hosts, domains and mail setup (connects over the network) (dns, domain, email, http, ip, port, route, tls)\nnumber      Convert numbers between bases and units (convert, unit)\nschema      Print every command with its flags and tier, as JSON\nsecurity    Read tokens and certificates, check and hash passwords, make secrets and UUIDs (certificate, jwt, password, secret, uuid)\nsnippet     Save chains of Toolips commands and run them (create, edit, exec, list, remove, rename, show)\ntext        Edit, query, split, encode, decode and hash text (create, decode, edit, encode, hash, query, split)\ntime        Show, convert and compare times and time zones, and read cron schedules (compare, convert, cron, show)\nversion     Print the toolips version\nvideo       Work with video files (subtitle)\nweb         Read and check web pages and sites (connects over the network) (page, site)"
+      "output": "agent       Set up AI agents to use toolips (skill)\narchive     Pack, list, check, convert and unpack zip, tar and tar.gz archives (check, convert, create, extract, list)\naudio       Work with sound files (compress, convert, trim)\ncompletion  Generate the autocompletion script for the specified shell (bash, fish, powershell, zsh)\nconfig      Read and change the settings of Toolips (get, set, show)\ndata        Format, check, query, compare and convert JSON, YAML, XML, TOML and CSV (csv, json, toml, xml, yaml)\ndocument    Work with PDFs and other documents (ebook, html, mail, markdown, pdf, sheet, slide, word)\nengine      Install the outside programs some commands run, such as ffmpeg (install, list, test, uninstall)\nfile        Work with files and folders (check, hash)\nimage       Work with pictures (barcode, chart, color, compare, compress, convert, crop, edit, icon, merge, qr, resize, rotate, strip)\nlist        List the commands\nnetwork     Look up hosts, domains and mail setup (connects over the network) (dns, domain, email, http, ip, port, route, tls)\nnumber      Convert numbers between bases and units (convert, unit)\nschema      Print every command with its flags and tier, as JSON\nsecurity    Read tokens and certificates, check and hash passwords, make secrets and UUIDs (certificate, jwt, password, secret, uuid)\nsnippet     Save chains of Toolips commands and run them (create, edit, exec, list, remove, rename, show)\nstatus      List the long runs of engine commands and their state\ntext        Edit, query, split, encode, decode and hash text (create, decode, edit, encode, hash, query, split)\ntime        Show, convert and compare times and time zones, and read cron schedules (compare, convert, cron, show)\nversion     Print the toolips version\nvideo       Work with video files (compress, convert, extract, show, subtitle, trim)\nweb         Read and check web pages and sites (connects over the network) (page, site)"
     },
     "schema": {
       "command": "toolips schema",
-      "output": "agent skill install                person   Teach Claude Code, Codex, Cursor and Gemini CLI to use Toolips\nconfig get                         read     Print one setting\nconfig set                         change   Set one setting\nconfig show                        read     Show every setting and the file they are kept in\ndata csv check                     read     Check that a file is valid CSV, listing every bad row\ndata csv compare                   read     List the differences between two CSV files\ndata csv convert                   change   Convert CSV to JSON or YAML\ndata csv create                    change   Make sample CSV rows from a JSON Schema\ndata csv edit                      change   Keep, drop, reorder or rename CSV columns\ndata csv format                    change   Write CSV again with even quoting, separator and line ends\ndata csv split                     change   Split CSV into files of N rows, each with the header\ndata json check                    read     Check that a file is valid JSON\ndata json compare                  read     List the differences between two JSON files\ndata json convert                  change   Convert JSON to YAML or CSV\ndata json create                   change   Make sample JSON that fits a JSON Schema\ndata json format                   change   Pretty-print or minify JSON, and sort its keys\ndata json query                    read     Select values from JSON with JSONPath\ndata json show                     read     Show the shape of JSON: top, depth, keys and value counts\ndata toml check                    read     Check that a file is valid TOML\ndata toml convert                  change   Convert TOML to JSON or YAML\ndata toml format                   change   Write TOML again in one layout\ndata xml check                     read     Check that a file is well-formed XML\ndata xml convert                   change   Convert XML to JSON or YAML\ndata xml format                    change   Indent or minify XML\ndata xml query                     read     Select from XML with XPath\ndata yaml check                    read     Check that a file is valid YAML\ndata yaml compare                  read     List the differences between two YAML files\ndata yaml convert                  change   Convert YAML to JSON or CSV\ndata yaml format                   change   Write YAML again with even indentation\ndocument ebook read                read     Read the details, chapters and text of an EPUB book\ndocument html convert              change   Convert HTML to Markdown\ndocument html format               change   Pretty-print or minify HTML\ndocument html read                 read     List the title, headings, links and images of an HTML file\ndocument mail extract              change   Save the attachments of a mail message\ndocument mail read                 read     Read the header, text and attachments of a mail message\ndocument markdown convert          change   Convert Markdown to HTML\ndocument markdown format           change   Write Markdown again in one style\ndocument pdf attachment extract    change   Save the files embedded in a PDF\ndocument pdf attachment list       read     List the files embedded in a PDF\ndocument pdf bookmark edit         change   Replace or add the bookmarks of a PDF from a JSON file\ndocument pdf bookmark list         read     List the bookmarks of a PDF\ndocument pdf check                 read     Check that PDFs follow the specification and their signatures hold\ndocument pdf compress              change   Make a PDF smaller\ndocument pdf crop                  change   Cut a margin off the pages of a PDF\ndocument pdf decrypt               change   Remove the password from a PDF\ndocument pdf edit                  change   Add a watermark or page numbers, or put pages on sheets\ndocument pdf encrypt               change   Lock a PDF with a password (AES-256)\ndocument pdf form edit             change   Fill the form of a PDF from a JSON file\ndocument pdf form show             read     List the fields of the form of a PDF\ndocument pdf image extract         change   Save the pictures inside a PDF\ndocument pdf image list            read     List the pictures inside a PDF\ndocument pdf merge                 change   Merge PDF files into one\ndocument pdf page delete           change   Write a PDF without the chosen pages\ndocument pdf page extract          change   Write the chosen pages of a PDF, in the order given\ndocument pdf page list             read     List the pages of a PDF with their size and rotation\ndocument pdf page move             change   Move pages of a PDF to another place\ndocument pdf resize                change   Set the pages of a PDF to one paper size, or scale them\ndocument pdf rotate                change   Rotate the pages of a PDF\ndocument pdf show                  read     Show pages, size, details and encryption of PDFs\ndocument pdf split                 change   Split a PDF into smaller files\ndocument pdf strip                 change   Remove metadata, annotations, scripts and empty pages from a PDF\nfile check                         read     Compare files with a list of checksums\nfile hash                          read     Print the checksum of files\nimage barcode create               change   Make a Code 128 or EAN-13 barcode picture\nimage chart create                 change   Draw a bar, line or pie chart from CSV as SVG or PNG\nimage color convert                read     Write a colour as hex, RGB, HSL and CMYK\nimage color extract                read     List the main colours of a picture\nimage compare                      read     Compare two pictures pixel by pixel\nimage compress                     change   Make images smaller\nimage convert                      change   Save images as jpg, png or gif\nimage crop                         change   Cut images down to a rectangle\nimage edit                         change   Add a text watermark or make images gray\nimage icon create                  change   Make an ICO icon file from a picture\nimage merge                        change   Put images into one PDF\nimage qr create                    change   Make a QR code picture for a text or URL\nimage qr read                      read     Read the text of a clean QR code picture\nimage resize                       change   Change the size of images\nimage rotate                       change   Turn images 90, 180 or 270 degrees\nimage strip                        change   Remove EXIF, GPS and other details from JPG and PNG images\nlist                               read     List the commands\nnetwork dns check                  read     Check the name servers, zone transfer and DNSSEC of a domain\nnetwork dns show                   read     Show the DNS records of a domain\nnetwork domain check               read     Say whether a domain name is still free, from DNS\nnetwork domain list                read     List the certificates logged for a domain\nnetwork email check                read     Check the MX, SPF and DMARC setup of a domain\nnetwork email read                 read     Read the header of a message or a DMARC report\nnetwork email test                 read     Test a mail server: greeting, STARTTLS, certificate, relay\nnetwork http show                  read     Show the status, redirects and headers of a URL\nnetwork ip list                    confirm  List the devices on a local network\nnetwork port list                  confirm  List the open TCP ports of one host\nnetwork route show                 read     Show the route to a host, hop by hop\nnetwork tls check                  read     Check the TLS certificate of a host\nnumber convert                     read     Write a number in other bases and as a Roman numeral\nnumber unit convert                read     Convert a quantity to other units\nschema                             read     Print every command with its flags and tier, as JSON\nsecurity certificate check         read     Check the dates, chain, host and key of a certificate file\nsecurity certificate convert       change   Convert a certificate between PEM, DER and PKCS#12\nsecurity certificate show          read     Show the certificates of a PEM, DER or PKCS#12 file\nsecurity jwt show                  read     Show the header and claims of a JWT\nsecurity password check            read     Score how strong a password is, or check it against a hash\nsecurity password hash             read     Hash a password with Argon2id or bcrypt\nsecurity secret create             read     Make random secrets for API keys and tokens\nsecurity uuid create               read     Make random UUIDs (version 4 or 7)\nsnippet create                     change   Save a chain of Toolips commands under a name\nsnippet edit                       change   Change the steps or description of a saved snippet\nsnippet exec                       confirm  Run a saved snippet on files, or on each new file of a folder\nsnippet list                       read     List the saved snippets\nsnippet remove                     change   Remove a saved snippet\nsnippet rename                     change   Give a saved snippet a new name\nsnippet show                       read     Show the steps, tier and file of a saved snippet\ntext create                        read     Make lorem ipsum text or ULIDs\ntext decode                        change   Decode base64, base32, hex, URL or HTML text\ntext edit                          change   Replace, tidy, sort or deduplicate the lines of a text\ntext encode                        change   Encode text or a file as base64, base32, hex, URL or HTML\ntext hash                          read     Print the checksum or HMAC of a text\ntext query                         read     Find what a regular expression matches in a text\ntext split                         change   Cut a long text into parts by lines, size or headings\ntime compare                       read     Show the difference between two times\ntime convert                       read     Write a time in another zone or form\ntime cron show                     read     Say when a cron schedule runs, and list its next runs\ntime show                          read     Show a time in several zones, with its Unix time\nversion                            read     Print the toolips version\nvideo subtitle convert             change   Convert subtitles between SRT and WebVTT\nvideo subtitle edit                change   Shift or stretch the times of subtitles\nweb page check                     read     Check the title, headings, images and headers of a web page\nweb page extract                   read     List the links, images, headings and meta data of a web page\nweb page read                      read     Read a web page as Markdown\nweb site list                      read     List the pages of a site from its sitemap or links"
+      "output": "agent skill install                person   Teach Claude Code, Codex, Cursor and Gemini CLI to use Toolips\narchive check                      read     Read an archive whole and flag entries that leave its folder\narchive convert                    change   Write an archive again as zip, tar or tar.gz\narchive create                     change   Pack files and folders into a zip, tar or tar.gz\narchive extract                    change   Unpack an archive into a folder, never outside it\narchive list                       read     List the entries of an archive\naudio compress                     change   Make audio smaller at a lower bitrate\naudio convert                      change   Convert audio, or the sound of a video, to MP3, M4A, WAV, FLAC or Ogg\naudio trim                         change   Keep the part of an audio file between two times\nconfig get                         read     Print one setting\nconfig set                         change   Set one setting\nconfig show                        read     Show every setting and the file they are kept in\ndata csv check                     read     Check that a file is valid CSV, listing every bad row\ndata csv compare                   read     List the differences between two CSV files\ndata csv convert                   change   Convert CSV to JSON or YAML\ndata csv create                    change   Make sample CSV rows from a JSON Schema\ndata csv edit                      change   Keep, drop, reorder or rename CSV columns\ndata csv format                    change   Write CSV again with even quoting, separator and line ends\ndata csv split                     change   Split CSV into files of N rows, each with the header\ndata json check                    read     Check that a file is valid JSON\ndata json compare                  read     List the differences between two JSON files\ndata json convert                  change   Convert JSON to YAML or CSV\ndata json create                   change   Make sample JSON that fits a JSON Schema\ndata json format                   change   Pretty-print or minify JSON, and sort its keys\ndata json query                    read     Select values from JSON with JSONPath\ndata json show                     read     Show the shape of JSON: top, depth, keys and value counts\ndata toml check                    read     Check that a file is valid TOML\ndata toml convert                  change   Convert TOML to JSON or YAML\ndata toml format                   change   Write TOML again in one layout\ndata xml check                     read     Check that a file is well-formed XML\ndata xml convert                   change   Convert XML to JSON or YAML\ndata xml format                    change   Indent or minify XML\ndata xml query                     read     Select from XML with XPath\ndata yaml check                    read     Check that a file is valid YAML\ndata yaml compare                  read     List the differences between two YAML files\ndata yaml convert                  change   Convert YAML to JSON or CSV\ndata yaml format                   change   Write YAML again with even indentation\ndocument ebook read                read     Read the details, chapters and text of an EPUB book\ndocument html convert              change   Convert HTML to Markdown\ndocument html format               change   Pretty-print or minify HTML\ndocument html read                 read     List the title, headings, links and images of an HTML file\ndocument mail extract              change   Save the attachments of a mail message\ndocument mail read                 read     Read the header, text and attachments of a mail message\ndocument markdown convert          change   Convert Markdown to HTML\ndocument markdown format           change   Write Markdown again in one style\ndocument pdf attachment extract    change   Save the files embedded in a PDF\ndocument pdf attachment list       read     List the files embedded in a PDF\ndocument pdf bookmark edit         change   Replace or add the bookmarks of a PDF from a JSON file\ndocument pdf bookmark list         read     List the bookmarks of a PDF\ndocument pdf check                 read     Check that PDFs follow the specification and their signatures hold\ndocument pdf compress              change   Make a PDF smaller\ndocument pdf convert               change   Convert a PDF to an editable Word or OpenDocument file\ndocument pdf crop                  change   Cut a margin off the pages of a PDF\ndocument pdf decrypt               change   Remove the password from a PDF\ndocument pdf edit                  change   Add a watermark or page numbers, or put pages on sheets\ndocument pdf encrypt               change   Lock a PDF with a password (AES-256)\ndocument pdf form edit             change   Fill the form of a PDF from a JSON file\ndocument pdf form show             read     List the fields of the form of a PDF\ndocument pdf image extract         change   Save the pictures inside a PDF\ndocument pdf image list            read     List the pictures inside a PDF\ndocument pdf merge                 change   Merge PDF files into one\ndocument pdf page delete           change   Write a PDF without the chosen pages\ndocument pdf page extract          change   Write the chosen pages of a PDF, in the order given\ndocument pdf page list             read     List the pages of a PDF with their size and rotation\ndocument pdf page move             change   Move pages of a PDF to another place\ndocument pdf resize                change   Set the pages of a PDF to one paper size, or scale them\ndocument pdf rotate                change   Rotate the pages of a PDF\ndocument pdf show                  read     Show pages, size, details and encryption of PDFs\ndocument pdf split                 change   Split a PDF into smaller files\ndocument pdf strip                 change   Remove metadata, annotations, scripts and empty pages from a PDF\ndocument sheet convert             change   Convert an Excel or OpenDocument spreadsheet to PDF or the other\ndocument slide convert             change   Convert a PowerPoint or OpenDocument presentation to PDF or the other\ndocument word convert              change   Convert a Word, OpenDocument or RTF document to PDF or another of them\nengine install                     confirm  Download and check an engine such as ffmpeg, after asking once\nengine list                        read     List the engines Toolips can install and where each is found\nengine test                        read     Run the engine that commands use and print its version\nengine uninstall                   change   Remove an engine that Toolips installed\nfile check                         read     Compare files with a list of checksums\nfile hash                          read     Print the checksum of files\nimage barcode create               change   Make a Code 128 or EAN-13 barcode picture\nimage chart create                 change   Draw a bar, line or pie chart from CSV as SVG or PNG\nimage color convert                read     Write a colour as hex, RGB, HSL and CMYK\nimage color extract                read     List the main colours of a picture\nimage compare                      read     Compare two pictures pixel by pixel\nimage compress                     change   Make images smaller\nimage convert                      change   Save images as jpg, png or gif\nimage crop                         change   Cut images down to a rectangle\nimage edit                         change   Add a text watermark or make images gray\nimage icon create                  change   Make an ICO icon file from a picture\nimage merge                        change   Put images into one PDF\nimage qr create                    change   Make a QR code picture for a text or URL\nimage qr read                      read     Read the text of a clean QR code picture\nimage resize                       change   Change the size of images\nimage rotate                       change   Turn images 90, 180 or 270 degrees\nimage strip                        change   Remove EXIF, GPS and other details from JPG and PNG images\nlist                               read     List the commands\nnetwork dns check                  read     Check the name servers, zone transfer and DNSSEC of a domain\nnetwork dns show                   read     Show the DNS records of a domain\nnetwork domain check               read     Say whether a domain name is still free, from DNS\nnetwork domain list                read     List the certificates logged for a domain\nnetwork email check                read     Check the MX, SPF and DMARC setup of a domain\nnetwork email read                 read     Read the header of a message or a DMARC report\nnetwork email test                 read     Test a mail server: greeting, STARTTLS, certificate, relay\nnetwork http show                  read     Show the status, redirects and headers of a URL\nnetwork ip list                    confirm  List the devices on a local network\nnetwork port list                  confirm  List the open TCP ports of one host\nnetwork route show                 read     Show the route to a host, hop by hop\nnetwork tls check                  read     Check the TLS certificate of a host\nnumber convert                     read     Write a number in other bases and as a Roman numeral\nnumber unit convert                read     Convert a quantity to other units\nschema                             read     Print every command with its flags and tier, as JSON\nsecurity certificate check         read     Check the dates, chain, host and key of a certificate file\nsecurity certificate convert       change   Convert a certificate between PEM, DER and PKCS#12\nsecurity certificate show          read     Show the certificates of a PEM, DER or PKCS#12 file\nsecurity jwt show                  read     Show the header and claims of a JWT\nsecurity password check            read     Score how strong a password is, or check it against a hash\nsecurity password hash             read     Hash a password with Argon2id or bcrypt\nsecurity secret create             read     Make random secrets for API keys and tokens\nsecurity uuid create               read     Make random UUIDs (version 4 or 7)\nsnippet create                     change   Save a chain of Toolips commands under a name\nsnippet edit                       change   Change the steps or description of a saved snippet\nsnippet exec                       confirm  Run a saved snippet on files, or on each new file of a folder\nsnippet list                       read     List the saved snippets\nsnippet remove                     change   Remove a saved snippet\nsnippet rename                     change   Give a saved snippet a new name\nsnippet show                       read     Show the steps, tier and file of a saved snippet\nstatus                             read     List the long runs of engine commands and their state\ntext create                        read     Make lorem ipsum text or ULIDs\ntext decode                        change   Decode base64, base32, hex, URL or HTML text\ntext edit                          change   Replace, tidy, sort or deduplicate the lines of a text\ntext encode                        change   Encode text or a file as base64, base32, hex, URL or HTML\ntext hash                          read     Print the checksum or HMAC of a text\ntext query                         read     Find what a regular expression matches in a text\ntext split                         change   Cut a long text into parts by lines, size or headings\ntime compare                       read     Show the difference between two times\ntime convert                       read     Write a time in another zone or form\ntime cron show                     read     Say when a cron schedule runs, and list its next runs\ntime show                          read     Show a time in several zones, with its Unix time\nversion                            read     Print the toolips version\nvideo compress                     change   Make a video smaller as H.264 in MP4, MKV or MOV\nvideo convert                      change   Convert a video to MP4, MKV, WebM, MOV, AVI or GIF\nvideo extract                      change   Take the sound or one frame out of a video\nvideo show                         read     Show the format, length and streams of a video or audio file\nvideo subtitle convert             change   Convert subtitles between SRT and WebVTT\nvideo subtitle edit                change   Shift or stretch the times of subtitles\nvideo trim                         change   Keep the part of a video between two times\nweb page check                     read     Check the title, headings, images and headers of a web page\nweb page extract                   read     List the links, images, headings and meta data of a web page\nweb page read                      read     Read a web page as Markdown\nweb site list                      read     List the pages of a site from its sitemap or links"
     },
     "version": {
       "command": "toolips version",
-      "output": "toolips v1.3.0 (<Go version and system of the build>)"
+      "output": "toolips v1.4.0 (<Go version and system of the build>)"
+    },
+    "engine list": {
+      "command": "toolips engine list",
+      "output": null,
+      "engine": true
+    },
+    "engine test": {
+      "command": "toolips engine test ffmpeg",
+      "output": null,
+      "engine": true
+    },
+    "video convert": {
+      "command": "toolips video convert talk.mov --to talk.mp4",
+      "output": null,
+      "engine": true
+    },
+    "video compress": {
+      "command": "toolips video compress talk.mp4 --to small.mp4",
+      "output": null,
+      "engine": true
+    },
+    "video trim": {
+      "command": "toolips video trim talk.mp4 --start 00:10 --end 00:40 --to part.mp4",
+      "output": null,
+      "engine": true
+    },
+    "video extract": {
+      "command": "toolips video extract talk.mp4 --to talk.m4a",
+      "output": null,
+      "engine": true
+    },
+    "video show": {
+      "command": "toolips video show talk.mp4",
+      "output": null,
+      "engine": true
+    },
+    "audio convert": {
+      "command": "toolips audio convert talk.wav --to talk.mp3",
+      "output": null,
+      "engine": true
+    },
+    "audio compress": {
+      "command": "toolips audio compress talk.mp3 --bitrate 96 --to small.mp3",
+      "output": null,
+      "engine": true
+    },
+    "audio trim": {
+      "command": "toolips audio trim talk.mp3 --start 00:10 --end 00:40 --to part.mp3",
+      "output": null,
+      "engine": true
+    },
+    "document word convert": {
+      "command": "toolips document word convert report.docx --to report.pdf",
+      "output": null,
+      "engine": true
+    },
+    "document sheet convert": {
+      "command": "toolips document sheet convert sales.xlsx --to sales.pdf",
+      "output": null,
+      "engine": true
+    },
+    "document slide convert": {
+      "command": "toolips document slide convert talk.pptx --to talk.pdf",
+      "output": null,
+      "engine": true
+    },
+    "document pdf convert": {
+      "command": "toolips document pdf convert four.pdf --to four.docx",
+      "output": null,
+      "engine": true
     },
     "network dns show": {
       "command": "toolips network dns show efolusi.com",
@@ -4652,6 +5687,10 @@
     },
     "web site list": {
       "command": "toolips web site list https://toolips.efolusi.com",
+      "output": null
+    },
+    "engine install": {
+      "command": "toolips engine install ffmpeg",
       "output": null
     }
   }

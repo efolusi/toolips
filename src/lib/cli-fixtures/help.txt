@@ -15,9 +15,12 @@ Built-ins:
   config      Read and change the settings of Toolips
   list        List the commands
   schema      Print every command with its flags and tier, as JSON
+  status      List the long runs of engine commands and their state
   version     Print the toolips version
 
 Types:
+  archive     Pack, list, check, convert and unpack zip, tar and tar.gz archives
+  audio       Work with sound files
   data        Format, check, query, compare and convert JSON, YAML, XML, TOML and CSV
   document    Work with PDFs and other documents
   file        Work with files and folders
@@ -31,6 +34,7 @@ Types:
   web         Read and check web pages and sites (connects over the network)
 
 Toolips' own:
+  engine      Install the outside programs some commands run, such as ffmpeg
   snippet     Save chains of Toolips commands and run them
 
 About Toolips:
