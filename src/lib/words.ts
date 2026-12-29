@@ -489,8 +489,8 @@ export const WORDS = {
         "Perintah ini memakai jaringan, jadi dokumentasi hanya menampilkan perintahnya, tanpa keluaran. Jalankan untuk melihat jawaban bagi host Anda.",
       ),
       runEngine: w(
-        "This command runs an engine, an outside program that Toolips downloads only when you run `toolips engine install NAME`, and checks against the size and SHA-256 pinned in Toolips before the program can run. Its output depends on the engine and your system, so the docs show the command only.",
-        "Perintah ini menjalankan engine, program luar yang diunduh Toolips hanya saat Anda menjalankan `toolips engine install NAME`, lalu diperiksa dengan ukuran dan SHA-256 yang tertanam di Toolips sebelum program itu bisa berjalan. Keluarannya bergantung pada engine dan sistem Anda, jadi dokumentasi hanya menampilkan perintahnya.",
+        "This command works with an engine, an outside program that Toolips downloads only when you run `toolips engine install NAME`, and checks against the size and SHA-256 pinned in Toolips before the program can run. Its output depends on the engine and your system, so the docs show the command only.",
+        "Perintah ini bekerja dengan engine, program luar yang diunduh Toolips hanya saat Anda menjalankan `toolips engine install NAME`, lalu diperiksa dengan ukuran dan SHA-256 yang tertanam di Toolips sebelum program itu bisa berjalan. Keluarannya bergantung pada engine dan sistem Anda, jadi dokumentasi hanya menampilkan perintahnya.",
       ),
       runMasked: w(
         "A part in angle brackets differs on every run or computer, so the docs show a marker in its place.",
