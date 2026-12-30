@@ -5,6 +5,7 @@
 import { say } from "../facts";
 import { dictionaries, type Locale } from "../i18n";
 import { GUIDES, GUIDES_UPDATED, type GuideSlug } from "./guides";
+import networkRuns from "../cli-fixtures/network-runs.json";
 import reference from "./reference.json";
 import referenceId from "./reference-id.json";
 import { commandSlug, GUIDE_SLUGS, REFERENCE_SLUGS } from "./slugs.mjs";
@@ -15,6 +16,12 @@ export type ErrorCode = { code: string; exit: number };
 
 /** What the generator wrote: the tag and commit it read, and what that binary printed. */
 export const REFERENCE = reference as { tag: string; commit: string; date: string; global_flags: Flag[]; commands: Command[]; codes: ErrorCode[]; examples: Record<string, { command: string; output: string | null; engine?: true }> };
+
+/**
+ * Dated runs of network and web commands, which the generator never runs (scripts/network-runs.mjs). Their answers
+ * change over time, so a page shows the run with its day. A command with no run here keeps the command only.
+ */
+export const NETWORK_RUNS = networkRuns as Record<string, { command: string; tag: string; date: string; output: string }>;
 
 /** The groups of the side list, in order. A command type is its own group, the built-ins come last. */
 export const COMMAND_GROUPS = ["document", "image", "file", "archive", "data", "text", "time", "number", "video", "audio", "network", "web", "security", "agent", "snippet", "config", "engine", "builtin"] as const;

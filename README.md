@@ -24,7 +24,8 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
   release (`src/lib/__tests__/catalog.test.ts`).
 - `src/lib/cli.ts`: the commands and runs the site shows, the install lines, and the release it was checked against.
 - `src/lib/cli-fixtures/`: `toolips schema`, `toolips --help`, the README and `samples.json` (the output of the runs the
-  site shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote.
+  site shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote, and
+  `network-runs.json`: dated runs of network and web commands for their docs pages, made by `scripts/network-runs.mjs`.
 - `src/lib/structured-data.ts`: the JSON-LD of every page, in the shape every Efolusi site shares. The home page names
   the site (published by the company) and the command line (made and published by its holder); every other page a
   breadcrumb; the 404 none. `pnpm build` checks with `scripts/json-ld.mjs` that every page carries one valid block. It
@@ -102,8 +103,12 @@ The site names one release (`CHECKED_RELEASE` and `CHECKED_COMMIT` in `src/lib/c
    the command line at the tag into a temporary folder with the `go` on PATH, reads `toolips schema`, `toolips list`
    and `internal/out/codes.go` (`schema` does not carry the error codes), and writes `src/lib/docs/reference.json`.
    Give a new command or flag text its Indonesian in `src/lib/docs/reference-id.json`; a test names what is missing.
-4. Run `TOOLIPS_CLI_DIR=<folder> pnpm test`. With that variable the tests also read the release itself.
-5. Change the tag, the commit and the checksum of `toolips_linux_amd64.tar.gz` in the step "Fetch the released command
+4. Record the network and web runs again with the new binary: `node scripts/network-runs.mjs <folder>/toolips`. It
+   asks only the site host and example.com, and writes `src/lib/cli-fixtures/network-runs.json` with the release and
+   the UTC day of each run. A run that fails keeps its last good run, of an older release; its page names that
+   release and day, so a target that is down does not block the move. Run it again later for that command.
+5. Run `TOOLIPS_CLI_DIR=<folder> pnpm test`. With that variable the tests also read the release itself.
+6. Change the tag, the commit and the checksum of `toolips_linux_amd64.tar.gz` in the step "Fetch the released command
    line" of `.github/workflows/ci.yml`.
 
 The install line installs the latest release, so the workflow `CI` also fails when the latest release of

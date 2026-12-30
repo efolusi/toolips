@@ -43,8 +43,9 @@ const EXIT_NAMES = {
  * files are the fixtures of the CLI's own end-to-end check at the tag (scripts/e2e/testdata: photo.png, token.jwt,
  * book.epub, dmarc.xml, message.eml) and INPUTS below; the rest are made by earlier runs. `show: false` makes an input the page does not show. A command that also has a
  * run in src/lib/cli-fixtures/samples.json uses that run's command, so the two agree (a test compares them).
- * Network commands are never run here, so the generator reaches no host: their page shows the command and says it
- * has no output. A command that runs an engine (ffmpeg or LibreOffice, installed with `toolips engine install`) is not
+ * Network commands are never run here, so the generator reaches no host. Their page shows the dated run that
+ * scripts/network-runs.mjs recorded (src/lib/cli-fixtures/network-runs.json), with its release and day; without one
+ * it shows the command and says why there is no output. A command that runs an engine (ffmpeg or LibreOffice, installed with `toolips engine install`) is not
  * run either: its output depends on the engine and the system, so its page shows the command and says why
  * (`engine: true`). `engine list` and `engine test` say what is installed on the computer of the run, so they are
  * shown the same way. `env` adds to the environment (the skill's dry run names the home folder as the site shows it).
