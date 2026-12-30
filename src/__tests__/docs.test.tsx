@@ -366,14 +366,15 @@ describe("code in the docs", () => {
   });
 
   /**
-   * The list the released README gives under "Stability" for the release the site names: "Experimental in vX.Y.Z:
+   * The list the released README gives under "Stability" for the minor release the site names: "Experimental in vX.Y.0:
    * `data json show`, `query` and ...". A short item shares the leading words of the item before it: the longest
    * of them that makes a real command or flag of the release (`query` after `data json show` is `data json query`,
    * `image list` after `document pdf strip` is `document pdf image list`). A lone group name names no command.
    */
   const readmeExperimental = () => {
     const readme = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/readme.md", import.meta.url)), "utf8").replace(/\s+/g, " ");
-    const start = readme.indexOf(`Experimental in ${CHECKED_RELEASE}:`);
+    // A patch release keeps the list of its minor release: v1.5.1 names "Experimental in v1.5.0".
+    const start = readme.indexOf(`Experimental in ${CHECKED_RELEASE.replace(/\.\d+$/, ".0")}:`);
     expect(start).toBeGreaterThan(-1);
     const sentence = readme.slice(start, readme.indexOf(". ", start));
     const real = new Set(REFERENCE.commands.flatMap((c) => [c.path, ...c.flags.map((f) => `${c.path} --${f.name}`)]));
