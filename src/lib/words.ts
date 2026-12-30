@@ -595,7 +595,7 @@ export const WORDS = {
       /** What a code means where the README's error table or its text says more than the exit's meaning. */
       notes: w<Readonly<Record<string, string>>>(
         {
-          HASH_MISMATCH: "a check command found a changed file, as `file check` does",
+          HASH_MISMATCH: "`file check` on a changed file, or `engine install` when the size and SHA-256 pinned in Toolips do not match; then nothing is kept",
           CANCELLED: "Ctrl-C, SIGTERM or SIGHUP stopped the run; it removed the files it had not finished",
           ENGINE_MISSING: "a target only an engine writes, such as a PDF from Markdown",
           HOST_TIMEOUT: "a host or DNS server did not answer in time",
@@ -603,7 +603,7 @@ export const WORDS = {
           RUN_WAIT_TIMEOUT: "a long run still goes on after `--wait`; come back with `--attach ID`",
         },
         {
-          HASH_MISMATCH: "perintah pemeriksa menemukan file yang berubah, seperti pada `file check`",
+          HASH_MISMATCH: "`file check` pada file yang berubah, atau `engine install` bila ukuran dan SHA-256 yang dipatok di Toolips tidak cocok; lalu tidak ada yang disimpan",
           CANCELLED: "Ctrl-C, SIGTERM, atau SIGHUP menghentikan proses; file yang belum selesai sudah dihapus",
           ENGINE_MISSING: "target yang hanya bisa ditulis engine, seperti PDF dari Markdown",
           HOST_TIMEOUT: "host atau server DNS tidak menjawab tepat waktu",
