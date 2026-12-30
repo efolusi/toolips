@@ -592,6 +592,25 @@ export const WORDS = {
         "Setiap kegagalan punya satu kode error, `error.code` di JSON. Setiap kode punya satu kode exit. Skrip bercabang pada kode ini, bukan pada teks pesannya.",
       ),
       tableH: w("The codes", "Daftar kode"),
+      /** What a code means where the README's error table or its text says more than the exit's meaning. */
+      notes: w<Readonly<Record<string, string>>>(
+        {
+          HASH_MISMATCH: "a check command found a changed file, as `file check` does",
+          CANCELLED: "Ctrl-C, SIGTERM or SIGHUP stopped the run; it removed the files it had not finished",
+          ENGINE_MISSING: "a target only an engine writes, such as a PDF from Markdown",
+          HOST_TIMEOUT: "a host or DNS server did not answer in time",
+          QUERY_TIMEOUT: "a query ran past its `--timeout`",
+          RUN_WAIT_TIMEOUT: "a long run still goes on after `--wait`; come back with `--attach ID`",
+        },
+        {
+          HASH_MISMATCH: "perintah pemeriksa menemukan file yang berubah, seperti pada `file check`",
+          CANCELLED: "Ctrl-C, SIGTERM, atau SIGHUP menghentikan proses; file yang belum selesai sudah dihapus",
+          ENGINE_MISSING: "target yang hanya bisa ditulis engine, seperti PDF dari Markdown",
+          HOST_TIMEOUT: "host atau server DNS tidak menjawab tepat waktu",
+          QUERY_TIMEOUT: "kueri berjalan melewati `--timeout`-nya",
+          RUN_WAIT_TIMEOUT: "proses panjang masih berjalan setelah `--wait`; kembali lagi dengan `--attach ID`",
+        },
+      ),
       usage: w(
         "A mistake in the arguments or flags is `USAGE`, before any work. A file that cannot be read is `READ_FAILED`, and one that cannot be written is `WRITE_FAILED`.",
         "Kesalahan pada argumen atau flag adalah `USAGE`, sebelum pekerjaan dimulai. File yang tidak bisa dibaca adalah `READ_FAILED`, dan yang tidak bisa ditulis adalah `WRITE_FAILED`.",
@@ -639,8 +658,8 @@ export const WORDS = {
     ),
     uninstallH: w("Uninstall", "Hapus pemasangan"),
     uninstallLead: w(
-      "Three lines remove everything Toolips put on your computer. Each can run again: a file that is not there is skipped. On Windows, `scoop uninstall toolips` removes a Scoop install; otherwise delete toolips.exe, the two folders in %USERPROFILE% and %AppData%\\toolips.",
-      "Tiga baris menghapus semua yang dipasang Toolips di komputer Anda. Masing-masing boleh dijalankan lagi: file yang tidak ada dilewati. Di Windows, `scoop uninstall toolips` menghapus pemasangan lewat Scoop; selain itu hapus toolips.exe, dua folder di %USERPROFILE%, dan %AppData%\\toolips.",
+      "Three lines remove everything Toolips put on your computer. Each can run again: a file that is not there is skipped. On Windows, `scoop uninstall toolips` removes a Scoop install; otherwise delete toolips.exe, the two folders in %USERPROFILE% and %AppData%\\toolips. An install with `--project` wrote the same skill folders inside that project folder: run `rm -rf .claude/skills/toolips .agents/skills/toolips` there.",
+      "Tiga baris menghapus semua yang dipasang Toolips di komputer Anda. Masing-masing boleh dijalankan lagi: file yang tidak ada dilewati. Di Windows, `scoop uninstall toolips` menghapus pemasangan lewat Scoop; selain itu hapus toolips.exe, dua folder di %USERPROFILE%, dan %AppData%\\toolips. Pemasangan dengan `--project` menulis folder skill yang sama di dalam folder proyek itu: jalankan `rm -rf .claude/skills/toolips .agents/skills/toolips` di sana.",
     ),
   },
 

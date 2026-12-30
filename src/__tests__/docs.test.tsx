@@ -56,6 +56,22 @@ describe("the reference", () => {
     expect(EXIT_CODES.map((exit) => codesOfExit(exit).sort())).toEqual(EXIT_ERROR_CODES.map((codes) => [...codes].sort()));
   });
 
+  it("explains a code on the error codes page where the README says more than its exit, in its words", async () => {
+    const readme = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/readme.md", import.meta.url)), "utf8").replace(/\s+/g, " ");
+    const codes = REFERENCE.codes.map((c) => c.code);
+    for (const lang of LOCALES) {
+      const notes = dictionaries[lang].docsPages.errors.notes;
+      expect(Object.keys(notes).sort()).toEqual(Object.keys(dictionaries.en.docsPages.errors.notes).sort());
+      const text = readable(await page("error-codes", lang)).replace(/\s+/g, "");
+      for (const [code, note] of Object.entries(notes)) {
+        expect(codes, code).toContain(code);
+        expect(text, code).toContain(`${code}:${note}`.replace(/[`\s]/g, ""));
+      }
+    }
+    // The English notes of the four codes the README's table explains are its own words.
+    for (const code of ["ENGINE_MISSING", "HOST_TIMEOUT", "QUERY_TIMEOUT", "RUN_WAIT_TIMEOUT"]) expect(readme, code).toContain(`\`${code}\` (${dictionaries.en.docsPages.errors.notes[code]})`);
+  });
+
   it("has an Indonesian text for every command and flag text, and none for a text the release does not print", () => {
     const shorts = REFERENCE.commands.map((c) => c.path).sort();
     const usages = [...new Set([...REFERENCE.global_flags, ...REFERENCE.commands.flatMap((c) => c.flags)].map((f) => f.usage))].sort();

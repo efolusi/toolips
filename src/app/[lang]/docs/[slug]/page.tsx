@@ -288,6 +288,12 @@ function errorsArticle(lang: Locale) {
                         {codesOfExit(exit).map((code) => (
                           <li key={code} id={code.toLowerCase().replace(/_/g, "-")}>
                             <code>{code}</code>
+                            {Object.hasOwn(t.notes, code) ? (
+                              <>
+                                {": "}
+                                <Prose lang={lang} text={t.notes[code]!} />
+                              </>
+                            ) : null}
                           </li>
                         ))}
                       </ul>
