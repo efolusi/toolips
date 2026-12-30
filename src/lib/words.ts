@@ -597,7 +597,7 @@ export const WORDS = {
         {
           USAGE: "a mistake in the arguments or flags, found before any work; read the hint and fix the command",
           PDF_INVALID: "the input is not a PDF, or is damaged or cut short; get the whole file again",
-          PDF_TOO_LARGE: "the PDF or one of its streams is over Toolips' size limit, as a PDF bomb would be, or a PDF over the page limit of `document pdf page list`, `move`, `extract` and `delete`; the hint names the limit",
+          PDF_TOO_LARGE: "the PDF or one of its streams is over Toolips' size limit, as a PDF bomb would be, or a PDF over the page limit of `document pdf page list`, `document pdf page move`, `document pdf page extract` and `document pdf page delete`; the hint names the limit",
           IMAGE_INVALID: "the image is empty, damaged or cannot be read; check the input image and the flags",
           FORMAT_UNSUPPORTED: "a file type or format this command does not take; the hint names the ones it does",
           QR_TOO_LONG: "the text does not fit in a QR code; shorten it, or use `--level L`",
@@ -645,7 +645,7 @@ export const WORDS = {
         {
           USAGE: "kesalahan pada argumen atau flag, ditemukan sebelum pekerjaan dimulai; baca petunjuknya lalu perbaiki perintahnya",
           PDF_INVALID: "input bukan PDF, atau rusak atau terpotong; ambil lagi file yang utuh",
-          PDF_TOO_LARGE: "PDF atau salah satu stream-nya melewati batas ukuran Toolips, seperti PDF bomb, atau PDF yang melewati batas halaman `document pdf page list`, `move`, `extract`, dan `delete`; petunjuknya menyebut batasnya",
+          PDF_TOO_LARGE: "PDF atau salah satu stream-nya melewati batas ukuran Toolips, seperti PDF bomb, atau PDF yang melewati batas halaman `document pdf page list`, `document pdf page move`, `document pdf page extract`, dan `document pdf page delete`; petunjuknya menyebut batasnya",
           IMAGE_INVALID: "gambar kosong, rusak, atau tidak bisa dibaca; periksa gambar input dan flag-nya",
           FORMAT_UNSUPPORTED: "jenis file atau format yang tidak diterima perintah ini; petunjuknya menyebut yang diterima",
           QR_TOO_LONG: "teks tidak muat dalam kode QR; pendekkan teksnya, atau pakai `--level L`",
