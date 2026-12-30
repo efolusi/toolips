@@ -41,7 +41,7 @@ describe("the checks", () => {
     // a scroll-driven animation (Meridian's table fade) runs as long as its scroller exists: rest counts time-based ones only
     expect(wait).toContain("a.timeline instanceof DocumentTimeline");
     expect(runAll).toContain("const CHECK_TIMEOUT_MS = 5 * 60 * 1000;");
-    expect(runAll).toContain('const LONG_CHECKS = { "table-divider-check": 20 * 60 * 1000 };');
+    expect(runAll).toContain('const LONG_CHECKS = { "table-divider-check": 20 * 60 * 1000, "accessibility-check": 15 * 60 * 1000 };');
     expect(runAll).toContain("const limit = LONG_CHECKS[script] ?? CHECK_TIMEOUT_MS;");
   });
 });
