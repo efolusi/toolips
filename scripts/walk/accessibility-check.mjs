@@ -49,9 +49,15 @@ async function walkedPages() {
   return [...new Set(pages)];
 }
 
-/** A tab at one width, opened on first use. */
+/**
+ * A tab at one width, opened on first use. It asks for reduced motion, so axe reads every part at rest: a part that
+ * reveals on scroll (Meridian's Reveal, [data-reveal="pending"] at opacity 0) is caught half-faded otherwise and reads
+ * as low contrast. Under reduce, Meridian's Reveal.css sets [data-reveal] to opacity 1, every hiding rule of site.css
+ * sits under (prefers-reduced-motion: no-preference), and InView.tsx marks its parts seen at once. The moving state is
+ * not this check's: the walk's other checks and pictures run with motion on.
+ */
 async function openTab(width) {
-  const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 600, hasTouch: false });
+  const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 600, hasTouch: false, reducedMotion: "reduce" });
   const page = await context.newPage();
   const devtools = await context.newCDPSession(page);
   return { context, page, send: (method, params) => devtools.send(method, params) };
