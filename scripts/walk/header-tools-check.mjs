@@ -5,7 +5,7 @@
 // At 1440 and 390 px, /en and /id, light and dark:
 //   1. nav: exactly Product, Pricing, Compare, Docs (Produk, Harga, Perbandingan, Dokumentasi), in order, each target answers 200; no Download link;
 //   2. tools: language, theme, GitHub, Download in order, with the visible texts, names and tooltips of the standard;
-//      each tooltip shows on keyboard focus;
+//      each tooltip shows on keyboard focus and Escape hides it with focus kept;
 //   3. boxes: theme and GitHub equal within 1 px; every tool 44 px high within 1 px; gaps equal within 1 px;
 //      the tool edge has at least 3:1 contrast against the page;
 //   4. phone menu (390): the links, Download full width, then language, theme and GitHub in one row; every target at least 44 px.
@@ -74,10 +74,10 @@ const tipState = (sel) => `(() => { const el = [...document.querySelectorAll("${
 
 const key = async (k, code, vk, modifiers = 0) => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: k, code, windowsVirtualKeyCode: vk, modifiers }); };
 
-// A script focus() does not set :focus-visible in Chrome, so each tool is reached the way a keyboard does: focus it,
-// Shift+Tab off it and Tab back on. Escape does not hide Meridian 2.21.0's header tooltips (reported to the design
-// system), so only the tooltip on focus is checked until Meridian's header does.
-async function checkTips(at, scope, escapeHides = false) {
+// A script focus() does not set :focus-visible in Chrome, so each tool is reached the way a keyboard does:
+// focus it, Shift+Tab off it and Tab back on. In the phone menu Escape closes the menu (its own rule), so there
+// only the tooltip on focus is checked.
+async function checkTips(at, scope, escapeHides = true) {
   for (const [cls, part] of [["language", ".ef-header-tools__language"], ["theme", "[data-slot=theme-toggle]"], ["GitHub", ".ef-header-tools__github"]]) {
     const sel = `${scope} ${part}`;
     await send("Runtime.evaluate", { expression: `[...document.querySelectorAll("${sel}")].find((e) => e.getBoundingClientRect().width > 0)?.focus()` });
