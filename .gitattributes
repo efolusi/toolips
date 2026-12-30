@@ -1,0 +1,5 @@
+# Files that scripts write; regenerate them, do not edit by hand.
+# src/lib/art.json: node scripts/art/art.mjs
+# src/lib/cli-fixtures/: node scripts/cli-fixtures.mjs <unpacked release>
+src/lib/art.json linguist-generated
+src/lib/cli-fixtures/** linguist-generated
