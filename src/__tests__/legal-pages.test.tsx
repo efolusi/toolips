@@ -137,7 +137,7 @@ describe.each(LEGAL_PAGES)("the %s page", (name) => {
     const route = LEGAL_ROUTES[name];
     expect(meta.title).toEqual({ absolute: LEGAL_DOCS[name][lang].meta.title });
     expect(meta.description).toBe(LEGAL_DOCS[name][lang].meta.description);
-    expect(meta.alternates).toEqual({ canonical: LEGAL_PATHS[name][lang], languages: { en: `/en${route}`, id: `/id${route}`, "x-default": route } });
+    expect(meta.alternates).toEqual({ canonical: LEGAL_PATHS[name][lang], languages: { en: `/en${route}`, id: `/id${route}`, "x-default": "/" } });
   });
 });
 

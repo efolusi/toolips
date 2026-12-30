@@ -287,7 +287,7 @@ describe.each(LOCALES)("each docs page as built (%s)", (lang) => {
   it("names its canonical address and both languages", async () => {
     const meta = await pageMeta("/docs/install", lang);
     expect(meta.alternates?.canonical).toBe(`/${lang}/docs/install`);
-    expect(meta.alternates?.languages).toEqual({ en: "/en/docs/install", id: "/id/docs/install", "x-default": "/docs/install" });
+    expect(meta.alternates?.languages).toEqual({ en: "/en/docs/install", id: "/id/docs/install", "x-default": "/" });
   });
 
   it("says no private word: no row number of a work list, no note path, no local path but the one the skill run shows", async () => {

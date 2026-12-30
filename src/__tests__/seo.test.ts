@@ -38,7 +38,7 @@ describe.each(LOCALES)("every page in %s", (lang) => {
     const page = path === "/" ? "" : path;
     const meta = await pageMeta(page, lang);
     expect(meta.alternates?.canonical).toBe(`/${lang}${page}`);
-    expect(meta.alternates?.languages).toEqual({ en: `/en${page}`, id: `/id${page}`, "x-default": page || "/" });
+    expect(meta.alternates?.languages).toEqual({ en: `/en${page}`, id: `/id${page}`, "x-default": "/" });
     const other = await pageMeta(page, lang === "en" ? "id" : "en");
     expect(other.alternates?.languages).toEqual(meta.alternates?.languages);
   });
