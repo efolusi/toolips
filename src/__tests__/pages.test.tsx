@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { experimentalSince } from "~/components/CatalogSection";
 import { HAND_LINES, INSTALL_LINE, SCOOP_LINES, TLS_RUN_DATE } from "~/lib/cli";
 import { GUIDES } from "~/lib/docs/guides";
 import { AVAILABLE_TOOLS, say } from "~/lib/facts";
@@ -105,7 +106,7 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
   });
 
   it("the catalog says what Experimental means where it shows the badge", async () => {
-    for (const path of ["/", "/tools"]) expect(readable(await page(path, lang)), path).toContain(say(lang, dictionaries[lang].catalog.experimentalNote));
+    for (const path of ["/", "/tools"]) expect(readable(await page(path, lang)), path).toContain(say(lang, dictionaries[lang].catalog.experimentalNote, { since: experimentalSince(lang) }));
   });
 
   it("the questions' line names the docs, where its button leads", () => {

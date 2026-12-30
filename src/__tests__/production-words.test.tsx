@@ -20,11 +20,14 @@ const hits = (text: string) => outsideBase(text, BANNED);
 
 // Code names that must stay, and why: the address of the QR code the release wrote (src/lib/cli.ts, SAMPLE_QR); the
 // names RFC 2606 keeps for documentation (example.com, .net, .org), which the release's own test files and the runs
-// on the command pages use; and the two descriptions the release prints for `data json create` and `data csv create`,
-// which the reference shows as printed.
+// on the command pages use; the title and text that example.com serves, which the dated runs of the web commands
+// print (src/lib/cli-fixtures/network-runs.json); and the two descriptions the release prints for `data json create`
+// and `data csv create`, which the reference shows as printed.
 const ALLOWED_CODE = [
   /\/samples\/toolips-qr\.png/g,
   /\b[\w.-]*example\.(?:com|net|org)\b/g,
+  /Example Domain/g,
+  /This domain is for use in documentation examples without needing permission\./g,
   /Make sample JSON that fits a JSON Schema/g,
   /Make sample CSV rows from a JSON Schema/g,
 ];

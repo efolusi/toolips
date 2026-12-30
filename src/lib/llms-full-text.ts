@@ -1,9 +1,10 @@
 // The text of /llms-full.txt (src/app/llms-full.txt/route.ts): /llms.txt, then every English docs page in full as
 // Markdown, so an AI tool reads the whole docs in one request. The guides come from their blocks (guides.ts), each
-// command page from the reference the generator made at the tag (reference.json), the error codes from the same
+// command page from the reference the generator made at the tag (reference.json) and the dated network runs
+// (network-runs.json), the error codes from the same
 // file. Nothing is written here that the pages do not say.
 
-import { docsPages, codesOfExit, flagUsage, REFERENCE, type Command } from "./docs/docs";
+import { docsPages, codesOfExit, flagUsage, NETWORK_RUNS, REFERENCE, type Command } from "./docs/docs";
 import { GUIDES, type Block, type GuideSlug } from "./docs/guides";
 import { EXIT_CODES, say } from "./facts";
 import { dictionaries } from "./i18n";
@@ -27,6 +28,7 @@ function block(b: Block): string[] {
 
 function commandPage(command: Command): string[] {
   const example = REFERENCE.examples[command.path];
+  const dated = example && example.output === null && !example.engine ? NETWORK_RUNS[command.path] : undefined;
   const flags = command.flags.map((f) => `- \`--${f.name}\` (${f.type}${f.default ? `, default ${f.default}` : ""}): ${flagUsage("en", f)}`);
   return [
     command.short,
@@ -36,7 +38,9 @@ function commandPage(command: Command): string[] {
     "```",
     "",
     ...(flags.length ? ["Flags:", "", ...flags, ""] : []),
-    ...(example
+    ...(dated
+      ? [say("en", dictionaries.en.docsPages.cmd.runDated, { tag: dated.tag, date: dated.date }), "", "```sh", dated.command, "```", "", "```text", dated.output, "```", ""]
+      : example
       ? example.output === null
         ? [example.engine ? say("en", dictionaries.en.docsPages.cmd.runEngine, { engine: command.needs! }) : "This command reaches the network, so the docs show the command only:", "", "```sh", example.command, "```", ""]
         : [`A real run of ${REFERENCE.tag}:`, "", "```sh", example.command, "```", "", "```text", example.output, "```", ""]
