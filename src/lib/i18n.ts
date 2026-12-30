@@ -10,7 +10,7 @@
 import { type Locale } from "./locales";
 import { WORDS, type Pair } from "./words";
 
-export { DEFAULT_LOCALE, isLocale, LANG_COOKIE, LOCALES, otherLocale, resolveLocale, type Locale } from "./locales";
+export { DEFAULT_LOCALE, isLocale, LANG_COOKIE, LOCALES, otherLocale, type Locale } from "./locales";
 
 /** A tree of pairs with one side of every pair chosen. */
 export type Localized<T> = T extends Pair<infer V> ? Widen<V> : T extends object ? { readonly [K in keyof T]: Localized<T[K]> } : T;

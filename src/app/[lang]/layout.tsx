@@ -12,7 +12,6 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { IconSet } from "~/components/icons/IconSet";
-import { SkipLink } from "~/components/SkipLink";
 import { EFOLUSI_ADDRESS } from "~/lib/addresses";
 import { dictionaries, isLocale, LOCALES } from "~/lib/i18n";
 import { SITE_NAME } from "~/lib/metadata";
@@ -114,7 +113,6 @@ export default async function LangLayout({ children, params }: { children: React
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <SkipLink label={dictionaries[lang].chrome.skip} />
         <IconSet>{children}</IconSet>
       </body>
     </html>

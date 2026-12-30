@@ -1,12 +1,13 @@
-// header-tools-check.mjs: the browser test of the product-site header standard (Meridian),
-// plus the Toolips home page checks of #89.
+// header-tools-check.mjs: the browser test of the Toolips header (Meridian's SiteHeader with Toolips' data), plus the
+// Toolips home page checks of #89. Meridian's own checks keep the look of the header tools (check_site_header_tools.mjs);
+// this one reads what Toolips gives them.
 // Usage: node header-tools-check.mjs <base url> <devtools port of the Chrome that chrome.mjs starts>
 // At 1440 and 390 px, /en and /id, light and dark:
 //   1. nav: exactly Product, Pricing, Compare, Docs (Produk, Harga, Perbandingan, Dokumentasi), in order, each target answers 200; no Download link;
 //   2. tools: language, theme, GitHub, Download in order, with the visible texts, names and tooltips of the standard;
 //      each tooltip shows on keyboard focus and Escape hides it with focus kept;
 //   3. boxes: theme and GitHub equal within 1 px; every tool 44 px high within 1 px; gaps equal within 1 px;
-//      the tool edge (1 px --border-control) has at least 3:1 contrast against the page;
+//      the tool edge has at least 3:1 contrast against the page;
 //   4. phone menu (390): the links, Download full width, then language, theme and GitHub in one row; every target at least 44 px.
 // Ground: with a dark block (the terminal) scrolled under the header, five samples of the header's rendered ground
 //   (a 1 px tall screenshot strip near its bottom edge) agree within ΔE 2 (CIE76).
@@ -46,28 +47,31 @@ const HELPERS = `
   const box = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); const icon = [...el.querySelectorAll("svg")].find((i) => i.getBoundingClientRect().width > 0);
     return { w: r.width, h: r.height, left: r.left, right: r.right, top: r.top, radius: s.borderTopLeftRadius, border: s.borderTopWidth + " " + s.borderTopStyle, edge: s.borderTopColor, iw: icon ? icon.getBoundingClientRect().width : 0,
       text: [...el.childNodes].filter((n) => n.nodeType === 3 || (n.nodeType === 1 && n.tagName !== "svg" && getComputedStyle(n).display !== "none" && !n.classList.contains("sr-only"))).map((n) => n.textContent).join("").trim(),
-      name: el.getAttribute("aria-label") || el.innerText.trim(), tip: (getComputedStyle(el, "::after").content || "").replace(/\\s*\\/\\s*""$/, "").replace(/^"|"$/g, "").replace(/^none$/, ""), href: el.getAttribute("href") || "", cls: el.className }; };
+      name: el.getAttribute("aria-label") || el.innerText.trim(), tip: [...el.querySelectorAll(".ef-header-tools__tip,.ef-theme-toggle__tip")].filter((t) => t.closest("[data-theme-for]") ? getComputedStyle(t.closest("[data-theme-for]")).display !== "none" : true).map((t) => t.textContent.trim()).join(""), href: el.getAttribute("href") || "", cls: kind(el) }; };
+  const kind = (el) => el.matches(".ef-header-tools__language") ? "lang" : el.matches("[data-slot=theme-toggle]") ? "theme" : el.matches(".ef-header-tools__github") ? "github" : el.matches("a[href$='/download']") ? "download" : el.matches(".ef-site-header__menu") ? "menu" : "link";
   const page = getComputedStyle(document.body).backgroundColor;
 `;
 const READ_BAR = `(() => { ${HELPERS}
-  const nav = [...document.querySelectorAll(".nav-links a")].filter(shown).map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href") }));
-  const navRects = [...document.querySelectorAll(".nav-links a")].filter(shown).map((a) => a.getBoundingClientRect());
-  const tools = [...document.querySelectorAll(".head-actions > *")].filter(shown).map(box);
+  const nav = [...document.querySelectorAll(".ef-site-header__nav a")].filter(shown).map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href") }));
+  const navRects = [...document.querySelectorAll(".ef-site-header__nav a")].filter(shown).map((a) => a.getBoundingClientRect());
+  const tools = [...document.querySelectorAll(".ef-site-header__inner > .ef-header-tools > *, .ef-site-header__menu")].filter(shown).map(box);
   const hero = (() => { const a = document.querySelector(".hero-band a[href='#catalog']"); if (!a) return null; const b = a.parentElement, br = b.getBoundingClientRect(), ar = a.getBoundingClientRect();
     return { kids: [...b.children].filter(shown).length, download: b.querySelectorAll("a[href$='/download']").length, dx: ar.left - br.left, dy: ar.top - br.top, dh: br.height - ar.height }; })();
   return JSON.stringify({ nav, navGaps: navRects.slice(1).map((r, i) => r.left - navRects[i].right), tools, page, edges: tools.filter((t) => t.border.startsWith("1px")).map((t) => contrast(t.edge, page)),
-    navDownload: document.querySelectorAll(".nav-links a[href$='/download'], .mnav nav a[href$='/download']").length, hero,
+    navDownload: document.querySelectorAll(".ef-site-header__nav a[href$='/download'], .ef-site-header__panel-nav a[href$='/download']").length, hero,
     closeText: (document.querySelector(".close-actions a[href$='/download']") || { textContent: "" }).textContent.trim() });
 })()`;
 const READ_MENU = `(() => { ${HELPERS}
-  const m = document.querySelector("#mnav"); if (!shown(m)) return JSON.stringify(null);
+  const m = document.querySelector(".ef-site-header__panel"); if (!shown(m)) return JSON.stringify(null);
   const items = [...m.querySelectorAll("a, button")].filter(shown).map(box);
-  const dl = m.querySelector(".mnav-actions a[href$='/download']"), row = m.querySelector(".mnav-tools");
-  return JSON.stringify({ items, dlFull: dl && row ? Math.abs(dl.getBoundingClientRect().width - m.querySelector(".mnav-actions").getBoundingClientRect().width) <= 1 : false,
+  const dl = m.querySelector(".ef-site-header__panel-actions a[href$='/download']"), row = m.querySelector(".ef-header-tools");
+  return JSON.stringify({ items, dlFull: dl && row ? Math.abs(dl.getBoundingClientRect().width - m.querySelector(".ef-site-header__panel-actions").getBoundingClientRect().width) <= 1 : false,
     rowTops: row ? [...row.children].filter(shown).map((c) => Math.round(c.getBoundingClientRect().top)) : [], page });
 })()`;
-const tipState = (sel) => `(() => { const el = [...document.querySelectorAll("${sel}")].find((e) => e.getBoundingClientRect().width > 0); if (!el) return "null"; const s = getComputedStyle(el, "::after");
-  return JSON.stringify({ shown: s.visibility === "visible" && parseFloat(s.opacity) > 0, text: s.content, focused: document.activeElement === el }); })()`;
+const tipState = (sel) => `(() => { const el = [...document.querySelectorAll("${sel}")].find((e) => e.getBoundingClientRect().width > 0); if (!el) return "null";
+  // A tip in the visually-hidden form (1 px, clip-path inset(50%); the theme button keeps its name in it) is hidden from sight; any other clip still counts as shown.
+  const tip = [...el.querySelectorAll(".ef-header-tools__tip,.ef-theme-toggle__tip")].find((t) => t.getBoundingClientRect().width > 1 && getComputedStyle(t).clipPath !== "inset(50%)" && getComputedStyle(t).visibility === "visible" && parseFloat(getComputedStyle(t).opacity) > 0);
+  return JSON.stringify({ shown: !!tip, text: tip ? tip.textContent : "", focused: document.activeElement === el }); })()`;
 
 const key = async (k, code, vk, modifiers = 0) => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: k, code, windowsVirtualKeyCode: vk, modifiers }); };
 
@@ -75,8 +79,8 @@ const key = async (k, code, vk, modifiers = 0) => { for (const type of ["keyDown
 // focus it, Shift+Tab off it and Tab back on. In the phone menu Escape closes the menu (its own rule), so there
 // only the tooltip on focus is checked.
 async function checkTips(at, scope, escapeHides = true) {
-  for (const cls of ["lang-btn", "theme-btn", "gh-btn"]) {
-    const sel = `${scope} .${cls}`;
+  for (const [cls, part] of [["language", ".ef-header-tools__language"], ["theme", "[data-slot=theme-toggle]"], ["GitHub", ".ef-header-tools__github"]]) {
+    const sel = `${scope} ${part}`;
     await send("Runtime.evaluate", { expression: `[...document.querySelectorAll("${sel}")].find((e) => e.getBoundingClientRect().width > 0)?.focus()` });
     await key("Tab", "Tab", 9, 8);
     await key("Tab", "Tab", 9);
@@ -106,7 +110,7 @@ const deltaE = (a, b) => { const [p, q] = [lab(a), lab(b)]; return Math.hypot(p[
 async function checkGround(at, w) {
   const spot = await evaluate(`(() => {
     const dark = document.querySelector(".stage-term, .install-c .ef-copyfield, pre");
-    const head = document.querySelector(".site-header");
+    const head = document.querySelector(".ef-site-header");
     if (!dark || !head) return JSON.stringify(null);
     window.scrollTo(0, dark.getBoundingClientRect().top + scrollY - head.getBoundingClientRect().height / 2);
     const r = head.getBoundingClientRect(), d = dark.getBoundingClientRect();
@@ -125,6 +129,7 @@ async function checkGround(at, w) {
 }
 
 await send("Page.enable");
+let BTN = "";
 for (const w of widths) {
   const phone = w < 860;
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: phone });
@@ -149,13 +154,13 @@ for (const w of widths) {
           if (!checkedTargets.has(h)) checkedTargets.set(h, (await fetch(base + h)).status);
           check(checkedTargets.get(h) === 200, `${at}: ${h} answers ${checkedTargets.get(h)}`);
         }
-        check(v.navGaps.length === 3 && v.navGaps.every((g) => near(g, 4)), `${at}: nav gaps ${v.navGaps.map((g) => g.toFixed(1)).join(", ")} (4 px)`);
+        check(v.navGaps.length === 3 && v.navGaps.every((g) => near(g, v.navGaps[0])), `${at}: nav gaps ${v.navGaps.map((g) => g.toFixed(1)).join(", ")} (equal)`);
       }
 
       // 2. and 3. tools in the bar (desktop) or the menu button alone (phone)
       const tools = v.tools;
       if (!phone) {
-        const kinds = tools.map((t) => (t.cls.includes("lang-btn") ? "lang" : t.cls.includes("theme-btn") ? "theme" : t.cls.includes("gh-btn") ? "github" : t.cls.includes("head-dl") ? "download" : t.cls));
+        const kinds = tools.map((t) => t.cls);
         check(JSON.stringify(kinds) === JSON.stringify(["lang", "theme", "github", "download"]), `${at}: tools ${kinds.join(", ")}`);
         const [lng, th, gh, d] = tools;
         if (lng) check(lng.text === want.lang[0] && lng.name === want.lang[1] && lng.tip === want.lang[2] && lng.iw === 20, `${at}: language "${lng.text}", name "${lng.name}", tooltip "${lng.tip}", icon ${lng.iw}`);
@@ -169,16 +174,16 @@ for (const w of widths) {
         if (lng) check(lng.w >= 44 - 1, `${at}: language ${lng.w} px wide`);
         check(tools.every((t) => near(t.h, 44)), `${at}: tool heights ${tools.map((t) => t.h).join(", ")}`);
         const gaps = tools.slice(1).map((t, i) => t.left - tools[i].right);
-        check(gaps.every((g) => near(g, 8)), `${at}: tool gaps ${gaps.map((g) => g.toFixed(1)).join(", ")} (8 px)`);
+        check(gaps.every((g) => near(g, gaps[0])), `${at}: tool gaps ${gaps.map((g) => g.toFixed(1)).join(", ")} (equal)`);
         check(v.edges.length >= 3 && v.edges.every((c) => c >= 3), `${at}: tool edge contrast ${v.edges.map((c) => c.toFixed(2)).join(", ")} (at least 3:1 on ${v.page})`);
-        await checkTips(at, ".head-actions");
+        await checkTips(at, ".ef-site-header__inner > .ef-header-tools");
       } else {
-        check(tools.length === 1 && tools[0].cls.includes("menu-btn") && near(tools[0].w, 44) && near(tools[0].h, 44) && tools[0].name === want.menu, `${at}: bar holds the menu button alone, ${tools[0] ? `${tools[0].w}x${tools[0].h} "${tools[0].name}"` : "missing"}`);
+        check(tools.length === 1 && tools[0].cls === "menu" && near(tools[0].w, 44) && near(tools[0].h, 44) && tools[0].name === want.menu, `${at}: bar holds the menu button alone, ${tools[0] ? `${tools[0].w}x${tools[0].h} "${tools[0].name}"` : "missing"}`);
 
         // 4. phone menu
-        const BTN = `JSON.stringify((() => { const b = document.querySelector(".menu-btn"); return { name: b.getAttribute("aria-label"), expanded: b.getAttribute("aria-expanded"), svg: (b.querySelector("svg") || {}).innerHTML || "" }; })())`;
+        BTN = `JSON.stringify((() => { const b = document.querySelector(".ef-site-header__menu"); const svg = [...b.querySelectorAll("svg")].find((i) => i.getBoundingClientRect().width > 0); return { name: b.getAttribute("aria-label"), expanded: b.getAttribute("aria-expanded"), svg: (svg || {}).innerHTML || "" }; })())`;
         const closedBtn = await evaluate(BTN);
-        await send("Runtime.evaluate", { expression: `document.querySelector(".menu-btn").click()` });
+        await send("Runtime.evaluate", { expression: `document.querySelector(".ef-site-header__menu").click()` });
         await settled(send);
         const openBtn = await evaluate(BTN);
         // the standard: while open, the button shows a close (X) icon, is named "Close menu" / "Tutup menu" and says aria-expanded
@@ -190,22 +195,22 @@ for (const w of widths) {
         const m = await evaluate(READ_MENU);
         check(m, `${at}: the menu opens`);
         if (m) {
-          const seq = m.items.map((t) => (t.cls.includes("lang-btn") ? "lang" : t.cls.includes("theme-btn") ? "theme" : t.cls.includes("gh-btn") ? "github" : t.cls.includes("head-dl") ? "download" : `link:${t.text}`));
+          const seq = m.items.map((t) => (t.cls === "link" ? `link:${t.text}` : t.cls));
           const wantSeq = [...want.nav.map((n) => `link:${n}`), "download", "lang", "theme", "github"];
           check(JSON.stringify(seq) === JSON.stringify(wantSeq), `${at}: menu order ${seq.join(", ")}`);
           check(m.dlFull, `${at}: menu Download is full width`);
           check(m.rowTops.length === 3 && m.rowTops.every((t) => t === m.rowTops[0]), `${at}: language, theme, GitHub in one row (tops ${m.rowTops.join(", ")})`);
           check(m.items.every((t) => t.h >= 44 - 1 && t.w >= 44 - 1), `${at}: menu targets ${m.items.map((t) => `${Math.round(t.w)}x${Math.round(t.h)}`).join(" ")} at least 44 px`);
-          const dlItem = m.items.find((t) => t.cls.includes("head-dl"));
+          const dlItem = m.items.find((t) => t.cls === "download");
           check(dlItem && dlItem.text === want.dl && dlItem.href === dl, `${at}: menu Download "${dlItem?.text}" to ${dlItem?.href}`);
-          await checkTips(at, ".mnav-tools", false);
+          await checkTips(at, ".ef-site-header__panel .ef-header-tools", false);
         }
       }
 
       if (phone) {
-        await send("Runtime.evaluate", { expression: `document.querySelector(".menu-btn[aria-expanded='true']")?.click()` });
+        await send("Runtime.evaluate", { expression: `document.querySelector(".ef-site-header__menu[aria-expanded='true']")?.click()` });
         await settled(send);
-        const back = await evaluate(`JSON.stringify((() => { const b = document.querySelector(".menu-btn"); return { name: b.getAttribute("aria-label"), expanded: b.getAttribute("aria-expanded"), svg: (b.querySelector("svg") || {}).innerHTML || "" }; })())`);
+        const back = await evaluate(BTN);
         const x = /d="M18 6 6 18"/.test(back?.svg || "");
         check(back && back.name === want.menu && back.expanded === "false" && !x, `${at}: closed again: "${back?.name}", aria-expanded ${back?.expanded}, icon ${x ? "X" : "menu"}`);
       }

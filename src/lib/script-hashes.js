@@ -9,7 +9,7 @@
    STATIC holds the one inline script the site writes itself (src/lib/theme-script.ts). A page rendered per request
    carries it without a nonce, so the nonce policy names it too. src/__tests__/prerender.test.ts fails when the
    script changes and this hash does not. */
-export const STATIC_SCRIPT_HASHES = ["'sha256-JEOQlaMyWIcNkN7VXHS/Hj+5b4DsGHK2k1YCNNB9zo0='"];
+export const STATIC_SCRIPT_HASHES = ["'sha256-IsAiBV9aEZBhhD7wZi3Kd4EKBEU62NQWsQHTpvdentU='"];
 
 const BUILT_PAGES = "__TOOLIPS_PAGE_SCRIPT_HASHES__";
 
