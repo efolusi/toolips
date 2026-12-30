@@ -69,6 +69,16 @@
     "exit": 0,
     "output": "pretty = true (set)"
   },
+  "configSetDefault": {
+    "command": "toolips config set pretty false",
+    "exit": 0,
+    "output": "pretty = false (default)"
+  },
+  "configShow": {
+    "command": "toolips config show",
+    "exit": 0,
+    "output": "output = auto (default)\npretty = false (default)\nfile: <the settings folder of your system>"
+  },
   "configSetUnknown": {
     "command": "toolips config set color red",
     "exit": 2,

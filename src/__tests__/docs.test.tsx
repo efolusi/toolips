@@ -258,7 +258,8 @@ describe("the docs pages", () => {
     expect(samples.configSetAgain.output).toBe(samples.configSet.output);
     expect(samples.configSetAgain.exit).toBe(0);
     expect(samples.configSetUnknown.output).toContain("the settings are output, pretty");
-    for (const id of ["configSetAgain", "configSetUnknown"] as const) for (const line of samples[id].output.split("\n")) expect(markup, line).toContain(line);
+    expect(samples.configSetDefault.output).toBe("pretty = false (default)");
+    for (const id of ["configSetAgain", "configSetDefault", "configShow", "configSetUnknown"] as const) for (const line of samples[id].output.split("\n")) expect(markup, line).toContain(line);
   });
 
   it("name every command group `toolips list` prints, so each one the program lists has a page that explains it", () => {

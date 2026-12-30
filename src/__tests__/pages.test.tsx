@@ -100,7 +100,8 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
 
   it("the home page names the day of the TLS run beside it, so its count of days stays true", async () => {
     const home = readable(await page("/", lang));
-    expect(home).toContain(say(lang, dictionaries[lang].home.tlsHost, { date: TLS_RUN_DATE }));
+    expect(home).toContain(say(lang, dictionaries[lang].home.tlsHost));
+    expect(home).toContain(TLS_RUN_DATE);
   });
 
   it("the catalog says what Experimental means where it shows the badge", async () => {

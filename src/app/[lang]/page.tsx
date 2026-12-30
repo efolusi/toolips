@@ -23,7 +23,7 @@ import { InView } from "~/components/InView";
 import { Page } from "~/components/Page";
 import { Run } from "~/components/Run";
 import { rich } from "~/components/Text";
-import { CHECKED_RELEASE, COMMANDS, HERO_CALLS, INSTALL_LINE, PDF_SHOW, RUNS, SAMPLE_QR, TLS_RUN_DATE } from "~/lib/cli";
+import { COMMANDS, HERO_CALLS, INSTALL_LINE, PDF_SHOW, RUNS, SAMPLE_QR } from "~/lib/cli";
 import { AGENTS, AVAILABLE_TOOLS, EXIT_CODES, say } from "~/lib/facts";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
@@ -122,7 +122,7 @@ export default async function HomePage(props: LangParams) {
           visual={
             <HeroThread
               words={{ ...t.thread, person: d.chrome.person, agent: d.chrome.agent }}
-              runs={{ calls: HERO_CALLS, pdfShow: PDF_SHOW, showFooter: `document pdf show, Toolips ${CHECKED_RELEASE}` }}
+              runs={{ calls: HERO_CALLS, pdfShow: PDF_SHOW, showFooter: say(lang, t.showFooter) }}
             />
           }
         />
@@ -145,7 +145,7 @@ export default async function HomePage(props: LangParams) {
             <InView className="stage-seen">
               <Stage art={<Art name="local" lang={lang} />} className="stage-local">
                 <div className="stage-term wrap-term">
-                  <Run lines={RUNS.tls} host={say(lang, t.tlsHost, { date: TLS_RUN_DATE })} />
+                  <Run lines={RUNS.tls} host={say(lang, t.tlsHost)} />
                 </div>
               </Stage>
             </InView>

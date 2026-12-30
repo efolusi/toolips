@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { liveCli, liveSamples, liveSkill } from "../../../scripts/cli-fixtures.mjs";
-import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, PDF_SHOW, RUNS, TLS_RUN_DATE, type RunLine } from "../cli";
+import { liveCli, liveSamples, liveSkill, maskPdfShow } from "../../../scripts/cli-fixtures.mjs";
+import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, PDF_SHOW, PDF_SHOW_RUN_DATE, RUNS, TLS_RUN_DATE, type RunLine } from "../cli";
 import { REFERENCE } from "../docs/docs";
 import { AVAILABLE_TOOLS, groupCommands } from "../facts";
 import { dictionaries, LOCALES } from "../i18n";
@@ -115,7 +115,10 @@ describe("the output on the site", () => {
     expect(shown(RUNS.pages)).toEqual(printed("pages"));
     expect(shown(RUNS.skill)).toEqual(printed("skill"));
     expect(HERO_CALLS.map((call) => call.result)).toEqual([samples.merge.output, samples.strip.output]);
-    expect(PDF_SHOW).toBe(samples.show.output);
+    // The hero shows one dated run with its real time and size; samples.json the same run with markers.
+    expect(maskPdfShow(PDF_SHOW)).toBe(samples.show.output);
+    expect(PDF_SHOW).not.toMatch(/<[^>]+>/);
+    for (const time of PDF_SHOW.match(/\d{4}-\d\d-\d\dT\S+/g)!) expect(time.slice(0, 10)).toBe(PDF_SHOW_RUN_DATE);
   });
 
   it("shows the hero doing what its words ask: the photo has a location, and strip removes it", () => {
@@ -124,7 +127,7 @@ describe("the output on the site", () => {
   });
 
   it("shows document pdf show as the release prints it, a marker only where a run differs", () => {
-    expect(PDF_SHOW.split("\n")).toEqual([
+    expect(samples.show.output.split("\n")).toEqual([
       "out.pdf  PDF 1.7, 2 pages, 232x232, <size of the run> bytes",
       "  producer  pdfcpu v0.16.4",
       "  created   <time of the run>",
@@ -162,14 +165,24 @@ describe("the output on the site", () => {
 });
 
 /** The fields of a JSON answer the docs name (README of the release, "Stability"), and a command id as `command` holds it. */
-const JSON_NAMES = ["ok", "command", "data", "error", "meta", "code", "message", "hint", "contract", "version", "data.results", "error.code", "image.strip"];
+const JSON_NAMES = ["ok", "command", "data", "error", "meta", "code", "message", "hint", "contract", "version", "duration_ms", "data.results", "error.code", "image.strip"];
+/** The settings and their values, as the README's row "config get / set / show" names them, and the word a run prints for a default. */
+const SETTING_NAMES = ["output", "pretty", "auto", "text", "json", "true", "false", "(default)"];
+/** The system's own tools the install by hand names (src/lib/cli.ts, HAND_LINES), and the PATH line it gives. */
+const HAND_NAMES = ["shasum -a 256", "sha256sum", 'export PATH="$HOME/.local/bin:$PATH"'];
 /** Every error code of the release (src/lib/docs/reference.json, from internal/out/codes.go at the tag). */
 const ERROR_CODES = REFERENCE.codes.map((c) => c.code);
 
 describe("the inline code of the words", () => {
   // Words that are neither a command nor a flag.
-  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips", "rm -rf .claude/skills/toolips .agents/skills/toolips", ...JSON_NAMES, ...ERROR_CODES, ...REFERENCE.commands.map((c) => c.tier)]);
+  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips", "rm -rf .claude/skills/toolips .agents/skills/toolips", ...JSON_NAMES, ...SETTING_NAMES, ...HAND_NAMES, ...ERROR_CODES, ...REFERENCE.commands.map((c) => c.tier)]);
   const inlineCode = (lang: (typeof LOCALES)[number]) => leaves(dictionaries[lang]).flatMap((text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? ""));
+
+  it("takes the settings' names from the README and the default word from a real run", () => {
+    const row = read("../cli-fixtures/readme.md").split("\n").find((line) => line.startsWith("| `config get / set / show` |"))!;
+    for (const name of SETTING_NAMES.filter((n) => n !== "(default)")) expect(row, name).toContain(`\`${name}\``);
+    expect(samples.configSetDefault.output).toContain("(default)");
+  });
 
   it.each(LOCALES)("is a real command, type, command path, flag or a known name (%s)", (lang) => {
     const code = inlineCode(lang);

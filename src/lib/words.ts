@@ -116,7 +116,8 @@ export const WORDS = {
         { icon: "hard-drive", title: "Hanya yang Anda simpan", body: "Toolips menyimpan snippet, pengaturan, dan engine yang Anda simpan, serta log proses panjang paling lama 7 hari. Tidak ada yang lain." },
       ],
     ),
-    tlsHost: w("toolips {version}, run on {date}", "toolips {version}, dijalankan {date}"),
+    showFooter: w("document pdf show, Toolips {version}, run on {pdfShowRunDate}", "document pdf show, Toolips {version}, dijalankan {pdfShowRunDate}"),
+    tlsHost: w("toolips {version}, run on {tlsRunDate}", "toolips {version}, dijalankan {tlsRunDate}"),
     numH: w("Toolips {version} in three numbers", "Toolips {version} dalam tiga angka"),
     nums: w(
       [
@@ -156,7 +157,7 @@ export const WORDS = {
     skillH: w("Teach your agent once", "Ajari agen Anda sekali"),
     skillBody: w(
       "`toolips agent skill install` writes one skill file for {agents} and sends nothing. Installing for the whole computer is for a person. Toolips counts its caller as a person only when standard input is a terminal, no agent variable it knows is set, and no agent program it knows runs above it. Any other caller gets `NEEDS_PERSON`. A program that gives itself a terminal and controls its own environment is not told apart from a person: Toolips asks for no password or fingerprint. It may still install into its own folder with `--project`.",
-      "`toolips agent skill install` menulis satu file skill untuk {agents} tanpa mengirim apa pun. Pemasangan untuk seluruh komputer adalah untuk orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON`. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari. Agen tetap boleh memasangnya di foldernya sendiri dengan `--project`.",
+      "`toolips agent skill install` menulis satu file skill untuk {agents} tanpa mengirim apa pun. Pemasangan untuk seluruh komputer hanya boleh dijalankan oleh orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON`. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari. Agen tetap boleh memasangnya di foldernya sendiri dengan `--project`.",
     ),
     mxH: w("The same rules in six command groups", "Aturan yang sama di enam kelompok perintah"),
     mxLead: w(
@@ -496,8 +497,8 @@ export const WORDS = {
       },
       settingsH: w("The settings and a second run", "Daftar pengaturan dan jalan kedua"),
       settings: w(
-        "There are two keys. `output` is `auto`, `text` or `json` (default `auto`), as `-o`. `pretty` is `false` or `true` (default `false`), as `--pretty`. Setting a key to its default removes it from the file. A second run with the same value prints the same line and ends with exit 0. Any other key is `USAGE` (exit 2):",
-        "Ada dua kunci. `output` bernilai `auto`, `text`, atau `json` (bawaan `auto`), sama dengan `-o`. `pretty` bernilai `false` atau `true` (bawaan `false`), sama dengan `--pretty`. Mengisi kunci dengan nilai bawaannya menghapus kunci itu dari file. Jalan kedua dengan nilai yang sama mencetak baris yang sama dan selesai dengan exit 0. Kunci lain adalah `USAGE` (exit 2):",
+        "There are two keys: `output` (`auto`, `text` or `json`) and `pretty` (`true` or `false`), applied at a terminal only. A second run with the same value prints the same line and ends with exit 0. Setting a key back to its default prints `(default)`, and `toolips config show` lists every key with its value. Any other key is `USAGE` (exit 2):",
+        "Ada dua kunci: `output` (`auto`, `text`, atau `json`) dan `pretty` (`true` atau `false`), yang berlaku di terminal saja. Jalan kedua dengan nilai yang sama mencetak baris yang sama dan selesai dengan exit 0. Mengembalikan kunci ke nilai bawaannya mencetak `(default)`, dan `toolips config show` mendaftar setiap kunci beserta nilainya. Kunci lain adalah `USAGE` (exit 2):",
       ),
       runH: w("A real run", "Hasil nyata"),
       runText: w("A real run of Toolips {tag}:", "Hasil nyata Toolips {tag}:"),

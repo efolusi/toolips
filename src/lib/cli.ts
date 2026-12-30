@@ -8,7 +8,6 @@
 // The commands and the output read the same in both languages, so they live here, not in src/lib/words.ts.
 
 import { RELEASES_URL } from "./addresses";
-import samples from "./cli-fixtures/samples.json";
 import schema from "./cli-fixtures/schema.json";
 
 /** The release whose README, `schema` and `--help` the site was checked against. */
@@ -196,11 +195,16 @@ export const HERO_CALLS = [
   { summary: "image strip photo.jpg --to clean.jpg", result: "ok      photo.jpg  clean.jpg  (removed exif)" },
 ] as const;
 
+/** The day of the run whose `document pdf show` the hero shows. */
+export const PDF_SHOW_RUN_DATE = "2026-12-30";
+
 /**
- * What `toolips document pdf show out.pdf` printed for the merged file (samples.json, run `show`): the time it was
- * made and its size differ on every run, so a marker stands in their place.
+ * What `toolips document pdf show out.pdf` printed for the merged file in one run of the samples (scripts/cli-fixtures.mjs)
+ * on PDF_SHOW_RUN_DATE, with its real time and size. samples.json keeps the same run with markers for these, which
+ * differ on every run; a test holds the two together.
  */
-export const PDF_SHOW = samples.show.output;
+export const PDF_SHOW =
+  "out.pdf  PDF 1.7, 2 pages, 232x232, 5518 bytes\n  producer  pdfcpu v0.16.4\n  created   2026-12-30T21:25:44+07:00\n  modified  2026-12-30T21:25:44+07:00\n  encrypted false, form false, signatures false";
 
 /** Lines the README shows rather than runs: a GitHub attestation check and a build from source. */
 export const README_LINES = {

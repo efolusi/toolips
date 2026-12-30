@@ -142,7 +142,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [
             { p: "`toolips completion` mencetak skrip yang membuat shell Anda melengkapi perintah dan flag Toolips saat Anda menekan Tab, untuk bash, fish, PowerShell, dan zsh. Untuk mencobanya di terminal yang sedang terbuka, di zsh:" },
             { cmd: "source <(toolips completion zsh)" },
-            { p: "Untuk menyalakannya di setiap terminal baru, baca yang diperlukan shell Anda:" },
+            { p: "Untuk mengaktifkannya di setiap terminal baru, baca yang diperlukan shell Anda:" },
             { cmd: "toolips completion zsh --help" },
           ],
         },
@@ -222,7 +222,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [
             { cmd: "toolips list" },
             { out: LIST_OUT },
-            { p: "Setiap baris adalah satu kelompok perintah, dengan isinya di dalam kurung. Tambahkan `--help` pada perintah mana pun untuk melihat lebih banyak. `completion` membuat shell Anda melengkapi perintah Toolips saat Anda menekan Tab: [halaman pemasangan](install) menunjukkan cara menyalakannya." },
+            { p: "Setiap baris adalah satu kelompok perintah, dengan isinya di dalam kurung. Tambahkan `--help` pada perintah mana pun untuk melihat lebih banyak. `completion` membuat shell Anda melengkapi perintah Toolips saat Anda menekan Tab: [halaman pemasangan](install) menunjukkan cara mengaktifkannya." },
           ],
         },
         {
@@ -569,7 +569,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
             { p: "Lihat dulu di mana skill akan ditulis:" },
             { cmd: SKILL_DRY },
             { out: SKILL_OUT },
-            { p: "Lalu jalankan tanpa `--dry-run`, sendiri, di terminal Anda. Perintah ini tidak mengirim apa pun ke mana pun. Bila dijalankan agen, perintah ini berhenti dengan `NEEDS_PERSON`: pemasangan untuk seluruh komputer adalah untuk orang." },
+            { p: "Lalu jalankan tanpa `--dry-run`, sendiri, di terminal Anda. Perintah ini tidak mengirim apa pun ke mana pun. Bila dijalankan agen, perintah ini berhenti dengan `NEEDS_PERSON`: pemasangan untuk seluruh komputer hanya boleh dijalankan oleh orang." },
           ],
         },
         {
@@ -581,7 +581,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           id: "rules",
           h: "Yang boleh dilakukan agen",
           blocks: [
-            { p: "Pemasangan untuk seluruh komputer adalah untuk orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON` (exit 6) dan sebaiknya bertanya kepada Anda. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari." },
+            { p: "Pemasangan untuk seluruh komputer hanya boleh dijalankan oleh orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON` (exit 6) dan sebaiknya bertanya kepada Anda. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari." },
             {
               p: "Sebelum beberapa langkah, seperti mengunduh engine, memindai host lain, atau mengganti lebih dari tiga file, Toolips bertanya dulu. Agen mendapat `CONFIRM_REQUIRED` (exit 6) dan sebaiknya bertanya kepada Anda. `--yes` menjawab pertanyaan itu, dan Toolips tidak bisa tahu apakah Anda atau agen yang menambahkannya: skill meminta agen menambahkannya hanya setelah Anda setuju.",
             },

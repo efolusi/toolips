@@ -74,6 +74,14 @@ export function maskPdfShow(output) {
   return output.replace(/^(\s+(?:created|modified)\s+)\S+$/gm, `$1${RUN_TIME}`).replace(/^(\S+ {2}PDF [\d.]+, \d+ pages?, \d+x\d+, )\d+( bytes)$/m, `$1${RUN_SIZE}$2`);
 }
 
+/** What stands where `config show` names the settings folder, which is the private home folder of the run. */
+export const SETTINGS_FOLDER = "<the settings folder of your system>";
+
+/** `config show` names its file in the settings folder of the computer: the line reads SETTINGS_FOLDER instead. */
+export function maskSettingsFolder(output) {
+  return output.replace(/^file: .+$/gm, `file: ${SETTINGS_FOLDER}`);
+}
+
 /**
  * A JPEG with a location in it: `jpeg` with an Exif block put after its start marker, which holds only a GPS
  * latitude and longitude (6°10'S, 106°49'E). `image strip` then has a location to remove, as the site says it does.
@@ -145,6 +153,8 @@ export const RUNS = [
   { id: "list", args: ["list"] },
   { id: "configSet", home: true, args: ["config", "set", "pretty", "true"] },
   { id: "configSetAgain", home: true, args: ["config", "set", "pretty", "true"] },
+  { id: "configSetDefault", home: true, args: ["config", "set", "pretty", "false"] },
+  { id: "configShow", home: true, args: ["config", "show"] },
   { id: "configSetUnknown", home: true, args: ["config", "set", "color", "red"] },
 ];
 
@@ -163,13 +173,14 @@ export const AT_A_TERMINAL = "import os, pty, sys; sys.exit(os.waitstatus_to_exi
 
 /**
  * Run RUNS with the binary in `dir`, at a terminal, in a new private folder.
- * Returns the outputs and the bytes of the QR code the page shows.
+ * Returns the outputs, the bytes of the QR code the page shows, and each output before its markers (`raw`).
  */
 export function liveSamples(dir) {
   const work = mkdtempSync(join(tmpdir(), "toolips-samples-"));
   const home = mkdtempSync(join(tmpdir(), "toolips-samples-home-"));
   try {
     const outputs = {};
+    const raw = {};
     for (const run of RUNS) {
       const result = spawnSync("python3", ["-c", AT_A_TERMINAL, join(resolve(dir), "toolips"), ...run.args], {
         cwd: work,
@@ -179,9 +190,11 @@ export function liveSamples(dir) {
       if (run.id === "photo") writeFileSync(join(work, "photo.jpg"), withLocation(readFileSync(join(work, "photo.jpg"))));
       if (run.show === false) continue;
       const command = `toolips ${run.args.map((a) => (a.includes(" ") ? `"${a}"` : a)).join(" ")}`;
-      outputs[run.id] = { command, exit: result.status, output: run.id === "show" ? maskPdfShow(printed(result.stdout)) : printed(result.stdout) };
+      const text = printed(result.stdout);
+      raw[run.id] = text;
+      outputs[run.id] = { command, exit: result.status, output: run.id === "show" ? maskPdfShow(text) : run.home ? maskSettingsFolder(text) : text };
     }
-    return { outputs, qr: readFileSync(join(work, "toolips.png")) };
+    return { outputs, raw, qr: readFileSync(join(work, "toolips.png")) };
   } finally {
     rmSync(work, { recursive: true, force: true });
     rmSync(home, { recursive: true, force: true });
