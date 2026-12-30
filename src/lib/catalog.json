@@ -597,12 +597,12 @@
    "id": "checksums",
    "icon": "file-check",
    "name": {
-    "en": "Checksums",
-    "id": "Checksum"
+    "en": "Files and checksums",
+    "id": "File dan checksum"
    },
    "line": {
-    "en": "Prove a download is the file it says it is.",
-    "id": "Pastikan unduhan memang file yang dimaksud."
+    "en": "See what a file holds, compare, move or encrypt it, and prove a download is the file it says it is.",
+    "id": "Lihat isi file, bandingkan, pindahkan, atau enkripsi, dan pastikan unduhan memang file yang dimaksud."
    },
    "tools": [
     {
@@ -623,6 +623,66 @@
      "name": {
       "en": "Check files against checksums.txt",
       "id": "Cocokkan file dengan checksums.txt"
+     }
+    },
+    {
+     "id": "file-show",
+     "status": "available",
+     "source": "v1.5.0",
+     "cmd": "file show",
+     "name": {
+      "en": "What a file holds, by its first bytes",
+      "id": "Isi file menurut byte pertamanya"
+     }
+    },
+    {
+     "id": "file-list",
+     "status": "available",
+     "source": "v1.5.0",
+     "cmd": "file list",
+     "name": {
+      "en": "List a folder, or find duplicate files",
+      "id": "Daftar isi folder, atau cari file kembar"
+     }
+    },
+    {
+     "id": "file-compare",
+     "status": "available",
+     "source": "v1.5.0",
+     "cmd": "file compare",
+     "name": {
+      "en": "Compare two files byte by byte",
+      "id": "Bandingkan dua file byte demi byte"
+     }
+    },
+    {
+     "id": "file-move",
+     "status": "available",
+     "source": "v1.5.0",
+     "cmd": "file move",
+     "name": {
+      "en": "Move or rename, never over a file",
+      "id": "Pindahkan atau ganti nama, tanpa menimpa file"
+     }
+    },
+    {
+     "id": "file-encrypt",
+     "status": "available",
+     "source": "v1.5.0",
+     "cmd": "file encrypt",
+     "name": {
+      "en": "Encrypt a file (age, post-quantum keys)",
+      "id": "Enkripsi file (age, kunci pascakuantum)"
+     }
+    },
+    {
+     "id": "file-decrypt",
+     "status": "available",
+     "source": "v1.5.0",
+     "cmd": "file decrypt",
+     "name": {
+      "en": "Decrypt an age file",
+      "id": "Dekripsi file age"
      }
     },
     {
