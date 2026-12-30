@@ -1,6 +1,7 @@
 // state-shots.mjs: full-size pictures of the site in the states a person showed (at rest, hover, focus, menu open).
 // Usage: node state-shots.mjs <base url> <devtools port of the Chrome that chrome.mjs starts> <out folder>
-// Each shot: a path, a width, a colour scheme, and an optional action before the picture.
+// Each shot: a path, a width, a colour scheme, and an optional action before the picture. `clip` takes only the
+// first element that matches its selector, so a part of a long page stays readable.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { navigate, settled } from "./wait.mjs";
 const [base, port, out] = process.argv.slice(2);
@@ -35,7 +36,15 @@ const shots = [
   { name: "header-id-1440-light", path: "/id", w: 1440, scheme: "light" },
   { name: "header-en-1440-dark", path: "/en", w: 1440, scheme: "dark" },
   { name: "phone-menu-id-390-light", path: "/id", w: 390, scheme: "light", click: "header button[aria-expanded], header [aria-controls]" },
+  // The dated run on a docs page: the release and day of the run above its command and output.
+  { name: "dated-run-http-show-en-390-dark", path: "/en/docs/network-http-show", w: 390, scheme: "dark", clip: 'section[aria-labelledby="run"]' },
+  { name: "dated-run-http-show-id-1440-light", path: "/id/docs/network-http-show", w: 1440, scheme: "light", clip: 'section[aria-labelledby="run"]' },
+  { name: "dated-run-page-read-en-390-dark", path: "/en/docs/web-page-read", w: 390, scheme: "dark", clip: 'section[aria-labelledby="run"]' },
+  { name: "dated-run-page-read-id-1440-light", path: "/id/docs/web-page-read", w: 1440, scheme: "light", clip: 'section[aria-labelledby="run"]' },
 ];
+
+// The box of the first element matching a selector, in page coordinates, after scrolling it to the top; null when none.
+const box = (sel) => evaluate(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; e.scrollIntoView({block:'start'}); const r = e.getBoundingClientRect(); return {x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height, scale: 1}; })()`);
 
 for (const s of shots) {
   await send("Emulation.setDeviceMetricsOverride", { width: s.w, height: 900, deviceScaleFactor: 2, mobile: s.w < 600 });
@@ -62,7 +71,13 @@ for (const s of shots) {
     const c = await centre(s.click);
     if (c) { for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: c.x, y: c.y, button: "left", clickCount: 1 }); await settled(send); note = "menu open"; } else note = "menu button not found";
   }
-  const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!s.full });
+  let clip;
+  if (s.clip) {
+    clip = await box(s.clip);
+    await settled(send);
+    note = clip ? "section only" : "section not found, whole view";
+  }
+  const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!s.full || !!clip, ...(clip ? { clip } : {}) });
   writeFileSync(`${out}/${s.name}.png`, Buffer.from(shot.data, "base64"));
   console.log(`picture ${s.name}: ${s.path} at ${s.w} px, ${s.scheme}, ${note}`);
 }
