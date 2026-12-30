@@ -10,6 +10,7 @@
 //   list  a short list
 // Both languages have the same sections, in the same order, with the same ids and the same commands and outputs.
 
+import { UNINSTALL_LINES } from "../cli";
 import type { Locale } from "../i18n";
 import type { GUIDE_SLUGS } from "./slugs.mjs";
 
@@ -19,9 +20,11 @@ export type GuideText = { title: string; description: string; lead: string; sect
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
 /** The day the guides and the output page last changed. Change it with their text: it is their lastmod and dateModified. */
-export const GUIDES_UPDATED = "2026-12-26";
+export const GUIDES_UPDATED = "2026-12-30";
 
 const INSTALL = "curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh";
+/** The config folder, removed by the README's third uninstall step. */
+const CONFIG_RM = UNINSTALL_LINES[2];
 const INSTALL_TO = "curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | TOOLIPS_INSTALL_DIR=~/bin sh";
 const MERGE = "toolips document pdf merge a.pdf b.pdf --to out.pdf";
 const MERGE_DRY = "toolips document pdf merge a.pdf b.pdf --to merged.pdf --dry-run";
@@ -75,12 +78,12 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "check",
           h: "Check that it works",
-          blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.5.0`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
+          blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.5.1`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
         },
         {
           id: "uninstall",
           h: "Uninstall",
-          blocks: [{ p: "Remove the program:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "If you chose your own folder, remove Toolips from there instead:" }, { cmd: "rm -f ~/bin/toolips" }, { p: "Remove the agent skill, if you installed it:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }],
+          blocks: [{ p: "Remove the program:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "If you chose your own folder, remove Toolips from there instead:" }, { cmd: "rm -f ~/bin/toolips" }, { p: "Remove the agent skill, if you installed it:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }, { p: "An install with `--project` wrote the same folders inside that project folder; run this there:" }, { cmd: "rm -rf .claude/skills/toolips .agents/skills/toolips" }, { p: "Remove the folder `toolips` in your config folder. It holds your snippets, settings, the engines you installed and the logs of long runs:" }, { cmd: CONFIG_RM }, { p: "On Linux with `$XDG_CONFIG_HOME` set, the folder is `$XDG_CONFIG_HOME/toolips`." }],
         },
       ],
     },
@@ -117,12 +120,12 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "check",
           h: "Periksa apakah sudah jalan",
-          blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.5.0`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
+          blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.5.1`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
         },
         {
           id: "uninstall",
           h: "Menghapus",
-          blocks: [{ p: "Hapus programnya:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "Bila Anda memilih folder sendiri, hapus Toolips dari folder itu:" }, { cmd: "rm -f ~/bin/toolips" }, { p: "Hapus skill agen, bila Anda memasangnya:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }],
+          blocks: [{ p: "Hapus programnya:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "Bila Anda memilih folder sendiri, hapus Toolips dari folder itu:" }, { cmd: "rm -f ~/bin/toolips" }, { p: "Hapus skill agen, bila Anda memasangnya:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }, { p: "Pemasangan dengan `--project` menulis folder yang sama di dalam folder proyek itu; jalankan ini di sana:" }, { cmd: "rm -rf .claude/skills/toolips .agents/skills/toolips" }, { p: "Hapus folder `toolips` di folder konfigurasi Anda. Folder itu menyimpan snippet, pengaturan, engine yang Anda pasang, dan log proses panjang:" }, { cmd: CONFIG_RM }, { p: "Di Linux dengan `$XDG_CONFIG_HOME` terisi, foldernya adalah `$XDG_CONFIG_HOME/toolips`." }],
         },
       ],
     },

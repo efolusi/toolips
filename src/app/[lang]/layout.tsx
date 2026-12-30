@@ -12,6 +12,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { IconSet } from "~/components/icons/IconSet";
+import { RememberLanguage } from "~/components/RememberLanguage";
 import { EFOLUSI_ADDRESS } from "~/lib/addresses";
 import { dictionaries, isLocale, LOCALES } from "~/lib/i18n";
 import { SITE_NAME } from "~/lib/metadata";
@@ -114,6 +115,7 @@ export default async function LangLayout({ children, params }: { children: React
       </head>
       <body>
         <IconSet>{children}</IconSet>
+        <RememberLanguage lang={lang} />
       </body>
     </html>
   );

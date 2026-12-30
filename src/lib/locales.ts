@@ -6,7 +6,7 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-/** The cookie that remembers a reader's choice of language. Read and written by src/middleware.ts. */
+/** The cookie that remembers a reader's choice of language. Read by src/middleware.ts at `/`, written by the page (src/components/RememberLanguage.tsx). */
 export const LANG_COOKIE = "lang";
 
 export function isLocale(value: string | undefined | null): value is Locale {

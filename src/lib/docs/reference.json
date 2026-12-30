@@ -1,6 +1,6 @@
 {
-  "tag": "v1.5.0",
-  "commit": "3ad5c0668efd249eafa148e3d8deaa23366cdc4f",
+  "tag": "v1.5.1",
+  "commit": "865564a6a1beca20129e9a23e54b658c58acee53",
   "date": "2026-12-30",
   "global_flags": [
     {
@@ -5736,7 +5736,7 @@
     },
     "version": {
       "command": "toolips version",
-      "output": "toolips v1.5.0 (<Go version and system of the build>)"
+      "output": "toolips v1.5.1 (<Go version and system of the build>)"
     },
     "engine list": {
       "command": "toolips engine list",
