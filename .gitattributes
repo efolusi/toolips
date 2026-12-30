@@ -1,0 +1,9 @@
+# Files that scripts write; regenerate them, do not edit by hand.
+# src/lib/art.json: node scripts/art/art.mjs
+# the five below: node scripts/cli-fixtures.mjs <unpacked release> (install.txt is copied by hand, so it is not marked)
+src/lib/art.json linguist-generated
+src/lib/cli-fixtures/schema.json linguist-generated
+src/lib/cli-fixtures/help.txt linguist-generated
+src/lib/cli-fixtures/readme.md linguist-generated
+src/lib/cli-fixtures/skill.json linguist-generated
+src/lib/cli-fixtures/samples.json linguist-generated
