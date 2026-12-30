@@ -166,6 +166,12 @@ export const EXAMPLES = [
   { args: ["archive", "check", "files.zip"] },
   { args: ["archive", "convert", "files.zip", "--to", "files.tar.gz"] },
   { args: ["archive", "extract", "files.tar.gz", "--to-dir", "unpacked"] },
+  { args: ["file", "show", "photo.png", "four.pdf"] },
+  { args: ["file", "list", "unpacked"] },
+  { args: ["file", "compare", "photo.png", "unpacked/photo.png"] },
+  { args: ["file", "move", "unpacked/notes.md", "unpacked/notes-old.md"] },
+  { args: ["file", "encrypt", "notes.md", "--passphrase-file", "password.txt"] },
+  { args: ["file", "decrypt", "notes.md.age", "--passphrase-file", "password.txt", "--to", "notes-open.md"] },
   { args: ["engine", "uninstall", "ffmpeg"] },
   { args: ["status"] },
   { args: ["list"] },
@@ -262,13 +268,15 @@ export const SETTINGS_FOLDER = "<the settings folder of your system>";
  * An output as the reference keeps it: the parts that differ between two runs of the same tag replaced by a fixed
  * marker, so the same tag always gives the same file. `document pdf show` prints when the PDF was made, `version`
  * the Go version and system of the computer that built it, `security uuid create` and `security secret create` a new
- * random value, `security password hash` a new salt, `security certificate show` the days left on the day of the run, and
+ * random value, `security password hash` a new salt, `security certificate show` the days left on the day of the run, `file show` when each file was changed, and
  * `snippet` and `config show` the settings folder of the computer.
  */
 export function maskRun(path, output) {
   if (path === "document pdf show") return output.replace(/^(\s+(?:created|modified)\s+)\S+$/gm, `$1${RUN_TIME}`);
   // A new UUID or secret is random on every run: each value line is the marker.
   if (path === "security uuid create" || path === "security secret create") return output.replace(/^\S+$/gm, RANDOM);
+  // file show prints when each file was last changed, which is the time of the run.
+  if (path === "file show") return output.replace(/, \S+Z$/gm, `, ${RUN_TIME}`);
   if (path === "version") return output.replace(/\(go[^)]*\)/, `(${GO_BUILD})`);
   if (path === "security password hash") return output.replace(/^\$argon2id\$\S+$/gm, RANDOM);
   if (path === "security certificate show") return output.replace(/^(\s+state\s+)\d+ days left$/m, `$1${DAYS_LEFT}`);

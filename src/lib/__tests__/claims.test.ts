@@ -81,14 +81,14 @@ describe("the claims of the sentences", () => {
     [en.home.localLead, /never use the network/, help],
     [en.home.localLead, /`network dns show` and `network email check` ask your DNS resolver/, readme],
     [en.home.localLead, /`network domain list` asks crt\.sh/, readme],
-    [en.home.localPoints[2]!.body, /Only what you save: snippets\s+\(`snippet create`\), settings \(`config set`\) and engines you install/, readme],
+    [en.home.localPoints[2]!.body, /Only what you save: snippets\s+\(`snippet create`, in its subfolder `snippets`\), settings \(`config set`,\s+in the file `config.json`\) and engines you install/, readme],
     [en.home.localPoints[2]!.body, /the logs and answers\s+of long runs \(subfolder `runs`, removed when read or after 7 days\)/, readme],
     [en.home.localPoints[2]!.body, /Nothing else is stored/, readme],
     [en.docsPages.cmd.runEngine, /the size and SHA-256 are pinned in Toolips and checked before the program can run/, readme],
     [en.docsPages.cmd.runEngine, /never downloads one/, readme],
     [en.home.faq[0]!.a, /`engine install` downloads only the engine you name/, readme],
     [en.home.safeLead, /An existing output stops with exit 8 unless you add `--overwrite`/, readme],
-    [en.home.skillBody, /an AI agent gets `NEEDS_PERSON` \(exit 6\)/, readme],
+    [en.home.skillBody, /Any other caller gets `NEEDS_PERSON` \(exit 6\)/, readme],
     [en.home.skillBody, /`--project` and `--dry-run` are open to an agent/, readme],
     [en.home.mxCells.bak, /keeps the old one as `\.bak`/, readme],
     [en.pricing.freeItems[4]!, /stays the same in every 1\.x release/, readme],
@@ -99,7 +99,7 @@ describe("the claims of the sentences", () => {
     [en.docsPages.cmd.outputText, /`ok`, `command`, `data`, `error` \(`code`, `message`, `hint`\) and `meta`/, readme],
     [en.docsPages.cmd.tiers.confirm, /You add `--yes` only after the human agreed \(`CONFIRM_REQUIRED`, exit 6\)/, skill],
     [en.docs.flags[3]!.text, /add `--yes` only after the human agreed/, skill],
-    [en.compare.rows[7]!.toolips[1]!, /to PDF, DOCX, ODT or RTF, the format of the `--to` extension, through LibreOffice \(experimental\)/, readme],
+    [en.compare.rows[7]!.toolips[1]!, /to PDF, DOCX, ODT or RTF, the format of the `--to` extension, through LibreOffice \|/, readme],
   ];
 
   it.each(claims.map(([sentence, proof, source], i) => [i, sentence, proof, source] as const))("%s: %s", (_i, sentence, proof, source) => {
@@ -130,10 +130,10 @@ describe("the counts and lists a page shows add up", () => {
     expect(REFERENCE.commands.find((c) => c.path === "document word convert")?.needs).toBe("libreoffice");
   });
 
-  it("the compare page and the catalog agree that Office to PDF is available, as experimental", () => {
+  it("the compare page and the catalog agree that Office to PDF is available and stable", () => {
     for (const path of ["document word convert", "document sheet convert", "document slide convert"]) {
       expect(AVAILABLE_TOOLS.some((t) => t.cmd === path), path).toBe(true);
-      expect(EXPERIMENTAL, path).toContain(path);
+      expect(EXPERIMENTAL, path).not.toContain(path);
     }
     expect(en.compare.rows[7]!.toolips[0]).toBe("yes");
     expect(dictionaries.id.compare.rows[7]!.toolips[0]).toBe("yes");
@@ -165,8 +165,8 @@ describe("the counts and lists a page shows add up", () => {
 });
 
 // The person tier: every sentence that names NEEDS_PERSON for the whole-computer install says what is checked and
-// what is not told apart, in the words of the command line's `agent skill install --help` (from the release after
-// v1.4.0; the fixture of v1.4.0 does not hold them yet).
+// what is not told apart, in the words of the command line's `agent skill install --help` (since
+// v1.5.0).
 describe("the person tier", () => {
   const sources = flat(read("../words.ts") + read("../docs/guides.ts"));
   const pairs: [string, string][] = [

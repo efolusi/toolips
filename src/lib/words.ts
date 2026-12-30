@@ -339,7 +339,7 @@ export const WORDS = {
         { what: "From a script or an AI agent", toolips: ["yes", "`-o json`, exit codes 0 to {lastExit}, an agent skill"], online: ["plain", "Depends on the website"] },
         { what: "An existing file", toolips: ["yes", "Kept unless you add `--overwrite`"], online: ["plain", "You download a new copy"] },
         { what: "Price", toolips: ["yes", "Free, {license}"], online: ["plain", "Depends on the website"] },
-        { what: "Word, Excel and PowerPoint to PDF", toolips: ["yes", "Since {version}, experimental, with the LibreOffice engine"], online: ["plain", "Depends on the website"] },
+        { what: "Word, Excel and PowerPoint to PDF", toolips: ["yes", "With the LibreOffice engine"], online: ["plain", "Depends on the website"] },
       ],
       [
         { what: "Ke mana file pergi", toolips: ["yes", "Tetap di komputer Anda"], online: ["no", "Diunggah ke server situs itu"] },
@@ -349,7 +349,7 @@ export const WORDS = {
         { what: "Dari skrip atau agen AI", toolips: ["yes", "`-o json`, kode exit 0 sampai {lastExit}, skill agen"], online: ["plain", "Tergantung situsnya"] },
         { what: "File yang sudah ada", toolips: ["yes", "Tetap ada kecuali Anda menambahkan `--overwrite`"], online: ["plain", "Anda mengunduh salinan baru"] },
         { what: "Harga", toolips: ["yes", "Gratis, {license}"], online: ["plain", "Tergantung situsnya"] },
-        { what: "Word, Excel, dan PowerPoint ke PDF", toolips: ["yes", "Sejak {version}, eksperimental, dengan engine LibreOffice"], online: ["plain", "Tergantung situsnya"] },
+        { what: "Word, Excel, dan PowerPoint ke PDF", toolips: ["yes", "Dengan engine LibreOffice"], online: ["plain", "Tergantung situsnya"] },
       ],
     ),
     whenH: w("Which one fits the job", "Mana yang cocok untuk tugasnya"),

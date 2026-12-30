@@ -23,7 +23,7 @@ import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BU
 import { pageMeta, readable, renderPage } from "./site-pages";
 
 // The docs: a page per command made from the command line at a tag, the error codes from the same tag, and guides
-// written by hand in both languages. Expected values come from the release the site names (v1.4.0) as the site already checks it
+// written by hand in both languages. Expected values come from the release the site names (v1.5.0) as the site already checks it
 // (src/lib/cli-fixtures, src/lib/cli.ts), not from the docs code.
 
 const BASE = "https://toolips.efolusi.com";
