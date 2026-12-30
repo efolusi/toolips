@@ -3,23 +3,23 @@
 // Every page lives once under src/app/[lang] and is prerendered in English and Indonesian. The middleware renders
 // nothing; it only decides which built page answers:
 //
-// - `/` sends a reader to /en or /id (307): the stored choice first, then the country, then Accept-Language.
+// - `/` sends a reader to /en or /id (307, kept by no cache): Meridian's one language rule (@efolusi/meridian/lang): the
+//   stored choice first, then the browser's Accept-Language, then the country, then English.
 // - `/en/...` and `/id/...` are an explicit choice: that page, or the 404 of that language. The choice is stored, so
 //   it outlives the next visit to `/`.
-// - Any other path (`/privacy`, `/tools`) is the page in the reader's language (stored choice, then country), served
+// - Any other path (`/privacy`, `/tools`) is the page in the reader's language (the same rule), served
 //   from that language's built page without a redirect; a path no page has gets that language's 404.
 //
 // The CSP of a page names its inline scripts by hash (src/lib/script-hashes.js), so the built HTML is served as it is.
 
+import { chooseLanguage, guessRedirectHeaders, languageCookie } from "@efolusi/meridian/lang";
 import { NextResponse, type NextRequest } from "next/server";
 import { buildCsp, generateNonce } from "./lib/csp";
-import { isLocale, LANG_COOKIE, resolveLocale, type Locale } from "./lib/locales";
+import { DEFAULT_LOCALE, LANG_COOKIE, LOCALES, type Locale } from "./lib/locales";
 import { NOT_FOUND_PAGE } from "./lib/routes.mjs";
 import { PAGE_SCRIPT_HASHES, STATIC_SCRIPT_HASHES } from "./lib/script-hashes.js";
 
 const isProduction = process.env.NODE_ENV === "production";
-
-const YEAR_SECONDS = 60 * 60 * 24 * 365;
 
 /** A prerendered page at its own address (/en/..., /id/...): any cache may keep it, but asks again on every use, so no
     copy of a page, or of its CSP, outlives the next deploy. The build cache otherwise answers with s-maxage of a year.
@@ -47,16 +47,18 @@ function isPage(path: string): boolean {
 }
 
 /**
- * The language of a reader who typed no prefix. The stored choice wins forever after: an Indonesian reader who
- * switched to English is not thrown back on the next visit. Then the country Cloudflare resolved at the edge (no
- * lookup, no third party), then the browser's Accept-Language.
+ * The language of a reader who typed no prefix, by Meridian's rule for every Efolusi site: the stored choice wins
+ * forever after (a reader who switched is not thrown back on the next visit), then the language the browser asks for,
+ * then the country Cloudflare resolved at the edge (no lookup, no third party), then English.
  */
 export function guessLocale(req: NextRequest): Locale {
-  const stored = req.cookies.get(LANG_COOKIE)?.value;
-  const country = req.headers.get("cf-ipcountry");
-  if (isLocale(stored) || country) return resolveLocale(stored, country);
-  const accept = req.headers.get("accept-language") ?? "";
-  return /(^|,)\s*(id|in)([-;_]|\s*(,|$))/i.test(accept) ? "id" : "en";
+  return chooseLanguage(req, { languages: [...LOCALES], fallback: DEFAULT_LOCALE, cookie: LANG_COOKIE }).lang as Locale;
+}
+
+/** A response that depends on the guess: no cache keeps it, and it varies by the cookie and the browser language. */
+function markGuessed(res: NextResponse): NextResponse {
+  for (const [name, value] of Object.entries(guessRedirectHeaders())) res.headers.set(name, value);
+  return res;
 }
 
 /** The policy of the page that renders at `path` (after any rewrite), and its nonce: none for a prerendered page. */
@@ -98,7 +100,7 @@ export function middleware(req: NextRequest) {
     const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
     const proto = req.headers.get("x-forwarded-proto") ?? "https";
     const target = new URL(`/${guessLocale(req)}${req.nextUrl.search}`, host ? `${proto}://${host}` : req.nextUrl.origin);
-    return NextResponse.redirect(target, 307);
+    return markGuessed(NextResponse.redirect(target, 307));
   }
 
   // Files and the routes outside [lang] are not pages.
@@ -115,7 +117,7 @@ export function middleware(req: NextRequest) {
     // Remember the language being read, including a switch by the header link. Written only on a change, so the
     // Set-Cookie stays off every repeat view; a response that sets a cookie is never kept by a shared cache.
     if (req.cookies.get(LANG_COOKIE)?.value !== locale) {
-      res.cookies.set(LANG_COOKIE, locale, { maxAge: YEAR_SECONDS, path: "/", sameSite: "lax" });
+      res.headers.append("Set-Cookie", languageCookie(locale, { cookie: LANG_COOKIE }));
       res.headers.set("Cache-Control", READER_CACHE_CONTROL);
     }
     return res;
@@ -124,9 +126,7 @@ export function middleware(req: NextRequest) {
   // The page of the reader's language under an address without one: the same address answers each reader in their own
   // language, so no cache may keep it.
   const locale = guessLocale(req);
-  const res = isPage(pathname) ? rewriteTo(req, locale, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404);
-  res.headers.set("Cache-Control", READER_CACHE_CONTROL);
-  return res;
+  return markGuessed(isPage(pathname) ? rewriteTo(req, locale, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404));
 }
 
 export const config = {

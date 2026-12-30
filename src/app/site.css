@@ -121,8 +121,6 @@ body{margin:0;background:var(--surface-page);color:var(--text-primary);font-fami
 img,svg{display:block;max-width:100%}
 a{color:var(--text-link);text-decoration-line:underline;text-decoration-thickness:from-font;text-underline-offset:3px;transition-property:color,text-decoration-thickness;transition-duration:var(--dur-fast);transition-timing-function:var(--ease-enter)}
 @media (hover:hover){a:hover{color:var(--text-link-hover);text-decoration-thickness:2px}}
-:focus{outline:none}
-:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-xs-plus)}
 ::selection{background:var(--accent-subtle-border);color:var(--text-primary)}
 h1,h2,h3,h4{font-family:var(--font-display);font-weight:var(--weight-display);letter-spacing:var(--tracking-display);margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
@@ -145,71 +143,16 @@ button:disabled{cursor:not-allowed}
 .ef-section-head{margin-bottom:var(--space-10)}
 .ef-section-head[data-align="center"]{margin-inline:auto}
 
-/* skip link: the first Tab stop, above the sticky header */
-.tl-skip{position:absolute;display:inline-flex;align-items:center;min-height:var(--tap-min);inset-inline-start:var(--space-4);top:var(--space-2);z-index:var(--z-tooltip);transform:translateY(-200%);background:var(--surface-card);color:var(--text-primary);padding:var(--space-2) var(--space-4);border-radius:var(--radius-sm);box-shadow:var(--shadow-md);transition:transform var(--dur-fast) var(--ease-enter)}
-.tl-skip:focus-visible{transform:none}
-
-/* header */
-/* the header ground is opaque in the page colour, so nothing that scrolls beneath it shows through as a slab */
-.site-header{position:sticky;top:0;z-index:var(--z-sticky);background:var(--surface-page);border-bottom:1px solid var(--border-default)}
-.bar{display:flex;align-items:center;gap:var(--space-6);min-height:calc(var(--space-16) + var(--space-3))}
-.logo{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--text-primary);text-decoration:none;font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--text-2xl);letter-spacing:var(--tracking-tight);min-height:var(--tap-min)}
-@media (hover:hover){.logo:hover{color:var(--text-primary)}}
-.logo .tl-logo{width:var(--space-8);height:var(--space-8);flex-shrink:0}
+/* header: Meridian's SiteHeader (src/components/SiteHeader.tsx); Toolips sets only its mark, the 1.5 stroke of its
+   menu icons, and the page's container (.wrap), so the logo and the tools line up with the page below */
+.ef-site-header{--ef-site-header-menu-stroke:1.5;--ef-site-header-max:calc(var(--container-max) - 2 * var(--space-6));--ef-site-header-gutter:var(--space-6)}
+@media (max-width:639px){.ef-site-header{--ef-site-header-gutter:var(--space-4)}}
+.ef-site-header .tl-logo{width:var(--space-8);height:var(--space-8);flex-shrink:0}
 /* the toolips mark in toolips teal (src/components/ToolipsMark.tsx): the box and the bare mark take the teal of the
    theme, the mark in the box the light ink */
 .tl-logo__box,.tl-logo__mark{fill:var(--terminal-cyan)}
 .tl-logo__ink{fill:var(--tl-logo-ink)}
-/* the menu stands at the left, 32 px after the wordmark (the bar's gap and this margin); the tools stand at the right */
-.nav-links{display:flex;gap:var(--space-1);margin-inline-start:var(--space-2)}
-.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:var(--text-md);font-weight:var(--weight-medium);padding:10px 14px;border-radius:var(--radius-md);min-height:var(--control-h-md);display:inline-flex;align-items:center;transition-property:color,background-color;transition-duration:var(--dur-fast)}
-@media (hover:hover){.nav-links a:hover{color:var(--text-primary);background:var(--surface-sunken)}}
-/* the current page: a light rounded ground only, no underline and no bar */
-.nav-links a[aria-current="page"]{background:var(--surface-sunken);border-radius:var(--radius-md);color:var(--text-primary)}
 .cat-all{display:flex;justify-content:center;margin-top:var(--space-6)}
-.head-actions{display:flex;align-items:center;gap:var(--space-2);margin-inline-start:auto}
-/* the header tools (header standard, 2026-12-26): 44 px boxes, a 1 px control edge, corner --radius-md, 20 px icons */
-.icon-btn,.lang-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-width:var(--tap-min);height:var(--tap-min);padding:0;border:1px solid var(--border-control);border-radius:var(--radius-md);background:transparent;color:var(--text-secondary);font:inherit;font-size:var(--text-sm);font-weight:var(--weight-semibold);text-decoration:none;transition-property:background-color,color,scale;transition-duration:var(--dur-fast);transition-timing-function:var(--ease-enter)}
-@media (hover:hover){.icon-btn:hover,.lang-btn:hover,.menu-btn:hover{background:var(--surface-sunken);color:var(--text-primary)}}
-.icon-btn:active,.lang-btn:active,.menu-btn:active{background:var(--state-pressed);scale:var(--motion-press)}
-.icon-btn{width:var(--tap-min)}
-.lang-btn{padding:0 10px}
-.site-header .head-dl{height:var(--tap-min);padding-inline:var(--space-4);border-radius:var(--radius-md)}
-/* Meridian's Button draws its icon at 16 or 18 px: the standard's 20 px sizes the icon's wrapper span and its svg */
-.site-header .head-dl [data-slot="icon"]{display:inline-flex;align-items:center;justify-content:center;width:var(--icon-lg);height:var(--icon-lg)}
-.site-header .head-dl [data-slot="icon"] svg{width:var(--icon-lg);height:var(--icon-lg)}
-.menu-btn{display:none}
-/* the theme switch shows the theme a click switches to: the moon and its name on a light page, the sun on a dark one */
-.theme-btn .to-dark,.theme-btn .to-light{display:inline-flex}
-.theme-btn .to-light,[data-theme="dark"] .theme-btn .to-dark{display:none}
-[data-theme="dark"] .theme-btn .to-light{display:inline-flex}
-.theme-btn.tip::after{content:attr(data-tip-dark) / ""}
-[data-theme="dark"] .theme-btn.tip::after{content:attr(data-tip-light) / ""}
-/* if storage threw before data-theme was set, the page follows the system theme, and so does the switch */
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .theme-btn .to-dark{display:none}:root:not([data-theme]) .theme-btn .to-light{display:inline-flex}:root:not([data-theme]) .theme-btn.tip::after{content:attr(data-tip-light) / ""}}
-/* the theme switch only works with a script, so it shows only with one */
-html:not(.mo-js) .theme-btn{display:none}
-/* each header tool shows its name as a tooltip on hover and on keyboard focus (a title shows on hover only) */
-.tip{position:relative}
-.tip::after{content:attr(data-tip) / "";position:absolute;top:100%;border-top:var(--space-1) solid transparent;background-clip:padding-box;inset-inline-start:50%;translate:-50% 0;z-index:var(--z-tooltip);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--text-primary);color:var(--surface-page);font-size:var(--text-sm);font-weight:var(--weight-medium);white-space:nowrap;opacity:0;transition:opacity var(--dur-fast) var(--ease-enter)}
-@media (hover:hover){.tip:hover::after{opacity:1}}
-.tip:focus-visible::after{opacity:1}
-/* hidden it takes no pointer, so it cannot hold a hover; shown, the pointer can move onto it (the clear top border bridges the gap); Escape hides it */
-.tip:not(:hover):not(:focus-visible)::after{visibility:hidden}
-.tip[data-tip-off]::after{opacity:0;visibility:hidden}
-.mnav{border-top:1px solid var(--border-default);background:var(--surface-page);padding:var(--space-4) 0 var(--space-6);max-height:calc(100dvh - var(--space-16) - var(--space-3));overflow-y:auto}
-.mnav[hidden]{display:none}
-.mnav nav{display:grid}
-.mnav nav a{color:var(--text-primary);text-decoration:none;font-size:var(--text-xl);font-weight:var(--weight-medium);min-height:calc(var(--space-12) + var(--space-1));display:flex;align-items:center;border-bottom:1px solid var(--border-default)}
-.mnav nav a[aria-current="page"]{color:var(--text-primary);font-weight:var(--weight-semibold)}
-.mnav-actions{display:grid;gap:var(--space-3);margin-top:var(--space-6)}
-.mnav-tools{display:flex;gap:var(--space-2)}
-.mnav-tools .hide-s{display:inline-flex}
-.mnav-tools .theme-btn{display:inline-flex}
-html:not(.mo-js) .mnav-tools .theme-btn{display:none}
-/* the fold: the header's one breakpoint (a custom property cannot stand in a media query, so it is written once, here).
-   Without a script the menu cannot open, so the phone header keeps its links in a row that scrolls. */
-@media (max-width:868px){.nav-links,.head-actions>.hide-s{display:none}html.mo-js .menu-btn{display:inline-flex}html:not(.mo-js) .head-actions>.lang-btn{display:inline-flex}html:not(.mo-js) .nav-links{display:flex;overflow-x:auto;margin-inline-start:0}html:not(.mo-js) .bar{flex-wrap:wrap}}
 
 /* brand tiles: a real logo on a light tile in both themes */
 .brand-tile{display:inline-flex;align-items:center;justify-content:center;width:var(--space-10);height:var(--space-10);border-radius:var(--radius-md-minus);background:var(--sand-25);border:1px solid var(--sand-200);flex-shrink:0}
@@ -287,7 +230,6 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-chip:active{scale:var(--motion-press)}
 .cat-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
 @media (hover:hover){.cat-chip[aria-pressed="true"]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-contrast)}}
-.cat-chip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 @media (max-width:760px){.cat-bar{grid-template-columns:minmax(0,1fr)}.cat-chip{min-height:var(--tap-min)}.cat-kinds{flex-wrap:nowrap;overflow-x:auto;padding:var(--space-1) var(--space-1) var(--space-2);margin:calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0;scroll-snap-type:x proximity}.cat-kinds .cat-chip{flex:none;scroll-snap-align:start}}
 /* three columns; documents, the longest kind, spans two with its list in two columns, so rows stay even */
 .cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
@@ -307,7 +249,6 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-item a,.cat-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--space-2);align-items:center;padding:var(--space-2);margin-inline:calc(-1 * var(--space-2));border-radius:var(--radius-sm);color:inherit;text-decoration:none;min-height:var(--tap-min)}
 .cat-item a code{grid-column:2;font-family:var(--font-mono);font-size:var(--text-sm);color:inherit;opacity:.82;background:none;border:0;padding:0}
 @media (hover:hover){.cat-item a:hover{background:color-mix(in oklab,currentColor 8%,transparent);color:inherit}}
-.cat-item a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* the Experimental tag sits inside the row, under its command, so the hover ground holds the title, the command and the
    tag; a badge after running text stands --space-4 (16 px) below it */
 .cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}
@@ -323,7 +264,6 @@ html:not(.mo-js) .cat-bar{display:none}
 @media (prefers-reduced-motion:no-preference){.cat-cell.flip{transition:transform 250ms var(--ease-enter)}}
 /* the phone shows four tools a kind, with a button for the rest; without a script it shows them all */
 .cat-more-btn{display:none;align-items:center;gap:var(--space-2);align-self:flex-start;min-height:var(--tap-min);padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:var(--text-md);font-weight:var(--weight-semibold)}
-.cat-more-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .cat-more-btn[aria-expanded="true"] [data-slot="icon"]{rotate:180deg}
 @media (max-width:760px){
   html.mo-js .cat-more-btn{display:inline-flex}
@@ -518,7 +458,6 @@ html:not(.mo-js) .faq .ef-acc__content[hidden]{display:block}
 .legal-toc a::before{content:counter(toc) ".";color:var(--text-muted);font-variant-numeric:tabular-nums;min-width:1.5em}
 @media (hover:hover){.legal-toc a:hover{background:var(--surface-sunken);color:var(--text-primary)}}
 .legal-toc a[aria-current="true"]{background:var(--accent-subtle);color:var(--accent-subtle-fg);font-weight:var(--weight-semibold)}
-.legal-toc a:focus-visible{box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
 @media (pointer:coarse),(max-width:760px){.legal-toc a{min-height:var(--tap-min);align-items:center}}
 .prose{max-width:var(--container-text);color:var(--text-secondary)}
 .prose h2{font-size:var(--text-3xl);margin:var(--space-12) 0 var(--space-4);scroll-margin-top:var(--space-24);color:var(--text-primary)}
@@ -570,16 +509,13 @@ html:not(.mo-js) .faq .ef-acc__content[hidden]{display:block}
 .docs-list{margin:0 0 var(--space-4);padding-inline-start:var(--space-5);display:grid;gap:var(--space-2)}
 .docs-cmd{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-2);margin:0 0 var(--space-3);background:var(--surface-code);color:var(--text-code);border:1px solid var(--border-code);border-radius:var(--radius-md)}
 .docs-cmd pre,.docs-out{margin:0;padding:var(--space-3) var(--space-4);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.6;white-space:pre-wrap;overflow-wrap:normal;word-break:normal;overflow-x:auto;flex:1;min-width:0}
-.docs-cmd pre:focus-visible,.docs-out:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .docs-cmd .nw,.docs-out .nw{white-space:nowrap}
 .docs-out{display:block;margin:0 0 var(--space-4);background:var(--surface-subtle);color:var(--text-primary);border:1px solid var(--border-default);border-radius:var(--radius-md)}
 .docs-copy{flex:none;display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--tap-min);margin:var(--space-1);padding:0 var(--space-3);border:0;border-radius:var(--radius-sm);background:none;color:var(--code-ink-muted);font:inherit;font-size:var(--text-sm);font-weight:var(--weight-semibold);cursor:pointer;transition:color var(--dur-fast) var(--ease-enter),background-color var(--dur-fast) var(--ease-enter)}
 @media (hover:hover){.docs-copy:hover{color:var(--code-ink-bright)}}
-.docs-copy:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 html:not(.mo-js) .docs-copy{display:none}
 .docs-copy__note{flex-basis:100%;margin:0;padding:0 var(--space-4) var(--space-3);color:var(--code-ink-bright)}
 .docs-table{margin:0 0 var(--space-4);overflow-x:auto}
-.docs-table:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* A link on the dark card of the docs home takes the card's own text colour: the teal link is 1.78:1 there in the
    light theme and 3.41:1 in the dark one; the card text is 10.47:1 and 6.01:1. */
 .ef-feature-card[data-tone="cocoa"] a{color:var(--tone-cocoa-on-fill)} .ef-feature-card[data-tone="copper"] a{color:var(--tone-copper-on-fill)} .ef-feature-card[data-tone="olive"] a{color:var(--tone-olive-on-fill)}
@@ -602,7 +538,6 @@ html:not(.mo-js) .docs-copy{display:none}
 .docs-toc{display:none}
 .docs-jump{border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card)}
 .docs-jump>summary{min-height:var(--tap-min);display:flex;align-items:center;padding:0 var(--space-4);font-weight:var(--weight-semibold);cursor:pointer}
-.docs-jump>summary:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .docs-jump>nav{padding:var(--space-2) var(--space-4) var(--space-4);font-size:var(--text-sm)}
 .docs-jump ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-1)}
 .docs-jump a{display:block;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);color:var(--text-secondary);text-decoration:none}

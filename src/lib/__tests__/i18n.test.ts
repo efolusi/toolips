@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { PAGE_LOCALES } from "../routes.mjs";
 import { say } from "../facts";
-import { dictionaries, isLocale, LOCALES, otherLocale, resolveLocale } from "../i18n";
+import { dictionaries, isLocale, LOCALES, otherLocale } from "../i18n";
 
 /**
  * The failure this guards against is not a missing key: words.ts puts each sentence beside its translation, so
@@ -61,12 +61,5 @@ describe("the locale helpers", () => {
   it("switch to the other language", () => {
     expect(otherLocale("en")).toBe("id");
     expect(otherLocale("id")).toBe("en");
-  });
-
-  it("take the stored choice first, then the country, then English", () => {
-    expect(resolveLocale("en", "ID")).toBe("en");
-    expect(resolveLocale(undefined, "ID")).toBe("id");
-    expect(resolveLocale("fr", "US")).toBe("en");
-    expect(resolveLocale(null, null)).toBe("en");
   });
 });

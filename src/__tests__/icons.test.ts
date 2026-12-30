@@ -30,7 +30,6 @@ describe("the icon set", () => {
     // e.g. <Icon name={open ? "x" : "menu"} />: a name only one branch shows is missed by a string match; quoted
     // values a condition compares against (state === "done") are not names
     const picks = sources(SRC).flatMap((file) => [...readFileSync(file, "utf8").matchAll(/<Icon name=\{([^}]*)\}/g)].flatMap((m) => [...m[1]!.replace(/[!=]==\s*"[^"]*"/g, "").matchAll(/"([a-z-]+)"/g)].map((q) => q[1]!)));
-    expect(picks).toContain("x");
     expect(picks.filter((name) => !ICONS[name])).toEqual([]);
   });
 
