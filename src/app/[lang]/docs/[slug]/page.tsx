@@ -13,6 +13,7 @@ import samples from "~/lib/cli-fixtures/samples.json";
 import { codesOfExit, commandShort, docsPage, flagUsage, REFERENCE, type Command, type DocsPage, type Flag } from "~/lib/docs/docs";
 import { GUIDES, type GuideSlug } from "~/lib/docs/guides";
 import { docsSlugs } from "~/lib/docs/slugs.mjs";
+import { addedIn } from "~/lib/catalog";
 import { EXPERIMENTAL, EXPERIMENTAL_FLAGS } from "~/lib/cli";
 import { EXIT_CODES, say } from "~/lib/facts";
 import { dictionaries, isLocale, type Locale } from "~/lib/i18n";
@@ -142,7 +143,7 @@ function commandArticle(lang: Locale, command: Command) {
             <Badge variant="warning" size="page">
               {t.experimental}
             </Badge>{" "}
-            {say(lang, t.experimentalLine)}
+            {say(lang, t.experimentalLine, { since: addedIn(command.path) })}
           </p>
         ) : null}
         <section aria-labelledby="usage">

@@ -230,8 +230,8 @@ export const WORDS = {
     shown: w("{a} available tools shown", "{a} alat tersedia ditampilkan"),
     experimental: w("Experimental", "Eksperimental"),
     experimentalNote: w(
-      "New in {version}: its name, flags, JSON or exit codes may still change in the next minor release.",
-      "Baru di {version}: nama, flag, JSON, atau kode exit-nya masih bisa berubah di rilis minor berikutnya.",
+      "New in {since}: its name, flags, JSON or exit codes may still change in the next minor release.",
+      "Baru di {since}: nama, flag, JSON, atau kode exit-nya masih bisa berubah di rilis minor berikutnya.",
     ),
   },
 
@@ -476,8 +476,8 @@ export const WORDS = {
       usageH: w("Usage", "Cara pakai"),
       experimental: w("Experimental", "Eksperimental"),
       experimentalLine: w(
-        "This command is new in {version} and may still change in the next minor release. Then it is stable: its name, flags, JSON and exit codes stay the same in every 1.x release.",
-        "Perintah ini baru di {version} dan masih bisa berubah di rilis minor berikutnya. Setelah itu perintah ini stabil: nama, flag, JSON, dan kode exit-nya tetap sama di setiap rilis 1.x.",
+        "This command is new in {since} and may still change in the next minor release. Then it is stable: its name, flags, JSON and exit codes stay the same in every 1.x release.",
+        "Perintah ini baru di {since} dan masih bisa berubah di rilis minor berikutnya. Setelah itu perintah ini stabil: nama, flag, JSON, dan kode exit-nya tetap sama di setiap rilis 1.x.",
       ),
       tierH: w("What it may change", "Apa yang boleh diubah"),
       tiers: {

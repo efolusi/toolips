@@ -2,9 +2,15 @@
 
 import { Catalog } from "~/components/Catalog";
 import { EXPERIMENTAL } from "~/lib/cli";
-import { say } from "~/lib/facts";
+import { addedIn } from "~/lib/catalog";
+import { list, say } from "~/lib/facts";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
+
+/** The releases the experimental commands came in, each once: the note under the cards names them. */
+export function experimentalSince(lang: Locale): string {
+  return list(lang, [...new Set(EXPERIMENTAL.map(addedIn))]);
+}
 
 export function CatalogSection({ id, lang }: { id: string; lang: Locale }) {
   const c = dictionaries[lang].catalog;
@@ -28,7 +34,7 @@ export function CatalogSection({ id, lang }: { id: string; lang: Locale }) {
         more: c.more,
         shown: c.shown,
         experimental: c.experimental,
-        experimentalNote: say(lang, c.experimentalNote),
+        experimentalNote: say(lang, c.experimentalNote, { since: experimentalSince(lang) }),
       }}
     />
   );

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { AGENT_COMMAND, BUILT_INS, COMMANDS, TOOL_COMMANDS } from "../cli";
+import { addedIn } from "../catalog";
+import { AGENT_COMMAND, BUILT_INS, CHECKED_RELEASE, COMMANDS, EXPERIMENTAL, TOOL_COMMANDS } from "../cli";
 import { AVAILABLE_TOOLS, KINDS } from "../facts";
 import { ICONS } from "~/components/icons/IconSet";
 
@@ -46,6 +47,14 @@ describe("the catalog", () => {
       for (const tool of kind.tools.filter((t) => t.status === "soon")) expect(tool.cmd, tool.id).toBeUndefined();
       expect(kind.tools.at(-1)?.more, kind.id).toBe(true);
     }
+  });
+
+  it("names the release a command came in, not the patch the site was checked against", () => {
+    // The CHANGELOG of sgnd/toolips: the six file commands came in v1.5.0; v1.5.1 is a patch that added no command.
+    for (const cmd of EXPERIMENTAL) expect(addedIn(cmd), cmd).toBe("v1.5.0");
+    expect(CHECKED_RELEASE).toBe("v1.5.1");
+    expect(addedIn("document pdf merge")).toBe("v1.0.0");
+    expect(() => addedIn("version")).toThrow(/no available tool/);
   });
 
   it("has an icon the site draws for every kind", () => {

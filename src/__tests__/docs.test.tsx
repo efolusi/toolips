@@ -460,6 +460,14 @@ describe("code in the docs", () => {
     expect(tools.split(`>${dictionaries[lang].catalog.experimental}</span>`).length - 1).toBe(inCatalog.length);
   });
 
+  it.each(LOCALES)("says an experimental command is new in the release it came in, on its page and under the catalog (%s)", async (lang) => {
+    // The CHANGELOG of sgnd/toolips: `file show` and the other file commands came in v1.5.0, not in v1.5.1.
+    const since = { en: "new in v1.5.0", id: "baru di v1.5.0" }[lang];
+    expect(readable(await page("file-show", lang)).toLowerCase()).toContain(since);
+    expect(readable(await renderPage("/tools", lang)).toLowerCase()).toContain(since);
+    expect(readable(await renderPage("/tools", lang)).toLowerCase()).not.toContain(since.replace("1.5.0", "1.5.1"));
+  });
+
   it.each(LOCALES)("marks each experimental flag, and only those, in its command's flag table (%s)", async (lang) => {
     const flags = readmeExperimental().filter((i) => i.includes(" --"));
     const badge = `>${dictionaries[lang].docsPages.cmd.experimental}</span>`;
