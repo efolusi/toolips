@@ -164,7 +164,7 @@ describe("the output on the site", () => {
   });
 });
 
-/** The fields of a JSON answer the docs name (README of the release, "Stability"), and a command id as `command` holds it. */
+/** The fields of a JSON answer the docs name (README of the release, "Stability"), and a command id as `command` holds it; `duration_ms` from the release's printed JSON (the README does not name it). */
 const JSON_NAMES = ["ok", "command", "data", "error", "meta", "code", "message", "hint", "contract", "version", "duration_ms", "data.results", "error.code", "image.strip"];
 /** The settings and their values, as the README's row "config get / set / show" names them, and the word a run prints for a default. */
 const SETTING_NAMES = ["output", "pretty", "auto", "text", "json", "true", "false", "(default)"];
