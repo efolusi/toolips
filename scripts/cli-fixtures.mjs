@@ -74,14 +74,6 @@ export function maskPdfShow(output) {
   return output.replace(/^(\s+(?:created|modified)\s+)\S+$/gm, `$1${RUN_TIME}`).replace(/^(\S+ {2}PDF [\d.]+, \d+ pages?, \d+x\d+, )\d+( bytes)$/m, `$1${RUN_SIZE}$2`);
 }
 
-/** What stands where `config show` names the settings folder, which is the private home folder of the run. */
-export const SETTINGS_FOLDER = "<the settings folder of your system>";
-
-/** `config show` names its file in the settings folder of the computer: the line reads SETTINGS_FOLDER instead. */
-export function maskSettingsFolder(output) {
-  return output.replace(/^file: .+$/gm, `file: ${SETTINGS_FOLDER}`);
-}
-
 /**
  * A JPEG with a location in it: `jpeg` with an Exif block put after its start marker, which holds only a GPS
  * latitude and longitude (6°10'S, 106°49'E). `image strip` then has a location to remove, as the site says it does.
@@ -154,7 +146,6 @@ export const RUNS = [
   { id: "configSet", home: true, args: ["config", "set", "pretty", "true"] },
   { id: "configSetAgain", home: true, args: ["config", "set", "pretty", "true"] },
   { id: "configSetDefault", home: true, args: ["config", "set", "pretty", "false"] },
-  { id: "configShow", home: true, args: ["config", "show"] },
   { id: "configSetUnknown", home: true, args: ["config", "set", "color", "red"] },
 ];
 
@@ -192,7 +183,7 @@ export function liveSamples(dir) {
       const command = `toolips ${run.args.map((a) => (a.includes(" ") ? `"${a}"` : a)).join(" ")}`;
       const text = printed(result.stdout);
       raw[run.id] = text;
-      outputs[run.id] = { command, exit: result.status, output: run.id === "show" ? maskPdfShow(text) : run.home ? maskSettingsFolder(text) : text };
+      outputs[run.id] = { command, exit: result.status, output: run.id === "show" ? maskPdfShow(text) : text };
     }
     return { outputs, raw, qr: readFileSync(join(work, "toolips.png")) };
   } finally {

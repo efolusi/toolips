@@ -19,9 +19,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { AT_A_TERMINAL, printed, RUN_TIME, SETTINGS_FOLDER, withLocation } from "./cli-fixtures.mjs";
+import { AT_A_TERMINAL, printed, RUN_TIME, withLocation } from "./cli-fixtures.mjs";
 
-export { RUN_TIME, SETTINGS_FOLDER };
+export { RUN_TIME };
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REFERENCE = join(HERE, "..", "src", "lib", "docs", "reference.json");
@@ -263,6 +263,7 @@ export function formPdf() {
 export const GO_BUILD = "<Go version and system of the build>";
 export const RANDOM = "<a new random value>";
 export const DAYS_LEFT = "<days left on the day of the run>";
+export const SETTINGS_FOLDER = "<the settings folder of your system>";
 
 /**
  * An output as the reference keeps it: the parts that differ between two runs of the same tag replaced by a fixed

@@ -116,8 +116,8 @@ function FlagTable({ lang, path, flags, label }: { lang: Locale; path: string; f
   );
 }
 
-/** The runs of samples.json the config set page shows: a key set twice, set back to its default, `config show` after that, and a key it does not have. */
-const SETTINGS_RUNS = ["configSet", "configSetAgain", "configSetDefault", "configShow", "configSetUnknown"] as const;
+/** The runs of samples.json the config set page shows: a key set twice, set back to its default, and a key it does not have. */
+const SETTINGS_RUNS = ["configSet", "configSetAgain", "configSetDefault", "configSetUnknown"] as const;
 
 function commandArticle(lang: Locale, command: Command) {
   const t = dictionaries[lang].docsPages.cmd;

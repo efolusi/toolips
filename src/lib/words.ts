@@ -497,8 +497,8 @@ export const WORDS = {
       },
       settingsH: w("The settings and a second run", "Daftar pengaturan dan jalan kedua"),
       settings: w(
-        "There are two keys: `output` (`auto`, `text` or `json`) and `pretty` (`true` or `false`), applied at a terminal only. A second run with the same value prints the same line and ends with exit 0. Setting a key back to its default prints `(default)`, and `toolips config show` lists every key with its value. Any other key is `USAGE` (exit 2):",
-        "Ada dua kunci: `output` (`auto`, `text`, atau `json`) dan `pretty` (`true` atau `false`), yang berlaku di terminal saja. Jalan kedua dengan nilai yang sama mencetak baris yang sama dan selesai dengan exit 0. Mengembalikan kunci ke nilai bawaannya mencetak `(default)`, dan `toolips config show` mendaftar setiap kunci beserta nilainya. Kunci lain adalah `USAGE` (exit 2):",
+        "There are two keys: `output` (`auto`, `text` or `json`) and `pretty` (`true` or `false`), applied at a terminal only. A second run with the same value prints the same line and ends with exit 0. Setting a key back to its default prints `(default)`. Any other key is `USAGE` (exit 2):",
+        "Ada dua kunci: `output` (`auto`, `text`, atau `json`) dan `pretty` (`true` atau `false`), yang berlaku di terminal saja. Jalan kedua dengan nilai yang sama mencetak baris yang sama dan selesai dengan exit 0. Mengembalikan kunci ke nilai bawaannya mencetak `(default)`. Kunci lain adalah `USAGE` (exit 2):",
       ),
       runH: w("A real run", "Hasil nyata"),
       runText: w("A real run of Toolips {tag}:", "Hasil nyata Toolips {tag}:"),
