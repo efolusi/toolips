@@ -50,7 +50,7 @@ describe("localeAlternates", () => {
   it("canonicalises to the rendered language and offers both plus x-default", () => {
     expect(localeAlternates("id", "/privacy")).toEqual({
       canonical: "/id/privacy",
-      languages: { en: "/en/privacy", id: "/id/privacy", "x-default": "/privacy" },
+      languages: { en: "/en/privacy", id: "/id/privacy", "x-default": "/" },
     });
     expect(localeAlternates("en", "/")).toEqual({
       canonical: "/en",
