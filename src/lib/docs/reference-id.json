@@ -78,7 +78,13 @@
     "engine test": "Menjalankan engine yang dipakai perintah dan mencetak versinya",
     "engine uninstall": "Menghapus engine yang dipasang Toolips",
     "file check": "Mencocokkan file dengan daftar checksum",
+    "file compare": "Membandingkan dua file byte demi byte",
+    "file decrypt": "Mendekripsi file age dengan kunci atau passphrase",
+    "file encrypt": "Mengenkripsi file ke kunci pascakuantum atau dengan passphrase (age)",
     "file hash": "Mencetak checksum file",
+    "file list": "Mendaftar isi folder, atau mencari file dengan isi yang sama",
+    "file move": "Memindahkan atau mengganti nama file atau folder, tidak pernah menimpa yang sudah ada",
+    "file show": "Menampilkan isi file menurut byte pertamanya, beserta ukuran, mode, dan waktunya",
     "image barcode create": "Membuat gambar barcode Code 128 atau EAN-13",
     "image chart create": "Menggambar diagram batang, garis, atau lingkaran dari CSV sebagai SVG atau PNG",
     "image color convert": "Menulis warna sebagai hex, RGB, HSL, dan CMYK",
@@ -158,7 +164,6 @@
     "a person said yes; an agent never adds it on its own": "seseorang sudah setuju; agen tidak pernah menambahkannya sendiri",
     "install into the current folder instead of your home folder; an agent may use it": "pasang di folder saat ini, bukan di folder home Anda; agen boleh memakainya",
     "replace an output file that exists; the input is never replaced": "ganti file keluaran yang sudah ada; file masukan tidak pernah diganti",
-    "the file to write; its extension names the format": "file yang ditulis; ekstensinya menentukan format",
     "file holding the password, or - for standard input": "file yang berisi kata sandi, atau - untuk standard input",
     "add this text as a watermark": "tambahkan teks ini sebagai watermark",
     "pdfcpu watermark description for --watermark": "deskripsi watermark pdfcpu untuk --watermark",
@@ -309,6 +314,13 @@
     "where the sound starts, or the time of the frame": "tempat suara mulai, atau waktu frame",
     "with --attach: read the run's log from this byte on": "dengan --attach: baca log proses mulai dari byte ini",
     "with --attach: remove an ended run and its log": "dengan --attach: hapus proses yang sudah selesai beserta lognya",
-    "with --attach: stop the run": "dengan --attach: hentikan proses"
+    "with --attach: stop the run": "dengan --attach: hentikan proses",
+    "the file to write; its extension names the format; missing folders are made": "file yang ditulis; ekstensinya menentukan format; folder yang belum ada akan dibuat",
+    "file of age secret keys to try": "file berisi kunci rahasia age yang dicoba",
+    "file holding the passphrase (first line), or - for standard input; never an argument": "file yang berisi passphrase (baris pertama), atau - untuk standard input; tidak pernah sebagai argumen",
+    "file of age1pq1... recipients, one a line; more than once for several": "file berisi penerima age1pq1..., satu per baris; beri lebih dari sekali untuk beberapa file",
+    "also what is normally left out: names that start with a dot": "sertakan juga yang biasanya dilewati: nama yang diawali titik",
+    "list only groups of files with the same content": "daftarkan hanya kelompok file dengan isi yang sama",
+    "include everything under a folder": "sertakan semua yang ada di bawah folder"
   }
 }
