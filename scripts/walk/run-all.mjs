@@ -24,13 +24,14 @@ const PREVIEW_PORT = 8787, CHROME_PORT = 9333;
 const CHECKS = [
   "header-tools-check", "theme-first-frame-check", "fold-probe", "page-width-check", "heading-edge-check",
   "chip-gap-check", "table-divider-check", "look-details-check", "connector-lines-check",
+  "accessibility-check",
 ];
 /** The checks that matter on a touch phone: the phone menu and its targets, no sideways scroll, edges and chips. */
 const TOUCH_CHECKS = ["header-tools-check", "page-width-check", "heading-edge-check", "chip-gap-check"];
 /** The longest one check may run; the whole walk has 50 minutes in CI (ci.yml, browser-checks). */
 const CHECK_TIMEOUT_MS = 5 * 60 * 1000;
 /** Checks that open every docs page in both themes and widths need longer; they get their own limit. */
-const LONG_CHECKS = { "table-divider-check": 20 * 60 * 1000 };
+const LONG_CHECKS = { "table-divider-check": 20 * 60 * 1000, "accessibility-check": 15 * 60 * 1000 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const run = (script, args, log, env = {}) => new Promise((resolve) => {

@@ -78,7 +78,8 @@ pnpm preview    # builds with OpenNext, writes the CSP hashes and serves it with
 
 The walk checks what unit tests cannot see: the header tools, the theme in the first painted frame, the header fold
 against its CSS breakpoint, no sideways scroll on every top page at 320, 390, 430 and 1440 px, heading edges, chip
-gaps, table dividers, look details and joining lines. CI runs it in the job `browser-checks`.
+gaps, table dividers, look details, joining lines, and axe-core's WCAG A and AA rules on every walked page in light and
+dark at 390 and 1280 px (a serious or critical violation fails). CI runs it in the job `browser-checks`.
 
 ```bash
 pnpm exec opennextjs-cloudflare build && node scripts/csp-hashes.mjs   # build as the deploy does
