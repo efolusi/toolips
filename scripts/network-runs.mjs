@@ -15,7 +15,9 @@
 // internal host.
 //
 // A run that does not end in exit 0 (a public service that was down for a moment) is not written: the file keeps
-// the last good run of that command, with its own day, and the script says so. Run it again later for that command.
+// the last good run of that command, with its own release and day, and the script says so. Run it again later for
+// that command. So a kept run may be of an older release than the one the site names: a target that is down does not
+// block a move to a newer release, and the page names the run's own release and day. The day is the UTC day.
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -44,10 +46,9 @@ export const RUNS = [
   ["web site list", ["web", "site", "list", "https://example.com"]],
 ];
 
-/** Today in the computer's own time zone, as YYYY-MM-DD. */
+/** Today in UTC, as YYYY-MM-DD: the same day on every computer, and the day the tests compare with. */
 function today() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return new Date().toISOString().slice(0, 10);
 }
 
 function main() {

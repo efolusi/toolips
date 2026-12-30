@@ -161,7 +161,14 @@ describe("the real run on each command page", () => {
     expect(tls).toContain(NETWORK_RUNS["network tls check"]!.date);
   });
 
-  it("keeps dated runs only of network and web commands without output, each a run of scripts/network-runs.mjs by the release the site names", () => {
+  it("keeps dated runs only of network and web commands without output, each a run of scripts/network-runs.mjs by a release no newer than the one the site names", () => {
+    // A kept run may be of an older release (scripts/network-runs.mjs): its page names that release and its day.
+    const release = (tag: string) => tag.replace(/^v/, "").split(".").map(Number);
+    const notNewer = (tag: string) => {
+      const [a, b] = [release(tag), release(CHECKED_RELEASE)];
+      const i = a.findIndex((n, k) => n !== b[k]);
+      return i === -1 || a[i]! < b[i]!;
+    };
     const today = new Date().toISOString().slice(0, 10);
     for (const [path, run] of Object.entries(NETWORK_RUNS)) {
       const ex = REFERENCE.examples[path];
@@ -169,7 +176,8 @@ describe("the real run on each command page", () => {
       expect(ex!.output, path).toBeNull();
       expect(ex!.engine, path).toBeUndefined();
       expect(["network", "web"], path).toContain(REFERENCE.commands.find((c) => c.path === path)!.type);
-      expect(run.tag, path).toBe(CHECKED_RELEASE);
+      expect(run.tag, path).toMatch(/^v\d+\.\d+\.\d+$/);
+      expect(notNewer(run.tag), `${path}: ${run.tag} is newer than ${CHECKED_RELEASE}`).toBe(true);
       expect(run.date, path).toMatch(/^\d{4}-\d\d-\d\d$/);
       expect(run.date <= today, path).toBe(true);
       expect(run.output, path).toMatch(/\S/);
