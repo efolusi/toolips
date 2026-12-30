@@ -122,7 +122,7 @@ export default async function HomePage(props: LangParams) {
           visual={
             <HeroThread
               words={{ ...t.thread, person: d.chrome.person, agent: d.chrome.agent }}
-              runs={{ calls: HERO_CALLS, pdfShow: PDF_SHOW, showFooter: say(lang, t.showFooter) }}
+              runs={{ calls: HERO_CALLS, pdfShow: PDF_SHOW, showFooter: [say(lang, t.showFooter), d.chrome.outputEnglish].filter(Boolean).join(". ") }}
             />
           }
         />
@@ -149,7 +149,6 @@ export default async function HomePage(props: LangParams) {
                 </div>
               </Stage>
             </InView>
-            {d.chrome.outputEnglish ? <p className="t-small">{d.chrome.outputEnglish}</p> : null}
           </div>
           <div className="split-narrow">
             <SectionHead title={t.localH} lede={rich(lang, t.localLead)} />

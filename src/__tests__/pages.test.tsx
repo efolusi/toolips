@@ -87,7 +87,7 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
   });
 
   it("an Indonesian page says once that Toolips prints English, beside its first sample; an English page does not", async () => {
-    const line = dictionaries.id.chrome.outputEnglish!;
+    const line = dictionaries.id.chrome.outputEnglish;
     for (const path of ["/", "/docs/first-use"]) {
       const text = readable(await page(path, lang));
       expect(text.split(line).length - 1, path).toBe(lang === "id" ? 1 : 0);

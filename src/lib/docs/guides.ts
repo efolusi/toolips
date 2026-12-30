@@ -223,8 +223,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [
             { cmd: "toolips list" },
             { out: LIST_OUT },
-            { p: WORDS.chrome.outputEnglish.id! },
-            { p: "Setiap baris adalah satu kelompok perintah, dengan isinya di dalam kurung. Tambahkan `--help` pada perintah mana pun untuk melihat lebih banyak. `completion` membuat shell Anda melengkapi perintah Toolips saat Anda menekan Tab: [halaman pemasangan](install) menunjukkan cara mengaktifkannya." },
+            { p: `${WORDS.chrome.outputEnglish.id} ` + "Setiap baris adalah satu kelompok perintah, dengan isinya di dalam kurung. Tambahkan `--help` pada perintah mana pun untuk melihat lebih banyak. `completion` membuat shell Anda melengkapi perintah Toolips saat Anda menekan Tab: [halaman pemasangan](install) menunjukkan cara mengaktifkannya." },
           ],
         },
         {
