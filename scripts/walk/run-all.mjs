@@ -36,7 +36,7 @@ const LONG_CHECKS = { "table-divider-check": 20 * 60 * 1000, "accessibility-chec
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const run = (script, args, log, env = {}) => new Promise((resolve) => {
   const fd = openSync(log, "w");
-  const child = spawn(process.execPath, [join(here, `${script}.mjs`), ...args], { cwd: root, stdio: ["ignore", fd, fd], env: { ...process.env, ...env } });
+  const child = spawn(process.execPath, [join(here, `${script}.mjs`), ...args], { cwd: root, stdio: ["ignore", fd, fd], env: { ...process.env, WALK_OUT: out, ...env } });
   let timedOut = false;
   const limit = LONG_CHECKS[script] ?? CHECK_TIMEOUT_MS;
   const timer = setTimeout(() => { timedOut = true; child.kill("SIGKILL"); }, limit);
