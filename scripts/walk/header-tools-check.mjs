@@ -18,8 +18,8 @@ const pages = ["/en", "/id"];
 const widths = walkWidths([1440, 390]);
 const themes = ["light", "dark"];
 const WORDS = {
-  en: { nav: ["Product", "Pricing", "Compare", "Docs"], lang: ["ID", "Bahasa Indonesia (ID)", "Bahasa Indonesia"], theme: { light: "Switch to dark theme", dark: "Switch to light theme" }, dl: "Download", menu: "Open menu", close: "Close menu" },
-  id: { nav: ["Produk", "Harga", "Perbandingan", "Dokumentasi"], lang: ["EN", "English (EN)", "English"], theme: { light: "Ganti ke tema gelap", dark: "Ganti ke tema terang" }, dl: "Unduh", menu: "Buka menu", close: "Tutup menu" },
+  en: { nav: ["Product", "Pricing", "Compare", "Docs"], lang: ["ID", "ID, Bahasa Indonesia", "Bahasa Indonesia"], theme: { light: "Switch to dark theme", dark: "Switch to light theme" }, dl: "Download", menu: "Open menu", close: "Close menu" },
+  id: { nav: ["Produk", "Harga", "Perbandingan", "Dokumentasi"], lang: ["EN", "EN, English", "English"], theme: { light: "Ganti ke tema gelap", dark: "Ganti ke tema terang" }, dl: "Unduh", menu: "Buka menu", close: "Tutup menu" },
 };
 let bad = 0;
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
