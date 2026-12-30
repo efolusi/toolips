@@ -73,6 +73,13 @@ describe("the reference", () => {
     for (const code of ["ENGINE_MISSING", "HOST_TIMEOUT", "QUERY_TIMEOUT", "RUN_WAIT_TIMEOUT"]) expect(readme, code).toContain(`\`${code}\` (${dictionaries.en.docsPages.errors.notes[code]})`);
   });
 
+  it("gives every error code of the release a meaning in each language, so a new code never shows bare", () => {
+    for (const lang of LOCALES) {
+      const notes = dictionaries[lang].docsPages.errors.notes;
+      for (const code of new Set([...EXIT_ERROR_CODES.flat(), ...REFERENCE.codes.map((c) => c.code)])) expect(notes[code]?.trim(), `${lang} ${code}`).toBeTruthy();
+    }
+  });
+
   it("has an Indonesian text for every command and flag text, and none for a text the release does not print", () => {
     const shorts = REFERENCE.commands.map((c) => c.path).sort();
     const usages = [...new Set([...REFERENCE.global_flags, ...REFERENCE.commands.flatMap((c) => c.flags)].map((f) => f.usage))].sort();
