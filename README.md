@@ -107,7 +107,8 @@ The site names one release (`CHECKED_RELEASE` and `CHECKED_COMMIT` in `src/lib/c
    line" of `.github/workflows/ci.yml`.
 
 The install line installs the latest release, so the workflow `CI` also fails when the latest release of
-`sgnd/toolips` is not `CHECKED_RELEASE` (`src/lib/__tests__/release-is-latest.test.ts`). In GitHub Actions the workflow
+`sgnd/toolips` is not `CHECKED_RELEASE` (`src/lib/__tests__/release-is-latest.test.ts`). The workflow
+`Release drift` runs that one test once a day, and by hand. In GitHub Actions the workflow
 `CI` fails without `TOOLIPS_CLI_DIR`. The `Deploy` workflow also runs `pnpm test`, has no copy of the release, and skips
 those tests.
 
