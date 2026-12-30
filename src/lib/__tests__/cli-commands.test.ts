@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { liveCli, liveSamples, liveSkill, maskPdfShow } from "../../../scripts/cli-fixtures.mjs";
 import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, PDF_SHOW, PDF_SHOW_RUN_DATE, RUNS, TLS_RUN_DATE, type RunLine } from "../cli";
-import { REFERENCE } from "../docs/docs";
+import { NETWORK_RUNS, REFERENCE } from "../docs/docs";
 import { AVAILABLE_TOOLS, groupCommands } from "../facts";
 import { dictionaries, LOCALES } from "../i18n";
 import samples from "../cli-fixtures/samples.json";
@@ -59,6 +59,7 @@ function problems(line: string): string[] {
 const LINES = [
   ...Object.values(RUNS).flatMap((run) => (run as readonly RunLine[]).filter(([type]) => type === "c").map(([, text]) => text)),
   ...HERO_CALLS.map((call) => `toolips ${call.summary}`),
+  ...Object.values(NETWORK_RUNS).map((run) => run.command),
 ];
 
 describe("the fixtures", () => {

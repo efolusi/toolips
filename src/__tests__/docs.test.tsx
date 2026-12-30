@@ -133,7 +133,9 @@ describe("the real run on each command page", () => {
       const ex = REFERENCE.examples[command.path]!;
       const markup = await page(command.path.split(" ").join("-"), lang);
       const section = /<section aria-labelledby="run">([\s\S]*?)<\/section>/.exec(markup)![1]!;
-      expect(section.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"), command.path).toContain(ex.command);
+      // A page with a dated run shows that run's command (it may ask another host); every other page the reference's.
+      const shown = NETWORK_RUNS[command.path]?.command ?? ex.command;
+      expect(section.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"), command.path).toContain(shown);
       if (ex.engine) expect(section.replace(/<[^>]*>/g, ""), command.path).toContain(say(lang, dictionaries[lang].docsPages.cmd.runEngine, { engine: command.needs! }).replace(/`/g, ""));
       else if (ex.output === null && !NETWORK_RUNS[command.path]) expect(section).toContain(dictionaries[lang].docsPages.cmd.runNetwork);
       else expect(section).toContain('class="docs-out"');
