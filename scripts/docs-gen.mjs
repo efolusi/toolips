@@ -19,7 +19,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { AT_A_TERMINAL, printed } from "./cli-fixtures.mjs";
+import { AT_A_TERMINAL, printed, RUN_TIME, withLocation } from "./cli-fixtures.mjs";
+
+export { RUN_TIME };
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REFERENCE = join(HERE, "..", "src", "lib", "docs", "reference.json");
@@ -258,7 +260,6 @@ export function formPdf() {
 }
 
 /** What stands in an output where a second run would print something else. */
-export const RUN_TIME = "<time of the run>";
 export const GO_BUILD = "<Go version and system of the build>";
 export const RANDOM = "<a new random value>";
 export const DAYS_LEFT = "<days left on the day of the run>";
@@ -317,6 +318,8 @@ function runExamples(bin, work, paths) {
       examples[path] = { command: commandLine(ex.args), output: null, engine: true };
       continue;
     }
+    // image strip removes a location, so photo.jpg gets one before its run (the same block as the site's samples).
+    if (path === "image strip") writeFileSync(join(work, "photo.jpg"), withLocation(readFileSync(join(work, "photo.jpg"))));
     // file check reads the checksum list file hash writes, made before its run.
     if (path === "file check") writeFileSync(join(work, "sums.txt"), execFileSync(bin, ["file", "hash", "photo.png", "-o", "text"], { cwd: work, encoding: "utf8" }));
     const result = spawnSync("python3", ["-c", AT_A_TERMINAL, bin, ...ex.args], {

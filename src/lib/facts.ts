@@ -7,7 +7,7 @@
 
 import { CONTACT_EMAIL } from "./addresses";
 import { AVAILABLE_TOOLS } from "./catalog";
-import { AGENT_COMMAND, BUILT_INS, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, LICENSE_NAME } from "./cli";
+import { AGENT_COMMAND, BUILT_INS, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, LICENSE_NAME, PDF_SHOW_RUN_DATE, TLS_RUN_DATE } from "./cli";
 import { fill } from "./fill";
 import type { Locale } from "./locales";
 
@@ -67,6 +67,8 @@ export function facts(lang: Locale): Record<string, string | number> {
     email: CONTACT_EMAIL,
     lastExit: EXIT_CODES[EXIT_CODES.length - 1]!,
     version: CHECKED_RELEASE,
+    tlsRunDate: TLS_RUN_DATE,
+    pdfShowRunDate: PDF_SHOW_RUN_DATE,
     plainVersion: CHECKED_RELEASE.replace(/^v/, ""),
     license: LICENSE_NAME,
     agents: list(lang, AGENTS),

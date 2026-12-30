@@ -116,6 +116,9 @@ function FlagTable({ lang, path, flags, label }: { lang: Locale; path: string; f
   );
 }
 
+/** The runs of samples.json the config set page shows: a key set twice, set back to its default, and a key it does not have. */
+const SETTINGS_RUNS = ["configSet", "configSetAgain", "configSetDefault", "configSetUnknown"] as const;
+
 function commandArticle(lang: Locale, command: Command) {
   const t = dictionaries[lang].docsPages.cmd;
   const tier = (t.tiers as Record<string, string>)[command.tier];
@@ -123,6 +126,7 @@ function commandArticle(lang: Locale, command: Command) {
   const headings: Heading[] = [
     { id: "usage", text: t.usageH },
     { id: "run", text: t.runH },
+    ...(command.path === "config set" ? [{ id: "settings", text: t.settingsH }] : []),
     ...(tier ? [{ id: "changes", text: t.tierH }] : []),
     { id: "flags", text: t.flagsH },
     { id: "output", text: t.outputH },
@@ -161,6 +165,20 @@ function commandArticle(lang: Locale, command: Command) {
             </>
           )}
         </section>
+        {command.path === "config set" ? (
+          <section aria-labelledby="settings">
+            <h2 id="settings">{t.settingsH}</h2>
+            <p>
+              <Prose lang={lang} text={t.settings} />
+            </p>
+            {SETTINGS_RUNS.map((id) => (
+              <div key={id}>
+                <CommandBlock lang={lang} command={samples[id].command} id={`${id}-cmd`} />
+                <OutputBlock lang={lang} text={samples[id].output} />
+              </div>
+            ))}
+          </section>
+        ) : null}
         {tier ? (
           <section aria-labelledby="changes">
             <h2 id="changes">{t.tierH}</h2>

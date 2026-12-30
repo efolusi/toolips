@@ -40,6 +40,20 @@ export const INSTALL_LINE = "curl -fsSL https://raw.githubusercontent.com/sgnd/t
  */
 export const SCOOP_LINES = ["scoop bucket add sgnd https://github.com/sgnd/scoop-bucket", "scoop install sgnd/toolips"] as const;
 
+/**
+ * An install by hand from an archive, on macOS on Apple silicon: check it against checksums.txt with the system's own
+ * tool (Toolips is not there yet to check it), unpack it (the archive holds toolips, README.md, LICENSE and
+ * THIRD_PARTY_NOTICES.md), move the program to a folder on the PATH, and run it. Checked by hand on the
+ * archive of the checked release.
+ */
+export const HAND_LINES = [
+  "shasum -a 256 -c checksums.txt --ignore-missing",
+  "tar -xzf toolips_darwin_arm64.tar.gz",
+  "mkdir -p ~/.local/bin",
+  "mv toolips ~/.local/bin/",
+  "toolips version",
+] as const;
+
 /** The two lines of the README's Uninstall section. */
 export const UNINSTALL_LINES = ["rm -f /usr/local/bin/toolips ~/.local/bin/toolips", "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips", 'rm -rf ~/.config/toolips "$HOME/Library/Application Support/toolips"'] as const;
 
@@ -96,7 +110,13 @@ export const TOOL_COMMANDS = COMMANDS.filter((c) => !(BUILT_INS as readonly stri
 /** One line of a terminal: c a command as typed, o output, s success, d an error, i a note the command printed. */
 export type RunLine = readonly ["c" | "o" | "s" | "d" | "i", string];
 
-/** The runs the site shows, each as the checked release printed it (the design's evidence, run 2026-12-23). */
+/**
+ * The day the run `tls` below was made (the design's evidence). `network tls check` counts the days left from the
+ * day it runs, so the site names this day beside that run: the count stays true however late it is read.
+ */
+export const TLS_RUN_DATE = "2026-12-23";
+
+/** The runs the site shows, each as the checked release printed it (samples.json, or the design's evidence, run 2026-12-23). */
 export const RUNS = {
   merge: [
     ["c", "toolips document pdf merge a.pdf b.pdf --to out.pdf"],
@@ -122,7 +142,7 @@ export const RUNS = {
   ],
   strip: [
     ["c", "toolips image strip photo.jpg --to clean.jpg"],
-    ["s", "ok      photo.jpg  clean.jpg  (no metadata found)"],
+    ["s", "ok      photo.jpg  clean.jpg  (removed exif)"],
     ["c", "toolips image strip photo.jpg --to clean.jpg"],
     ["d", "Error: clean.jpg already exists"],
     ["i", "Hint: to replace it, run `toolips image strip photo.jpg --to clean.jpg --overwrite`"],
@@ -140,8 +160,7 @@ export const RUNS = {
     ["o", "  },"],
     ["o", '  "meta": {'],
     ["o", '    "contract": 2,'],
-    ["o", '    "version": "v1.5.1",'],
-    ["o", '    "duration_ms": 0'],
+    ["o", '    "version": "v1.5.1"'],
     ["o", "  }"],
     ["o", "}"],
   ],
@@ -158,13 +177,10 @@ export const RUNS = {
   ],
   pages: [
     ["c", "toolips document pdf page list out.pdf"],
-    ["o", "out.pdf: 5 pages"],
+    ["o", "out.pdf: 2 pages"],
     ["i", "page  width  height  rotation"],
-    ["o", "1     1200   1600    0"],
-    ["o", "2     1200   1600    0"],
-    ["o", "3     1200   1600    0"],
-    ["o", "4     1200   1600    0"],
-    ["o", "5     1200   1600    0"],
+    ["o", "1     232    232     0"],
+    ["o", "2     232    232     0"],
   ],
   fileCheck: [
     ["c", "toolips file check toolips_darwin_arm64.tar.gz --sum-file checksums.txt"],
@@ -176,11 +192,19 @@ export const RUNS = {
 /** What the hero's agent ran, with what each run printed: the PDF it made, and the photo without its location. */
 export const HERO_CALLS = [
   { summary: "document pdf merge a.pdf b.pdf --to out.pdf", result: "out.pdf" },
-  { summary: "image strip photo.jpg --to clean.jpg", result: "ok      photo.jpg  clean.jpg  (no metadata found)" },
+  { summary: "image strip photo.jpg --to clean.jpg", result: "ok      photo.jpg  clean.jpg  (removed exif)" },
 ] as const;
 
-/** What `toolips document pdf show out.pdf` printed for the merged file. */
-export const PDF_SHOW = "out.pdf  PDF 1.7, 5 pages, 1200x1600\nencrypted false, form false, signatures false";
+/** The day of the run whose `document pdf show` the hero shows. */
+export const PDF_SHOW_RUN_DATE = "2026-12-30";
+
+/**
+ * What `toolips document pdf show out.pdf` printed for the merged file in one run of the samples (scripts/cli-fixtures.mjs)
+ * on PDF_SHOW_RUN_DATE, with its real time and size. samples.json keeps the same run with markers for these, which
+ * differ on every run; a test holds the two together.
+ */
+export const PDF_SHOW =
+  "out.pdf  PDF 1.7, 2 pages, 232x232, 5518 bytes\n  producer  pdfcpu v0.16.4\n  created   2026-12-30T21:25:44+07:00\n  modified  2026-12-30T21:25:44+07:00\n  encrypted false, form false, signatures false";
 
 /** Lines the README shows rather than runs: a GitHub attestation check and a build from source. */
 export const README_LINES = {

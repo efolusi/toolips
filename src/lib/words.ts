@@ -88,8 +88,8 @@ export const WORDS = {
       ask: w("Make a.pdf and b.pdf one file, then strip the location from photo.jpg.", "Gabungkan a.pdf dan b.pdf, lalu hapus lokasi di photo.jpg."),
       confirm: w("Install the Toolips skill for every project?", "Pasang skill Toolips untuk semua proyek?"),
       confirmBody: w(
-        "An agent that Toolips recognises, or a run without a terminal, gets NEEDS_PERSON here. The install for the whole computer is yours to run.",
-        "Agen yang dikenali Toolips, atau proses tanpa terminal, mendapat NEEDS_PERSON di sini. Pemasangan untuk seluruh komputer adalah keputusan Anda.",
+        "An agent that Toolips recognises, or a run without a terminal, gets the error NEEDS_PERSON here: this step is for a person. The install for the whole computer is yours to run, in your own terminal.",
+        "Agen yang dikenali Toolips, atau proses tanpa terminal, mendapat error NEEDS_PERSON di sini: langkah ini untuk orang. Pemasangan untuk seluruh komputer Anda jalankan sendiri, di terminal Anda.",
       ),
       ran: w("Run by you", "Dijalankan oleh Anda"),
     },
@@ -116,6 +116,8 @@ export const WORDS = {
         { icon: "hard-drive", title: "Hanya yang Anda simpan", body: "Toolips menyimpan snippet, pengaturan, dan engine yang Anda simpan, serta log proses panjang paling lama 7 hari. Tidak ada yang lain." },
       ],
     ),
+    showFooter: w("document pdf show, Toolips {version}, run on {pdfShowRunDate}", "document pdf show, Toolips {version}, dijalankan {pdfShowRunDate}"),
+    tlsHost: w("toolips {version}, run on {tlsRunDate}", "toolips {version}, dijalankan {tlsRunDate}"),
     numH: w("Toolips {version} in three numbers", "Toolips {version} dalam tiga angka"),
     nums: w(
       [
@@ -155,7 +157,7 @@ export const WORDS = {
     skillH: w("Teach your agent once", "Ajari agen Anda sekali"),
     skillBody: w(
       "`toolips agent skill install` writes one skill file for {agents} and sends nothing. Installing for the whole computer is for a person. Toolips counts its caller as a person only when standard input is a terminal, no agent variable it knows is set, and no agent program it knows runs above it. Any other caller gets `NEEDS_PERSON`. A program that gives itself a terminal and controls its own environment is not told apart from a person: Toolips asks for no password or fingerprint. It may still install into its own folder with `--project`.",
-      "`toolips agent skill install` menulis satu file skill untuk {agents} tanpa mengirim apa pun. Pemasangan untuk seluruh komputer adalah untuk orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON`. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari. Agen tetap boleh memasangnya di foldernya sendiri dengan `--project`.",
+      "`toolips agent skill install` menulis satu file skill untuk {agents} tanpa mengirim apa pun. Pemasangan untuk seluruh komputer hanya boleh dijalankan oleh orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON`. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari. Agen tetap boleh memasangnya di foldernya sendiri dengan `--project`.",
     ),
     mxH: w("The same rules in six command groups", "Aturan yang sama di enam kelompok perintah"),
     mxLead: w(
@@ -192,19 +194,19 @@ export const WORDS = {
     ),
     installMore: w("Windows, archives and checks", "Windows, arsip, dan pemeriksaan"),
     faqH: w("Before you install", "Sebelum memasang"),
-    faqMore: w("The README of {version} answers the rest, command by command.", "README {version} menjawab sisanya, perintah demi perintah."),
+    faqMore: w("The docs answer the rest, command by command.", "Dokumentasi menjawab sisanya, perintah demi perintah."),
     faq: w(
       [
         { q: "Does anything go over the network?", a: "Only three things. The installer downloads the release from GitHub and checks it, `engine install` downloads only the engine you name and checks its size and SHA-256, and the `network` commands reach the host you name, your DNS resolver, or crt.sh for certificate logs. The `document`, `image`, `file` and `security` commands work on local files only." },
         { q: "What does it cost?", a: "The command line is free and open source under {license}. A paid plan is coming soon; the command line stays free." },
-        { q: "Can my AI agent use it?", a: "Yes. Run `toolips agent skill install` once and restart the agent. {agents} read the skill; any other agent can add `-o json`." },
+        { q: "Can my AI agent use it?", a: "Yes. Run `toolips agent skill install` once in your own terminal, not through the agent, and restart the agent. {agents} read the skill; any other agent can add `-o json`." },
         { q: "What happens if I run a command twice?", a: "The second run stops with exit 8 and prints the command that would replace the result. Add `--overwrite` only when you mean it. An input file is never replaced." },
         { q: "How do I remove it?", a: "Delete the one binary, the two skill folders and the folder of the snippets and settings you saved. The download page has the three lines, and the Scoop line for Windows. That folder also holds the engines you installed and the logs of long runs." },
       ],
       [
         { q: "Apa saja yang lewat jaringan?", a: "Hanya tiga hal. Pemasang mengunduh rilis dari GitHub lalu memeriksanya, `engine install` hanya mengunduh engine yang Anda sebut lalu memeriksa ukuran dan SHA-256-nya, dan perintah `network` menghubungi host yang Anda sebut, resolver DNS Anda, atau crt.sh untuk log sertifikat. Perintah `document`, `image`, `file`, dan `security` hanya bekerja pada file lokal." },
         { q: "Berapa biayanya?", a: "Command line gratis dan open source dengan {license}. Paket berbayar segera hadir; command line tetap gratis." },
-        { q: "Bisakah agen AI saya memakainya?", a: "Bisa. Jalankan `toolips agent skill install` sekali lalu mulai ulang agen. {agents} membaca skill itu; agen lain dapat menambahkan `-o json`." },
+        { q: "Bisakah agen AI saya memakainya?", a: "Bisa. Jalankan `toolips agent skill install` sekali di terminal Anda sendiri, bukan lewat agen, lalu mulai ulang agen. {agents} membaca skill itu; agen lain dapat menambahkan `-o json`." },
         { q: "Apa yang terjadi bila perintah dijalankan dua kali?", a: "Jalan kedua berhenti dengan exit 8 dan mencetak perintah untuk mengganti hasilnya. Tambahkan `--overwrite` hanya jika memang ingin. File masukan tidak pernah diganti." },
         { q: "Bagaimana cara menghapusnya?", a: "Hapus satu file biner, dua folder skill, dan folder snippet serta pengaturan yang Anda simpan. Halaman unduhan berisi tiga barisnya, juga baris Scoop untuk Windows. Folder itu juga berisi engine yang Anda pasang dan log proses panjang." },
       ],
@@ -227,6 +229,10 @@ export const WORDS = {
     more: w("Show all {a}", "Tampilkan semua {a}"),
     shown: w("{a} available tools shown", "{a} alat tersedia ditampilkan"),
     experimental: w("Experimental", "Eksperimental"),
+    experimentalNote: w(
+      "New in {version}: its name, flags, JSON or exit codes may still change in the next minor release.",
+      "Baru di {version}: nama, flag, JSON, atau kode exit-nya masih bisa berubah di rilis minor berikutnya.",
+    ),
   },
 
   tools: {
@@ -489,6 +495,11 @@ export const WORDS = {
           "Tingkat `person` di `toolips schema`: untuk seluruh komputer, perintah ini untuk orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON` (exit 6), dan `--yes` tidak membukanya. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari.",
         ),
       },
+      settingsH: w("The settings and a second run", "Daftar pengaturan dan jalan kedua"),
+      settings: w(
+        "There are two keys: `output` (`auto`, `text` or `json`) and `pretty` (`true` or `false`), applied at a terminal only. A second run with the same value prints the same line and ends with exit 0. Setting a key back to its default prints `(default)`. Any other key is `USAGE` (exit 2):",
+        "Ada dua kunci: `output` (`auto`, `text`, atau `json`) dan `pretty` (`true` atau `false`), yang berlaku di terminal saja. Jalan kedua dengan nilai yang sama mencetak baris yang sama dan selesai dengan exit 0. Mengembalikan kunci ke nilai bawaannya mencetak `(default)`. Kunci lain adalah `USAGE` (exit 2):",
+      ),
       runH: w("A real run", "Hasil nyata"),
       runText: w("A real run of Toolips {tag}:", "Hasil nyata Toolips {tag}:"),
       runNetwork: w(
@@ -561,14 +572,14 @@ export const WORDS = {
           "`command`: the command, with dots, such as `image.strip`",
           "`data`: the result. A field of `data` is never renamed or removed in 1.x",
           "`error`: on a failure, `code`, `message` and `hint`",
-          "`meta`: `contract` (stays 2), `version` and more",
+          "`meta`: `contract` (stays 2), `version`, and `duration_ms`, how many milliseconds the run took. The runs shown on this site leave `duration_ms` out, because it differs on every run",
         ],
         [
           "`ok`: true bila perintah berhasil",
           "`command`: nama perintah dengan titik, seperti `image.strip`",
           "`data`: hasilnya. Isi `data` tidak pernah diganti nama atau dihapus di 1.x",
           "`error`: saat gagal, berisi `code`, `message`, dan `hint`",
-          "`meta`: `contract` (tetap 2), `version`, dan lainnya",
+          "`meta`: `contract` (tetap 2), `version`, dan `duration_ms`, lama proses dalam milidetik. Hasil yang ditampilkan di situs ini tidak memuat `duration_ms`, karena nilainya berbeda di setiap proses",
         ],
       ),
       failH: w("A failure as JSON", "Kegagalan sebagai JSON"),
@@ -706,12 +717,17 @@ export const WORDS = {
     ),
     h1: w("Install Toolips {version}", "Pasang Toolips {version}"),
     lead: w(
-      "One line installs the newest release and checks it before anything runs. Prefer to do it by hand? Take the archive for your system and check it yourself.",
-      "Satu baris memasang rilis terbaru dan memeriksanya sebelum apa pun berjalan. Lebih suka manual? Ambil arsip untuk sistem Anda dan periksa sendiri.",
+      "One line installs the newest release and checks it before anything runs. It puts Toolips in /usr/local/bin when you may write there, otherwise in ~/.local/bin, and needs OpenSSL 3 or perl for the signature check. Prefer to do it by hand? Take the archive for your system and follow the steps below it.",
+      "Satu baris memasang rilis terbaru dan memeriksanya sebelum apa pun berjalan. Baris ini menaruh Toolips di /usr/local/bin bila Anda boleh menulis di sana, jika tidak di ~/.local/bin, dan memerlukan OpenSSL 3 atau perl untuk memeriksa tanda tangan. Lebih suka manual? Ambil arsip untuk sistem Anda dan ikuti langkah di bawahnya.",
     ),
-    lineNote: w(
-      "It puts Toolips in /usr/local/bin when you may write there, otherwise in ~/.local/bin. It needs OpenSSL 3 or perl for the signature check.",
-      "Baris ini menaruh Toolips di /usr/local/bin bila Anda boleh menulis di sana, jika tidak di ~/.local/bin. Pemeriksaan tanda tangan memerlukan OpenSSL 3 atau perl.",
+    handH: w("By hand, on macOS or Linux", "Manual, di macOS atau Linux"),
+    handLead: w(
+      "Download the archive and checksums.txt into one folder and open a terminal there. Check the archive with your system's own tool, unpack it, and move the program to a folder on your PATH. The lines are for macOS on Apple silicon: put the name of your archive in their place. On Linux, `sha256sum` takes the same flags as `shasum -a 256`.",
+      "Unduh arsip dan checksums.txt ke satu folder, lalu buka terminal di sana. Periksa arsip dengan alat bawaan sistem Anda, bongkar, lalu pindahkan programnya ke folder yang ada di PATH. Baris-baris ini untuk macOS di Apple silicon: ganti dengan nama arsip Anda. Di Linux, `sha256sum` menerima flag yang sama dengan `shasum -a 256`.",
+    ),
+    handPath: w(
+      "The check prints the archive's name and OK, and a warning about one line: the first line of checksums.txt names the release, not a file. If `toolips version` then says the command is not found, ~/.local/bin is not on your PATH: run `export PATH=\"$HOME/.local/bin:$PATH\"` and add that line to ~/.zshrc or ~/.bashrc. On Windows, unzip the archive and put toolips.exe in a folder on your PATH, or use Scoop above.",
+      "Pemeriksaan mencetak nama arsip dan OK, juga peringatan tentang satu baris: baris pertama checksums.txt menyebut rilisnya, bukan file. Bila `toolips version` lalu menyebut perintahnya tidak ditemukan, ~/.local/bin belum ada di PATH: jalankan `export PATH=\"$HOME/.local/bin:$PATH\"` dan tambahkan baris itu ke ~/.zshrc atau ~/.bashrc. Di Windows, ekstrak arsipnya dan taruh toolips.exe di folder yang ada di PATH, atau pakai Scoop di atas.",
     ),
     scoopH: w("On Windows, with Scoop", "Di Windows, dengan Scoop"),
     scoopLead: w(
@@ -726,12 +742,12 @@ export const WORDS = {
     checkH: w("Check what you downloaded", "Periksa yang Anda unduh"),
     steps: w(
       [
-        { icon: "file-check", title: "Compare it with checksums.txt", body: "Toolips checks the file you name against the release's checksums.txt." },
+        { icon: "file-check", title: "Compare it with checksums.txt", body: "Once Toolips is installed, it checks the next archive you download against the release's checksums.txt." },
         { icon: "badge-check", title: "Check the build provenance", body: "GitHub's attestation shows the archive was built by the Toolips release workflow." },
         { icon: "code", title: "Or build it from source", body: "With the Go version in go.mod: `make build` writes bin/toolips." },
       ],
       [
-        { icon: "file-check", title: "Bandingkan dengan checksums.txt", body: "Toolips memeriksa file yang Anda sebut terhadap checksums.txt rilis itu." },
+        { icon: "file-check", title: "Bandingkan dengan checksums.txt", body: "Setelah Toolips terpasang, Toolips memeriksa arsip berikutnya yang Anda unduh terhadap checksums.txt rilis itu." },
         { icon: "badge-check", title: "Periksa asal build", body: "Atestasi GitHub menunjukkan arsip dibuat oleh workflow rilis Toolips." },
         { icon: "code", title: "Atau build dari kode sumber", body: "Dengan versi Go di go.mod: `make build` menulis bin/toolips." },
       ],

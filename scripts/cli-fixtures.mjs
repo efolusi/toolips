@@ -62,10 +62,67 @@ export function readmeUpToLicense(text) {
   return text.slice(0, end + 1);
 }
 
+/** What stands in an output where a second run would print something else: the time a PDF was made, and its size. */
+export const RUN_TIME = "<time of the run>";
+export const RUN_SIZE = "<size of the run>";
+
+/**
+ * `document pdf show` of a PDF the runs made prints when it was made, which is the time of the run, and its size,
+ * which differs by a few bytes from run to run: each time is RUN_TIME and the size is RUN_SIZE.
+ */
+export function maskPdfShow(output) {
+  return output.replace(/^(\s+(?:created|modified)\s+)\S+$/gm, `$1${RUN_TIME}`).replace(/^(\S+ {2}PDF [\d.]+, \d+ pages?, \d+x\d+, )\d+( bytes)$/m, `$1${RUN_SIZE}$2`);
+}
+
+/**
+ * A JPEG with a location in it: `jpeg` with an Exif block put after its start marker, which holds only a GPS
+ * latitude and longitude (6°10'S, 106°49'E). `image strip` then has a location to remove, as the site says it does.
+ */
+export function withLocation(jpeg) {
+  if (jpeg[0] !== 0xff || jpeg[1] !== 0xd8) throw new Error("not a JPEG");
+  const entry = (tag, type, count, value) => {
+    const b = Buffer.alloc(12);
+    b.writeUInt16BE(tag, 0);
+    b.writeUInt16BE(type, 2);
+    b.writeUInt32BE(count, 4);
+    value.copy(b, 8);
+    return b;
+  };
+  const u32 = (n) => {
+    const b = Buffer.alloc(4);
+    b.writeUInt32BE(n);
+    return b;
+  };
+  const u16 = (n) => {
+    const b = Buffer.alloc(2);
+    b.writeUInt16BE(n);
+    return b;
+  };
+  const rationals = (pairs) => Buffer.concat(pairs.flatMap(([a, b]) => [u32(a), u32(b)]));
+  // TIFF header (8 bytes), IFD0 with one entry: the offset of the GPS IFD (18 bytes), the GPS IFD with four entries
+  // (54 bytes), then the two values of three rationals each.
+  const gpsAt = 8 + 18;
+  const valuesAt = gpsAt + 2 + 4 * 12 + 4;
+  const ifd0 = Buffer.concat([u16(1), entry(0x8825, 4, 1, u32(gpsAt)), u32(0)]);
+  const gps = Buffer.concat([
+    u16(4),
+    entry(1, 2, 2, Buffer.from("S\0\0\0", "latin1")),
+    entry(2, 5, 3, u32(valuesAt)),
+    entry(3, 2, 2, Buffer.from("E\0\0\0", "latin1")),
+    entry(4, 5, 3, u32(valuesAt + 24)),
+    u32(0),
+  ]);
+  const tiff = Buffer.concat([Buffer.from("MM\0*", "latin1"), u32(8), ifd0, gps, rationals([[6, 1], [10, 1], [0, 1]]), rationals([[106, 1], [49, 1], [0, 1]])]);
+  const app1 = Buffer.concat([Buffer.from("Exif\0\0", "latin1"), tiff]);
+  return Buffer.concat([jpeg.subarray(0, 2), Buffer.from([0xff, 0xe1]), u16(app1.length + 2), app1, jpeg.subarray(2)]);
+}
+
 /**
  * The runs the site shows whose text is the same on every computer, in order, in one private folder. Each run is
- * `{ id, args, show, env }`: `show: false` makes an input the site does not show; `env` adds to the environment
- * (the skill install's dry run names the home folder, so it runs with HOME=/Users/you, as the site shows it).
+ * `{ id, args, show, env, home }`: `show: false` makes an input the site does not show; `env` adds to the environment
+ * (the skill install's dry run names the home folder, so it runs with HOME=/Users/you, as the site shows it);
+ * `home: true` gives the run a private home folder, for the commands that write their settings there.
+ * After the run `photo`, photo.jpg gets a location (withLocation), so the strip runs have one to remove.
  * The site prints `toolips <args>` and the output below it, as typed and as printed (src/lib/cli.ts, RUNS).
  */
 export const RUNS = [
@@ -82,6 +139,14 @@ export const RUNS = [
   { id: "stripAgain", args: ["image", "strip", "photo.jpg", "--to", "clean.jpg"] },
   { id: "stripJson", args: ["image", "strip", "photo.jpg", "--to", "clean.jpg", "-o", "json", "--pretty"] },
   { id: "skill", args: ["agent", "skill", "install", "--dry-run"], env: { HOME: "/Users/you" } },
+  { id: "show", args: ["document", "pdf", "show", "out.pdf"] },
+  { id: "pages", args: ["document", "pdf", "page", "list", "out.pdf"] },
+  { id: "pagesJson", args: ["document", "pdf", "page", "list", "out.pdf", "-o", "json", "--pretty"] },
+  { id: "list", args: ["list"] },
+  { id: "configSet", home: true, args: ["config", "set", "pretty", "true"] },
+  { id: "configSetAgain", home: true, args: ["config", "set", "pretty", "true"] },
+  { id: "configSetDefault", home: true, args: ["config", "set", "pretty", "false"] },
+  { id: "configSetUnknown", home: true, args: ["config", "set", "color", "red"] },
 ];
 
 /** A run's printed text, with the time it took left out (it differs on every run). */
@@ -99,25 +164,31 @@ export const AT_A_TERMINAL = "import os, pty, sys; sys.exit(os.waitstatus_to_exi
 
 /**
  * Run RUNS with the binary in `dir`, at a terminal, in a new private folder.
- * Returns the outputs and the bytes of the QR code the page shows.
+ * Returns the outputs, the bytes of the QR code the page shows, and each output before its markers (`raw`).
  */
 export function liveSamples(dir) {
   const work = mkdtempSync(join(tmpdir(), "toolips-samples-"));
+  const home = mkdtempSync(join(tmpdir(), "toolips-samples-home-"));
   try {
     const outputs = {};
+    const raw = {};
     for (const run of RUNS) {
       const result = spawnSync("python3", ["-c", AT_A_TERMINAL, join(resolve(dir), "toolips"), ...run.args], {
         cwd: work,
         encoding: "utf8",
-        env: { ...process.env, NO_COLOR: "1", TERM: "dumb", ...(run.env ?? {}) },
+        env: { ...process.env, NO_COLOR: "1", TERM: "dumb", ...(run.home ? { HOME: home, XDG_CONFIG_HOME: join(home, ".config") } : {}), ...(run.env ?? {}) },
       });
+      if (run.id === "photo") writeFileSync(join(work, "photo.jpg"), withLocation(readFileSync(join(work, "photo.jpg"))));
       if (run.show === false) continue;
       const command = `toolips ${run.args.map((a) => (a.includes(" ") ? `"${a}"` : a)).join(" ")}`;
-      outputs[run.id] = { command, exit: result.status, output: printed(result.stdout) };
+      const text = printed(result.stdout);
+      raw[run.id] = text;
+      outputs[run.id] = { command, exit: result.status, output: run.id === "show" ? maskPdfShow(text) : text };
     }
-    return { outputs, qr: readFileSync(join(work, "toolips.png")) };
+    return { outputs, raw, qr: readFileSync(join(work, "toolips.png")) };
   } finally {
     rmSync(work, { recursive: true, force: true });
+    rmSync(home, { recursive: true, force: true });
   }
 }
 

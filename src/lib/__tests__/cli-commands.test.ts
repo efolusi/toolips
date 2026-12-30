@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { liveCli, liveSamples, liveSkill } from "../../../scripts/cli-fixtures.mjs";
-import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, RUNS, type RunLine } from "../cli";
+import { liveCli, liveSamples, liveSkill, maskPdfShow } from "../../../scripts/cli-fixtures.mjs";
+import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, PDF_SHOW, PDF_SHOW_RUN_DATE, RUNS, TLS_RUN_DATE, type RunLine } from "../cli";
 import { REFERENCE } from "../docs/docs";
 import { AVAILABLE_TOOLS, groupCommands } from "../facts";
 import { dictionaries, LOCALES } from "../i18n";
@@ -103,7 +103,6 @@ describe("the output on the site", () => {
   const shown = (run: readonly RunLine[]) => run.map(([, text]) => text);
   /** What the release printed for a run, as samples.json holds it (the time a run took left out). */
   const printed = (id: keyof typeof samples) => [samples[id].command, ...samples[id].output.split("\n")];
-  const withoutTime = (lines: string[]) => lines.filter((l) => !/"duration_ms"/.test(l)).map((l) => l.replace(/^(\s*"version": "[^"]+"),$/, "$1"));
 
   it("is what the release printed, for every run whose text is the same on every computer", () => {
     expect(shown(RUNS.qr)).toEqual(printed("qr"));
@@ -111,9 +110,42 @@ describe("the output on the site", () => {
     expect(shown(RUNS.again)).toEqual(printed("again"));
     expect(shown(RUNS.dry)).toEqual(printed("dry"));
     expect(shown(RUNS.strip)).toEqual([...printed("strip"), ...printed("stripAgain")]);
-    expect(withoutTime(shown(RUNS.stripJson))).toEqual(printed("stripJson"));
+    // The JSON beside the text is the docs' example to the field: no `duration_ms` here that the docs leave out.
+    expect(shown(RUNS.stripJson)).toEqual(printed("stripJson"));
+    expect(shown(RUNS.pages)).toEqual(printed("pages"));
     expect(shown(RUNS.skill)).toEqual(printed("skill"));
     expect(HERO_CALLS.map((call) => call.result)).toEqual([samples.merge.output, samples.strip.output]);
+    // The hero shows one dated run with its real time and size; samples.json the same run with markers.
+    expect(maskPdfShow(PDF_SHOW)).toBe(samples.show.output);
+    expect(PDF_SHOW).not.toMatch(/<[^>]+>/);
+    for (const time of PDF_SHOW.match(/\d{4}-\d\d-\d\dT\S+/g)!) expect(time.slice(0, 10)).toBe(PDF_SHOW_RUN_DATE);
+  });
+
+  it("shows the hero doing what its words ask: the photo has a location, and strip removes it", () => {
+    expect(samples.strip.output).not.toContain("no metadata found");
+    expect(samples.strip.output).toMatch(/^ok {6}photo\.jpg {2}clean\.jpg {2}\(removed exif\)$/);
+  });
+
+  it("shows document pdf show as the release prints it, a marker only where a run differs", () => {
+    expect(samples.show.output.split("\n")).toEqual([
+      "out.pdf  PDF 1.7, 2 pages, 232x232, <size of the run> bytes",
+      "  producer  pdfcpu v0.16.4",
+      "  created   <time of the run>",
+      "  modified  <time of the run>",
+      "  encrypted false, form false, signatures false",
+    ]);
+    // The page count is the one the page list beside it prints.
+    expect(samples.pages.output.split("\n")[0]).toBe("out.pdf: 2 pages");
+  });
+
+  it("counts the days of the TLS run from the day it ran, which the site names beside it", () => {
+    const [, expires, days] = /expires (\S+) \((\d+) days\)/.exec(RUNS.tls[1][1])!;
+    const day = 86_400_000;
+    const start = Date.parse(`${TLS_RUN_DATE}T00:00:00Z`);
+    const left = (from: number) => Math.floor((Date.parse(expires!) - from) / day);
+    // A run at any time of that day counts between these two.
+    expect(Number(days)).toBeGreaterThanOrEqual(left(start + day - 1));
+    expect(Number(days)).toBeLessThanOrEqual(left(start));
   });
 
   it("stops a second run with exit 8 and names the command that replaces the result", () => {
@@ -127,20 +159,30 @@ describe("the output on the site", () => {
   it("prints a SHA-256 checksum for the hash run, and real lines for the runs of a computer and a network", () => {
     expect(RUNS.merge[3][1]).toMatch(/^[0-9a-f]{64} {2}out\.pdf$/);
     expect(RUNS.tls[1][1]).toMatch(/^toolips\.efolusi\.com:443 {2}OK {2}TLS1\.3 {2}expires \d{4}-\d\d-\d\dT[\d:]+Z \(\d+ days\) {2}CN=efolusi\.com$/);
-    expect(RUNS.pages[1][1]).toBe("out.pdf: 5 pages");
+    expect(RUNS.pages[1][1]).toBe("out.pdf: 2 pages");
     expect(RUNS.fileCheck[2][1]).toBe("1 ok, 0 failed");
   });
 });
 
-/** The fields of a JSON answer the docs name (README of the release, "Stability"), and a command id as `command` holds it. */
-const JSON_NAMES = ["ok", "command", "data", "error", "meta", "code", "message", "hint", "contract", "version", "data.results", "error.code", "image.strip"];
+/** The fields of a JSON answer the docs name (README of the release, "Stability"), and a command id as `command` holds it; `duration_ms` from the release's printed JSON (the README does not name it). */
+const JSON_NAMES = ["ok", "command", "data", "error", "meta", "code", "message", "hint", "contract", "version", "duration_ms", "data.results", "error.code", "image.strip"];
+/** The settings and their values, as the README's row "config get / set / show" names them, and the word a run prints for a default. */
+const SETTING_NAMES = ["output", "pretty", "auto", "text", "json", "true", "false", "(default)"];
+/** The system's own tools the install by hand names (src/lib/cli.ts, HAND_LINES), and the PATH line it gives. */
+const HAND_NAMES = ["shasum -a 256", "sha256sum", 'export PATH="$HOME/.local/bin:$PATH"'];
 /** Every error code of the release (src/lib/docs/reference.json, from internal/out/codes.go at the tag). */
 const ERROR_CODES = REFERENCE.codes.map((c) => c.code);
 
 describe("the inline code of the words", () => {
   // Words that are neither a command nor a flag.
-  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips", "rm -rf .claude/skills/toolips .agents/skills/toolips", ...JSON_NAMES, ...ERROR_CODES, ...REFERENCE.commands.map((c) => c.tier)]);
+  const NAMES = new Set(["checksums.txt", "NEEDS_PERSON", "make build", "scoop update toolips", "scoop uninstall toolips", "rm -rf .claude/skills/toolips .agents/skills/toolips", ...JSON_NAMES, ...SETTING_NAMES, ...HAND_NAMES, ...ERROR_CODES, ...REFERENCE.commands.map((c) => c.tier)]);
   const inlineCode = (lang: (typeof LOCALES)[number]) => leaves(dictionaries[lang]).flatMap((text) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? ""));
+
+  it("takes the settings' names from the README and the default word from a real run", () => {
+    const row = read("../cli-fixtures/readme.md").split("\n").find((line) => line.startsWith("| `config get / set / show` |"))!;
+    for (const name of SETTING_NAMES.filter((n) => n !== "(default)")) expect(row, name).toContain(`\`${name}\``);
+    expect(samples.configSetDefault.output).toContain("(default)");
+  });
 
   it.each(LOCALES)("is a real command, type, command path, flag or a known name (%s)", (lang) => {
     const code = inlineCode(lang);

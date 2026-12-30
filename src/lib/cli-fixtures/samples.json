@@ -22,7 +22,7 @@
   "strip": {
     "command": "toolips image strip photo.jpg --to clean.jpg",
     "exit": 0,
-    "output": "ok      photo.jpg  clean.jpg  (no metadata found)"
+    "output": "ok      photo.jpg  clean.jpg  (removed exif)"
   },
   "stripAgain": {
     "command": "toolips image strip photo.jpg --to clean.jpg",
@@ -38,5 +38,45 @@
     "command": "toolips agent skill install --dry-run",
     "exit": 0,
     "output": "Dry run: nothing was changed\nThe real run needs: a person\ncreated  /Users/you/.claude/skills/toolips/SKILL.md\ncreated  /Users/you/.agents/skills/toolips/SKILL.md"
+  },
+  "show": {
+    "command": "toolips document pdf show out.pdf",
+    "exit": 0,
+    "output": "out.pdf  PDF 1.7, 2 pages, 232x232, <size of the run> bytes\n  producer  pdfcpu v0.16.4\n  created   <time of the run>\n  modified  <time of the run>\n  encrypted false, form false, signatures false"
+  },
+  "pages": {
+    "command": "toolips document pdf page list out.pdf",
+    "exit": 0,
+    "output": "out.pdf: 2 pages\npage  width  height  rotation\n1     232    232     0\n2     232    232     0"
+  },
+  "pagesJson": {
+    "command": "toolips document pdf page list out.pdf -o json --pretty",
+    "exit": 0,
+    "output": "{\n  \"ok\": true,\n  \"command\": \"document.pdf.page.list\",\n  \"data\": {\n    \"document\": [\n      \"out.pdf\"\n    ],\n    \"page_count\": 2,\n    \"pages\": [\n      {\n        \"number\": 1,\n        \"width_points\": 232,\n        \"height_points\": 232,\n        \"rotation_degrees\": 0\n      },\n      {\n        \"number\": 2,\n        \"width_points\": 232,\n        \"height_points\": 232,\n        \"rotation_degrees\": 0\n      }\n    ]\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v1.5.1\"\n  }\n}"
+  },
+  "list": {
+    "command": "toolips list",
+    "exit": 0,
+    "output": "agent       Set up AI agents to use toolips (skill)\narchive     Pack, list, check, convert and unpack zip, tar and tar.gz archives (check, convert, create, extract, list)\naudio       Work with sound files (compress, convert, trim)\ncompletion  Generate the autocompletion script for the specified shell (bash, fish, powershell, zsh)\nconfig      Read and change the settings of Toolips (get, set, show)\ndata        Format, check, query, compare and convert JSON, YAML, XML, TOML and CSV (csv, json, toml, xml, yaml)\ndocument    Work with PDFs and other documents (ebook, html, mail, markdown, pdf, sheet, slide, word)\nengine      Install the outside programs some commands run, such as ffmpeg (install, list, test, uninstall)\nfile        Work with files and folders (check, compare, decrypt, encrypt, hash, list, move, show)\nimage       Work with pictures (barcode, chart, color, compare, compress, convert, crop, edit, icon, merge, qr, resize, rotate, strip)\nlist        List the commands\nnetwork     Look up hosts, domains and mail setup (connects over the network) (dns, domain, email, http, ip, port, route, tls)\nnumber      Convert numbers between bases and units (convert, unit)\nschema      Print every command with its flags and tier, as JSON\nsecurity    Read tokens and certificates, check and hash passwords, make secrets and UUIDs (certificate, jwt, password, secret, uuid)\nsnippet     Save chains of Toolips commands and run them (create, edit, exec, list, remove, rename, show)\nstatus      List the long runs of engine commands and their state\ntext        Edit, query, split, encode, decode and hash text (create, decode, edit, encode, hash, query, split)\ntime        Show, convert and compare times and time zones, and read cron schedules (compare, convert, cron, show)\nversion     Print the toolips version\nvideo       Work with video files (compress, convert, extract, show, subtitle, trim)\nweb         Read and check web pages and sites (connects over the network) (page, site)"
+  },
+  "configSet": {
+    "command": "toolips config set pretty true",
+    "exit": 0,
+    "output": "pretty = true (set)"
+  },
+  "configSetAgain": {
+    "command": "toolips config set pretty true",
+    "exit": 0,
+    "output": "pretty = true (set)"
+  },
+  "configSetDefault": {
+    "command": "toolips config set pretty false",
+    "exit": 0,
+    "output": "pretty = false (default)"
+  },
+  "configSetUnknown": {
+    "command": "toolips config set color red",
+    "exit": 2,
+    "output": "Error: \"color\" is not a setting; the settings are output, pretty\nHint: run `toolips config set --help` for the arguments and flags\n(code USAGE, exit 2)"
   }
 }

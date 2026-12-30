@@ -37,6 +37,8 @@ export type CatalogWords = {
   more: string;
   shown: string;
   experimental: string;
+  /** What the Experimental badge means, shown once under the cards. */
+  experimentalNote: string;
 };
 
 type Filter = "all" | "available" | "soon";
@@ -216,6 +218,11 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
           );
         })}
       </FeatureGrid>
+      {experimental.length ? (
+        <p className="t-small cat-note">
+          <strong>{words.experimental}:</strong> {words.experimentalNote}
+        </p>
+      ) : null}
       <div className="cat-empty" hidden={anyShown}>
         <p>{words.none}</p>
         <button type="button" className="cat-chip" onClick={reset}>
