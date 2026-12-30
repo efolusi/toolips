@@ -8,7 +8,7 @@ import { GET as llms } from "~/app/llms.txt/route";
 import { GET as robots } from "~/app/robots.txt/route";
 import { CHECKED_RELEASE } from "~/lib/cli";
 import skill from "~/lib/cli-fixtures/skill.json";
-import { docsPages, REFERENCE } from "~/lib/docs/docs";
+import { docsPages, NETWORK_RUNS, REFERENCE } from "~/lib/docs/docs";
 import { AI_CRAWLERS, CONTENT_SIGNAL, robotsText } from "~/lib/robots-text";
 
 // What an AI agent reads from the site, checked as answers to HTTP requests, the way the agent readiness standard of
@@ -66,8 +66,9 @@ describe("GET /llms-full.txt", () => {
     for (const command of REFERENCE.commands) {
       expect(full, command.path).toContain(command.use);
       for (const flag of command.flags) expect(full, `${command.path} --${flag.name}`).toContain(`- \`--${flag.name}\``);
-      const example = REFERENCE.examples[command.path]!;
-      expect(full, command.path).toContain(example.command);
+      // A command with a dated run gives that run, as its page does; every other command the reference's run.
+      const example = NETWORK_RUNS[command.path] ?? REFERENCE.examples[command.path]!;
+      expect(full, command.path).toContain(`\`\`\`sh\n${example.command}\n\`\`\``);
       if (example.output !== null) expect(full, command.path).toContain(example.output);
     }
   });
