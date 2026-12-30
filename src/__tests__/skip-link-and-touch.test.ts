@@ -13,23 +13,14 @@ const rule = (selector: string) => {
 };
 
 describe("skip link", () => {
-  it("is the first element in <body> and targets #main", () => {
-    expect(read("app/[lang]/layout.tsx")).toMatch(/<body>\s*<SkipLink label=\{dictionaries\[lang\]\.chrome\.skip\} \/>/);
-    expect(read("components/SkipLink.tsx")).toMatch(/className="tl-skip" href="#main"/);
+  it("is Meridian's, drawn by the header, and targets #main", () => {
+    expect(read("components/SiteHeader.tsx")).toMatch(/skip: t\.skip/);
+    expect(read("app/[lang]/layout.tsx")).not.toMatch(/SkipLink/);
   });
 
   it("is labelled in both languages", () => {
     expect(dictionaries.en.chrome.skip).toBe("Skip to content");
     expect(dictionaries.id.chrome.skip).toBe("Lewati ke konten");
-  });
-
-  it("stays in the focus order while hidden, is 44 px tall, and paints above the sticky header", () => {
-    const skip = rule(".tl-skip");
-    expect(skip).toMatch(/transform:translateY\(-200%\)/);
-    expect(skip).toMatch(/z-index:var\(--z-tooltip\)/);
-    expect(skip).toMatch(/min-height:var\(--tap-min\)/);
-    expect(skip).not.toMatch(/display:none|visibility:hidden/);
-    expect(css).toContain(".tl-skip:focus-visible{transform:none}");
   });
 
   it("lands on one focusable <main id=\"main\"> on every page", () => {
@@ -43,8 +34,7 @@ describe("touch targets on a phone", () => {
     expect(css).toMatch(/@media \(max-width:760px\)\{\.ef-copyfield__box\{height:auto;min-height:var\(--tap-min\)\}\.ef-copyfield \.ef-iconbtn\{min-width:var\(--tap-min\);min-height:var\(--tap-min\)\}\}/);
   });
 
-  it("give the header buttons, the chips, the catalog rows and the footer links 44 px", () => {
-    expect(css).toMatch(/\n\.icon-btn,\.lang-btn,\.menu-btn\{[^}]*min-width:var\(--tap-min\);height:var\(--tap-min\);/);
+  it("give the chips, the catalog rows and the footer links 44 px", () => {
     expect(css).toMatch(/\.cat-chip\{min-height:var\(--tap-min\)\}/);
     expect(rule(".cat-item a,.cat-row")).toMatch(/min-height:var\(--tap-min\)/);
     expect(css).toMatch(/@media \(max-width:760px\)\{\.foot-col a\{min-height:var\(--tap-min\)\}\}/);

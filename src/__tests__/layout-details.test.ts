@@ -81,8 +81,8 @@ describe("a field with an input inside", () => {
       expect(rules.some((r) => r.selectors.includes(`${field}:focus-within`) && r.body === "border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)"), field).toBe(true);
     }
     expect(rules.filter((r) => r.selectors.some((x) => /:focus-within$/.test(x)) && /--focus-ring/.test(r.body)).every((r) => /box-shadow:var\(--focus-ring-field\)/.test(r.body))).toBe(true);
-    // the ring the rest of the page uses still applies to every other element
-    expect(css).toContain(":focus-visible{outline:none;box-shadow:var(--focus-ring);");
+    // every other element takes Meridian's one ring: the site draws no ring of its own
+    expect(css).not.toMatch(/(^|\n|,)[^{}\n]*:focus-visible\{[^}]*box-shadow:var\(--focus-ring\)/);
   });
 });
 

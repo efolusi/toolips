@@ -28,9 +28,8 @@ describe("the stylesheet", () => {
     }
   });
 
-  it("works without a script: the filter bar, the theme switch and the phone's show-all buttons hide, every tool and answer shows", () => {
+  it("works without a script: the filter bar and the phone's show-all buttons hide, every tool and answer shows", () => {
     expect(code).toContain("html:not(.mo-js) .cat-bar{display:none}");
-    expect(code).toContain("html:not(.mo-js) .theme-btn{display:none}");
     expect(code).toContain("html.mo-js .cat-more-btn{display:inline-flex}");
     expect(code).toContain("html.mo-js .cat-cell:not([data-open]) .cat-extra{display:none}");
     expect(code).toContain("html:not(.mo-js) .faq .ef-acc__content[hidden]{display:block}");

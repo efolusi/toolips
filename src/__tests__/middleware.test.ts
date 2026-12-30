@@ -35,12 +35,27 @@ describe("the landing route `/`", () => {
     expect(get("/").status).toBe(307);
   });
 
-  it("lets a stored choice beat the country, and the country beat the browser", () => {
-    expect(get("/", { cookie: "lang=en", "cf-ipcountry": "ID" }).headers.get("location")).toMatch(/\/en$/);
-    expect(get("/", { cookie: "lang=id", "cf-ipcountry": "US" }).headers.get("location")).toMatch(/\/id$/);
-    expect(get("/", { "accept-language": "id-ID,id;q=0.9" }).headers.get("location")).toMatch(/\/id$/);
-    expect(get("/", { "accept-language": "en-US" }).headers.get("location")).toMatch(/\/en$/);
-    expect(get("/", { cookie: "lang=fr" }).headers.get("location")).toMatch(/\/en$/);
+  it("takes the stored choice, then the browser language, then the country, then English", () => {
+    const to = (headers: Record<string, string>) => get("/", headers).headers.get("location");
+    // 1. The cookie beats the browser and the country.
+    expect(to({ cookie: "lang=en", "accept-language": "id-ID", "cf-ipcountry": "ID" })).toMatch(/\/en$/);
+    expect(to({ cookie: "lang=id", "accept-language": "en-US", "cf-ipcountry": "US" })).toMatch(/\/id$/);
+    // 2. The browser language beats the country: an English browser in Indonesia lands on English.
+    expect(to({ "accept-language": "en-US,en;q=0.9", "cf-ipcountry": "ID" })).toMatch(/\/en$/);
+    expect(to({ "accept-language": "id-ID,id;q=0.9", "cf-ipcountry": "US" })).toMatch(/\/id$/);
+    // 3. The country decides when the browser names no language of the site.
+    expect(to({ "accept-language": "fr-FR", "cf-ipcountry": "ID" })).toMatch(/\/id$/);
+    // 4. Nothing known: English. An unknown cookie value is ignored.
+    expect(to({})).toMatch(/\/en$/);
+    expect(to({ cookie: "lang=fr" })).toMatch(/\/en$/);
+  });
+
+  it("is kept by no cache and varies by the cookie and the browser language", () => {
+    const res = get("/", { "accept-language": "en-US", "cf-ipcountry": "ID" });
+    expect(res.status).toBe(307);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(res.headers.get("vary")).toBe("Cookie, Accept-Language");
+    expect(res.headers.get("set-cookie")).toBeNull();
   });
 });
 
@@ -63,7 +78,7 @@ describe("a page under a language", () => {
 
   it("remembers the language being read, only when it changed, and then keeps no shared copy", () => {
     const first = get("/id/tools");
-    expect(first.headers.get("set-cookie")).toMatch(/^lang=id; Path=\/; .*Max-Age=31536000; SameSite=lax/i);
+    expect(first.headers.get("set-cookie")).toMatch(/^lang=id; Path=\/; Max-Age=31536000; SameSite=Lax/);
     expect(first.headers.get("cache-control")).toBe("private, no-store");
     expect(get("/id/tools", { cookie: "lang=id" }).headers.get("set-cookie")).toBeNull();
   });
@@ -100,6 +115,7 @@ describe("a path without a language", () => {
     expect(get("/tools", { cookie: "lang=id" }).headers.get("cache-control")).toBe("private, no-store");
     expect(get("/tools", { cookie: "lang=en" }).headers.get("cache-control")).toBe("private, no-store");
     expect(get("/nope.php", { cookie: "lang=en" }).headers.get("cache-control")).toBe("private, no-store");
+    expect(get("/tools", { cookie: "lang=id" }).headers.get("vary")).toBe("Cookie, Accept-Language");
   });
 });
 

@@ -24,7 +24,7 @@ for (const lang of ["en", "id"]) {
   for (const theme of ["light", "dark"]) {
     await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }] });
     await navigate(send, `${base}/${lang}`, { rest: false });
-    const r = await send("Runtime.evaluate", { returnByValue: true, expression: `JSON.stringify([...document.querySelector(".site-header .head-actions .theme-btn").querySelectorAll(":scope > span")].filter((s) => getComputedStyle(s).display !== "none").map((s) => s.textContent.trim()))` });
+    const r = await send("Runtime.evaluate", { returnByValue: true, expression: `JSON.stringify([...document.querySelector(".ef-site-header__inner [data-slot=theme-toggle]").querySelectorAll(":scope > [data-theme-for]")].filter((s) => getComputedStyle(s).display !== "none").map((s) => s.textContent.trim()))` });
     const shown = JSON.parse(r.result.value ?? "[]");
     const ok = shown.length === 1 && shown[0] === want[lang][theme];
     if (!ok) bad++;

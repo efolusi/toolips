@@ -3,17 +3,17 @@
 // From 1200 px down to 860 px, one pixel at a time, it reads the bar: it fits when nothing in it scrolls, the logo,
 // the nav and the tools do not overlap, and the gap between the nav and the tools is at least 16 px (the standard's
 // gap). The fold is the narrowest width from which every wider width fits; below it the phone menu should show.
-// The gate: in each language the fold is the first width above the header breakpoint in src/app/site.css
-// (max-width:868px means a fold of 869 px). A bar that stops fitting above that width fails.
+// The gate: in each language the fold is the first width above the fold the header passes to Meridian's SiteHeader
+// in src/components/SiteHeader.tsx (fold={868} means a fold of 869 px). A bar that stops fitting above that width fails.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { frames, navigate } from "./wait.mjs";
 const [base, port] = process.argv.slice(2);
 if (!base || !port) { console.error("usage: node fold-probe.mjs <base url> <devtools port>"); process.exit(2); }
-const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "app", "site.css"), "utf8");
-const breakpoint = css.match(/@media \(max-width:(\d+)px\)\{\.nav-links/);
-if (!breakpoint) { console.error("fold-probe: no header breakpoint (@media (max-width:Npx){.nav-links) in src/app/site.css"); process.exit(2); }
+const header = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "components", "SiteHeader.tsx"), "utf8");
+const breakpoint = header.match(/fold=\{(\d+)\}/);
+if (!breakpoint) { console.error("fold-probe: no fold={N} in src/components/SiteHeader.tsx"); process.exit(2); }
 const WANT = Number(breakpoint[1]) + 1;
 const MIN_GAP = 16;
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
@@ -27,7 +27,7 @@ ws.addEventListener("message", (e) => {
 });
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const READ = `(() => {
-  const bar = document.querySelector(".site-header .bar"), logo = bar.querySelector(".logo"), nav = bar.querySelector(".nav-links"), tools = bar.querySelector(".head-actions");
+  const bar = document.querySelector(".ef-site-header__inner"), logo = bar.querySelector(".ef-site-header__brand"), nav = bar.querySelector(".ef-site-header__nav"), tools = bar.querySelector(":scope > .ef-header-tools");
   const shown = (e) => e && getComputedStyle(e).display !== "none" && e.getBoundingClientRect().width > 0;
   if (!shown(nav)) return JSON.stringify({ folded: true });
   const l = logo.getBoundingClientRect(), n = nav.getBoundingClientRect(), t = tools.getBoundingClientRect();

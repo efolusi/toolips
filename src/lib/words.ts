@@ -28,11 +28,6 @@ export const WORDS = {
     mainNav: w("Main", "Utama"),
     menuOpen: w("Open menu", "Buka menu"),
     menuClose: w("Close menu", "Tutup menu"),
-    otherShort: w("ID", "EN"),
-    otherName: w("Bahasa Indonesia (ID)", "English (EN)"),
-    otherTip: w("Bahasa Indonesia", "English"),
-    themeDark: w("Switch to dark theme", "Ganti ke tema gelap"),
-    themeLight: w("Switch to light theme", "Ganti ke tema terang"),
     nav: {
       home: w("Product", "Produk"),
       pricing: w("Pricing", "Harga"),

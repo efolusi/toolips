@@ -17,12 +17,3 @@ export function isLocale(value: string | undefined | null): value is Locale {
 export function otherLocale(locale: Locale): Locale {
   return locale === "en" ? "id" : "en";
 }
-
-/**
- * The language of a reader who did not choose one by the address: the stored choice, then the country Cloudflare
- * resolved at the edge, then English.
- */
-export function resolveLocale(cookieValue: string | undefined | null, cfCountry: string | undefined | null): Locale {
-  if (isLocale(cookieValue)) return cookieValue;
-  return cfCountry === "ID" ? "id" : DEFAULT_LOCALE;
-}
