@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { liveCli, liveSamples, liveSkill } from "../../../scripts/cli-fixtures.mjs";
-import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, RUNS, type RunLine } from "../cli";
+import { CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, COMMANDS, HERO_CALLS, INSTALL_LINE, LINUX_ARCHIVE_SHA256, PDF_SHOW, RUNS, TLS_RUN_DATE, type RunLine } from "../cli";
 import { REFERENCE } from "../docs/docs";
 import { AVAILABLE_TOOLS, groupCommands } from "../facts";
 import { dictionaries, LOCALES } from "../i18n";
@@ -103,7 +103,6 @@ describe("the output on the site", () => {
   const shown = (run: readonly RunLine[]) => run.map(([, text]) => text);
   /** What the release printed for a run, as samples.json holds it (the time a run took left out). */
   const printed = (id: keyof typeof samples) => [samples[id].command, ...samples[id].output.split("\n")];
-  const withoutTime = (lines: string[]) => lines.filter((l) => !/"duration_ms"/.test(l)).map((l) => l.replace(/^(\s*"version": "[^"]+"),$/, "$1"));
 
   it("is what the release printed, for every run whose text is the same on every computer", () => {
     expect(shown(RUNS.qr)).toEqual(printed("qr"));
@@ -111,9 +110,39 @@ describe("the output on the site", () => {
     expect(shown(RUNS.again)).toEqual(printed("again"));
     expect(shown(RUNS.dry)).toEqual(printed("dry"));
     expect(shown(RUNS.strip)).toEqual([...printed("strip"), ...printed("stripAgain")]);
-    expect(withoutTime(shown(RUNS.stripJson))).toEqual(printed("stripJson"));
+    // The JSON beside the text is the docs' example to the field: no `duration_ms` here that the docs leave out.
+    expect(shown(RUNS.stripJson)).toEqual(printed("stripJson"));
+    expect(shown(RUNS.pages)).toEqual(printed("pages"));
     expect(shown(RUNS.skill)).toEqual(printed("skill"));
     expect(HERO_CALLS.map((call) => call.result)).toEqual([samples.merge.output, samples.strip.output]);
+    expect(PDF_SHOW).toBe(samples.show.output);
+  });
+
+  it("shows the hero doing what its words ask: the photo has a location, and strip removes it", () => {
+    expect(samples.strip.output).not.toContain("no metadata found");
+    expect(samples.strip.output).toMatch(/^ok {6}photo\.jpg {2}clean\.jpg {2}\(removed exif\)$/);
+  });
+
+  it("shows document pdf show as the release prints it, a marker only where a run differs", () => {
+    expect(PDF_SHOW.split("\n")).toEqual([
+      "out.pdf  PDF 1.7, 2 pages, 232x232, <size of the run> bytes",
+      "  producer  pdfcpu v0.16.4",
+      "  created   <time of the run>",
+      "  modified  <time of the run>",
+      "  encrypted false, form false, signatures false",
+    ]);
+    // The page count is the one the page list beside it prints.
+    expect(samples.pages.output.split("\n")[0]).toBe("out.pdf: 2 pages");
+  });
+
+  it("counts the days of the TLS run from the day it ran, which the site names beside it", () => {
+    const [, expires, days] = /expires (\S+) \((\d+) days\)/.exec(RUNS.tls[1][1])!;
+    const day = 86_400_000;
+    const start = Date.parse(`${TLS_RUN_DATE}T00:00:00Z`);
+    const left = (from: number) => Math.floor((Date.parse(expires!) - from) / day);
+    // A run at any time of that day counts between these two.
+    expect(Number(days)).toBeGreaterThanOrEqual(left(start + day - 1));
+    expect(Number(days)).toBeLessThanOrEqual(left(start));
   });
 
   it("stops a second run with exit 8 and names the command that replaces the result", () => {
@@ -127,7 +156,7 @@ describe("the output on the site", () => {
   it("prints a SHA-256 checksum for the hash run, and real lines for the runs of a computer and a network", () => {
     expect(RUNS.merge[3][1]).toMatch(/^[0-9a-f]{64} {2}out\.pdf$/);
     expect(RUNS.tls[1][1]).toMatch(/^toolips\.efolusi\.com:443 {2}OK {2}TLS1\.3 {2}expires \d{4}-\d\d-\d\dT[\d:]+Z \(\d+ days\) {2}CN=efolusi\.com$/);
-    expect(RUNS.pages[1][1]).toBe("out.pdf: 5 pages");
+    expect(RUNS.pages[1][1]).toBe("out.pdf: 2 pages");
     expect(RUNS.fileCheck[2][1]).toBe("1 ok, 0 failed");
   });
 });

@@ -29,6 +29,7 @@ import { pageMeta, readable, renderPage } from "./site-pages";
 const BASE = "https://toolips.efolusi.com";
 const SLUGS = docsSlugs();
 const css = readFileSync(fileURLToPath(new URL("../app/site.css", import.meta.url)), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const HELP = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/help.txt", import.meta.url)), "utf8");
 const html = new Map<string, string>();
 async function page(slug: string, lang: (typeof LOCALES)[number]): Promise<string> {
   const key = `${lang}/${slug}`;
@@ -224,12 +225,48 @@ describe("the docs pages", () => {
 
   it("type only real commands and flags of the release", () => {
     const flags = new Set([...REFERENCE.global_flags, ...REFERENCE.commands.flatMap((c) => c.flags)].flatMap((f) => [`--${f.name}`, f.shorthand ? `-${f.shorthand}` : ""]));
+    // `completion` is in `toolips list` and `--help` but not in `toolips schema`: its lines are checked against help.txt.
+    const helpOnly = (cmd: string) => /^toolips completion (bash|fish|powershell|zsh)( --help)?$/.test(cmd) && /^ {2}completion /m.test(HELP);
     for (const b of blocksOf("en")) {
-      if (!("cmd" in b) || !b.cmd.startsWith("toolips ")) continue;
+      if (!("cmd" in b) || !b.cmd.startsWith("toolips ") || helpOnly(b.cmd)) continue;
       const words = b.cmd.split(" ").slice(1);
       const path = REFERENCE.commands.map((c) => c.path).filter((p) => b.cmd.startsWith(`toolips ${p}`)).sort((x, y) => y.length - x.length)[0];
       expect(path, b.cmd).toBeDefined();
       for (const w of words) if (w.startsWith("-")) expect(flags.has(w), `${b.cmd}: ${w}`).toBe(true);
+    }
+  });
+
+  it.each(LOCALES)("list the settings of config set and show what a second run and an unknown key print (%s)", async (lang) => {
+    const markup = readable(await page("config-set", lang));
+    for (const key of ["`output`", "`pretty`"]) expect(dictionaries[lang].docsPages.cmd.settings).toContain(key);
+    expect(samples.configSetAgain.output).toBe(samples.configSet.output);
+    expect(samples.configSetAgain.exit).toBe(0);
+    expect(samples.configSetUnknown.output).toContain("the settings are output, pretty");
+    for (const id of ["configSetAgain", "configSetUnknown"] as const) for (const line of samples[id].output.split("\n")) expect(markup, line).toContain(line);
+  });
+
+  it("name every command group `toolips list` prints, so each one the program lists has a page that explains it", () => {
+    const groups = samples.list.output.split("\n").map((line) => line.split(" ")[0]!);
+    expect(groups).toContain("completion");
+    const shown = [...LOCALES.flatMap((lang) => blocksOf(lang).flatMap((b) => ("p" in b ? [b.p] : "cmd" in b ? [b.cmd] : []))), ...REFERENCE.commands.map((c) => c.path)].join("\n");
+    for (const group of groups) expect(shown, group).toMatch(new RegExp(`\\b${group}\\b`));
+  });
+
+  it("show what success looks like on every step of the first-use page", () => {
+    for (const lang of LOCALES)
+      for (const section of GUIDES["first-use"][lang].sections) {
+        const cmds = section.blocks.filter((b) => "cmd" in b).length;
+        const outs = section.blocks.filter((b) => "out" in b).length;
+        expect(outs, `${lang} ${section.id}`).toBeGreaterThanOrEqual(cmds);
+      }
+  });
+
+  it("give the optional AREA of a command an example where the first-use page explains the shape", () => {
+    const area = REFERENCE.commands.find((c) => c.path === "document pdf page list")!;
+    expect(area).toBeDefined();
+    for (const lang of LOCALES) {
+      const shape = GUIDES["first-use"][lang].sections.find((x) => x.id === "shape")!;
+      expect(shape.blocks.some((b) => "p" in b && b.p.includes("`toolips document pdf page list`") && b.p.includes("`page`"))).toBe(true);
     }
   });
 

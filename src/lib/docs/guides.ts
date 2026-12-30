@@ -10,6 +10,8 @@
 //   list  a short list
 // Both languages have the same sections, in the same order, with the same ids and the same commands and outputs.
 
+import samples from "../cli-fixtures/samples.json";
+import { TLS_RUN_DATE } from "../cli";
 import type { Locale } from "../i18n";
 import type { GUIDE_SLUGS } from "./slugs.mjs";
 
@@ -19,7 +21,7 @@ export type GuideText = { title: string; description: string; lead: string; sect
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
 /** The day the guides and the output page last changed. Change it with their text: it is their lastmod and dateModified. */
-export const GUIDES_UPDATED = "2026-12-26";
+export const GUIDES_UPDATED = "2026-12-30";
 
 const INSTALL = "curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh";
 const INSTALL_TO = "curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | TOOLIPS_INSTALL_DIR=~/bin sh";
@@ -30,7 +32,10 @@ const DRY_OUT = "Dry run: nothing was changed\nmerged.pdf\nwould merge 2 files";
 const STRIP = "toolips image strip photo.jpg --to clean.jpg";
 const QR = "toolips image qr create https://toolips.efolusi.com --to toolips.png";
 const PAGES = "toolips document pdf page list out.pdf";
-const PAGES_OUT = "out.pdf: 5 pages\npage  width  height  rotation\n1     1200   1600    0\n2     1200   1600    0\n3     1200   1600    0\n4     1200   1600    0\n5     1200   1600    0";
+const PAGES_OUT = samples.pages.output;
+const PAGES_JSON = samples.pagesJson.command;
+const PAGES_JSON_OUT = samples.pagesJson.output;
+const LIST_OUT = samples.list.output;
 const HASH = "toolips file hash out.pdf";
 const HASH_OUT = "82947ef18b53f526baecde04ea7881650c29a7ac04539a47a3665b197b9fbc22  out.pdf";
 const CHECK = "toolips file check toolips_darwin_arm64.tar.gz --sum-file checksums.txt";
@@ -78,6 +83,16 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.5.0`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
         },
         {
+          id: "completion",
+          h: "Complete commands with Tab",
+          blocks: [
+            { p: "`toolips completion` prints a script that lets your shell finish Toolips commands and flags when you press Tab, for bash, fish, PowerShell and zsh. To try it in the terminal you have open, in zsh:" },
+            { cmd: "source <(toolips completion zsh)" },
+            { p: "To turn it on for every new terminal, read what your shell needs:" },
+            { cmd: "toolips completion zsh --help" },
+          ],
+        },
+        {
           id: "uninstall",
           h: "Uninstall",
           blocks: [{ p: "Remove the program:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "If you chose your own folder, remove Toolips from there instead:" }, { cmd: "rm -f ~/bin/toolips" }, { p: "Remove the agent skill, if you installed it:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }],
@@ -120,6 +135,16 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.5.0`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
         },
         {
+          id: "completion",
+          h: "Lengkapi perintah dengan Tab",
+          blocks: [
+            { p: "`toolips completion` mencetak skrip yang membuat shell Anda melengkapi perintah dan flag Toolips saat Anda menekan Tab, untuk bash, fish, PowerShell, dan zsh. Untuk mencobanya di terminal yang sedang terbuka, di zsh:" },
+            { cmd: "source <(toolips completion zsh)" },
+            { p: "Untuk menyalakannya di setiap terminal baru, baca yang diperlukan shell Anda:" },
+            { cmd: "toolips completion zsh --help" },
+          ],
+        },
+        {
           id: "uninstall",
           h: "Menghapus",
           blocks: [{ p: "Hapus programnya:" }, { cmd: "rm -f /usr/local/bin/toolips ~/.local/bin/toolips" }, { p: "Bila Anda memilih folder sendiri, hapus Toolips dari folder itu:" }, { cmd: "rm -f ~/bin/toolips" }, { p: "Hapus skill agen, bila Anda memasangnya:" }, { cmd: "rm -rf ~/.claude/skills/toolips ~/.agents/skills/toolips" }],
@@ -136,7 +161,11 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "list",
           h: "1. See what it can do",
-          blocks: [{ cmd: "toolips list" }, { p: "You see the command groups. Add `--help` to any command to see what sits under it." }],
+          blocks: [
+            { cmd: "toolips list" },
+            { out: LIST_OUT },
+            { p: "Each line is a command group, with what sits under it in brackets. Add `--help` to any command to see more. `completion` makes your shell finish Toolips commands when you press Tab: the [install page](install) shows how to turn it on." },
+          ],
         },
         {
           id: "merge",
@@ -164,14 +193,16 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [
             { p: "Every command has the same shape: `toolips TYPE [KIND] [AREA] VERB INPUT [flags]`. TYPE and VERB are always there." },
             { p: "In `toolips document pdf merge`, the type is `document`, the kind is `pdf` and the verb is `merge`." },
+            { p: "In `toolips document pdf page list`, the area `page` sits between the kind and the verb: the command lists the pages of a PDF." },
           ],
         },
         {
           id: "json",
           h: "6. Answers for scripts and agents",
           blocks: [
-            { p: "Add `-o json` to get one JSON object instead of text:" },
-            { cmd: "toolips document pdf page list out.pdf -o json" },
+            { p: "Add `-o json` to get one JSON object instead of text, and `--pretty` to indent it:" },
+            { cmd: PAGES_JSON },
+            { out: PAGES_JSON_OUT },
             { p: "When the output does not go to a terminal (a pipe or a file), Toolips writes JSON on its own. [Output and JSON](output-and-json) explains the fields." },
             { p: "Next: the guides for [images](images), [PDFs](pdf) and [your AI agent](agent-skill)." },
           ],
@@ -186,7 +217,11 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "list",
           h: "1. Lihat apa yang bisa dilakukan",
-          blocks: [{ cmd: "toolips list" }, { p: "Anda melihat kelompok perintah. Tambahkan `--help` pada perintah mana pun untuk melihat isinya." }],
+          blocks: [
+            { cmd: "toolips list" },
+            { out: LIST_OUT },
+            { p: "Setiap baris adalah satu kelompok perintah, dengan isinya di dalam kurung. Tambahkan `--help` pada perintah mana pun untuk melihat lebih banyak. `completion` membuat shell Anda melengkapi perintah Toolips saat Anda menekan Tab: [halaman pemasangan](install) menunjukkan cara menyalakannya." },
+          ],
         },
         {
           id: "merge",
@@ -214,14 +249,16 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [
             { p: "Setiap perintah punya bentuk yang sama: `toolips TYPE [KIND] [AREA] VERB INPUT [flags]`. TYPE dan VERB selalu ada." },
             { p: "Pada `toolips document pdf merge`, jenisnya `document`, macamnya `pdf`, dan kata kerjanya `merge`." },
+            { p: "Pada `toolips document pdf page list`, area `page` berada di antara macam dan kata kerja: perintah ini mendaftar halaman sebuah PDF." },
           ],
         },
         {
           id: "json",
           h: "6. Jawaban untuk skrip dan agen",
           blocks: [
-            { p: "Tambahkan `-o json` untuk mendapat satu objek JSON, bukan teks:" },
-            { cmd: "toolips document pdf page list out.pdf -o json" },
+            { p: "Tambahkan `-o json` untuk mendapat satu objek JSON, bukan teks, dan `--pretty` untuk merapikannya:" },
+            { cmd: PAGES_JSON },
+            { out: PAGES_JSON_OUT },
             { p: "Bila keluaran tidak menuju terminal (pipe atau file), Toolips menulis JSON dengan sendirinya. [Keluaran dan JSON](output-and-json) menjelaskan isinya." },
             { p: "Berikutnya: panduan untuk [gambar](images), [PDF](pdf), dan [agen AI Anda](agent-skill)." },
           ],
@@ -238,7 +275,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "strip",
           h: "Remove the location from a photo",
-          blocks: [{ p: "A photo can hold where and when it was taken (EXIF and GPS). To write a copy without it:" }, { cmd: STRIP }, { out: "ok      photo.jpg  clean.jpg  (no metadata found)" }],
+          blocks: [{ p: "A photo can hold where and when it was taken (EXIF and GPS). To write a copy without it:" }, { cmd: STRIP }, { out: samples.strip.output }],
         },
         {
           id: "qr",
@@ -269,7 +306,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "strip",
           h: "Hapus lokasi dari foto",
-          blocks: [{ p: "Foto bisa menyimpan tempat dan waktu pengambilannya (EXIF dan GPS). Untuk menulis salinan tanpa data itu:" }, { cmd: STRIP }, { out: "ok      photo.jpg  clean.jpg  (no metadata found)" }],
+          blocks: [{ p: "Foto bisa menyimpan tempat dan waktu pengambilannya (EXIF dan GPS). Untuk menulis salinan tanpa data itu:" }, { cmd: STRIP }, { out: samples.strip.output }],
         },
         {
           id: "qr",
@@ -428,7 +465,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "tls",
           h: "When does the certificate expire?",
-          blocks: [{ cmd: TLS }, { out: TLS_OUT }, { p: "The host may also be `host:port` or an `https://` URL. A port there that differs from `--port` is `USAGE`." }],
+          blocks: [{ cmd: TLS }, { out: TLS_OUT }, { p: `Run on ${TLS_RUN_DATE}: the days count from the day you run it.` }, { p: "The host may also be `host:port` or an `https://` URL. A port there that differs from `--port` is `USAGE`." }],
         },
         {
           id: "mail",
@@ -459,7 +496,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "tls",
           h: "Kapan sertifikatnya kedaluwarsa?",
-          blocks: [{ cmd: TLS }, { out: TLS_OUT }, { p: "Host juga boleh ditulis `host:port` atau URL `https://`. Port di sana yang berbeda dari `--port` adalah `USAGE`." }],
+          blocks: [{ cmd: TLS }, { out: TLS_OUT }, { p: `Dijalankan pada ${TLS_RUN_DATE}: jumlah harinya dihitung dari hari Anda menjalankannya.` }, { p: "Host juga boleh ditulis `host:port` atau URL `https://`. Port di sana yang berbeda dari `--port` adalah `USAGE`." }],
         },
         {
           id: "mail",
@@ -496,7 +533,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
             { p: "See where it would write first:" },
             { cmd: SKILL_DRY },
             { out: SKILL_OUT },
-            { p: "Then run it without `--dry-run`. It sends nothing anywhere." },
+            { p: "Then run it without `--dry-run`, yourself, in your own terminal. It sends nothing anywhere. Run by an agent, it stops with `NEEDS_PERSON`: installing for the whole computer is for a person." },
           ],
         },
         {
@@ -530,7 +567,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
             { p: "Lihat dulu di mana skill akan ditulis:" },
             { cmd: SKILL_DRY },
             { out: SKILL_OUT },
-            { p: "Lalu jalankan tanpa `--dry-run`. Perintah ini tidak mengirim apa pun ke mana pun." },
+            { p: "Lalu jalankan tanpa `--dry-run`, sendiri, di terminal Anda. Perintah ini tidak mengirim apa pun ke mana pun. Bila dijalankan agen, perintah ini berhenti dengan `NEEDS_PERSON`: pemasangan untuk seluruh komputer adalah untuk orang." },
           ],
         },
         {

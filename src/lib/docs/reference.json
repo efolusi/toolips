@@ -5264,7 +5264,7 @@
     },
     "image strip": {
       "command": "toolips image strip photo.jpg --to clean.jpg",
-      "output": "ok      photo.jpg  clean.jpg  (no metadata found)"
+      "output": "ok      photo.jpg  clean.jpg  (removed exif)"
     },
     "image qr create": {
       "command": "toolips image qr create https://toolips.efolusi.com --to toolips.png",
