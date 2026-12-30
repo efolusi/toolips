@@ -502,6 +502,10 @@ export const WORDS = {
       ),
       runH: w("A real run", "Hasil nyata"),
       runText: w("A real run of Toolips {tag}:", "Hasil nyata Toolips {tag}:"),
+      runDated: w(
+        "A real run of Toolips {tag}, run on {date}. The answer changes with time, so yours may differ:",
+        "Hasil nyata Toolips {tag}, dijalankan {date}. Jawabannya berubah seiring waktu, jadi hasil Anda bisa berbeda:",
+      ),
       runNetwork: w(
         "This command reaches the network, so the docs show the command only, with no output. Run it to see the answer for your host.",
         "Perintah ini memakai jaringan, jadi dokumentasi hanya menampilkan perintahnya, tanpa keluaran. Jalankan untuk melihat jawaban bagi host Anda.",

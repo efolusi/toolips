@@ -12,13 +12,14 @@ import { BUILT_INS, CHECKED_COMMIT, CHECKED_RELEASE, COMMAND_TYPES, EXPERIMENTAL
 import samples from "~/lib/cli-fixtures/samples.json";
 import schema from "~/lib/cli-fixtures/schema.json";
 import { codeLine, wordChunks } from "~/lib/docs/code-text";
-import { codesOfExit, docsPages, pieces, REFERENCE } from "~/lib/docs/docs";
+import { codesOfExit, docsPages, NETWORK_RUNS, pieces, REFERENCE } from "~/lib/docs/docs";
 import { GUIDES, GUIDES_UPDATED, type Block } from "~/lib/docs/guides";
 import referenceId from "~/lib/docs/reference-id.json";
 import { docsSlugs, GUIDE_SLUGS } from "~/lib/docs/slugs.mjs";
 import { EXIT_CODES, say } from "~/lib/facts";
 import { dictionaries, LOCALES } from "~/lib/i18n";
 import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BUILD, maskRun, parseCodes, RUN_TIME } from "../../scripts/docs-gen.mjs";
+import { RUNS as NETWORK_RUN_ARGS } from "../../scripts/network-runs.mjs";
 
 import { pageMeta, readable, renderPage } from "./site-pages";
 
@@ -134,9 +135,47 @@ describe("the real run on each command page", () => {
       const section = /<section aria-labelledby="run">([\s\S]*?)<\/section>/.exec(markup)![1]!;
       expect(section.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&"), command.path).toContain(ex.command);
       if (ex.engine) expect(section.replace(/<[^>]*>/g, ""), command.path).toContain(say(lang, dictionaries[lang].docsPages.cmd.runEngine, { engine: command.needs! }).replace(/`/g, ""));
-      else if (ex.output === null) expect(section).toContain(dictionaries[lang].docsPages.cmd.runNetwork);
+      else if (ex.output === null && !NETWORK_RUNS[command.path]) expect(section).toContain(dictionaries[lang].docsPages.cmd.runNetwork);
       else expect(section).toContain('class="docs-out"');
     }
+  });
+
+  it.each(LOCALES)("on a network or web page with a dated run, shows that run, its release and its day (%s)", async (lang) => {
+    const text = (markup: string) => markup.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#x27;/g, "'");
+    const kinds = new Set<string>();
+    for (const [path, run] of Object.entries(NETWORK_RUNS)) {
+      const command = REFERENCE.commands.find((c) => c.path === path)!;
+      const section = text(/<section aria-labelledby="run">([\s\S]*?)<\/section>/.exec(await page(path.split(" ").join("-"), lang))![1]!);
+      expect(section, path).toContain(say(lang, dictionaries[lang].docsPages.cmd.runDated, { tag: run.tag, date: run.date }));
+      expect(section, path).toContain(run.command);
+      for (const line of run.output.split("\n")) expect(section, `${path}: ${line}`).toContain(line);
+      expect(section, path).not.toContain(dictionaries[lang].docsPages.cmd.runNetwork);
+      kinds.add(command.type!);
+    }
+    expect([...kinds].sort()).toEqual(["network", "web"]);
+    // A hand-checked line of the TLS run: the page shows the real answer, days left and all, beside its day.
+    const tls = text(await page("network-tls-check", lang));
+    expect(tls).toMatch(/toolips\.efolusi\.com:443 {2}OK {2}TLS1\.3 {2}expires \S+ \(\d+ days\)/);
+    expect(tls).toContain(NETWORK_RUNS["network tls check"]!.date);
+  });
+
+  it("keeps dated runs only of network and web commands without output, each a run of scripts/network-runs.mjs by the release the site names", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const [path, run] of Object.entries(NETWORK_RUNS)) {
+      const ex = REFERENCE.examples[path];
+      expect(ex, path).toBeDefined();
+      expect(ex!.output, path).toBeNull();
+      expect(ex!.engine, path).toBeUndefined();
+      expect(["network", "web"], path).toContain(REFERENCE.commands.find((c) => c.path === path)!.type);
+      expect(run.tag, path).toBe(CHECKED_RELEASE);
+      expect(run.date, path).toMatch(/^\d{4}-\d\d-\d\d$/);
+      expect(run.date <= today, path).toBe(true);
+      expect(run.output, path).toMatch(/\S/);
+      const args = NETWORK_RUN_ARGS.find(([p]) => p === path);
+      expect(args, `${path} is not a run of scripts/network-runs.mjs`).toBeDefined();
+      expect(run.command, path).toBe(`toolips ${args![1].join(" ")}`);
+    }
+    expect(Object.keys(NETWORK_RUNS).length).toBeGreaterThanOrEqual(9);
   });
 
   it.each(LOCALES)("names each flag type's form once, in plain words (%s)", (lang) => {

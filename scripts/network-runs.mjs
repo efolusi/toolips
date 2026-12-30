@@ -1,0 +1,87 @@
+// Dated runs of the network and web commands, for their docs pages.
+//
+//   node scripts/network-runs.mjs <toolips binary>
+//
+// docs-gen.mjs never reaches a host, so the reference keeps no output for these commands. This script runs each of
+// RUNS once, at a terminal, with a released binary (check it against the release's checksums.txt first), and writes
+// src/lib/cli-fixtures/network-runs.json: the command, the release that ran it, what it printed and the day of the
+// run. The answers change over time (addresses, times, sizes, days left), so the page shows the real values with
+// that day.
+// Only the site host and public names that answer the same for anyone are asked. A command that scans a network
+// or a host, that shows the network of the computer it runs on, or that asks for --yes is not run here, nor is
+// `network dns check`: it asks every address of each name server, and on a computer without IPv6 it reports the IPv6
+// ones as not answering, a fault of that computer that the page would show as one of the domain. Nor is
+// `network domain list`: no public domain of ours has a small, stable list of certificates, and the docs name no
+// internal host.
+//
+// A run that does not end in exit 0 (a public service that was down for a moment) is not written: the file keeps
+// the last good run of that command, with its own day, and the script says so. Run it again later for that command.
+
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { AT_A_TERMINAL, printed } from "./cli-fixtures.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+export const NETWORK_RUNS = join(HERE, "..", "src", "lib", "cli-fixtures", "network-runs.json");
+
+/**
+ * The runs, by the command path of their docs page.
+ * @type {[string, string[]][]}
+ */
+export const RUNS = [
+  ["network dns show", ["network", "dns", "show", "example.com"]],
+  ["network domain check", ["network", "domain", "check", "example.com", "--server", "1.1.1.1"]],
+  ["network email check", ["network", "email", "check", "example.com"]],
+  ["network http show", ["network", "http", "show", "https://example.com"]],
+  ["network tls check", ["network", "tls", "check", "toolips.efolusi.com"]],
+  ["web page read", ["web", "page", "read", "https://example.com"]],
+  ["web page extract", ["web", "page", "extract", "https://example.com"]],
+  ["web page check", ["web", "page", "check", "https://example.com"]],
+  ["web site list", ["web", "site", "list", "https://example.com"]],
+];
+
+/** Today in the computer's own time zone, as YYYY-MM-DD. */
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function main() {
+  const [bin] = process.argv.slice(2);
+  if (!bin) {
+    console.error("usage: node scripts/network-runs.mjs <toolips binary>");
+    process.exit(2);
+  }
+  const work = mkdtempSync(join(tmpdir(), "toolips-network-runs-"));
+  const tag = JSON.parse(execFileSync(resolve(bin), ["version", "-o", "json"], { encoding: "utf8" })).data.version;
+  const runs = existsSync(NETWORK_RUNS) ? JSON.parse(readFileSync(NETWORK_RUNS, "utf8")) : {};
+  try {
+    for (const [path, args] of RUNS) {
+      const result = spawnSync("python3", ["-c", AT_A_TERMINAL, resolve(bin), ...args], {
+        cwd: work,
+        encoding: "utf8",
+        env: { ...process.env, NO_COLOR: "1", TERM: "dumb", HOME: work },
+        timeout: 120_000,
+      });
+      const command = `toolips ${args.join(" ")}`;
+      if (result.status !== 0) {
+        // A kept run of another command line (its target changed) would show what this one no longer asks.
+        if (runs[path]?.command !== command) delete runs[path];
+        console.log(`${path}: exit ${result.status}, not written (kept: ${runs[path]?.date ?? "no run"})`);
+        continue;
+      }
+      runs[path] = { command, tag, date: today(), output: printed(result.stdout) };
+      console.log(`${path}: ok`);
+    }
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+  writeFileSync(NETWORK_RUNS, `${JSON.stringify(runs, null, 2)}\n`);
+  console.log(`wrote ${NETWORK_RUNS}`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();

@@ -10,7 +10,7 @@ import { Blocks, CommandBlock, OutputBlock, Prose } from "~/components/docs/Bloc
 import { DocsShell, type Heading } from "~/components/docs/DocsShell";
 import { rich } from "~/components/Text";
 import samples from "~/lib/cli-fixtures/samples.json";
-import { codesOfExit, commandShort, docsPage, flagUsage, REFERENCE, type Command, type DocsPage, type Flag } from "~/lib/docs/docs";
+import { codesOfExit, commandShort, docsPage, flagUsage, NETWORK_RUNS, REFERENCE, type Command, type DocsPage, type Flag } from "~/lib/docs/docs";
 import { GUIDES, type GuideSlug } from "~/lib/docs/guides";
 import { docsSlugs } from "~/lib/docs/slugs.mjs";
 import { addedIn } from "~/lib/catalog";
@@ -124,6 +124,7 @@ function commandArticle(lang: Locale, command: Command) {
   const t = dictionaries[lang].docsPages.cmd;
   const tier = (t.tiers as Record<string, string>)[command.tier];
   const example = REFERENCE.examples[command.path]!;
+  const dated = example.output === null && !example.engine ? NETWORK_RUNS[command.path] : undefined;
   const headings: Heading[] = [
     { id: "usage", text: t.usageH },
     { id: "run", text: t.runH },
@@ -152,7 +153,13 @@ function commandArticle(lang: Locale, command: Command) {
         </section>
         <section aria-labelledby="run">
           <h2 id="run">{t.runH}</h2>
-          {example.output === null ? (
+          {dated ? (
+            <>
+              <p>{say(lang, t.runDated, { tag: dated.tag, date: dated.date })}</p>
+              <CommandBlock lang={lang} command={dated.command} id="run-cmd" />
+              <OutputBlock lang={lang} text={dated.output} />
+            </>
+          ) : example.output === null ? (
             <>
               <p>{example.engine ? rich(lang, t.runEngine, { engine: command.needs! }) : t.runNetwork}</p>
               <CommandBlock lang={lang} command={example.command} id="run-cmd" />
