@@ -1,7 +1,7 @@
 {
-  "tag": "v1.4.0",
-  "commit": "b62adc58c0c0c9a00dcbfc0ee588192292c2e530",
-  "date": "2026-12-29",
+  "tag": "v1.5.0",
+  "commit": "3ad5c0668efd249eafa148e3d8deaa23366cdc4f",
+  "date": "2026-12-30",
   "global_flags": [
     {
       "name": "dry-run",
@@ -85,7 +85,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -111,7 +111,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -206,7 +206,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -263,7 +263,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -332,7 +332,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -486,7 +486,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -537,7 +537,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -600,7 +600,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-delimiter",
@@ -645,7 +645,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-delimiter",
@@ -767,7 +767,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -806,7 +806,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -851,7 +851,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -936,7 +936,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -969,7 +969,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1021,7 +1021,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1060,7 +1060,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1157,7 +1157,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1190,7 +1190,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1243,7 +1243,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1282,7 +1282,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1386,7 +1386,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1413,7 +1413,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1501,7 +1501,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1563,7 +1563,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1615,7 +1615,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -1660,7 +1660,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1693,7 +1693,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1767,7 +1767,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "overwrite",
@@ -1807,7 +1807,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1841,7 +1841,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1931,7 +1931,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1965,7 +1965,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -1999,7 +1999,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2060,7 +2060,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2105,7 +2105,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2144,7 +2144,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2242,7 +2242,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2294,7 +2294,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -2352,7 +2352,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -2410,7 +2410,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -2488,6 +2488,94 @@
       ]
     },
     {
+      "path": "file compare",
+      "id": "file.compare",
+      "type": "file",
+      "verb": "compare",
+      "use": "toolips file compare FILE FILE",
+      "short": "Compare two files byte by byte",
+      "tier": "read",
+      "batch": 2,
+      "field": "file",
+      "flags": []
+    },
+    {
+      "path": "file decrypt",
+      "id": "file.decrypt",
+      "type": "file",
+      "verb": "decrypt",
+      "use": "toolips file decrypt FILE",
+      "short": "Decrypt an age file with a key or passphrase",
+      "tier": "change",
+      "batch": 2,
+      "field": "file",
+      "flags": [
+        {
+          "name": "identity-file",
+          "type": "string",
+          "default": "",
+          "usage": "file of age secret keys to try"
+        },
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "passphrase-file",
+          "type": "string",
+          "default": "",
+          "usage": "file holding the passphrase (first line), or - for standard input; never an argument"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format; missing folders are made"
+        }
+      ]
+    },
+    {
+      "path": "file encrypt",
+      "id": "file.encrypt",
+      "type": "file",
+      "verb": "encrypt",
+      "use": "toolips file encrypt FILE",
+      "short": "Encrypt a file to post-quantum keys or a passphrase (age)",
+      "tier": "change",
+      "batch": 2,
+      "field": "file",
+      "flags": [
+        {
+          "name": "overwrite",
+          "type": "bool",
+          "default": "false",
+          "usage": "replace an output file that exists; the input is never replaced",
+          "tier_when": "confirm"
+        },
+        {
+          "name": "passphrase-file",
+          "type": "string",
+          "default": "",
+          "usage": "file holding the passphrase (first line), or - for standard input; never an argument"
+        },
+        {
+          "name": "recipient-file",
+          "type": "stringArray",
+          "default": "[]",
+          "usage": "file of age1pq1... recipients, one a line; more than once for several"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "default": "",
+          "usage": "the file to write; its extension names the format; missing folders are made"
+        }
+      ]
+    },
+    {
       "path": "file hash",
       "id": "file.hash",
       "type": "file",
@@ -2512,6 +2600,63 @@
           "usage": "file holding the HMAC key (first line), or - for standard input; the key is never printed"
         }
       ]
+    },
+    {
+      "path": "file list",
+      "id": "file.list",
+      "type": "file",
+      "verb": "list",
+      "use": "toolips file list FOLDER",
+      "short": "List a folder, or find files with the same content",
+      "tier": "read",
+      "batch": 2,
+      "field": "file",
+      "flags": [
+        {
+          "name": "all",
+          "type": "bool",
+          "default": "false",
+          "usage": "also what is normally left out: names that start with a dot"
+        },
+        {
+          "name": "duplicates",
+          "type": "bool",
+          "default": "false",
+          "usage": "list only groups of files with the same content"
+        },
+        {
+          "name": "recursive",
+          "shorthand": "r",
+          "type": "bool",
+          "default": "false",
+          "usage": "include everything under a folder"
+        }
+      ]
+    },
+    {
+      "path": "file move",
+      "id": "file.move",
+      "type": "file",
+      "verb": "move",
+      "use": "toolips file move PATH NEW-PATH",
+      "short": "Move or rename a file or folder, never onto an existing one",
+      "tier": "change",
+      "batch": 2,
+      "field": "file",
+      "flags": []
+    },
+    {
+      "path": "file show",
+      "id": "file.show",
+      "type": "file",
+      "verb": "show",
+      "use": "toolips file show FILE [FILE...]",
+      "short": "Show what files hold by their first bytes, with size, mode and time",
+      "tier": "read",
+      "batch": 2,
+      "field": "file",
+      "results": true,
+      "flags": []
     },
     {
       "path": "image barcode create",
@@ -2553,7 +2698,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2598,7 +2743,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "width",
@@ -2668,7 +2813,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2701,7 +2846,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-dir",
@@ -2740,7 +2885,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-dir",
@@ -2779,7 +2924,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-dir",
@@ -2835,7 +2980,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-dir",
@@ -2881,7 +3026,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2907,7 +3052,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2945,7 +3090,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -2991,7 +3136,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-dir",
@@ -3036,7 +3181,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-dir",
@@ -3069,7 +3214,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "to-dir",
@@ -3540,7 +3685,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -3883,7 +4028,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -3926,7 +4071,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "trim",
@@ -3981,7 +4126,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -4270,7 +4415,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -4327,7 +4472,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -4396,7 +4541,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -4479,7 +4624,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -4518,7 +4663,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         }
       ]
     },
@@ -4581,7 +4726,7 @@
           "name": "to",
           "type": "string",
           "default": "",
-          "usage": "the file to write; its extension names the format"
+          "usage": "the file to write; its extension names the format; missing folders are made"
         },
         {
           "name": "wait",
@@ -4765,7 +4910,13 @@
         "command": "file",
         "contains": [
           "check",
-          "hash"
+          "compare",
+          "decrypt",
+          "encrypt",
+          "hash",
+          "list",
+          "move",
+          "show"
         ],
         "description": "Work with files and folders"
       },
@@ -4995,6 +5146,10 @@
     },
     {
       "code": "ARCHIVE_UNSAFE",
+      "exit": 2
+    },
+    {
+      "code": "ENCRYPTED_FILE_INVALID",
       "exit": 2
     },
     {
@@ -5481,23 +5636,23 @@
     },
     "snippet create": {
       "command": "toolips snippet create sum --step \"file hash\" --description \"checksum of files\"",
-      "output": "sum (tier read)\nchecksum of files\n  1. toolips file hash\nfile: <the settings folder of your system>"
+      "output": "sum (tier read: only looks)\nchecksum of files\n  1. toolips file hash\nfile: <the settings folder of your system>"
     },
     "snippet list": {
       "command": "toolips snippet list",
-      "output": "sum                  1 step, tier read  checksum of files"
+      "output": "sum                  1 step, tier read: only looks  checksum of files"
     },
     "snippet show": {
       "command": "toolips snippet show sum",
-      "output": "sum (tier read)\nchecksum of files\n  1. toolips file hash\nfile: <the settings folder of your system>"
+      "output": "sum (tier read: only looks)\nchecksum of files\n  1. toolips file hash\nfile: <the settings folder of your system>"
     },
     "snippet edit": {
       "command": "toolips snippet edit sum --description \"SHA-256 of files\"",
-      "output": "sum (tier read)\nSHA-256 of files\n  1. toolips file hash\nfile: <the settings folder of your system>"
+      "output": "sum (tier read: only looks)\nSHA-256 of files\n  1. toolips file hash\nfile: <the settings folder of your system>"
     },
     "snippet exec": {
       "command": "toolips snippet exec sum photo.png",
-      "output": "Snippet sum (tier read) runs:\n  toolips file hash\nok     toolips file hash photo.png\nok     toolips file hash photo.png"
+      "output": "Snippet sum (tier read: only looks) runs:\n  toolips file hash\nok     toolips file hash photo.png"
     },
     "snippet rename": {
       "command": "toolips snippet rename sum checksum",
@@ -5539,6 +5694,30 @@
       "command": "toolips archive extract files.tar.gz --to-dir unpacked",
       "output": "unpacked/photo.png\nunpacked/notes.md"
     },
+    "file show": {
+      "command": "toolips file show photo.png four.pdf",
+      "output": "photo.png: file, png (image/png), 12825 bytes, mode 0644, <time of the run>\nfour.pdf: file, pdf (application/pdf), 75800 bytes, mode 0644, <time of the run>"
+    },
+    "file list": {
+      "command": "toolips file list unpacked",
+      "output": "unpacked: 2 entries\n  file              53  notes.md\n  file           12825  photo.png"
+    },
+    "file compare": {
+      "command": "toolips file compare photo.png unpacked/photo.png",
+      "output": "same: 12825 bytes"
+    },
+    "file move": {
+      "command": "toolips file move unpacked/notes.md unpacked/notes-old.md",
+      "output": "unpacked/notes-old.md\nmoved unpacked/notes.md to unpacked/notes-old.md"
+    },
+    "file encrypt": {
+      "command": "toolips file encrypt notes.md --passphrase-file password.txt",
+      "output": "notes.md.age"
+    },
+    "file decrypt": {
+      "command": "toolips file decrypt notes.md.age --passphrase-file password.txt --to notes-open.md",
+      "output": "notes-open.md"
+    },
     "engine uninstall": {
       "command": "toolips engine uninstall ffmpeg",
       "output": "ffmpeg is not installed by Toolips; nothing to remove"
@@ -5549,15 +5728,15 @@
     },
     "list": {
       "command": "toolips list",
-      "output": "agent       Set up AI agents to use toolips (skill)\narchive     Pack, list, check, convert and unpack zip, tar and tar.gz archives (check, convert, create, extract, list)\naudio       Work with sound files (compress, convert, trim)\ncompletion  Generate the autocompletion script for the specified shell (bash, fish, powershell, zsh)\nconfig      Read and change the settings of Toolips (get, set, show)\ndata        Format, check, query, compare and convert JSON, YAML, XML, TOML and CSV (csv, json, toml, xml, yaml)\ndocument    Work with PDFs and other documents (ebook, html, mail, markdown, pdf, sheet, slide, word)\nengine      Install the outside programs some commands run, such as ffmpeg (install, list, test, uninstall)\nfile        Work with files and folders (check, hash)\nimage       Work with pictures (barcode, chart, color, compare, compress, convert, crop, edit, icon, merge, qr, resize, rotate, strip)\nlist        List the commands\nnetwork     Look up hosts, domains and mail setup (connects over the network) (dns, domain, email, http, ip, port, route, tls)\nnumber      Convert numbers between bases and units (convert, unit)\nschema      Print every command with its flags and tier, as JSON\nsecurity    Read tokens and certificates, check and hash passwords, make secrets and UUIDs (certificate, jwt, password, secret, uuid)\nsnippet     Save chains of Toolips commands and run them (create, edit, exec, list, remove, rename, show)\nstatus      List the long runs of engine commands and their state\ntext        Edit, query, split, encode, decode and hash text (create, decode, edit, encode, hash, query, split)\ntime        Show, convert and compare times and time zones, and read cron schedules (compare, convert, cron, show)\nversion     Print the toolips version\nvideo       Work with video files (compress, convert, extract, show, subtitle, trim)\nweb         Read and check web pages and sites (connects over the network) (page, site)"
+      "output": "agent       Set up AI agents to use toolips (skill)\narchive     Pack, list, check, convert and unpack zip, tar and tar.gz archives (check, convert, create, extract, list)\naudio       Work with sound files (compress, convert, trim)\ncompletion  Generate the autocompletion script for the specified shell (bash, fish, powershell, zsh)\nconfig      Read and change the settings of Toolips (get, set, show)\ndata        Format, check, query, compare and convert JSON, YAML, XML, TOML and CSV (csv, json, toml, xml, yaml)\ndocument    Work with PDFs and other documents (ebook, html, mail, markdown, pdf, sheet, slide, word)\nengine      Install the outside programs some commands run, such as ffmpeg (install, list, test, uninstall)\nfile        Work with files and folders (check, compare, decrypt, encrypt, hash, list, move, show)\nimage       Work with pictures (barcode, chart, color, compare, compress, convert, crop, edit, icon, merge, qr, resize, rotate, strip)\nlist        List the commands\nnetwork     Look up hosts, domains and mail setup (connects over the network) (dns, domain, email, http, ip, port, route, tls)\nnumber      Convert numbers between bases and units (convert, unit)\nschema      Print every command with its flags and tier, as JSON\nsecurity    Read tokens and certificates, check and hash passwords, make secrets and UUIDs (certificate, jwt, password, secret, uuid)\nsnippet     Save chains of Toolips commands and run them (create, edit, exec, list, remove, rename, show)\nstatus      List the long runs of engine commands and their state\ntext        Edit, query, split, encode, decode and hash text (create, decode, edit, encode, hash, query, split)\ntime        Show, convert and compare times and time zones, and read cron schedules (compare, convert, cron, show)\nversion     Print the toolips version\nvideo       Work with video files (compress, convert, extract, show, subtitle, trim)\nweb         Read and check web pages and sites (connects over the network) (page, site)"
     },
     "schema": {
       "command": "toolips schema",
-      "output": "agent skill install                person   Teach Claude Code, Codex, Cursor and Gemini CLI to use Toolips\narchive check                      read     Read an archive whole and flag entries that leave its folder\narchive convert                    change   Write an archive again as zip, tar or tar.gz\narchive create                     change   Pack files and folders into a zip, tar or tar.gz\narchive extract                    change   Unpack an archive into a folder, never outside it\narchive list                       read     List the entries of an archive\naudio compress                     change   Make audio smaller at a lower bitrate\naudio convert                      change   Convert audio, or the sound of a video, to MP3, M4A, WAV, FLAC or Ogg\naudio trim                         change   Keep the part of an audio file between two times\nconfig get                         read     Print one setting\nconfig set                         change   Set one setting\nconfig show                        read     Show every setting and the file they are kept in\ndata csv check                     read     Check that a file is valid CSV, listing every bad row\ndata csv compare                   read     List the differences between two CSV files\ndata csv convert                   change   Convert CSV to JSON or YAML\ndata csv create                    change   Make sample CSV rows from a JSON Schema\ndata csv edit                      change   Keep, drop, reorder or rename CSV columns\ndata csv format                    change   Write CSV again with even quoting, separator and line ends\ndata csv split                     change   Split CSV into files of N rows, each with the header\ndata json check                    read     Check that a file is valid JSON\ndata json compare                  read     List the differences between two JSON files\ndata json convert                  change   Convert JSON to YAML or CSV\ndata json create                   change   Make sample JSON that fits a JSON Schema\ndata json format                   change   Pretty-print or minify JSON, and sort its keys\ndata json query                    read     Select values from JSON with JSONPath\ndata json show                     read     Show the shape of JSON: top, depth, keys and value counts\ndata toml check                    read     Check that a file is valid TOML\ndata toml convert                  change   Convert TOML to JSON or YAML\ndata toml format                   change   Write TOML again in one layout\ndata xml check                     read     Check that a file is well-formed XML\ndata xml convert                   change   Convert XML to JSON or YAML\ndata xml format                    change   Indent or minify XML\ndata xml query                     read     Select from XML with XPath\ndata yaml check                    read     Check that a file is valid YAML\ndata yaml compare                  read     List the differences between two YAML files\ndata yaml convert                  change   Convert YAML to JSON or CSV\ndata yaml format                   change   Write YAML again with even indentation\ndocument ebook read                read     Read the details, chapters and text of an EPUB book\ndocument html convert              change   Convert HTML to Markdown\ndocument html format               change   Pretty-print or minify HTML\ndocument html read                 read     List the title, headings, links and images of an HTML file\ndocument mail extract              change   Save the attachments of a mail message\ndocument mail read                 read     Read the header, text and attachments of a mail message\ndocument markdown convert          change   Convert Markdown to HTML\ndocument markdown format           change   Write Markdown again in one style\ndocument pdf attachment extract    change   Save the files embedded in a PDF\ndocument pdf attachment list       read     List the files embedded in a PDF\ndocument pdf bookmark edit         change   Replace or add the bookmarks of a PDF from a JSON file\ndocument pdf bookmark list         read     List the bookmarks of a PDF\ndocument pdf check                 read     Check that PDFs follow the specification and their signatures hold\ndocument pdf compress              change   Make a PDF smaller\ndocument pdf convert               change   Convert a PDF to an editable Word or OpenDocument file\ndocument pdf crop                  change   Cut a margin off the pages of a PDF\ndocument pdf decrypt               change   Remove the password from a PDF\ndocument pdf edit                  change   Add a watermark or page numbers, or put pages on sheets\ndocument pdf encrypt               change   Lock a PDF with a password (AES-256)\ndocument pdf form edit             change   Fill the form of a PDF from a JSON file\ndocument pdf form show             read     List the fields of the form of a PDF\ndocument pdf image extract         change   Save the pictures inside a PDF\ndocument pdf image list            read     List the pictures inside a PDF\ndocument pdf merge                 change   Merge PDF files into one\ndocument pdf page delete           change   Write a PDF without the chosen pages\ndocument pdf page extract          change   Write the chosen pages of a PDF, in the order given\ndocument pdf page list             read     List the pages of a PDF with their size and rotation\ndocument pdf page move             change   Move pages of a PDF to another place\ndocument pdf resize                change   Set the pages of a PDF to one paper size, or scale them\ndocument pdf rotate                change   Rotate the pages of a PDF\ndocument pdf show                  read     Show pages, size, details and encryption of PDFs\ndocument pdf split                 change   Split a PDF into smaller files\ndocument pdf strip                 change   Remove metadata, annotations, scripts and empty pages from a PDF\ndocument sheet convert             change   Convert an Excel or OpenDocument spreadsheet to PDF or the other\ndocument slide convert             change   Convert a PowerPoint or OpenDocument presentation to PDF or the other\ndocument word convert              change   Convert a Word, OpenDocument or RTF document to PDF or another of them\nengine install                     confirm  Download and check an engine such as ffmpeg, after asking once\nengine list                        read     List the engines Toolips can install and where each is found\nengine test                        read     Run the engine that commands use and print its version\nengine uninstall                   change   Remove an engine that Toolips installed\nfile check                         read     Compare files with a list of checksums\nfile hash                          read     Print the checksum of files\nimage barcode create               change   Make a Code 128 or EAN-13 barcode picture\nimage chart create                 change   Draw a bar, line or pie chart from CSV as SVG or PNG\nimage color convert                read     Write a colour as hex, RGB, HSL and CMYK\nimage color extract                read     List the main colours of a picture\nimage compare                      read     Compare two pictures pixel by pixel\nimage compress                     change   Make images smaller\nimage convert                      change   Save images as jpg, png or gif\nimage crop                         change   Cut images down to a rectangle\nimage edit                         change   Add a text watermark or make images gray\nimage icon create                  change   Make an ICO icon file from a picture\nimage merge                        change   Put images into one PDF\nimage qr create                    change   Make a QR code picture for a text or URL\nimage qr read                      read     Read the text of a clean QR code picture\nimage resize                       change   Change the size of images\nimage rotate                       change   Turn images 90, 180 or 270 degrees\nimage strip                        change   Remove EXIF, GPS and other details from JPG and PNG images\nlist                               read     List the commands\nnetwork dns check                  read     Check the name servers, zone transfer and DNSSEC of a domain\nnetwork dns show                   read     Show the DNS records of a domain\nnetwork domain check               read     Say whether a domain name is still free, from DNS\nnetwork domain list                read     List the certificates logged for a domain\nnetwork email check                read     Check the MX, SPF and DMARC setup of a domain\nnetwork email read                 read     Read the header of a message or a DMARC report\nnetwork email test                 read     Test a mail server: greeting, STARTTLS, certificate, relay\nnetwork http show                  read     Show the status, redirects and headers of a URL\nnetwork ip list                    confirm  List the devices on a local network\nnetwork port list                  confirm  List the open TCP ports of one host\nnetwork route show                 read     Show the route to a host, hop by hop\nnetwork tls check                  read     Check the TLS certificate of a host\nnumber convert                     read     Write a number in other bases and as a Roman numeral\nnumber unit convert                read     Convert a quantity to other units\nschema                             read     Print every command with its flags and tier, as JSON\nsecurity certificate check         read     Check the dates, chain, host and key of a certificate file\nsecurity certificate convert       change   Convert a certificate between PEM, DER and PKCS#12\nsecurity certificate show          read     Show the certificates of a PEM, DER or PKCS#12 file\nsecurity jwt show                  read     Show the header and claims of a JWT\nsecurity password check            read     Score how strong a password is, or check it against a hash\nsecurity password hash             read     Hash a password with Argon2id or bcrypt\nsecurity secret create             read     Make random secrets for API keys and tokens\nsecurity uuid create               read     Make random UUIDs (version 4 or 7)\nsnippet create                     change   Save a chain of Toolips commands under a name\nsnippet edit                       change   Change the steps or description of a saved snippet\nsnippet exec                       confirm  Run a saved snippet on files, or on each new file of a folder\nsnippet list                       read     List the saved snippets\nsnippet remove                     change   Remove a saved snippet\nsnippet rename                     change   Give a saved snippet a new name\nsnippet show                       read     Show the steps, tier and file of a saved snippet\nstatus                             read     List the long runs of engine commands and their state\ntext create                        read     Make lorem ipsum text or ULIDs\ntext decode                        change   Decode base64, base32, hex, URL or HTML text\ntext edit                          change   Replace, tidy, sort or deduplicate the lines of a text\ntext encode                        change   Encode text or a file as base64, base32, hex, URL or HTML\ntext hash                          read     Print the checksum or HMAC of a text\ntext query                         read     Find what a regular expression matches in a text\ntext split                         change   Cut a long text into parts by lines, size or headings\ntime compare                       read     Show the difference between two times\ntime convert                       read     Write a time in another zone or form\ntime cron show                     read     Say when a cron schedule runs, and list its next runs\ntime show                          read     Show a time in several zones, with its Unix time\nversion                            read     Print the toolips version\nvideo compress                     change   Make a video smaller as H.264 in MP4, MKV or MOV\nvideo convert                      change   Convert a video to MP4, MKV, WebM, MOV, AVI or GIF\nvideo extract                      change   Take the sound or one frame out of a video\nvideo show                         read     Show the format, length and streams of a video or audio file\nvideo subtitle convert             change   Convert subtitles between SRT and WebVTT\nvideo subtitle edit                change   Shift or stretch the times of subtitles\nvideo trim                         change   Keep the part of a video between two times\nweb page check                     read     Check the title, headings, images and headers of a web page\nweb page extract                   read     List the links, images, headings and meta data of a web page\nweb page read                      read     Read a web page as Markdown\nweb site list                      read     List the pages of a site from its sitemap or links"
+      "output": "agent skill install                person   Teach Claude Code, Codex, Cursor and Gemini CLI to use Toolips\narchive check                      read     Read an archive whole and flag entries that leave its folder\narchive convert                    change   Write an archive again as zip, tar or tar.gz\narchive create                     change   Pack files and folders into a zip, tar or tar.gz\narchive extract                    change   Unpack an archive into a folder, never outside it\narchive list                       read     List the entries of an archive\naudio compress                     change   Make audio smaller at a lower bitrate\naudio convert                      change   Convert audio, or the sound of a video, to MP3, M4A, WAV, FLAC or Ogg\naudio trim                         change   Keep the part of an audio file between two times\nconfig get                         read     Print one setting\nconfig set                         change   Set one setting\nconfig show                        read     Show every setting and the file they are kept in\ndata csv check                     read     Check that a file is valid CSV, listing every bad row\ndata csv compare                   read     List the differences between two CSV files\ndata csv convert                   change   Convert CSV to JSON or YAML\ndata csv create                    change   Make sample CSV rows from a JSON Schema\ndata csv edit                      change   Keep, drop, reorder or rename CSV columns\ndata csv format                    change   Write CSV again with even quoting, separator and line ends\ndata csv split                     change   Split CSV into files of N rows, each with the header\ndata json check                    read     Check that a file is valid JSON\ndata json compare                  read     List the differences between two JSON files\ndata json convert                  change   Convert JSON to YAML or CSV\ndata json create                   change   Make sample JSON that fits a JSON Schema\ndata json format                   change   Pretty-print or minify JSON, and sort its keys\ndata json query                    read     Select values from JSON with JSONPath\ndata json show                     read     Show the shape of JSON: top, depth, keys and value counts\ndata toml check                    read     Check that a file is valid TOML\ndata toml convert                  change   Convert TOML to JSON or YAML\ndata toml format                   change   Write TOML again in one layout\ndata xml check                     read     Check that a file is well-formed XML\ndata xml convert                   change   Convert XML to JSON or YAML\ndata xml format                    change   Indent or minify XML\ndata xml query                     read     Select from XML with XPath\ndata yaml check                    read     Check that a file is valid YAML\ndata yaml compare                  read     List the differences between two YAML files\ndata yaml convert                  change   Convert YAML to JSON or CSV\ndata yaml format                   change   Write YAML again with even indentation\ndocument ebook read                read     Read the details, chapters and text of an EPUB book\ndocument html convert              change   Convert HTML to Markdown\ndocument html format               change   Pretty-print or minify HTML\ndocument html read                 read     List the title, headings, links and images of an HTML file\ndocument mail extract              change   Save the attachments of a mail message\ndocument mail read                 read     Read the header, text and attachments of a mail message\ndocument markdown convert          change   Convert Markdown to HTML\ndocument markdown format           change   Write Markdown again in one style\ndocument pdf attachment extract    change   Save the files embedded in a PDF\ndocument pdf attachment list       read     List the files embedded in a PDF\ndocument pdf bookmark edit         change   Replace or add the bookmarks of a PDF from a JSON file\ndocument pdf bookmark list         read     List the bookmarks of a PDF\ndocument pdf check                 read     Check that PDFs follow the specification and their signatures hold\ndocument pdf compress              change   Make a PDF smaller\ndocument pdf convert               change   Convert a PDF to an editable Word or OpenDocument file\ndocument pdf crop                  change   Cut a margin off the pages of a PDF\ndocument pdf decrypt               change   Remove the password from a PDF\ndocument pdf edit                  change   Add a watermark or page numbers, or put pages on sheets\ndocument pdf encrypt               change   Lock a PDF with a password (AES-256)\ndocument pdf form edit             change   Fill the form of a PDF from a JSON file\ndocument pdf form show             read     List the fields of the form of a PDF\ndocument pdf image extract         change   Save the pictures inside a PDF\ndocument pdf image list            read     List the pictures inside a PDF\ndocument pdf merge                 change   Merge PDF files into one\ndocument pdf page delete           change   Write a PDF without the chosen pages\ndocument pdf page extract          change   Write the chosen pages of a PDF, in the order given\ndocument pdf page list             read     List the pages of a PDF with their size and rotation\ndocument pdf page move             change   Move pages of a PDF to another place\ndocument pdf resize                change   Set the pages of a PDF to one paper size, or scale them\ndocument pdf rotate                change   Rotate the pages of a PDF\ndocument pdf show                  read     Show pages, size, details and encryption of PDFs\ndocument pdf split                 change   Split a PDF into smaller files\ndocument pdf strip                 change   Remove metadata, annotations, scripts and empty pages from a PDF\ndocument sheet convert             change   Convert an Excel or OpenDocument spreadsheet to PDF or the other\ndocument slide convert             change   Convert a PowerPoint or OpenDocument presentation to PDF or the other\ndocument word convert              change   Convert a Word, OpenDocument or RTF document to PDF or another of them\nengine install                     confirm  Download and check an engine such as ffmpeg, after asking once\nengine list                        read     List the engines Toolips can install and where each is found\nengine test                        read     Run the engine that commands use and print its version\nengine uninstall                   change   Remove an engine that Toolips installed\nfile check                         read     Compare files with a list of checksums\nfile compare                       read     Compare two files byte by byte\nfile decrypt                       change   Decrypt an age file with a key or passphrase\nfile encrypt                       change   Encrypt a file to post-quantum keys or a passphrase (age)\nfile hash                          read     Print the checksum of files\nfile list                          read     List a folder, or find files with the same content\nfile move                          change   Move or rename a file or folder, never onto an existing one\nfile show                          read     Show what files hold by their first bytes, with size, mode and time\nimage barcode create               change   Make a Code 128 or EAN-13 barcode picture\nimage chart create                 change   Draw a bar, line or pie chart from CSV as SVG or PNG\nimage color convert                read     Write a colour as hex, RGB, HSL and CMYK\nimage color extract                read     List the main colours of a picture\nimage compare                      read     Compare two pictures pixel by pixel\nimage compress                     change   Make images smaller\nimage convert                      change   Save images as jpg, png or gif\nimage crop                         change   Cut images down to a rectangle\nimage edit                         change   Add a text watermark or make images gray\nimage icon create                  change   Make an ICO icon file from a picture\nimage merge                        change   Put images into one PDF\nimage qr create                    change   Make a QR code picture for a text or URL\nimage qr read                      read     Read the text of a clean QR code picture\nimage resize                       change   Change the size of images\nimage rotate                       change   Turn images 90, 180 or 270 degrees\nimage strip                        change   Remove EXIF, GPS and other details from JPG and PNG images\nlist                               read     List the commands\nnetwork dns check                  read     Check the name servers, zone transfer and DNSSEC of a domain\nnetwork dns show                   read     Show the DNS records of a domain\nnetwork domain check               read     Say whether a domain name is still free, from DNS\nnetwork domain list                read     List the certificates logged for a domain\nnetwork email check                read     Check the MX, SPF and DMARC setup of a domain\nnetwork email read                 read     Read the header of a message or a DMARC report\nnetwork email test                 read     Test a mail server: greeting, STARTTLS, certificate, relay\nnetwork http show                  read     Show the status, redirects and headers of a URL\nnetwork ip list                    confirm  List the devices on a local network\nnetwork port list                  confirm  List the open TCP ports of one host\nnetwork route show                 read     Show the route to a host, hop by hop\nnetwork tls check                  read     Check the TLS certificate of a host\nnumber convert                     read     Write a number in other bases and as a Roman numeral\nnumber unit convert                read     Convert a quantity to other units\nschema                             read     Print every command with its flags and tier, as JSON\nsecurity certificate check         read     Check the dates, chain, host and key of a certificate file\nsecurity certificate convert       change   Convert a certificate between PEM, DER and PKCS#12\nsecurity certificate show          read     Show the certificates of a PEM, DER or PKCS#12 file\nsecurity jwt show                  read     Show the header and claims of a JWT\nsecurity password check            read     Score how strong a password is, or check it against a hash\nsecurity password hash             read     Hash a password with Argon2id or bcrypt\nsecurity secret create             read     Make random secrets for API keys and tokens\nsecurity uuid create               read     Make random UUIDs (version 4 or 7)\nsnippet create                     change   Save a chain of Toolips commands under a name\nsnippet edit                       change   Change the steps or description of a saved snippet\nsnippet exec                       confirm  Run a saved snippet on files, or on each new file of a folder\nsnippet list                       read     List the saved snippets\nsnippet remove                     change   Remove a saved snippet\nsnippet rename                     change   Give a saved snippet a new name\nsnippet show                       read     Show the steps, tier and file of a saved snippet\nstatus                             read     List the long runs of engine commands and their state\ntext create                        read     Make lorem ipsum text or ULIDs\ntext decode                        change   Decode base64, base32, hex, URL or HTML text\ntext edit                          change   Replace, tidy, sort or deduplicate the lines of a text\ntext encode                        change   Encode text or a file as base64, base32, hex, URL or HTML\ntext hash                          read     Print the checksum or HMAC of a text\ntext query                         read     Find what a regular expression matches in a text\ntext split                         change   Cut a long text into parts by lines, size or headings\ntime compare                       read     Show the difference between two times\ntime convert                       read     Write a time in another zone or form\ntime cron show                     read     Say when a cron schedule runs, and list its next runs\ntime show                          read     Show a time in several zones, with its Unix time\nversion                            read     Print the toolips version\nvideo compress                     change   Make a video smaller as H.264 in MP4, MKV or MOV\nvideo convert                      change   Convert a video to MP4, MKV, WebM, MOV, AVI or GIF\nvideo extract                      change   Take the sound or one frame out of a video\nvideo show                         read     Show the format, length and streams of a video or audio file\nvideo subtitle convert             change   Convert subtitles between SRT and WebVTT\nvideo subtitle edit                change   Shift or stretch the times of subtitles\nvideo trim                         change   Keep the part of a video between two times\nweb page check                     read     Check the title, headings, images and headers of a web page\nweb page extract                   read     List the links, images, headings and meta data of a web page\nweb page read                      read     Read a web page as Markdown\nweb site list                      read     List the pages of a site from its sitemap or links"
     },
     "version": {
       "command": "toolips version",
-      "output": "toolips v1.4.0 (<Go version and system of the build>)"
+      "output": "toolips v1.5.0 (<Go version and system of the build>)"
     },
     "engine list": {
       "command": "toolips engine list",

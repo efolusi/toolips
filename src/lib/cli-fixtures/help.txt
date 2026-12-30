@@ -45,6 +45,7 @@ Flags:
   -h, --help            help for toolips
   -o, --output string   output format: text, json or auto (default "auto")
       --pretty          pretty-print JSON
+  -v, --version         version for toolips
   -y, --yes             a person said yes; an agent never adds it on its own
 
 Start: toolips list
