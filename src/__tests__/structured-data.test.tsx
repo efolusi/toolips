@@ -12,7 +12,7 @@ import { PAGES, renderPage } from "./site-pages";
 
 // What search engines and AI assistants read beside the words: one JSON-LD block per page in the shape every Efolusi
 // site shares, and /llms.txt. The expected values come from the shared shape (the company's fixed @id, the holder
-// rule: the command line is made and published by the person who holds it) and the release v1.4.0, not from the code.
+// rule: the command line is made and published by the person who holds it) and the release v1.5.0, not from the code.
 
 const BASE = "https://toolips.efolusi.com";
 const HOLDER = { "@id": "https://efolusi.com/#holder" };
@@ -39,7 +39,7 @@ describe.each(LOCALES)("the structured data in %s", (lang) => {
       inLanguage: lang,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "macOS, Linux, Windows",
-      softwareVersion: "1.4.0",
+      softwareVersion: "1.5.0",
       license: "https://github.com/sgnd/toolips/blob/main/LICENSE",
       sameAs: "https://github.com/sgnd/toolips",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
