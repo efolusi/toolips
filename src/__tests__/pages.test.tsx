@@ -1,8 +1,9 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { INSTALL_LINE, SCOOP_LINES } from "~/lib/cli";
-import { AVAILABLE_TOOLS } from "~/lib/facts";
+import { HAND_LINES, INSTALL_LINE, SCOOP_LINES, TLS_RUN_DATE } from "~/lib/cli";
+import { GUIDES } from "~/lib/docs/guides";
+import { AVAILABLE_TOOLS, say } from "~/lib/facts";
 import { dictionaries, LOCALES, type Locale } from "~/lib/i18n";
 import { pagePaths } from "~/lib/page-paths.mjs";
 
@@ -95,6 +96,34 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
     const home = readable(await page("/", lang));
     for (const item of dictionaries[lang].home.faq) expect(home).toContain(item.q);
     expect((await page("/", lang)).match(/data-slot="accordion-content"/g)).toHaveLength(dictionaries[lang].home.faq.length);
+  });
+
+  it("the home page names the day of the TLS run beside it, so its count of days stays true", async () => {
+    const home = readable(await page("/", lang));
+    expect(home).toContain(say(lang, dictionaries[lang].home.tlsHost));
+    expect(home).toContain(TLS_RUN_DATE);
+  });
+
+  it("the catalog says what Experimental means where it shows the badge", async () => {
+    for (const path of ["/", "/tools"]) expect(readable(await page(path, lang)), path).toContain(say(lang, dictionaries[lang].catalog.experimentalNote));
+  });
+
+  it("the questions' line names the docs, where its button leads", () => {
+    expect(dictionaries[lang].home.faqMore).not.toMatch(/README/);
+    expect(dictionaries[lang].home.faqMore).toMatch(/^(The docs|Dokumentasi) /);
+  });
+
+  it("the skill install is the person's to run, in their own terminal, and NEEDS_PERSON says so where it first shows", () => {
+    const home = dictionaries[lang].home;
+    expect(home.thread.confirmBody).toMatch(/NEEDS_PERSON[^.]*: (this step is for a person|langkah ini untuk orang)/);
+    expect(home.faq.find((item) => item.a.includes("toolips agent skill install"))!.a).toMatch(/own terminal|terminal Anda sendiri/);
+    const install = GUIDES["agent-skill"][lang].sections.find((x) => x.id === "install")!;
+    expect(install.blocks.some((b) => "p" in b && b.p.includes("`NEEDS_PERSON`") && /own terminal|terminal Anda/.test(b.p))).toBe(true);
+  });
+
+  it("the download page shows how to install by hand, the check first", async () => {
+    const download = readable(await page("/download", lang));
+    for (const line of HAND_LINES) expect(download).toContain(line);
   });
 
   it("the copy field and the counters render their final value without a script", async () => {

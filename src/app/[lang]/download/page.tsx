@@ -1,4 +1,4 @@
-// The download page: the install line, Scoop on Windows, the six archives, three ways to check a download, and how
+// The download page: the install line, Scoop on Windows, the six archives with the steps to install one by hand, three ways to check a download, and how
 // to remove toolips.
 
 import { CopyField } from "@efolusi/meridian/code/CopyField.js";
@@ -13,7 +13,7 @@ import { Art } from "~/components/Art";
 import { Page } from "~/components/Page";
 import { Run } from "~/components/Run";
 import { rich } from "~/components/Text";
-import { ARCHIVES, CHECKED_RELEASE, DOWNLOAD_URL, INSTALL_LINE, README_LINES, RELEASE_URL, RUNS, SCOOP_LINES, UNINSTALL_LINES, type RunLine } from "~/lib/cli";
+import { ARCHIVES, CHECKED_RELEASE, DOWNLOAD_URL, HAND_LINES, INSTALL_LINE, README_LINES, RELEASE_URL, RUNS, SCOOP_LINES, UNINSTALL_LINES, type RunLine } from "~/lib/cli";
 import { say } from "~/lib/facts";
 import { dictionaries } from "~/lib/i18n";
 import { pageMetadata } from "~/lib/metadata";
@@ -98,7 +98,14 @@ export default async function DownloadPage(props: LangParams) {
             checksums.txt.sig
           </a>
         </p>
-        <p className="t-small">{t.lineNote}</p>
+        <div className="hand">
+          <div>
+            <h3 className="t-h3">{t.handH}</h3>
+            <p>{rich(lang, t.handLead)}</p>
+            <p className="t-small">{rich(lang, t.handPath)}</p>
+          </div>
+          <Run lines={commands(HAND_LINES)} host="Terminal" />
+        </div>
       </Section>
 
       <Section tone="band">

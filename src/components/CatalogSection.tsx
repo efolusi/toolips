@@ -2,6 +2,7 @@
 
 import { Catalog } from "~/components/Catalog";
 import { EXPERIMENTAL } from "~/lib/cli";
+import { say } from "~/lib/facts";
 import { dictionaries, type Locale } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
 
@@ -27,6 +28,7 @@ export function CatalogSection({ id, lang }: { id: string; lang: Locale }) {
         more: c.more,
         shown: c.shown,
         experimental: c.experimental,
+        experimentalNote: say(lang, c.experimentalNote),
       }}
     />
   );
