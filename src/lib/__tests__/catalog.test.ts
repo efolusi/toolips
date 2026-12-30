@@ -20,6 +20,18 @@ describe("the catalog", () => {
     expect(COMMANDS).toHaveLength(156);
   });
 
+  it("says on each card which engine its tools need first, and the command that fetches it", () => {
+    let named = 0;
+    for (const kind of KINDS) {
+      const engines = new Set(kind.tools.flatMap((tool) => COMMANDS.filter((c) => c.path === tool.cmd && c.needs).map((c) => c.needs!)));
+      for (const engine of engines) {
+        for (const lang of ["en", "id"] as const) expect(kind.line[lang], `${kind.id} ${lang}`).toContain(`toolips engine install ${engine}`);
+        named++;
+      }
+    }
+    expect(named).toBe(2);
+  });
+
   it("names every tool and kind in both languages, with ids that appear once", () => {
     const ids = KINDS.flatMap((kind) => kind.tools.map((tool) => tool.id));
     expect(new Set(ids).size).toBe(ids.length);

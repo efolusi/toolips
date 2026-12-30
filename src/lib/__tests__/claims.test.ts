@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { SiteFooter } from "../../components/SiteFooter";
 import { CONTACT_EMAIL, ISSUES_URL } from "../addresses";
 import { GUIDES } from "../docs/guides";
-import { ARCHIVES, BUILT_INS, COMMAND_TYPES, COMMANDS, EXIT_ERROR_CODES, EXPERIMENTAL, INSTALL_LINE, UNINSTALL_LINES } from "../cli";
+import { ARCHIVES, BUILT_INS, COMMAND_TYPES, COMMANDS, EXIT_ERROR_CODES, EXPERIMENTAL, HAND_LINES, INSTALL_LINE, UNINSTALL_LINES } from "../cli";
 import { REFERENCE } from "../docs/docs";
 import { AGENTS, AVAILABLE_TOOLS, COMING, CPUS, EXIT_CODES, list, PLATFORMS, say, SYSTEMS } from "../facts";
 import { dictionaries } from "../i18n";
@@ -69,10 +69,22 @@ describe("the install and uninstall lines", () => {
   it("say where install.sh puts toolips and what its check needs, as install.sh does", () => {
     expect(install).toContain("# Installs to /usr/local/bin when writable, otherwise ~/.local/bin.");
     expect(install).toMatch(/The check needs OpenSSL 3 or perl/);
-    expect(en.download.lineNote).toContain("/usr/local/bin");
-    expect(en.download.lineNote).toContain("~/.local/bin");
-    expect(en.download.lineNote).toContain("OpenSSL 3 or perl");
+    // In the page's lead, beside the install line it is about, not under the archives.
+    expect(en.download.lead).toContain("/usr/local/bin");
+    expect(en.download.lead).toContain("~/.local/bin");
+    expect(en.download.lead).toContain("OpenSSL 3 or perl");
     expect(readme).toMatch(/installs a release only when its `checksums\.txt` is signed/);
+  });
+});
+
+describe("the install by hand", () => {
+  it("checks the archive before Toolips is there to check it, unpacks it, puts it on the PATH and runs it", () => {
+    expect(HAND_LINES[0]).toMatch(/^shasum -a 256 -c checksums\.txt/);
+    expect(HAND_LINES.some((line) => /^tar -xzf toolips_darwin_arm64\.tar\.gz$/.test(line))).toBe(true);
+    expect(HAND_LINES.some((line) => line.startsWith("mv toolips "))).toBe(true);
+    expect(HAND_LINES.at(-1)).toBe("toolips version");
+    expect(HAND_LINES.slice(0, -1).some((line) => line.startsWith("toolips "))).toBe(false);
+    expect(ARCHIVES.flatMap((a) => a.files)).toContain("toolips_darwin_arm64.tar.gz");
   });
 });
 

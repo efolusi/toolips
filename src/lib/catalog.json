@@ -9,8 +9,8 @@
     "id": "Dokumen dan PDF"
    },
    "line": {
-    "en": "Merge, split, lock and rework PDFs page by page.",
-    "id": "Gabungkan, pecah, kunci, dan olah PDF halaman demi halaman."
+    "en": "Merge, split, lock and rework PDFs page by page. Office files to and from PDF need LibreOffice first: toolips engine install libreoffice fetches it.",
+    "id": "Gabungkan, pecah, kunci, dan olah PDF halaman demi halaman. Mengubah file Office ke dan dari PDF perlu LibreOffice lebih dulu: toolips engine install libreoffice mengunduhnya."
    },
    "tools": [
     {
@@ -1397,8 +1397,8 @@
     "id": "Media"
    },
    "line": {
-    "en": "Convert, shrink and trim video and sound, and fix subtitles.",
-    "id": "Konversi, kecilkan, dan potong video dan suara, serta rapikan subtitle."
+    "en": "Convert, shrink and trim video and sound, and fix subtitles. Video and sound need ffmpeg first: toolips engine install ffmpeg fetches it.",
+    "id": "Konversi, kecilkan, dan potong video dan suara, serta rapikan subtitle. Video dan suara perlu ffmpeg lebih dulu: toolips engine install ffmpeg mengunduhnya."
    },
    "tools": [
     {
