@@ -69,8 +69,8 @@ const READ_MENU = `(() => { ${HELPERS}
     rowTops: row ? [...row.children].filter(shown).map((c) => Math.round(c.getBoundingClientRect().top)) : [], page });
 })()`;
 const tipState = (sel) => `(() => { const el = [...document.querySelectorAll("${sel}")].find((e) => e.getBoundingClientRect().width > 0); if (!el) return "null";
-  // A tip shrunk to 1 px and clipped (the theme button keeps its name in it) is hidden from sight.
-  const tip = [...el.querySelectorAll(".ef-header-tools__tip,.ef-theme-toggle__tip")].find((t) => t.getBoundingClientRect().width > 1 && getComputedStyle(t).clipPath === "none" && getComputedStyle(t).visibility === "visible" && parseFloat(getComputedStyle(t).opacity) > 0);
+  // A tip in the visually-hidden form (1 px, clip-path inset(50%); the theme button keeps its name in it) is hidden from sight; any other clip still counts as shown.
+  const tip = [...el.querySelectorAll(".ef-header-tools__tip,.ef-theme-toggle__tip")].find((t) => t.getBoundingClientRect().width > 1 && getComputedStyle(t).clipPath !== "inset(50%)" && getComputedStyle(t).visibility === "visible" && parseFloat(getComputedStyle(t).opacity) > 0);
   return JSON.stringify({ shown: !!tip, text: tip ? tip.textContent : "", focused: document.activeElement === el }); })()`;
 
 const key = async (k, code, vk, modifiers = 0) => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: k, code, windowsVirtualKeyCode: vk, modifiers }); };
