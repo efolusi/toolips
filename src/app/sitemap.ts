@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return SITEMAP_PAGES.flatMap(({ path, updated }) => {
     const languages = {
       ...Object.fromEntries(LOCALES.map((l) => [l, `${base}${localizedPath(l, path)}`])),
-      "x-default": `${base}${path === "/" ? "" : path}`,
+      "x-default": base,
     };
     return LOCALES.map((l) => ({ url: `${base}${localizedPath(l, path)}`, lastModified: updated, alternates: { languages } }));
   });

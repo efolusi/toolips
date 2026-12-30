@@ -31,6 +31,8 @@ describe("the sitemap", () => {
       const languages = entry.alternates?.languages as Record<string, string>;
       expect(Object.keys(languages).sort()).toEqual(["en", "id", "x-default"]);
       expect(languages[entry.url.includes("/id") ? "id" : "en"]).toBe(entry.url);
+      // x-default is the root, the one address that picks a language, on every page.
+      expect(languages["x-default"]).toBe(BASE);
     }
   });
 });

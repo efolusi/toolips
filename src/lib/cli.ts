@@ -12,16 +12,16 @@ import samples from "./cli-fixtures/samples.json";
 import schema from "./cli-fixtures/schema.json";
 
 /** The release whose README, `schema` and `--help` the site was checked against. */
-export const CHECKED_RELEASE = "v1.5.0";
+export const CHECKED_RELEASE = "v1.5.1";
 
 /**
  * The commit of that release in sgnd/toolips. CI checks the released binary by its checksum, and a test keeps this
  * in step with the commit named in ci.yml.
  */
-export const CHECKED_COMMIT = "3ad5c0668efd249eafa148e3d8deaa23366cdc4f";
+export const CHECKED_COMMIT = "865564a6a1beca20129e9a23e54b658c58acee53";
 
 /** The SHA-256 of `toolips_linux_amd64.tar.gz` of that release, from its checksums.txt. CI checks it. */
-export const LINUX_ARCHIVE_SHA256 = "ed33a71dd8db05b6288f3d56f7c2d6dc599da7e70e102f961ffc6fa409067d48";
+export const LINUX_ARCHIVE_SHA256 = "53c7559fa3307d27890e2855958f742a87e4e9692775b9cef5f406d32e8793ed";
 
 /** The licence of the command line (README and LICENSE of the checked release). */
 export const LICENSE_NAME = "AGPL-3.0";
@@ -161,7 +161,7 @@ export const RUNS = {
     ["o", "  },"],
     ["o", '  "meta": {'],
     ["o", '    "contract": 2,'],
-    ["o", '    "version": "v1.5.0"'],
+    ["o", '    "version": "v1.5.1"'],
     ["o", "  }"],
     ["o", "}"],
   ],

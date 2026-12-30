@@ -1,10 +1,9 @@
 /**
  * Locale-prefixed URLs: the pure half.
  *
- * Every public page is reachable three ways: `/privacy`, `/en/privacy` and
- * `/id/privacy`. Each page lives once under src/app/[lang] and is prerendered
- * in both languages; the middleware (src/middleware.ts) serves `/privacy` from
- * the built page of the reader's language without a redirect.
+ * Every public page lives at `/en/privacy` and `/id/privacy`, once under
+ * src/app/[lang] and prerendered in both languages; the middleware
+ * (src/middleware.ts) answers the old address `/privacy` with 308 to `/en/privacy`.
  *
  * Nothing here touches next/headers, so middleware (edge), server components,
  * client components and unit tests can all import it.
@@ -48,8 +47,8 @@ export function localizedPath(locale: Locale, path: string): string {
 /**
  * Canonical and hreflang for a page rendered in `locale` at `path` (the
  * unprefixed route). The canonical is always the prefixed URL of the language
- * actually rendered; the unprefixed URL is x-default, because it is the one that
- * picks a language for the reader.
+ * actually rendered; x-default is `/` on every page, because only the root picks a
+ * language for the reader.
  */
 export function localeAlternates(locale: Locale, path: string) {
   return {
@@ -57,7 +56,7 @@ export function localeAlternates(locale: Locale, path: string) {
     languages: {
       en: localizedPath("en", path),
       id: localizedPath("id", path),
-      "x-default": path,
+      "x-default": "/",
     },
   };
 }

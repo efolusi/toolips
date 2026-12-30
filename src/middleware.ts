@@ -4,15 +4,17 @@
 // nothing; it only decides which built page answers:
 //
 // - `/` sends a reader to /en or /id (307, kept by no cache): Meridian's one language rule (@efolusi/meridian/lang): the
-//   stored choice first, then the browser's Accept-Language, then the country, then English.
-// - `/en/...` and `/id/...` are an explicit choice: that page, or the 404 of that language. The choice is stored, so
-//   it outlives the next visit to `/`.
-// - Any other path (`/privacy`, `/tools`) is the page in the reader's language (the same rule), served
-//   from that language's built page without a redirect; a path no page has gets that language's 404.
+//   stored choice first, then the browser's Accept-Language, then the country, then English. Only `/` reads the
+//   choice.
+// - `/en/...` and `/id/...` are fixed: that page, or the 404 of that language, the same for every reader. Their answer
+//   never sets a cookie; the page's own script stores the language it shows (RememberLanguage), so it outlives the
+//   next visit to `/`.
+// - Any other path is an old English address (`/pricing`): a page answers 308 to the same page under /en, and a path no
+//   page has gets the English 404.
 //
 // The CSP of a page names its inline scripts by hash (src/lib/script-hashes.js), so the built HTML is served as it is.
 
-import { chooseLanguage, guessRedirectHeaders, languageCookie } from "@efolusi/meridian/lang";
+import { chooseLanguage } from "@efolusi/meridian/lang";
 import { NextResponse, type NextRequest } from "next/server";
 import { buildCsp, generateNonce } from "./lib/csp";
 import { DEFAULT_LOCALE, LANG_COOKIE, LOCALES, type Locale } from "./lib/locales";
@@ -26,9 +28,8 @@ const isProduction = process.env.NODE_ENV === "production";
     The sitemap, robots.txt and the manifest leave with the same rule from the static assets. */
 const PAGE_CACHE_CONTROL = "public, max-age=0, must-revalidate";
 
-/** An answer that differs per reader: one that sets the language cookie, and a page at an address without a language,
-    which the reader's cookie or country picks. No cache keeps it. */
-const READER_CACHE_CONTROL = "private, no-store";
+/** The answer of `/`, which differs per reader: no cache keeps it, and it names every request header the guess read. */
+const GUESS_HEADERS = { "Cache-Control": "private, no-store", Vary: "Cookie, Accept-Language, CF-IPCountry" } as const;
 
 /** The paths that are not pages: the files in public/ and the routes of src/app outside [lang]. */
 const OWN_ROUTES = new Set(["/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/.well-known/agent-skills/index.json", "/.well-known/agent-skills/toolips/SKILL.md", "/healthz", "/og/en.png", "/og/id.png", "/icon.svg", "/apple-icon.png", "/favicon.ico", "/manifest.webmanifest"]);
@@ -55,10 +56,11 @@ export function guessLocale(req: NextRequest): Locale {
   return chooseLanguage(req, { languages: [...LOCALES], fallback: DEFAULT_LOCALE, cookie: LANG_COOKIE }).lang as Locale;
 }
 
-/** A response that depends on the guess: no cache keeps it, and it varies by the cookie and the browser language. */
-function markGuessed(res: NextResponse): NextResponse {
-  for (const [name, value] of Object.entries(guessRedirectHeaders())) res.headers.set(name, value);
-  return res;
+/** A redirect built from the public host headers, so a proxy in front never leaks its own address into Location. */
+function redirectTo(req: NextRequest, path: string, status: 307 | 308): NextResponse {
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  const proto = req.headers.get("x-forwarded-proto") ?? "https";
+  return NextResponse.redirect(new URL(`${path}${req.nextUrl.search}`, host ? `${proto}://${host}` : req.nextUrl.origin), status);
 }
 
 /** The policy of the page that renders at `path` (after any rewrite), and its nonce: none for a prerendered page. */
@@ -95,12 +97,10 @@ export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (pathname === "/") {
-    // 307: the destination depends on who is asking and must not be cached as a fact about this URL. The target is
-    // built from the public host headers, so a proxy in front never leaks its own address into Location.
-    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-    const proto = req.headers.get("x-forwarded-proto") ?? "https";
-    const target = new URL(`/${guessLocale(req)}${req.nextUrl.search}`, host ? `${proto}://${host}` : req.nextUrl.origin);
-    return markGuessed(NextResponse.redirect(target, 307));
+    // 307: the destination depends on who is asking and must not be cached as a fact about this URL.
+    const res = redirectTo(req, `/${guessLocale(req)}`, 307);
+    for (const [name, value] of Object.entries(GUESS_HEADERS)) res.headers.set(name, value);
+    return res;
   }
 
   // Files and the routes outside [lang] are not pages.
@@ -113,20 +113,11 @@ export function middleware(req: NextRequest) {
   if (prefixed) {
     const locale = prefixed[1] as Locale;
     const path = prefixed[2] ?? "";
-    const res = isPage(path) ? servePage(req, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404);
-    // Remember the language being read, including a switch by the header link. Written only on a change, so the
-    // Set-Cookie stays off every repeat view; a response that sets a cookie is never kept by a shared cache.
-    if (req.cookies.get(LANG_COOKIE)?.value !== locale) {
-      res.headers.append("Set-Cookie", languageCookie(locale, { cookie: LANG_COOKIE }));
-      res.headers.set("Cache-Control", READER_CACHE_CONTROL);
-    }
-    return res;
+    return isPage(path) ? servePage(req, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404);
   }
 
-  // The page of the reader's language under an address without one: the same address answers each reader in their own
-  // language, so no cache may keep it.
-  const locale = guessLocale(req);
-  return markGuessed(isPage(pathname) ? rewriteTo(req, locale, pathname) : rewriteTo(req, locale, NOT_FOUND_PAGE, 404));
+  // An old address from before the language prefixes was the English page: it moved there for good.
+  return isPage(pathname) ? redirectTo(req, `/${DEFAULT_LOCALE}${pathname}`, 308) : rewriteTo(req, DEFAULT_LOCALE, NOT_FOUND_PAGE, 404);
 }
 
 export const config = {

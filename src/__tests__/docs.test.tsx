@@ -23,7 +23,7 @@ import { buildReference, commandLine, envelopeData, examplePath, EXAMPLES, GO_BU
 import { pageMeta, readable, renderPage } from "./site-pages";
 
 // The docs: a page per command made from the command line at a tag, the error codes from the same tag, and guides
-// written by hand in both languages. Expected values come from the release the site names (v1.5.0) as the site already checks it
+// written by hand in both languages. Expected values come from the release the site names (v1.5.1) as the site already checks it
 // (src/lib/cli-fixtures, src/lib/cli.ts), not from the docs code.
 
 const BASE = "https://toolips.efolusi.com";
@@ -55,6 +55,22 @@ describe("the reference", () => {
   it("holds the error codes of each exit code as the README of that release lists them", () => {
     // Same codes per exit; the page keeps the order the command line defines them in.
     expect(EXIT_CODES.map((exit) => codesOfExit(exit).sort())).toEqual(EXIT_ERROR_CODES.map((codes) => [...codes].sort()));
+  });
+
+  it("explains a code on the error codes page where the README says more than its exit, in its words", async () => {
+    const readme = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/readme.md", import.meta.url)), "utf8").replace(/\s+/g, " ");
+    const codes = REFERENCE.codes.map((c) => c.code);
+    for (const lang of LOCALES) {
+      const notes = dictionaries[lang].docsPages.errors.notes;
+      expect(Object.keys(notes).sort()).toEqual(Object.keys(dictionaries.en.docsPages.errors.notes).sort());
+      const text = readable(await page("error-codes", lang)).replace(/\s+/g, "");
+      for (const [code, note] of Object.entries(notes)) {
+        expect(codes, code).toContain(code);
+        expect(text, code).toContain(`${code}:${note}`.replace(/[`\s]/g, ""));
+      }
+    }
+    // The English notes of the four codes the README's table explains are its own words.
+    for (const code of ["ENGINE_MISSING", "HOST_TIMEOUT", "QUERY_TIMEOUT", "RUN_WAIT_TIMEOUT"]) expect(readme, code).toContain(`\`${code}\` (${dictionaries.en.docsPages.errors.notes[code]})`);
   });
 
   it("has an Indonesian text for every command and flag text, and none for a text the release does not print", () => {
@@ -324,7 +340,7 @@ describe.each(LOCALES)("each docs page as built (%s)", (lang) => {
   it("names its canonical address and both languages", async () => {
     const meta = await pageMeta("/docs/install", lang);
     expect(meta.alternates?.canonical).toBe(`/${lang}/docs/install`);
-    expect(meta.alternates?.languages).toEqual({ en: "/en/docs/install", id: "/id/docs/install", "x-default": "/docs/install" });
+    expect(meta.alternates?.languages).toEqual({ en: "/en/docs/install", id: "/id/docs/install", "x-default": "/" });
   });
 
   it("says no private word: no row number of a work list, no note path, no local path but the one the skill run shows", async () => {
@@ -387,14 +403,15 @@ describe("code in the docs", () => {
   });
 
   /**
-   * The list the released README gives under "Stability" for the release the site names: "Experimental in vX.Y.Z:
+   * The list the released README gives under "Stability" for the minor release the site names: "Experimental in vX.Y.0:
    * `data json show`, `query` and ...". A short item shares the leading words of the item before it: the longest
    * of them that makes a real command or flag of the release (`query` after `data json show` is `data json query`,
    * `image list` after `document pdf strip` is `document pdf image list`). A lone group name names no command.
    */
   const readmeExperimental = () => {
     const readme = readFileSync(fileURLToPath(new URL("../lib/cli-fixtures/readme.md", import.meta.url)), "utf8").replace(/\s+/g, " ");
-    const start = readme.indexOf(`Experimental in ${CHECKED_RELEASE}:`);
+    // A patch release keeps the list of its minor release: v1.5.1 names "Experimental in v1.5.0".
+    const start = readme.indexOf(`Experimental in ${CHECKED_RELEASE.replace(/\.\d+$/, ".0")}:`);
     expect(start).toBeGreaterThan(-1);
     const sentence = readme.slice(start, readme.indexOf(". ", start));
     const real = new Set(REFERENCE.commands.flatMap((c) => [c.path, ...c.flags.map((f) => `${c.path} --${f.name}`)]));

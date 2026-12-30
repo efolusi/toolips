@@ -1,3 +1,4 @@
+import { languageCookie } from "@efolusi/meridian/lang";
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -50,12 +51,19 @@ describe("the landing route `/`", () => {
     expect(to({ cookie: "lang=fr" })).toMatch(/\/en$/);
   });
 
-  it("is kept by no cache and varies by the cookie and the browser language", () => {
+  it("is kept by no cache and varies by every request header the guess read: the cookie, the browser language and the country", () => {
     const res = get("/", { "accept-language": "en-US", "cf-ipcountry": "ID" });
     expect(res.status).toBe(307);
     expect(res.headers.get("cache-control")).toBe("private, no-store");
-    expect(res.headers.get("vary")).toBe("Cookie, Accept-Language");
+    expect(res.headers.get("vary")).toBe("Cookie, Accept-Language, CF-IPCountry");
     expect(res.headers.get("set-cookie")).toBeNull();
+  });
+
+  it("sends a reader from Indonesia who opened /en back to /en: the page stored the cookie, the root reads it", () => {
+    // The /en answer itself stores nothing; the page's script writes the cookie of Meridian's rule.
+    expect(get("/en/tools", { "cf-ipcountry": "ID" }).headers.get("set-cookie")).toBeNull();
+    const stored = languageCookie("en", { cookie: "lang" }).split(";")[0]!;
+    expect(get("/", { cookie: stored, "cf-ipcountry": "ID", "accept-language": "id-ID" }).headers.get("location")).toBe("https://toolips.efolusi.com/en");
   });
 });
 
@@ -76,11 +84,13 @@ describe("a page under a language", () => {
     expect(res.headers.get("x-middleware-request-content-security-policy")).toBe(csp(res));
   });
 
-  it("remembers the language being read, only when it changed, and then keeps no shared copy", () => {
-    const first = get("/id/tools");
-    expect(first.headers.get("set-cookie")).toMatch(/^lang=id; Path=\/; Max-Age=31536000; SameSite=Lax/);
-    expect(first.headers.get("cache-control")).toBe("private, no-store");
-    expect(get("/id/tools", { cookie: "lang=id" }).headers.get("set-cookie")).toBeNull();
+  it("is the same for every reader: no Set-Cookie and the shared cache rule, whatever the cookie, browser or country", () => {
+    for (const path of ["/en", "/id", "/en/tools", "/id/tools", "/id/nope"])
+      for (const headers of [{} as Record<string, string>, { cookie: "lang=en" }, { cookie: "lang=id" }, { "cf-ipcountry": "ID", "accept-language": "id-ID" }]) {
+        const res = get(path, headers);
+        expect(res.headers.get("set-cookie"), `${path} ${JSON.stringify(headers)}`).toBeNull();
+      }
+    expect(get("/id/tools").headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
   });
 
   it("that does not exist gets the 404 of that language, with status 404 and that page's policy", () => {
@@ -94,28 +104,22 @@ describe("a page under a language", () => {
   });
 });
 
-describe("a path without a language", () => {
-  it("is the page in the reader's language, from that language's build, under the address typed", () => {
-    expect(rewrite(get("/tools", { cookie: "lang=id" }))).toBe("https://toolips.efolusi.com/id/tools");
-    expect(rewrite(get("/privacy", { "cf-ipcountry": "US" }))).toBe("https://toolips.efolusi.com/en/privacy");
-    expect(scriptSrc(csp(get("/tools", { cookie: "lang=en" })))).toContain(TOOLS[0]);
+describe("an old address without a language", () => {
+  it("that has a page moves for good to the English page (308), whatever the reader's cookie, browser or country", () => {
+    for (const headers of [{} as Record<string, string>, { cookie: "lang=id" }, { "cf-ipcountry": "ID", "accept-language": "id-ID" }]) {
+      const res = get("/pricing", headers);
+      expect(res.status).toBe(308);
+      expect(res.headers.get("location")).toBe("https://toolips.efolusi.com/en/pricing");
+      expect(res.headers.get("set-cookie")).toBeNull();
+    }
+    expect(get("/docs/install?x=1").headers.get("location")).toBe("https://toolips.efolusi.com/en/docs/install?x=1");
   });
 
-  it("that no page has gets the 404 of the reader's language", () => {
+  it("that no page has gets the English 404", () => {
     const res = get("/nope.php", { cookie: "lang=id" });
-    expect(rewrite(res)).toBe("https://toolips.efolusi.com/id/not-found");
+    expect(rewrite(res)).toBe("https://toolips.efolusi.com/en/not-found");
     expect(res.status).toBe(404);
-  });
-
-  it("never writes the language cookie", () => {
-    expect(get("/tools").headers.get("set-cookie")).toBeNull();
-  });
-
-  it("is kept by no cache: the same address answers each reader in their own language", () => {
-    expect(get("/tools", { cookie: "lang=id" }).headers.get("cache-control")).toBe("private, no-store");
-    expect(get("/tools", { cookie: "lang=en" }).headers.get("cache-control")).toBe("private, no-store");
-    expect(get("/nope.php", { cookie: "lang=en" }).headers.get("cache-control")).toBe("private, no-store");
-    expect(get("/tools", { cookie: "lang=id" }).headers.get("vary")).toBe("Cookie, Accept-Language");
+    expect(res.headers.get("set-cookie")).toBeNull();
   });
 });
 

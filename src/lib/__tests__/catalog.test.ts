@@ -15,7 +15,7 @@ describe("the catalog", () => {
     expect(TOOL_COMMANDS.map((c) => c.path).sort()).toEqual(want);
   });
 
-  it("is 137 tools of 156 commands in v1.5.0, the count every page shows", () => {
+  it("is 137 tools of 156 commands in v1.5.1, the count every page shows", () => {
     expect(AVAILABLE_TOOLS).toHaveLength(137);
     expect(COMMANDS).toHaveLength(156);
   });

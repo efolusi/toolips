@@ -98,7 +98,7 @@ describe("the metadata of each page", () => {
       const route = LEGAL_ROUTES[kind];
       expect(legalMetadata(kind, lang).alternates).toEqual({
         canonical: `/${lang}${route}`,
-        languages: { en: `/en${route}`, id: `/id${route}`, "x-default": route },
+        languages: { en: `/en${route}`, id: `/id${route}`, "x-default": "/" },
       });
     }
   });

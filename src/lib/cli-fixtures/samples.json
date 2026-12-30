@@ -32,7 +32,7 @@
   "stripJson": {
     "command": "toolips image strip photo.jpg --to clean.jpg -o json --pretty",
     "exit": 8,
-    "output": "{\n  \"ok\": false,\n  \"command\": \"image.strip\",\n  \"error\": {\n    \"code\": \"OUTPUT_EXISTS\",\n    \"message\": \"clean.jpg already exists\",\n    \"hint\": \"to replace it, run `toolips image strip photo.jpg --to clean.jpg -o json --pretty --overwrite`\"\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v1.5.0\"\n  }\n}"
+    "output": "{\n  \"ok\": false,\n  \"command\": \"image.strip\",\n  \"error\": {\n    \"code\": \"OUTPUT_EXISTS\",\n    \"message\": \"clean.jpg already exists\",\n    \"hint\": \"to replace it, run `toolips image strip photo.jpg --to clean.jpg -o json --pretty --overwrite`\"\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v1.5.1\"\n  }\n}"
   },
   "skill": {
     "command": "toolips agent skill install --dry-run",
@@ -52,7 +52,7 @@
   "pagesJson": {
     "command": "toolips document pdf page list out.pdf -o json --pretty",
     "exit": 0,
-    "output": "{\n  \"ok\": true,\n  \"command\": \"document.pdf.page.list\",\n  \"data\": {\n    \"document\": [\n      \"out.pdf\"\n    ],\n    \"page_count\": 2,\n    \"pages\": [\n      {\n        \"number\": 1,\n        \"width_points\": 232,\n        \"height_points\": 232,\n        \"rotation_degrees\": 0\n      },\n      {\n        \"number\": 2,\n        \"width_points\": 232,\n        \"height_points\": 232,\n        \"rotation_degrees\": 0\n      }\n    ]\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v1.5.0\"\n  }\n}"
+    "output": "{\n  \"ok\": true,\n  \"command\": \"document.pdf.page.list\",\n  \"data\": {\n    \"document\": [\n      \"out.pdf\"\n    ],\n    \"page_count\": 2,\n    \"pages\": [\n      {\n        \"number\": 1,\n        \"width_points\": 232,\n        \"height_points\": 232,\n        \"rotation_degrees\": 0\n      },\n      {\n        \"number\": 2,\n        \"width_points\": 232,\n        \"height_points\": 232,\n        \"rotation_degrees\": 0\n      }\n    ]\n  },\n  \"meta\": {\n    \"contract\": 2,\n    \"version\": \"v1.5.1\"\n  }\n}"
   },
   "list": {
     "command": "toolips list",
