@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { RELEASES_URL } from "../addresses";
@@ -11,13 +12,13 @@ const LATEST_RELEASE_URL = `${RELEASES_URL}/latest`;
 // installed binary does not have. This check reads which release is the latest one and fails when
 // it is not the one the page was checked against.
 //
-// It needs the network, so it runs in the workflow named CI only (the same name the guard in
-// cli-commands.test.ts is tied to). A local `pnpm test` and the Deploy workflow skip it: a
-// deploy must not depend on a release made elsewhere, and a person without a network is not
-// stopped. A release of the command line is made in another repository and starts no run here,
-// so the check speaks at the next push or pull request of this repository.
+// It needs the network, so it runs in two workflows only: CI (the same name the guard in
+// cli-commands.test.ts is tied to) and Release drift. A local `pnpm test` and the Deploy workflow
+// skip it: a deploy must not depend on a release made elsewhere, and a person without a network is
+// not stopped. A release of the command line is made in another repository and starts no run here,
+// so Release drift asks once a day.
 
-const CI_WORKFLOW_NAME = "CI";
+const CHECKING_WORKFLOWS = ["CI", "Release drift"];
 
 type Version = [number, number, number];
 
@@ -68,7 +69,15 @@ describe("releaseDrift", () => {
   });
 });
 
-describe.skipIf(process.env.GITHUB_WORKFLOW !== CI_WORKFLOW_NAME)("the release the page was checked against, in CI", () => {
+describe("the workflows that ask for the latest release", () => {
+  it("are named as this file expects, so that neither skips the check", () => {
+    const name = (file: string) =>
+      /^name:\s*(.+)$/m.exec(readFileSync(new URL(`../../../.github/workflows/${file}`, import.meta.url), "utf8"))?.[1]?.trim();
+    expect([name("ci.yml"), name("release-drift.yml")]).toEqual(CHECKING_WORKFLOWS);
+  });
+});
+
+describe.skipIf(!CHECKING_WORKFLOWS.includes(process.env.GITHUB_WORKFLOW ?? ""))("the release the page was checked against, in GitHub Actions", () => {
   it("is the latest release of sgnd/toolips", async () => {
     // /releases/latest answers with a redirect to /releases/tag/<tag>: no token, no API quota.
     const response = await fetch(LATEST_RELEASE_URL, { redirect: "manual", signal: AbortSignal.timeout(20_000) });
