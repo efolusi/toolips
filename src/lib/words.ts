@@ -38,6 +38,8 @@ export const WORDS = {
     readDocs: w("Read the docs", "Baca dokumentasi"),
     copyLabel: w("Copy the install line", "Salin baris pemasangan"),
     soon: w("Coming soon", "Segera hadir"),
+    /** Beside the first program output on an Indonesian page: the CLI prints English and has no language setting. */
+    outputEnglish: w<string | null>(null, "Toolips menampilkan keluarannya dalam bahasa Inggris."),
     person: w("You", "Anda"),
     agent: w("Your AI agent", "Agen AI Anda"),
   },

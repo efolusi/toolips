@@ -149,6 +149,7 @@ export default async function HomePage(props: LangParams) {
                 </div>
               </Stage>
             </InView>
+            {d.chrome.outputEnglish ? <p className="t-small">{d.chrome.outputEnglish}</p> : null}
           </div>
           <div className="split-narrow">
             <SectionHead title={t.localH} lede={rich(lang, t.localLead)} />

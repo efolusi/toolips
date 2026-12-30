@@ -13,6 +13,7 @@
 import samples from "../cli-fixtures/samples.json";
 import { TLS_RUN_DATE, UNINSTALL_LINES } from "../cli";
 import type { Locale } from "../i18n";
+import { WORDS } from "../words";
 import type { GUIDE_SLUGS } from "./slugs.mjs";
 
 export type Block = { p: string } | { cmd: string } | { out: string } | { list: readonly string[] };
@@ -222,6 +223,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           blocks: [
             { cmd: "toolips list" },
             { out: LIST_OUT },
+            { p: WORDS.chrome.outputEnglish.id! },
             { p: "Setiap baris adalah satu kelompok perintah, dengan isinya di dalam kurung. Tambahkan `--help` pada perintah mana pun untuk melihat lebih banyak. `completion` membuat shell Anda melengkapi perintah Toolips saat Anda menekan Tab: [halaman pemasangan](install) menunjukkan cara mengaktifkannya." },
           ],
         },

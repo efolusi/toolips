@@ -86,6 +86,14 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
     }
   });
 
+  it("an Indonesian page says once that Toolips prints English, beside its first sample; an English page does not", async () => {
+    const line = dictionaries.id.chrome.outputEnglish!;
+    for (const path of ["/", "/docs/first-use"]) {
+      const text = readable(await page(path, lang));
+      expect(text.split(line).length - 1, path).toBe(lang === "id" ? 1 : 0);
+    }
+  });
+
   it("the install line is the README's, on the home page and the download page; Scoop is on the download page", async () => {
     for (const path of ["/", "/download"]) expect(await page(path, lang), path).toContain(INSTALL_LINE.replace(/&/g, "&amp;"));
     const download = await page("/download", lang);
