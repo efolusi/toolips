@@ -47,12 +47,24 @@ const run = (script, args, log, env = {}) => new Promise((resolve) => {
 });
 
 let preview = null, chrome = null;
-const stop = () => {
+/** Resolves when `child` has exited, or after `ms` when it has not. */
+const exited = (child, ms) => child.exitCode !== null || child.signalCode !== null ? Promise.resolve() : new Promise((resolve) => {
+  const timer = setTimeout(resolve, ms);
+  child.once("exit", () => { clearTimeout(timer); resolve(); });
+});
+const stop = async () => {
   // The preview runs in its own process group (pnpm, the OpenNext CLI and wrangler): stop that group by its PID.
   if (preview?.exitCode === null) { try { process.kill(-preview.pid, "SIGTERM"); } catch { /* gone */ } }
-  if (chrome) { chrome.child.kill(); rmSync(chrome.profile, { recursive: true, force: true }); }
+  if (!chrome) return;
+  const { child, profile } = chrome;
+  chrome = null;
+  // Chrome writes into its profile until it has exited, so the folder is removed only after that. A folder left
+  // behind is a warning: the walk's result is known by now.
+  child.kill();
+  await exited(child, 10_000);
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (e) { console.warn(`walk: warning: the Chrome profile ${profile} stays: ${e.message}`); }
 };
-process.on("SIGINT", () => { stop(); process.exit(130); });
+process.on("SIGINT", () => { stop().finally(() => process.exit(130)); });
 
 let base = values.base;
 let failed = 0;
@@ -86,7 +98,7 @@ try {
   console.error(`walk: ${e.message}`);
   failed++;
 } finally {
-  stop();
+  await stop();
 }
 console.log(failed ? `walk: ${failed} check(s) fail` : "walk: every check passes");
 process.exit(failed ? 1 : 0);
