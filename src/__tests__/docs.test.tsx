@@ -453,6 +453,11 @@ describe("code in the docs", () => {
     expect(css).toMatch(/\.docs-copy__note\{[^}]*flex-basis:100%/);
   });
 
+  it("gives every command link of the docs home a target of at least 24 px (WCAG 2.5.8)", () => {
+    expect(css).toMatch(/\.cmd-list a\{[^}]*min-height:var\(--space-6\)/);
+    expect(css).toMatch(/\.cmd-list a\{[^}]*display:inline-flex/);
+  });
+
   it("draws links on the filled cards of the docs home in each card's text colour, and leaves buttons their own", () => {
     for (const tone of ["cocoa", "copper", "olive"]) {
       expect(css).toContain(`.ef-feature-card[data-tone="${tone}"] a:not(.ef-btn){color:var(--tone-${tone}-on-fill)}`);
