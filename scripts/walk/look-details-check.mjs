@@ -1,4 +1,4 @@
-// look-details-check.mjs: measures five layout details of the site in a browser, at 390 and 1440 px, light and dark, EN and ID.
+// look-details-check.mjs: measures the layout details of the site in a browser, at 390 and 1440 px, light and dark, EN and ID.
 // Usage: node look-details-check.mjs <base url> <devtools port of the Chrome that chrome.mjs starts>
 // 1. join:     the moving strip of words is gone, and the hero band meets the catalog at the section rhythm
 //              (the catalog's top padding equals the top padding of the #local section, and nothing stands between).
@@ -9,6 +9,9 @@
 // 4b. one line: across a focused field's left edge exactly one colour run differs from the page and the field
 //              ground, and that ring has 3:1 or more against the page.
 // 5. lone:     a catalog card left alone by a filter is as wide as a card of the full grid.
+// 6. fit:      no catalog card is taller than its content: the space under its last part is its own bottom padding.
+// 7. command:  the install line shows whole in its field (home, download); on the download page at 1440 px on one row.
+// 8. text:     every line of every terminal shows at full opacity, with motion on and before anything scrolls it into view.
 // Equal means within 1 px. Prints one line per check and exits 1 on a fault. Reduced motion is emulated, so no
 // entrance transform moves a box while it is measured.
 import { decodePng } from "./png.mjs";
@@ -143,7 +146,7 @@ for (const w of widths) {
           const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length, gap = parseFloat(getComputedStyle(grid).columnGap);
           return (grid.getBoundingClientRect().width - (cols - 1) * gap) / cols;
         };
-        const full = [...grid.querySelectorAll(".cat-cell:not([data-kind=documents])")].filter((c) => !c.hidden).map((c) => c.getBoundingClientRect().width);
+        const full = [...grid.querySelectorAll(".cat-cell:not([data-long])")].filter((c) => !c.hidden).map((c) => c.getBoundingClientRect().width);
         const out = { track: track(), full: Math.max(...full) - Math.min(...full), alone: [] };
         for (const chip of [...document.querySelectorAll(".cat-kind")]) {
           chip.click();
@@ -159,9 +162,56 @@ for (const w of widths) {
       report(lone.alone.length > 0 && !wrong.length && lone.full <= 1, "lone", where,
         `column ${lone.track.toFixed(1)}, full-grid cards differ by ${lone.full.toFixed(1)}, ${lone.alone.length} lone cards${wrong.length ? `, too wide: ${wrong.map(([k, v]) => `${k} ${v.toFixed(1)}`).join(", ")}` : ""}`);
 
+      // 6. fit: the whole catalog, then a search that leaves one long card and two short ones
+      const fit = () => evaluate(() => [...document.querySelectorAll(".cat-cell > .ef-feature-card")].filter((c) => c.getClientRects().length).map((c) => {
+        const last = [...c.children].filter((e) => e.getClientRects().length).at(-1), cs = getComputedStyle(c);
+        return { kind: c.parentElement.dataset.kind, spare: c.getBoundingClientRect().bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom) - last.getBoundingClientRect().bottom };
+      }));
+      const reportFit = (cards, state, count) => {
+        const loose = cards.filter((c) => !near(c.spare, 0));
+        report(cards.length >= count && !loose.length, "fit", `${where} ${state}`, `${cards.length} cards${loose.length ? `, taller than their content: ${loose.map((c) => `${c.kind} by ${c.spare.toFixed(1)}`).join(", ")}` : ""}`);
+      };
+      reportFit(await fit(), "whole catalog", 9);
+      await evaluate(() => document.querySelector("#home-find").focus());
+      await send("Input.insertText", { text: "image" });
+      await settled(send);
+      reportFit(await fit(), "search image", 3);
+
+      // 7. command, here and on the download page
+      const command = () => evaluate(() => {
+        const v = document.querySelector(".ef-copyfield__value"), box = v?.closest(".ef-copyfield__box");
+        if (!v) return null;
+        const range = document.createRange();
+        range.selectNodeContents(v);
+        const text = [...range.getClientRects()], b = box.getBoundingClientRect();
+        return {
+          rows: new Set(text.map((r) => Math.round(r.top))).size,
+          whole: v.scrollWidth <= v.clientWidth && text.every((r) => r.left >= b.left && r.right <= b.right && r.top >= b.top && r.bottom <= b.bottom),
+        };
+      });
+      const home = await command();
+      report(!!home?.whole, "command", `${where} home`, home ? `whole ${home.whole}, ${home.rows} row(s)` : "no copy field");
+      await open(`/${lang}/download`, theme);
+      const top = await command();
+      report(!!top?.whole && (w < 1024 || top.rows === 1), "command", `${where} download`, top ? `whole ${top.whole}, ${top.rows} row(s)` : "no copy field");
+
+      // 8. text, with motion on: read at the top of the page, before a terminal further down is scrolled to
+      const media = (motion) => send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: theme }, { name: "prefers-reduced-motion", value: motion }] });
+      await media("no-preference");
+      for (const path of [`/${lang}`, `/${lang}/download`]) {
+        await open(path, theme);
+        const t = await evaluate(() => {
+          const lines = [...document.querySelectorAll(".ef-term__line")];
+          const dim = lines.filter((line) => { for (let e = line; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.opacity !== "1" || s.visibility !== "visible") return true; } return false; });
+          return { lines: lines.length, dim: dim.length };
+        });
+        report(t.lines > 0 && t.dim === 0, "text", `${w}px ${theme} ${path}`, `${t.lines} terminal lines, ${t.dim} not shown`);
+      }
+      await media("reduce");
+
       // 4. focus, on the catalog field here and on the docs home
       for (const [path, field] of [[`/${lang}`, ".cat-field"], [`/${lang}/docs`, ".docs-search__field"]]) {
-        if (path !== `/${lang}`) await open(path, theme);
+        await open(path, theme);
         await evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
         let reached = false;
         for (let i = 0; i < 80 && !reached; i++) {

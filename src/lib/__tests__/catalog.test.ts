@@ -42,11 +42,24 @@ describe("the catalog", () => {
     }
   });
 
-  it("gives a Coming soon tool no command, and every kind one 'And many more' row last", () => {
-    for (const kind of KINDS) {
-      for (const tool of kind.tools.filter((t) => t.status === "soon")) expect(tool.cmd, tool.id).toBeUndefined();
-      expect(kind.tools.at(-1)?.more, kind.id).toBe(true);
+  it("names what is coming: a Coming soon row has no command, stands after the tools that work and says what it is", () => {
+    const soon = KINDS.flatMap((kind) => kind.tools.filter((tool) => tool.status === "soon"));
+    expect(soon.length).toBeGreaterThan(0);
+    for (const tool of soon) {
+      expect(tool.cmd, tool.id).toBeUndefined();
+      expect(tool.source, tool.id).toBe("plan");
+      expect(tool.name.en, tool.id).not.toMatch(/\bmore\b/i);
+      expect(tool.name.id, tool.id).not.toMatch(/\blagi\b|lainnya/i);
     }
+    for (const kind of KINDS) {
+      const states = kind.tools.map((tool) => tool.status);
+      expect(states, kind.id).toEqual([...states].sort());
+    }
+  });
+
+  it("gives no Coming soon row to a kind the public plan adds nothing to", () => {
+    const without = KINDS.filter((kind) => kind.tools.every((tool) => tool.status === "available")).map((kind) => kind.id);
+    expect(without).toEqual(["checksums", "security", "qr"]);
   });
 
   it("names the release a command came in, not the patch the site was checked against", () => {

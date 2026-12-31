@@ -8,10 +8,9 @@ import type { Locale } from "./locales";
 export type CatalogTool = {
   id: string;
   status: "available" | "soon";
-  /** The release the tool came in, or `scope` for a kind of file not built yet. */
+  /** The release the tool came in, or `plan` for one the public plan names as Coming soon. */
   source: string;
   cmd?: string;
-  more?: boolean;
   name: Record<Locale, string>;
 };
 export type CatalogKind = { id: string; icon: string; name: Record<Locale, string>; line: Record<Locale, string>; tools: CatalogTool[] };

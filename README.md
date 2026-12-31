@@ -21,7 +21,8 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
 - `src/lib/words.ts`: every sentence, the English beside the Indonesian; `src/lib/i18n.ts` picks one side per language.
   A count, the version or a list in a sentence is a token that `src/lib/facts.ts` fills from the release.
 - `src/lib/catalog.json`: the catalog of tools by kind of file. Its available tools are exactly the commands of the
-  release (`src/lib/__tests__/catalog.test.ts`).
+  release (`src/lib/__tests__/catalog.test.ts`); its Coming soon rows name what `docs/plan.md` of `sgnd/toolips` lists
+  as coming soon, and a kind that plan adds nothing to has none.
 - `src/lib/cli.ts`: the commands and runs the site shows, the install lines, and the release it was checked against.
 - `src/lib/cli-fixtures/`: `toolips schema`, `toolips --help`, the README and `samples.json` (the output of the runs the
   site shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote, and

@@ -7,7 +7,7 @@ import { dictionaries, LOCALES } from "~/lib/i18n";
 
 import { renderPage } from "./site-pages";
 
-// Five details of the page's layout, each with its rule in measurable words. The rendered side of each rule (boxes,
+// Details of the page's layout, each with its rule in measurable words. The rendered side of each rule (boxes,
 // gaps, focus rings) is measured in a browser by work/business/efolusi/toolips/tools/owner-look-check.mjs.
 const css = readFileSync(fileURLToPath(new URL("../app/site.css", import.meta.url)), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
@@ -91,9 +91,40 @@ describe("a group of cards", () => {
     // the catalog's columns are fixed counts, so a card left alone by a filter keeps one column's width
     expect(css).toContain(".cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));");
     expect(css).toContain("@media (max-width:1100px){.cat-grid.ef-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}");
-    // the one wide card spans two columns only in the three-column grid and only beside a shown card
+    // a long card spans two columns only in the three-column grid, and only while no filter narrows the catalog
     const spans = [...css.matchAll(/([^{}]+)\{grid-column:span \d+\}/g)].map((m) => m[1]!.trim());
-    expect(spans).toEqual(['.cat-cell[data-kind="documents"]:has(~.cat-cell:not([hidden]))']);
-    expect(css).toMatch(/@media \(min-width:1101px\)\{\s*\.cat-cell\[data-kind="documents"\]:has\(~\.cat-cell:not\(\[hidden\]\)\)\{grid-column:span 2\}/);
+    expect(spans).toEqual([".cat-grid:not(.is-narrowed) .cat-cell[data-long]"]);
+    expect(css).toMatch(/@media \(min-width:1101px\)\{\s*\.cat-grid:not\(\.is-narrowed\) \.cat-cell\[data-long\]\{grid-column:span 2\}/);
+  });
+
+  it("makes each card as tall as its content: none stretches to the tallest of its row", () => {
+    expect(css).toMatch(/\.cat-grid\.ef-feature-grid\{[^}]*align-items:start\}/);
+    expect(css).not.toMatch(/\.cat-cell[^{}]*\{[^}]*height:100%/);
+  });
+
+  it.each(LOCALES)("marks the two long kinds, and only those, in the page (%s)", async (lang) => {
+    const cells = [...(await renderPage("", lang)).matchAll(/<div\b[^>]*\bclass="cat-cell"[^>]*>/g)].map((m) => m[0]);
+    expect(cells.length).toBeGreaterThan(2);
+    expect(cells.filter((tag) => /\sdata-long=/.test(tag)).map((tag) => /data-kind="([a-z]+)"/.exec(tag)?.[1])).toEqual(["documents", "data"]);
+  });
+});
+
+describe("a terminal", () => {
+  it("shows its text before any motion or script: no rule hides a terminal or its lines", () => {
+    const hidden = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /ef-term|stage-term|json-term|safe-steps/.test(m[1]!) && /(?:^|;)(?:opacity:0|visibility:hidden|display:none)/.test(m[2]!));
+    expect(hidden.map((m) => m[1]!.trim())).toEqual([]);
+    expect(/@keyframes line-read\{([^@]*?)\}\}/.exec(css)?.[1]).not.toMatch(/opacity/);
+  });
+});
+
+describe("a command to copy", () => {
+  it("shows whole: it wraps where the field is narrower than the line, and the field grows", () => {
+    expect(css).toMatch(/\n\.ef-copyfield__box\{height:auto;min-height:var\(--control-h-md\)\}/);
+    expect(css).toMatch(/\n\.ef-copyfield__value\{[^}]*white-space:normal;overflow-wrap:anywhere\}/);
+  });
+
+  it("stands under the text and the picture of the download page from 1024 px, on a row wide enough for one line", () => {
+    expect(css).toContain(".install-band .ef-copyfield{max-width:46rem}");
+    expect(css).toMatch(/@media \(min-width:1024px\)\{\.install-band [^@]*\.ef-hero__proof\{grid-column:1 \/ -1;/);
   });
 });

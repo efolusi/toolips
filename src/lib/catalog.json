@@ -1,5 +1,5 @@
 {
- "_about": "The Toolips catalog: the pages read it, so a tool joins without a redesign. Nine kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or scope (a kind of file the product covers, not built yet). No tool name is invented: a kind's road ahead is one row, 'And many more'. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
+ "_about": "The Toolips catalog: the pages read it, so a tool joins without a redesign. Nine kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or plan: a row of 'Coming soon' in docs/plan.md of sgnd/toolips. No tool name is invented: a soon row names what that plan names, and a kind the plan adds nothing to has none. The kinds stand in an order that puts lists of like length in one row of the grid (src/app/site.css, .cat-grid). `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
  "kinds": [
   {
    "id": "documents",
@@ -374,14 +374,40 @@
      }
     },
     {
+     "id": "pdf-read",
      "status": "soon",
-     "source": "scope",
-     "more": true,
+     "source": "plan",
      "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "documents-more"
+      "en": "Read the text and tables of a PDF",
+      "id": "Baca teks dan tabel dari PDF"
+     }
+    },
+    {
+     "id": "office-read",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "Read Word files and spreadsheets",
+      "id": "Baca file Word dan spreadsheet"
+     }
+    },
+    {
+     "id": "pdf-ocr",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "OCR for scanned PDFs and images",
+      "id": "OCR untuk PDF dan gambar hasil pindai"
+     }
+    },
+    {
+     "id": "pdf-to-images",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "PDF pages to images",
+      "id": "Halaman PDF ke gambar"
+     }
     }
    ]
   },
@@ -538,58 +564,49 @@
      }
     },
     {
+     "id": "img-show",
      "status": "soon",
-     "source": "scope",
-     "more": true,
+     "source": "plan",
      "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "images-more"
-    }
-   ]
-  },
-  {
-   "id": "qr",
-   "icon": "qr-code",
-   "name": {
-    "en": "QR codes",
-    "id": "Kode QR"
-   },
-   "line": {
-    "en": "Make a code from a link or a line of text.",
-    "id": "Buat kode dari tautan atau sebaris teks."
-   },
-   "tools": [
-    {
-     "id": "qr-create",
-     "status": "available",
-     "source": "v1.0.0",
-     "cmd": "image qr create",
-     "name": {
-      "en": "Make a QR code",
-      "id": "Buat kode QR"
+      "en": "What an image file holds",
+      "id": "Isi sebuah file gambar"
      }
     },
     {
-     "id": "qr-read",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "image qr read",
+     "id": "img-webp",
+     "status": "soon",
+     "source": "plan",
      "name": {
-      "en": "Read a QR code",
-      "id": "Baca kode QR"
+      "en": "Save as WebP",
+      "id": "Simpan sebagai WebP"
      }
     },
     {
+     "id": "img-heic-avif",
      "status": "soon",
-     "source": "scope",
-     "more": true,
+     "source": "plan",
      "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "qr-more"
+      "en": "HEIC and AVIF",
+      "id": "HEIC dan AVIF"
+     }
+    },
+    {
+     "id": "img-background",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "Remove an image background",
+      "id": "Hapus latar belakang gambar"
+     }
+    },
+    {
+     "id": "img-upscale",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "Upscale an image",
+      "id": "Perbesar resolusi gambar"
+     }
     }
    ]
   },
@@ -694,200 +711,6 @@
       "en": "Checksum of a text",
       "id": "Checksum sebuah teks"
      }
-    },
-    {
-     "status": "soon",
-     "source": "scope",
-     "more": true,
-     "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "checksums-more"
-    }
-   ]
-  },
-  {
-   "id": "network",
-   "icon": "globe",
-   "name": {
-    "en": "Network checks",
-    "id": "Pemeriksaan jaringan"
-   },
-   "line": {
-    "en": "Look at a certificate, a site's headers and pages, DNS and mail records.",
-    "id": "Periksa sertifikat, header dan halaman situs, catatan DNS, dan email."
-   },
-   "tools": [
-    {
-     "id": "net-tls",
-     "status": "available",
-     "source": "v1.0.0",
-     "cmd": "network tls check",
-     "name": {
-      "en": "Check a TLS certificate",
-      "id": "Periksa sertifikat TLS"
-     }
-    },
-    {
-     "id": "net-http",
-     "status": "available",
-     "source": "v1.0.0",
-     "cmd": "network http show",
-     "name": {
-      "en": "Status, redirects and headers",
-      "id": "Status, redirect, dan header"
-     }
-    },
-    {
-     "id": "net-dns",
-     "status": "available",
-     "source": "v1.0.0",
-     "cmd": "network dns show",
-     "name": {
-      "en": "DNS records",
-      "id": "Catatan DNS"
-     }
-    },
-    {
-     "id": "net-email",
-     "status": "available",
-     "source": "v1.0.0",
-     "cmd": "network email check",
-     "name": {
-      "en": "MX, SPF and DMARC",
-      "id": "MX, SPF, dan DMARC"
-     }
-    },
-    {
-     "id": "net-domain",
-     "status": "available",
-     "source": "v1.0.0",
-     "cmd": "network domain list",
-     "name": {
-      "en": "Certificate transparency",
-      "id": "Transparansi sertifikat"
-     }
-    },
-    {
-     "id": "net-dns-check",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "network dns check",
-     "name": {
-      "en": "Name servers and DNSSEC",
-      "id": "Name server dan DNSSEC"
-     }
-    },
-    {
-     "id": "net-domain-check",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "network domain check",
-     "name": {
-      "en": "Is a domain name free",
-      "id": "Apakah nama domain tersedia"
-     }
-    },
-    {
-     "id": "net-email-read",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "network email read",
-     "name": {
-      "en": "Mail headers and DMARC reports",
-      "id": "Header email dan laporan DMARC"
-     }
-    },
-    {
-     "id": "net-email-test",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "network email test",
-     "name": {
-      "en": "Test a mail server",
-      "id": "Uji server email"
-     }
-    },
-    {
-     "id": "net-ip-list",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "network ip list",
-     "name": {
-      "en": "Devices on a local network",
-      "id": "Perangkat di jaringan lokal"
-     }
-    },
-    {
-     "id": "net-port-list",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "network port list",
-     "name": {
-      "en": "Open ports of a host",
-      "id": "Port terbuka sebuah host"
-     }
-    },
-    {
-     "id": "net-route",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "network route show",
-     "name": {
-      "en": "The route to a host",
-      "id": "Rute ke sebuah host"
-     }
-    },
-    {
-     "id": "web-page-read",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "web page read",
-     "name": {
-      "en": "Read a web page as Markdown",
-      "id": "Baca halaman web sebagai Markdown"
-     }
-    },
-    {
-     "id": "web-page-extract",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "web page extract",
-     "name": {
-      "en": "Links, images and meta data of a page",
-      "id": "Tautan, gambar, dan metadata halaman"
-     }
-    },
-    {
-     "id": "web-page-check",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "web page check",
-     "name": {
-      "en": "Check a web page",
-      "id": "Periksa halaman web"
-     }
-    },
-    {
-     "id": "web-site-list",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "web site list",
-     "name": {
-      "en": "List the pages of a site",
-      "id": "Daftar halaman sebuah situs"
-     }
-    },
-    {
-     "status": "soon",
-     "source": "scope",
-     "more": true,
-     "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "network-more"
     }
    ]
   },
@@ -982,16 +805,147 @@
       "en": "PEM, DER and PKCS#12",
       "id": "PEM, DER, dan PKCS#12"
      }
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "icon": "video",
+   "name": {
+    "en": "Media",
+    "id": "Media"
+   },
+   "line": {
+    "en": "Convert, shrink and trim video and sound, and fix subtitles. Video and sound need ffmpeg first: toolips engine install ffmpeg fetches it.",
+    "id": "Konversi, kecilkan, dan potong video dan suara, serta rapikan subtitle. Video dan suara perlu ffmpeg lebih dulu: toolips engine install ffmpeg mengunduhnya."
+   },
+   "tools": [
+    {
+     "id": "subtitle-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "video subtitle convert",
+     "name": {
+      "en": "Subtitles: SRT and WebVTT",
+      "id": "Subtitle: SRT dan WebVTT"
+     }
     },
     {
-     "status": "soon",
-     "source": "scope",
-     "more": true,
+     "id": "subtitle-edit",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "video subtitle edit",
      "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "security-more"
+      "en": "Shift subtitle times",
+      "id": "Geser waktu subtitle"
+     }
+    },
+    {
+     "id": "video-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video convert",
+     "name": {
+      "en": "Convert a video, or make a GIF",
+      "id": "Konversi video, atau buat GIF"
+     }
+    },
+    {
+     "id": "video-compress",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video compress",
+     "name": {
+      "en": "Make a video smaller",
+      "id": "Kecilkan video"
+     }
+    },
+    {
+     "id": "video-trim",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video trim",
+     "name": {
+      "en": "Keep part of a video",
+      "id": "Ambil sebagian video"
+     }
+    },
+    {
+     "id": "video-extract",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video extract",
+     "name": {
+      "en": "Take the sound or a frame out",
+      "id": "Ambil suara atau satu frame"
+     }
+    },
+    {
+     "id": "video-show",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "video show",
+     "name": {
+      "en": "Show length, format and streams",
+      "id": "Lihat durasi, format, dan stream"
+     }
+    },
+    {
+     "id": "audio-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "audio convert",
+     "name": {
+      "en": "Convert sound to MP3, M4A, WAV, FLAC or Ogg",
+      "id": "Konversi suara ke MP3, M4A, WAV, FLAC, atau Ogg"
+     }
+    },
+    {
+     "id": "audio-compress",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "audio compress",
+     "name": {
+      "en": "Make a sound file smaller",
+      "id": "Kecilkan file suara"
+     }
+    },
+    {
+     "id": "audio-trim",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "audio trim",
+     "name": {
+      "en": "Keep part of a sound file",
+      "id": "Ambil sebagian file suara"
+     }
+    },
+    {
+     "id": "media-edit",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "Split, merge and crop video and audio",
+      "id": "Pecah, gabungkan, dan potong video dan audio"
+     }
+    },
+    {
+     "id": "media-transcribe",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "Transcribe audio and video",
+      "id": "Transkripsi audio dan video"
+     }
+    },
+    {
+     "id": "media-speak",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "Read text aloud",
+      "id": "Bacakan teks"
+     }
     }
    ]
   },
@@ -1378,138 +1332,248 @@
      }
     },
     {
+     "id": "text-compare",
      "status": "soon",
-     "source": "scope",
-     "more": true,
+     "source": "plan",
      "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "data-more"
+      "en": "Compare, show and convert text",
+      "id": "Bandingkan, lihat, dan konversi teks"
+     }
+    },
+    {
+     "id": "csv-show",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "Show a CSV file",
+      "id": "Lihat isi file CSV"
+     }
+    },
+    {
+     "id": "sql",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "SQL and SQLite",
+      "id": "SQL dan SQLite"
+     }
     }
    ]
   },
   {
-   "id": "media",
-   "icon": "video",
+   "id": "network",
+   "icon": "globe",
    "name": {
-    "en": "Media",
-    "id": "Media"
+    "en": "Network checks",
+    "id": "Pemeriksaan jaringan"
    },
    "line": {
-    "en": "Convert, shrink and trim video and sound, and fix subtitles. Video and sound need ffmpeg first: toolips engine install ffmpeg fetches it.",
-    "id": "Konversi, kecilkan, dan potong video dan suara, serta rapikan subtitle. Video dan suara perlu ffmpeg lebih dulu: toolips engine install ffmpeg mengunduhnya."
+    "en": "Look at a certificate, a site's headers and pages, DNS and mail records.",
+    "id": "Periksa sertifikat, header dan halaman situs, catatan DNS, dan email."
    },
    "tools": [
     {
-     "id": "subtitle-convert",
+     "id": "net-tls",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network tls check",
+     "name": {
+      "en": "Check a TLS certificate",
+      "id": "Periksa sertifikat TLS"
+     }
+    },
+    {
+     "id": "net-http",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network http show",
+     "name": {
+      "en": "Status, redirects and headers",
+      "id": "Status, redirect, dan header"
+     }
+    },
+    {
+     "id": "net-dns",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network dns show",
+     "name": {
+      "en": "DNS records",
+      "id": "Catatan DNS"
+     }
+    },
+    {
+     "id": "net-email",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network email check",
+     "name": {
+      "en": "MX, SPF and DMARC",
+      "id": "MX, SPF, dan DMARC"
+     }
+    },
+    {
+     "id": "net-domain",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "network domain list",
+     "name": {
+      "en": "Certificate transparency",
+      "id": "Transparansi sertifikat"
+     }
+    },
+    {
+     "id": "net-dns-check",
      "status": "available",
      "source": "v1.3.0",
-     "cmd": "video subtitle convert",
+     "cmd": "network dns check",
      "name": {
-      "en": "Subtitles: SRT and WebVTT",
-      "id": "Subtitle: SRT dan WebVTT"
+      "en": "Name servers and DNSSEC",
+      "id": "Name server dan DNSSEC"
      }
     },
     {
-     "id": "subtitle-edit",
+     "id": "net-domain-check",
      "status": "available",
      "source": "v1.3.0",
-     "cmd": "video subtitle edit",
+     "cmd": "network domain check",
      "name": {
-      "en": "Shift subtitle times",
-      "id": "Geser waktu subtitle"
+      "en": "Is a domain name free",
+      "id": "Apakah nama domain tersedia"
      }
     },
     {
-     "id": "video-convert",
+     "id": "net-email-read",
      "status": "available",
-     "source": "v1.4.0",
-     "cmd": "video convert",
+     "source": "v1.3.0",
+     "cmd": "network email read",
      "name": {
-      "en": "Convert a video, or make a GIF",
-      "id": "Konversi video, atau buat GIF"
+      "en": "Mail headers and DMARC reports",
+      "id": "Header email dan laporan DMARC"
      }
     },
     {
-     "id": "video-compress",
+     "id": "net-email-test",
      "status": "available",
-     "source": "v1.4.0",
-     "cmd": "video compress",
+     "source": "v1.3.0",
+     "cmd": "network email test",
      "name": {
-      "en": "Make a video smaller",
-      "id": "Kecilkan video"
+      "en": "Test a mail server",
+      "id": "Uji server email"
      }
     },
     {
-     "id": "video-trim",
+     "id": "net-ip-list",
      "status": "available",
-     "source": "v1.4.0",
-     "cmd": "video trim",
+     "source": "v1.3.0",
+     "cmd": "network ip list",
      "name": {
-      "en": "Keep part of a video",
-      "id": "Ambil sebagian video"
+      "en": "Devices on a local network",
+      "id": "Perangkat di jaringan lokal"
      }
     },
     {
-     "id": "video-extract",
+     "id": "net-port-list",
      "status": "available",
-     "source": "v1.4.0",
-     "cmd": "video extract",
+     "source": "v1.3.0",
+     "cmd": "network port list",
      "name": {
-      "en": "Take the sound or a frame out",
-      "id": "Ambil suara atau satu frame"
+      "en": "Open ports of a host",
+      "id": "Port terbuka sebuah host"
      }
     },
     {
-     "id": "video-show",
+     "id": "net-route",
      "status": "available",
-     "source": "v1.4.0",
-     "cmd": "video show",
+     "source": "v1.3.0",
+     "cmd": "network route show",
      "name": {
-      "en": "Show length, format and streams",
-      "id": "Lihat durasi, format, dan stream"
+      "en": "The route to a host",
+      "id": "Rute ke sebuah host"
      }
     },
     {
-     "id": "audio-convert",
+     "id": "web-page-read",
      "status": "available",
-     "source": "v1.4.0",
-     "cmd": "audio convert",
+     "source": "v1.3.0",
+     "cmd": "web page read",
      "name": {
-      "en": "Convert sound to MP3, M4A, WAV, FLAC or Ogg",
-      "id": "Konversi suara ke MP3, M4A, WAV, FLAC, atau Ogg"
+      "en": "Read a web page as Markdown",
+      "id": "Baca halaman web sebagai Markdown"
      }
     },
     {
-     "id": "audio-compress",
+     "id": "web-page-extract",
      "status": "available",
-     "source": "v1.4.0",
-     "cmd": "audio compress",
+     "source": "v1.3.0",
+     "cmd": "web page extract",
      "name": {
-      "en": "Make a sound file smaller",
-      "id": "Kecilkan file suara"
+      "en": "Links, images and meta data of a page",
+      "id": "Tautan, gambar, dan metadata halaman"
      }
     },
     {
-     "id": "audio-trim",
+     "id": "web-page-check",
      "status": "available",
-     "source": "v1.4.0",
-     "cmd": "audio trim",
+     "source": "v1.3.0",
+     "cmd": "web page check",
      "name": {
-      "en": "Keep part of a sound file",
-      "id": "Ambil sebagian file suara"
+      "en": "Check a web page",
+      "id": "Periksa halaman web"
      }
     },
     {
+     "id": "web-site-list",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "web site list",
+     "name": {
+      "en": "List the pages of a site",
+      "id": "Daftar halaman sebuah situs"
+     }
+    },
+    {
+     "id": "net-caa",
      "status": "soon",
-     "source": "scope",
-     "more": true,
+     "source": "plan",
      "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "media-more"
+      "en": "CAA records of a domain",
+      "id": "Catatan CAA sebuah domain"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qr",
+   "icon": "qr-code",
+   "name": {
+    "en": "QR codes",
+    "id": "Kode QR"
+   },
+   "line": {
+    "en": "Make a code from a link or a line of text.",
+    "id": "Buat kode dari tautan atau sebaris teks."
+   },
+   "tools": [
+    {
+     "id": "qr-create",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image qr create",
+     "name": {
+      "en": "Make a QR code",
+      "id": "Buat kode QR"
+     }
+    },
+    {
+     "id": "qr-read",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image qr read",
+     "name": {
+      "en": "Read a QR code",
+      "id": "Baca kode QR"
+     }
     }
    ]
   },
@@ -1576,14 +1640,13 @@
      }
     },
     {
+     "id": "archive-zstd",
      "status": "soon",
-     "source": "scope",
-     "more": true,
+     "source": "plan",
      "name": {
-      "en": "And many more",
-      "id": "Dan masih banyak lagi"
-     },
-     "id": "archives-more"
+      "en": "Zstandard archives (.zst, .tar.zst)",
+      "id": "Arsip Zstandard (.zst, .tar.zst)"
+     }
     }
    ]
   }
