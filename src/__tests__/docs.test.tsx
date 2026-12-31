@@ -453,9 +453,11 @@ describe("code in the docs", () => {
     expect(css).toMatch(/\.docs-copy__note\{[^}]*flex-basis:100%/);
   });
 
-  it("draws links on the filled cards of the docs home in each card's text colour", () => {
+  it("draws links on the filled cards of the docs home in each card's text colour, and leaves buttons their own", () => {
     for (const tone of ["cocoa", "copper", "olive"]) {
-      expect(css).toContain(`.ef-feature-card[data-tone="${tone}"] a{color:var(--tone-${tone}-on-fill)}`);
+      expect(css).toContain(`.ef-feature-card[data-tone="${tone}"] a:not(.ef-btn){color:var(--tone-${tone}-on-fill)}`);
+      // the card colour on a primary button's teal fill was 1.76:1 in dark (the pricing card's download button)
+      expect(css).not.toMatch(new RegExp(`\\.ef-feature-card\\[data-tone="${tone}"\\] a\\{`));
     }
   });
 
