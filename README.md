@@ -100,6 +100,8 @@ The site names one release (`CHECKED_RELEASE` and `CHECKED_COMMIT` in `src/lib/c
 2. Unpack the release for your system into a folder and run `node scripts/cli-fixtures.mjs <folder>` to rewrite
    `src/lib/cli-fixtures/` and the QR code. It runs the site's commands (`RUNS` in that script) at a terminal through
    Python's `pty` module, on made-up files in a temporary folder.
+   Make the two dated runs of the home page again with that release: `PDF_SHOW` (`liveSamples(<folder>).raw.show`) and
+   the run `tls` in `src/lib/cli.ts`, each with its day. A test fails on a day before the release.
 3. Rewrite the docs reference from the release tag: `node scripts/docs-gen.mjs <tag> <toolips checkout>`. It builds
    the command line at the tag into a temporary folder with the `go` on PATH, reads `toolips schema`, `toolips list`
    and `internal/out/codes.go` (`schema` does not carry the error codes), and writes `src/lib/docs/reference.json`.
