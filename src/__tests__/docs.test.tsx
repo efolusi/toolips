@@ -81,8 +81,8 @@ describe("the reference", () => {
     }
   });
 
-  it("explains the answers v1.5.2 changed, in each language", () => {
-    // The CHANGELOG of sgnd/toolips, v1.5.2: the empty input, the keyed list, the untrusted certificate, the person step.
+  it("explains the answers the patches v1.5.1 and v1.5.2 changed, in each language", () => {
+    // The CHANGELOG of sgnd/toolips: the empty CSV input (v1.5.1), and in v1.5.2 the empty YAML and TOML input, the keyed list, the untrusted certificate, the person step.
     for (const lang of LOCALES) {
       const notes = dictionaries[lang].docsPages.errors.notes;
       const empty = { en: "empty input", id: "input kosong" }[lang];
