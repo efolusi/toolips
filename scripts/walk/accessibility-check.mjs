@@ -23,6 +23,8 @@ import { settled } from "./wait.mjs";
 const [base, port] = process.argv.slice(2);
 if (!base || !port) { console.error("usage: node accessibility-check.mjs <base url> <devtools port>"); process.exit(2); }
 const fixed = ["/en", "/id", "/en/pricing", "/id/pricing", "/en/compare", "/id/compare", "/en/download", "/id/download", "/en/tools", "/id/tools", "/en/privacy", "/id/privacy", "/en/terms", "/id/terms", "/en/data-deletion", "/id/data-deletion"];
+// resultTypes: axe lists every node only for violations, and one node per rule for passes and the rest: the check reads
+// violations only, and the run is shorter (the full run at 4 tabs stopped at 602 of 700 page runs in 13 minutes).
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const FAILING = new Set(["serious", "critical"]);
 const themes = ["light", "dark"];
@@ -78,7 +80,7 @@ async function runPage(tab, width, path) {
     await tab.page.emulateMedia({ colorScheme: theme });
     await tab.page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
     await settled(tab.send);
-    const { violations } = await new AxeBuilder({ page: tab.page }).withTags(TAGS).analyze();
+    const { violations } = await new AxeBuilder({ page: tab.page }).withTags(TAGS).options({ resultTypes: ["violations"] }).analyze();
     for (const v of violations) for (const n of v.nodes) found.push({ rule: v.id, impact: v.impact, theme, width, path, selector: n.target.join(" ") });
   }
   return found;
