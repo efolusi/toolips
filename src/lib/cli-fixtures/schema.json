@@ -20,7 +20,7 @@
         "name": "pretty",
         "type": "bool",
         "default": "false",
-        "usage": "pretty-print JSON"
+        "usage": "indent JSON when piped (-o json); JSON at a terminal is indented already, and text output has no JSON"
       },
       {
         "name": "yes",
@@ -85,7 +85,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -111,7 +111,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -206,7 +206,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -263,7 +263,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -332,7 +332,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -486,7 +486,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -537,7 +537,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -600,7 +600,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-delimiter",
@@ -645,7 +645,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-delimiter",
@@ -767,7 +767,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -806,7 +806,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -851,7 +851,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -936,7 +936,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -969,7 +969,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1021,7 +1021,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1060,7 +1060,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1157,7 +1157,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1190,7 +1190,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1243,7 +1243,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1282,7 +1282,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1386,7 +1386,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1413,7 +1413,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1501,7 +1501,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1563,7 +1563,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1615,7 +1615,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -1660,7 +1660,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1693,7 +1693,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1767,7 +1767,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "overwrite",
@@ -1807,7 +1807,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1841,7 +1841,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1931,7 +1931,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1965,7 +1965,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -1999,7 +1999,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2060,7 +2060,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2105,7 +2105,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2144,7 +2144,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2242,7 +2242,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2294,7 +2294,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -2352,7 +2352,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -2410,7 +2410,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -2533,7 +2533,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2571,7 +2571,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2698,7 +2698,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2743,7 +2743,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "width",
@@ -2813,7 +2813,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -2846,7 +2846,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-dir",
@@ -2885,7 +2885,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-dir",
@@ -2924,7 +2924,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-dir",
@@ -2980,7 +2980,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-dir",
@@ -3026,7 +3026,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -3052,7 +3052,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -3090,7 +3090,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -3136,7 +3136,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-dir",
@@ -3181,7 +3181,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-dir",
@@ -3214,7 +3214,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "to-dir",
@@ -3479,8 +3479,8 @@
         "kind": "port",
         "verb": "list",
         "use": "toolips network port list HOST",
-        "short": "List the open TCP ports of one host",
-        "tier": "confirm",
+        "short": "List the open TCP ports of one host; another host needs --yes",
+        "tier": "read",
         "batch": 2,
         "field": "network",
         "flags": [
@@ -3685,7 +3685,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -4028,7 +4028,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -4071,7 +4071,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "trim",
@@ -4126,7 +4126,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -4415,7 +4415,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -4472,7 +4472,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -4541,7 +4541,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -4624,7 +4624,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -4663,7 +4663,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           }
         ]
       },
@@ -4726,7 +4726,7 @@
             "name": "to",
             "type": "string",
             "default": "",
-            "usage": "the file to write; its extension names the format; missing folders are made"
+            "usage": "the file to write; its extension names the format where the command writes several; missing folders are made"
           },
           {
             "name": "wait",
@@ -4826,6 +4826,6 @@
   },
   "meta": {
     "contract": 2,
-    "version": "v1.5.1"
+    "version": "v1.5.2"
   }
 }
