@@ -139,6 +139,15 @@ describe("the output on the site", () => {
     expect(samples.pages.output.split("\n")[0]).toBe("out.pdf: 2 pages");
   });
 
+  it("dates a run no earlier than the release its caption names", () => {
+    // The home page writes the release beside the day of these two runs, so an older run would claim a release that was not out yet.
+    expect(REFERENCE.tag).toBe(CHECKED_RELEASE);
+    for (const day of [PDF_SHOW_RUN_DATE, TLS_RUN_DATE]) {
+      expect(day).toMatch(/^\d{4}-\d\d-\d\d$/);
+      expect(day >= REFERENCE.date, `${day} is before ${REFERENCE.tag} (${REFERENCE.date})`).toBe(true);
+    }
+  });
+
   it("counts the days of the TLS run from the day it ran, which the site names beside it", () => {
     const [, expires, days] = /expires (\S+) \((\d+) days\)/.exec(RUNS.tls[1][1])!;
     const day = 86_400_000;
