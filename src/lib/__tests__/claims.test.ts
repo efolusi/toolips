@@ -9,7 +9,7 @@ import { GUIDES } from "../docs/guides";
 import { ARCHIVES, BUILT_INS, COMMAND_TYPES, COMMANDS, EXIT_ERROR_CODES, EXPERIMENTAL, HAND_LINES, INSTALL_LINE, UNINSTALL_LINES } from "../cli";
 import { REFERENCE } from "../docs/docs";
 import { AGENTS, AVAILABLE_TOOLS, COMING, CPUS, EXIT_CODES, list, PLATFORMS, say, SYSTEMS } from "../facts";
-import { dictionaries } from "../i18n";
+import { dictionaries, LOCALES, type Dictionary } from "../i18n";
 import { termsPart as termsEn } from "../legal/part-en";
 import { termsPart as termsId } from "../legal/part-id";
 
@@ -88,6 +88,126 @@ describe("the install by hand", () => {
   });
 });
 
+// The whole text of every sentence a claim stands in, in both languages. A proof below finds only the phrase it names in
+// the README, so a clause added beside that phrase would pass it. A changed sentence is read against the
+// README again, then written here.
+const SENTENCES: { name: string; at: (d: Dictionary) => string; en: string; id: string }[] = [
+  {
+    name: "the home page's description",
+    at: (d) => d.home.description,
+    en: "Merge a PDF, shrink a photo, strip its location, make a QR code or check a certificate with one command on your own computer. Free and open source.",
+    id: "Gabungkan PDF, kecilkan foto, hapus lokasinya, buat kode QR, atau periksa sertifikat dengan satu perintah di komputer Anda. Gratis dan open source.",
+  },
+  {
+    name: "the home page's lead",
+    at: (d) => d.home.sub,
+    en: "The jobs you open a website for, done by one command where the file already is, for you or your AI agent. {n} tools work today; many more are coming soon.",
+    id: "Tugas yang biasanya membuat Anda membuka situs web, dikerjakan satu perintah di tempat file berada, untuk Anda atau agen AI Anda. {n} alat sudah bisa dipakai; masih banyak lagi yang segera hadir.",
+  },
+  {
+    name: "the catalog's lead on the home page",
+    at: (d) => d.home.catLead,
+    en: "{n} tools work today in Toolips {version}. New kinds of files join the catalog release by release, each one marked Coming soon until it ships.",
+    id: "{n} alat sudah bisa dipakai di Toolips {version}. Jenis file baru bergabung ke katalog dari rilis ke rilis, masing-masing bertanda Segera hadir sampai dirilis.",
+  },
+  {
+    name: "what uses the network",
+    at: (d) => d.home.localLead,
+    en: "The document, image, video, audio, file, data, security, text, time and number commands never use the network. `engine install` downloads only the engine you name, after you say yes. The network and web commands reach only what they name: the host you type, your DNS resolver, or crt.sh for certificate logs.",
+    id: "Perintah document, image, video, audio, file, data, security, text, time, dan number tidak pernah memakai jaringan. `engine install` hanya mengunduh engine yang Anda sebut, setelah Anda setuju. Perintah network dan web hanya menghubungi yang disebutnya: host yang Anda ketik, resolver DNS Anda, atau crt.sh untuk log sertifikat.",
+  },
+  {
+    name: "no upload, no account",
+    at: (d) => d.home.localPoints[0]!.body,
+    en: "The job runs where the file is. Nothing to sign up for, nothing sent.",
+    id: "Tugas berjalan di tempat file berada. Tidak perlu mendaftar, tidak ada yang dikirim.",
+  },
+  {
+    name: "the network on request",
+    at: (d) => d.home.localPoints[1]!.body,
+    en: "`network tls check` connects to the host you type and nowhere else.",
+    id: "`network tls check` menghubungi host yang Anda ketik, tidak ke tempat lain.",
+  },
+  {
+    name: "what Toolips keeps",
+    at: (d) => d.home.localPoints[2]!.body,
+    en: "Toolips keeps the snippets, settings and engines you save, and the logs of long runs for up to 7 days. Nothing else.",
+    id: "Toolips menyimpan snippet, pengaturan, dan engine yang Anda simpan, serta log proses panjang paling lama 7 hari. Tidak ada yang lain.",
+  },
+  {
+    name: "a second run",
+    at: (d) => d.home.safeLead,
+    en: "A result that exists stays unless you add `--overwrite`. Your input is never replaced. `--dry-run` shows the plan and writes nothing.",
+    id: "Hasil yang sudah ada tetap aman kecuali Anda menambahkan `--overwrite`. File masukan tidak pernah diganti. `--dry-run` menunjukkan yang akan ditulis tanpa menulis apa pun.",
+  },
+  {
+    name: "the skill install",
+    at: (d) => d.home.skillBody,
+    en: "`toolips agent skill install` writes one skill file for {agents} and sends nothing. Installing for the whole computer is for a person. Toolips counts its caller as a person only when standard input is a terminal, no agent variable it knows is set, and no agent program it knows runs above it. Any other caller gets `NEEDS_PERSON`. A program that gives itself a terminal and controls its own environment is not told apart from a person: Toolips asks for no password or fingerprint. It may still install into its own folder with `--project`.",
+    id: "`toolips agent skill install` menulis satu file skill untuk {agents} tanpa mengirim apa pun. Pemasangan untuk seluruh komputer hanya boleh dijalankan oleh orang. Toolips menganggap pemanggilnya orang hanya jika input standar adalah terminal, tidak ada variabel agen yang dikenalnya yang terisi, dan tidak ada program agen yang dikenalnya yang berjalan di atasnya. Pemanggil lain mendapat `NEEDS_PERSON`. Program yang memberi dirinya terminal dan mengatur lingkungannya sendiri tidak dapat dibedakan dari orang: Toolips tidak meminta kata sandi atau sidik jari. Agen tetap boleh memasangnya di foldernya sendiri dengan `--project`.",
+  },
+  {
+    name: "the old skill",
+    at: (d) => d.home.mxCells.bak,
+    en: "Keeps the old skill as .bak",
+    id: "Menyimpan skill lama sebagai .bak",
+  },
+  {
+    name: "the network question",
+    at: (d) => d.home.faq[0]!.a,
+    en: "Only three things. The installer downloads the release from GitHub and checks it, `engine install` downloads only the engine you name and checks its size and SHA-256, and the `network` commands reach the host you name, your DNS resolver, or crt.sh for certificate logs. The `document`, `image`, `file` and `security` commands work on local files only.",
+    id: "Hanya tiga hal. Pemasang mengunduh rilis dari GitHub lalu memeriksanya, `engine install` hanya mengunduh engine yang Anda sebut lalu memeriksa ukuran dan SHA-256-nya, dan perintah `network` menghubungi host yang Anda sebut, resolver DNS Anda, atau crt.sh untuk log sertifikat. Perintah `document`, `image`, `file`, dan `security` hanya bekerja pada file lokal.",
+  },
+  {
+    name: "the stable commands",
+    at: (d) => d.pricing.freeItems[4]!,
+    en: "A stable command keeps its name, flags, JSON and exit codes in every 1.x release; one marked Experimental may still change in the next minor release",
+    id: "Perintah stabil tetap dengan nama, flag, JSON, dan kode exit yang sama di setiap rilis 1.x; perintah bertanda Eksperimental masih bisa berubah di rilis minor berikutnya",
+  },
+  {
+    name: "Office files to PDF",
+    at: (d) => d.compare.rows[7]!.toolips[1]!,
+    en: "With the LibreOffice engine",
+    id: "Dengan engine LibreOffice",
+  },
+  {
+    name: "the --yes flag",
+    at: (d) => d.docs.flags[3]!.text,
+    en: "Answers yes to the question Toolips asks before some steps, such as a download or a scan. Toolips cannot tell who added it",
+    id: "Menjawab ya untuk pertanyaan Toolips sebelum beberapa langkah, seperti unduhan atau pemindaian. Toolips tidak bisa tahu siapa yang menambahkannya",
+  },
+  {
+    name: "an experimental command",
+    at: (d) => d.docsPages.cmd.experimentalLine,
+    en: "This command is new in {since} and may still change in the next minor release. Then it is stable: its name, flags, JSON and exit codes stay the same in every 1.x release.",
+    id: "Perintah ini baru di {since} dan masih bisa berubah di rilis minor berikutnya. Setelah itu perintah ini stabil: nama, flag, JSON, dan kode exit-nya tetap sama di setiap rilis 1.x.",
+  },
+  {
+    name: "the confirm tier",
+    at: (d) => d.docsPages.cmd.tiers.confirm,
+    en: "Tier `confirm` in `toolips schema`: it may ask before it goes on. A person answers y. An agent gets `CONFIRM_REQUIRED` (exit 6) and should ask you; `--yes` answers the question, and Toolips cannot tell whether you or the agent added it.",
+    id: "Tingkat `confirm` di `toolips schema`: perintah ini bisa bertanya dulu sebelum lanjut. Orang menjawab y. Agen mendapat `CONFIRM_REQUIRED` (exit 6) dan sebaiknya bertanya kepada Anda; `--yes` menjawab pertanyaan itu, dan Toolips tidak bisa tahu apakah Anda atau agen yang menambahkannya.",
+  },
+  {
+    name: "an engine command",
+    at: (d) => d.docsPages.cmd.runEngine,
+    en: "This command works with an engine, an outside program that Toolips downloads only when you run `toolips engine install {engine}`, and checks against the size and SHA-256 pinned in Toolips before the program can run. Its output depends on the engine and your system, so the docs show the command only.",
+    id: "Perintah ini bekerja dengan engine, program luar yang diunduh Toolips hanya saat Anda menjalankan `toolips engine install {engine}`, lalu diperiksa dengan ukuran dan SHA-256 yang tertanam di Toolips sebelum program itu bisa berjalan. Keluarannya bergantung pada engine dan sistem Anda, jadi dokumentasi hanya menampilkan perintahnya.",
+  },
+  {
+    name: "the output of a command",
+    at: (d) => d.docsPages.cmd.outputText,
+    en: "At a terminal it prints text for a person. With `-o json` it prints one JSON object with `ok`, `command`, `data`, `error` and `meta`: [output and JSON](output-and-json) explains each field and shows a failure in full. This page shows the text only; add `-o json --pretty` to see its `data`.",
+    id: "Di terminal, perintah ini mencetak teks untuk orang. Dengan `-o json`, perintah ini mencetak satu objek JSON berisi `ok`, `command`, `data`, `error`, dan `meta`: [keluaran dan JSON](output-and-json) menjelaskan setiap isinya dan menampilkan satu kegagalan secara utuh. Halaman ini hanya menampilkan teksnya; tambahkan `-o json --pretty` untuk melihat `data`-nya.",
+  },
+];
+
+describe("the sentences the claims stand in", () => {
+  it.each(SENTENCES.flatMap(({ name, at, ...whole }) => LOCALES.map((lang) => [name, lang, at(dictionaries[lang]), whole[lang]] as const)))("%s, in %s, says this and nothing more", (_name, _lang, shown, whole) => {
+    expect(shown).toBe(whole);
+  });
+});
+
 describe("the claims of the sentences", () => {
   const claims: [string, RegExp, string][] = [
     [en.home.localLead, /never use the network/, help],
@@ -115,7 +235,7 @@ describe("the claims of the sentences", () => {
   ];
 
   it.each(claims.map(([sentence, proof, source], i) => [i, sentence, proof, source] as const))("%s: %s", (_i, sentence, proof, source) => {
-    expect(say("en", sentence).length).toBeGreaterThan(10);
+    expect(SENTENCES.map(({ en: whole }) => whole), "a claim's sentence stands whole in SENTENCES").toContain(sentence);
     expect(source).toMatch(proof);
   });
 });
