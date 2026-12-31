@@ -24,7 +24,7 @@ import { RUNS as NETWORK_RUN_ARGS } from "../../scripts/network-runs.mjs";
 import { pageMeta, readable, renderPage } from "./site-pages";
 
 // The docs: a page per command made from the command line at a tag, the error codes from the same tag, and guides
-// written by hand in both languages. Expected values come from the release the site names (v1.5.1) as the site already checks it
+// written by hand in both languages. Expected values come from the release the site names (v1.5.2) as the site already checks it
 // (src/lib/cli-fixtures, src/lib/cli.ts), not from the docs code.
 
 const BASE = "https://toolips.efolusi.com";
@@ -78,6 +78,22 @@ describe("the reference", () => {
     for (const lang of LOCALES) {
       const notes = dictionaries[lang].docsPages.errors.notes;
       for (const code of new Set([...EXIT_ERROR_CODES.flat(), ...REFERENCE.codes.map((c) => c.code)])) expect(notes[code]?.trim(), `${lang} ${code}`).toBeTruthy();
+    }
+  });
+
+  it("explains the answers v1.5.2 changed, in each language", () => {
+    // The CHANGELOG of sgnd/toolips, v1.5.2: the empty input, the keyed list, the untrusted certificate, the person step.
+    for (const lang of LOCALES) {
+      const notes = dictionaries[lang].docsPages.errors.notes;
+      const empty = { en: "empty input", id: "input kosong" }[lang];
+      for (const format of ["yaml", "toml", "csv"]) {
+        expect(notes[`${format.toUpperCase()}_INVALID`], format).toContain(empty);
+        expect(notes[`${format.toUpperCase()}_INVALID`], format).toContain(`\`data ${format} check\``);
+      }
+      expect(notes.SUM_FILE_INVALID).toContain("`--key-file`");
+      expect(notes.TLS_FAILED).toContain("`network tls check`");
+      expect(notes.TLS_FAILED).toContain({ en: "does not trust the certificate", id: "tidak memercayai sertifikatnya" }[lang]);
+      expect(notes.NEEDS_PERSON).toContain({ en: "standard input that is not a terminal", id: "input standar yang bukan terminal" }[lang]);
     }
   });
 
@@ -510,11 +526,11 @@ describe("code in the docs", () => {
   });
 
   it.each(LOCALES)("says an experimental command is new in the release it came in, on its page and under the catalog (%s)", async (lang) => {
-    // The CHANGELOG of sgnd/toolips: `file show` and the other file commands came in v1.5.0, not in v1.5.1.
+    // The CHANGELOG of sgnd/toolips: `file show` and the other file commands came in v1.5.0, not in the release the site names.
     const since = { en: "new in v1.5.0", id: "baru di v1.5.0" }[lang];
     expect(readable(await page("file-show", lang)).toLowerCase()).toContain(since);
     expect(readable(await renderPage("/tools", lang)).toLowerCase()).toContain(since);
-    expect(readable(await renderPage("/tools", lang)).toLowerCase()).not.toContain(since.replace("1.5.0", "1.5.1"));
+    expect(readable(await renderPage("/tools", lang)).toLowerCase()).not.toContain(since.replace("v1.5.0", CHECKED_RELEASE));
   });
 
   it.each(LOCALES)("marks each experimental flag, and only those, in its command's flag table (%s)", async (lang) => {
