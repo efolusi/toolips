@@ -50,6 +50,10 @@ describe("header, by Meridian's SiteHeader", () => {
   });
 
   it("names: home link, menu button, skip link to #main, in both languages", () => {
+    // the language button's name starts with the code it shows, so a label-in-name check finds it
+    const languageName = (html: string) => /data-slot="header-language"[^>]*aria-label="([^"]*)"|aria-label="([^"]*)"[^>]*data-slot="header-language"/.exec(html)?.slice(1).find(Boolean);
+    expect(languageName(en)).toBe("ID, Bahasa Indonesia");
+    expect(languageName(id)).toBe("EN, English");
     expect(en).toContain('aria-label="Toolips home"');
     expect(id).toContain('aria-label="Beranda Toolips"');
     expect(en).toContain("Open menu");
