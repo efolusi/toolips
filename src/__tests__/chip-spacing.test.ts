@@ -23,10 +23,11 @@ const px = (value: string): number => {
 const decl = (block: string, prop: string) => new RegExp(`[{;]${prop}:([^;]+)`).exec(block)?.[1] ?? "";
 
 describe("chip spacing under running text", () => {
-  it("puts a soon badge that wraps at least 16px under its name (4px row padding + 12px row gap)", () => {
+  it("keeps a soon badge beside its name: the name wraps in its own column, so the badge never stands under it", () => {
     const soon = rule(".cat-soon");
-    const [row] = decl(soon, "gap").split(" var(");
-    expect(px(decl(rule(".cat-soon .cat-row"), "padding-block")) + px(row!)).toBeGreaterThanOrEqual(16);
+    expect(decl(soon, "display")).toBe("grid");
+    expect(decl(soon, "grid-template-columns")).toBe("minmax(0,1fr) auto");
+    expect(px(decl(soon, "column-gap"))).toBeGreaterThanOrEqual(12);
   });
 
   it("keeps the FAQ button at least 16px under the section lede", () => {
