@@ -22,7 +22,7 @@ export type GuideText = { title: string; description: string; lead: string; sect
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
 /** The day the guides and the output page last changed. Change it with their text: it is their lastmod and dateModified. */
-export const GUIDES_UPDATED = "2026-12-30";
+export const GUIDES_UPDATED = "2026-12-31";
 
 const INSTALL = "curl -fsSL https://raw.githubusercontent.com/sgnd/toolips/main/install.sh | sh";
 /** The config folder, removed by the README's third uninstall step. */
