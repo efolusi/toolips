@@ -9,7 +9,7 @@ import { GUIDES } from "../docs/guides";
 import { ARCHIVES, BUILT_INS, COMMAND_TYPES, COMMANDS, EXIT_ERROR_CODES, EXPERIMENTAL, HAND_LINES, INSTALL_LINE, UNINSTALL_LINES } from "../cli";
 import { REFERENCE } from "../docs/docs";
 import { AGENTS, AVAILABLE_TOOLS, COMING, CPUS, EXIT_CODES, list, PLATFORMS, say, SYSTEMS } from "../facts";
-import { dictionaries, LOCALES, type Dictionary } from "../i18n";
+import { dictionaries, LOCALES, type Dictionary, type Locale } from "../i18n";
 import { termsPart as termsEn } from "../legal/part-en";
 import { termsPart as termsId } from "../legal/part-id";
 
@@ -91,7 +91,7 @@ describe("the install by hand", () => {
 // The whole text of every sentence a claim stands in, in both languages. A proof below finds only the phrase it names in
 // the README, so a clause added beside that phrase would pass it. A changed sentence is read against the
 // README again, then written here.
-const SENTENCES: { name: string; at: (d: Dictionary) => string; en: string; id: string }[] = [
+const SENTENCES: { name: string; at: (d: Dictionary, lang: Locale) => string; en: string; id: string }[] = [
   {
     name: "the home page's description",
     at: (d) => d.home.description,
@@ -248,10 +248,16 @@ const SENTENCES: { name: string; at: (d: Dictionary) => string; en: string; id: 
     en: "No, it uses the network",
     id: "Tidak, memakai jaringan",
   },
+  {
+    name: "the network guide's lead",
+    at: (_d, lang) => GUIDES["network-checks"][lang].lead,
+    en: "The `network` commands connect to the host you name or to your local network, and the DNS commands ask your own DNS resolver. Three go further: `network http show` follows redirects to other hosts, `network dns check` also asks the domain's own name servers, and `network domain list` asks crt.sh, a public certificate log.",
+    id: "Perintah `network` terhubung ke host yang Anda sebut atau ke jaringan lokal Anda, dan perintah DNS bertanya ke resolver DNS Anda sendiri. Tiga di antaranya menjangkau lebih jauh: `network http show` mengikuti pengalihan ke host lain, `network dns check` juga bertanya ke name server milik domain itu, dan `network domain list` bertanya ke crt.sh, log sertifikat publik.",
+  },
 ];
 
 describe("the sentences the claims stand in", () => {
-  it.each(SENTENCES.flatMap(({ name, at, ...whole }) => LOCALES.map((lang) => [name, lang, at(dictionaries[lang]), whole[lang]] as const)))("%s, in %s, says this and nothing more", (_name, _lang, shown, whole) => {
+  it.each(SENTENCES.flatMap(({ name, at, ...whole }) => LOCALES.map((lang) => [name, lang, at(dictionaries[lang], lang), whole[lang]] as const)))("%s, in %s, says this and nothing more", (_name, _lang, shown, whole) => {
     expect(shown).toBe(whole);
   });
 });
@@ -291,13 +297,13 @@ describe("the claims of the sentences", () => {
     // The README proves the licence of today. That it stays free is the product's own promise, which no release can prove.
     [en.home.faq[1]!.a, /License: AGPL-3\.0/, readme],
     [en.pricing.faq[0]!.a, /License: AGPL-3\.0/, readme],
-    ...[en.home.localLead, en.home.faq[0]!.a].flatMap((sentence): [string, RegExp, string][] => [
+    ...[en.home.localLead, en.home.faq[0]!.a, GUIDES["network-checks"].en.lead].flatMap((sentence): [string, RegExp, string][] => [
       [sentence, /`network` and `web` commands connect to the host you name: `network http show` follows redirects to other hosts/, readme],
       [sentence, /`network dns check` also asks the domain's own name servers/, readme],
       [sentence, /`network domain list` asks crt\.sh, a public certificate log service/, readme],
       [sentence, /`network ip list` knocks on the addresses of a local range/, readme],
-      [sentence, /`web` commands fetch only the page or the host you name/, readme],
     ]),
+    ...[en.home.localLead, en.home.faq[0]!.a].map((sentence): [string, RegExp, string] => [sentence, /`web` commands fetch only the page or the host you name/, readme]),
     [en.compare.rows[7]!.toolips[1]!, /to PDF, DOCX, ODT or RTF, the format of the `--to` extension, through LibreOffice \|/, readme],
   ];
 
