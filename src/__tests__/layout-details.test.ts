@@ -98,6 +98,8 @@ describe("a group of cards", () => {
   });
 
   it("makes each card as tall as its content: none stretches to the tallest of its row", () => {
+    // A Coming soon row: the name wraps, the badge stays at the end of its row and never drops under the icon.
+    expect(css).toMatch(/\.cat-soon\{display:grid;grid-template-columns:minmax\(0,1fr\) auto;/);
     expect(css).toMatch(/\.cat-grid\.ef-feature-grid\{[^}]*align-items:start\}/);
     expect(css).not.toMatch(/\.cat-cell[^{}]*\{[^}]*height:100%/);
   });

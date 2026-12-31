@@ -255,8 +255,8 @@ html:not(.mo-js) .cat-bar{display:none}
    tag; a badge after running text stands --space-4 (16 px) below it */
 .cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}
 .cat-name{font-weight:var(--weight-semibold);font-size:var(--text-md)}
-/* A soon badge that wraps stands at least 16px under its name (Meridian DESIGN.md, meridian#579): 4px row padding + 12px. */
-.cat-soon{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-2);flex-wrap:wrap}
+/* The name wraps and its badge keeps its place at the end of the row, in every row alike. */
+.cat-soon{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-3)}
 .cat-soon .cat-row{padding-block:var(--space-1)}
 .cat-soon .cat-name{font-weight:var(--weight-medium);opacity:.85}
 .cat-ok{color:var(--status-success-text)}
