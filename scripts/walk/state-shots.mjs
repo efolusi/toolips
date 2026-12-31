@@ -52,6 +52,8 @@ const shots = [
   { name: "header-id-1440-light", path: "/id", w: 1440, scheme: "light" },
   { name: "header-en-1440-dark", path: "/en", w: 1440, scheme: "dark" },
   { name: "phone-menu-id-390-light", path: "/id", w: 390, scheme: "light", click: "header button[aria-expanded], header [aria-controls]" },
+  // The Indonesian hero on a phone: its card and the caption under the sample.
+  { name: "hero-id-390-light", path: "/id", w: 390, scheme: "light", clip: "main section" },
   // The dated run on a docs page: the release and day of the run above its command and output.
   { name: "dated-run-http-show-en-390-dark", path: "/en/docs/network-http-show", w: 390, scheme: "dark", clip: 'section[aria-labelledby="run"]' },
   { name: "dated-run-http-show-id-1440-light", path: "/id/docs/network-http-show", w: 1440, scheme: "light", clip: 'section[aria-labelledby="run"]' },
