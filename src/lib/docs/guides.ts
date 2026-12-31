@@ -83,7 +83,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "check",
           h: "Check that it works",
-          blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.5.1`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
+          blocks: [{ cmd: "toolips version" }, { p: "You see `toolips v1.5.2`, then the Go version and your system in brackets." }, { p: "Next: [your first commands](first-use)." }],
         },
         {
           id: "completion",
@@ -135,7 +135,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
         {
           id: "check",
           h: "Periksa apakah sudah jalan",
-          blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.5.1`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
+          blocks: [{ cmd: "toolips version" }, { p: "Anda melihat `toolips v1.5.2`, lalu versi Go dan sistem Anda di dalam kurung." }, { p: "Berikutnya: [perintah pertama Anda](first-use)." }],
         },
         {
           id: "completion",
@@ -203,7 +203,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           id: "json",
           h: "6. Answers for scripts and agents",
           blocks: [
-            { p: "Add `-o json` to get one JSON object instead of text, and `--pretty` to indent it:" },
+            { p: "Add `-o json` to get one JSON object instead of text. At a terminal it is indented already; `--pretty` indents it in a pipe or a file too:" },
             { cmd: PAGES_JSON },
             { out: PAGES_JSON_OUT },
             { p: "When the output does not go to a terminal (a pipe or a file), Toolips writes JSON on its own. [Output and JSON](output-and-json) explains the fields." },
@@ -259,7 +259,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
           id: "json",
           h: "6. Jawaban untuk skrip dan agen",
           blocks: [
-            { p: "Tambahkan `-o json` untuk mendapat satu objek JSON, bukan teks, dan `--pretty` untuk merapikannya:" },
+            { p: "Tambahkan `-o json` untuk mendapat satu objek JSON, bukan teks. Di terminal, JSON itu sudah rapi; `--pretty` merapikannya juga di pipe atau file:" },
             { cmd: PAGES_JSON },
             { out: PAGES_JSON_OUT },
             { p: "Bila keluaran tidak menuju terminal (pipe atau file), Toolips menulis JSON dengan sendirinya. [Keluaran dan JSON](output-and-json) menjelaskan isinya." },

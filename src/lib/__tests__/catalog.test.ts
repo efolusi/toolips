@@ -16,7 +16,7 @@ describe("the catalog", () => {
     expect(TOOL_COMMANDS.map((c) => c.path).sort()).toEqual(want);
   });
 
-  it("is 137 tools of 156 commands in v1.5.1, the count every page shows", () => {
+  it("is 137 tools of 156 commands in v1.5.2, the count every page shows", () => {
     expect(AVAILABLE_TOOLS).toHaveLength(137);
     expect(COMMANDS).toHaveLength(156);
   });
@@ -50,7 +50,7 @@ describe("the catalog", () => {
   });
 
   it("names the release a command came in, not the patch the site was checked against", () => {
-    // The CHANGELOG of sgnd/toolips: the six file commands came in v1.5.0; v1.5.1 is a patch that added no command.
+    // The CHANGELOG of sgnd/toolips: the six file commands came in v1.5.0; v1.5.1 and v1.5.2 are patches that added no command.
     for (const cmd of EXPERIMENTAL) expect(addedIn(cmd), cmd).toBe("v1.5.0");
     expect(addedIn("document pdf merge")).toBe("v1.0.0");
     expect(() => addedIn("version")).toThrow(/no available tool/);
