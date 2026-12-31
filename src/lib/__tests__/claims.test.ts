@@ -113,8 +113,8 @@ const SENTENCES: { name: string; at: (d: Dictionary) => string; en: string; id: 
   {
     name: "what uses the network",
     at: (d) => d.home.localLead,
-    en: "The document, image, video, audio, file, data, security, text, time and number commands never use the network. `engine install` downloads only the engine you name, after you say yes. The network and web commands reach only what they name: the host you type, your DNS resolver, or crt.sh for certificate logs.",
-    id: "Perintah document, image, video, audio, file, data, security, text, time, dan number tidak pernah memakai jaringan. `engine install` hanya mengunduh engine yang Anda sebut, setelah Anda setuju. Perintah network dan web hanya menghubungi yang disebutnya: host yang Anda ketik, resolver DNS Anda, atau crt.sh untuk log sertifikat.",
+    en: "The document, image, video, audio, file, data, security, text, time and number commands never use the network. `engine install` downloads only the engine you name, after you say yes. The web commands fetch only from the host you name. The network commands connect to the host you name or to your local network, or ask your DNS resolver. Three of them go further: `network http show` follows redirects to other hosts, `network dns check` also asks the domain's own name servers, and `network domain list` asks crt.sh, a public certificate log.",
+    id: "Perintah document, image, video, audio, file, data, security, text, time, dan number tidak pernah memakai jaringan. `engine install` hanya mengunduh engine yang Anda sebut, setelah Anda setuju. Perintah web hanya mengambil dari host yang Anda sebut. Perintah network terhubung ke host yang Anda sebut atau ke jaringan lokal Anda, atau bertanya ke resolver DNS Anda. Tiga di antaranya menjangkau lebih jauh: `network http show` mengikuti pengalihan ke host lain, `network dns check` juga bertanya ke name server milik domain itu, dan `network domain list` bertanya ke crt.sh, log sertifikat publik.",
   },
   {
     name: "no upload, no account",
@@ -155,8 +155,8 @@ const SENTENCES: { name: string; at: (d: Dictionary) => string; en: string; id: 
   {
     name: "the network question",
     at: (d) => d.home.faq[0]!.a,
-    en: "Only three things. The installer downloads the release from GitHub and checks it, `engine install` downloads only the engine you name and checks its size and SHA-256, and the `network` commands reach the host you name, your DNS resolver, or crt.sh for certificate logs. The `document`, `image`, `file` and `security` commands work on local files only.",
-    id: "Hanya tiga hal. Pemasang mengunduh rilis dari GitHub lalu memeriksanya, `engine install` hanya mengunduh engine yang Anda sebut lalu memeriksa ukuran dan SHA-256-nya, dan perintah `network` menghubungi host yang Anda sebut, resolver DNS Anda, atau crt.sh untuk log sertifikat. Perintah `document`, `image`, `file`, dan `security` hanya bekerja pada file lokal.",
+    en: "Only three things. The installer downloads the release from GitHub and checks it, `engine install` downloads only the engine you name and checks its size and SHA-256, and the `network` and `web` commands connect when you run them. The `web` commands fetch only from the host you name. The `network` commands reach the host you name, your local network or your DNS resolver, and three go further: `network http show` follows redirects to other hosts, `network dns check` also asks the domain's own name servers, and `network domain list` asks crt.sh, a public certificate log. The `document`, `image`, `file` and `security` commands work on local files only.",
+    id: "Hanya tiga hal. Pemasang mengunduh rilis dari GitHub lalu memeriksanya, `engine install` hanya mengunduh engine yang Anda sebut lalu memeriksa ukuran dan SHA-256-nya, dan perintah `network` dan `web` terhubung saat Anda menjalankannya. Perintah `web` hanya mengambil dari host yang Anda sebut. Perintah `network` menghubungi host yang Anda sebut, jaringan lokal Anda, atau resolver DNS Anda, dan tiga di antaranya menjangkau lebih jauh: `network http show` mengikuti pengalihan ke host lain, `network dns check` juga bertanya ke name server milik domain itu, dan `network domain list` bertanya ke crt.sh, log sertifikat publik. Perintah `document`, `image`, `file`, dan `security` hanya bekerja pada file lokal.",
   },
   {
     name: "the stable commands",
@@ -200,6 +200,54 @@ const SENTENCES: { name: string; at: (d: Dictionary) => string; en: string; id: 
     en: "At a terminal it prints text for a person. With `-o json` it prints one JSON object with `ok`, `command`, `data`, `error` and `meta`: [output and JSON](output-and-json) explains each field and shows a failure in full. This page shows the text only; add `-o json --pretty` to see its `data`.",
     id: "Di terminal, perintah ini mencetak teks untuk orang. Dengan `-o json`, perintah ini mencetak satu objek JSON berisi `ok`, `command`, `data`, `error`, dan `meta`: [keluaran dan JSON](output-and-json) menjelaskan setiap isinya dan menampilkan satu kegagalan secara utuh. Halaman ini hanya menampilkan teksnya; tambahkan `-o json --pretty` untuk melihat `data`-nya.",
   },
+  {
+    name: "the footer's line",
+    at: (d) => d.footer.tag,
+    en: "File tools that never upload, for you and your AI agent.",
+    id: "Alat file tanpa unggahan, untuk Anda dan agen AI Anda.",
+  },
+  {
+    name: "the install line",
+    at: (d) => d.home.installLead,
+    en: "One file, no account. The line checks the signed checksums.txt before it installs, on {platforms}, {cpus}. Run it again to update.",
+    id: "Satu file, tanpa akun. Baris ini memeriksa checksums.txt bertanda tangan sebelum memasang, di {platforms}, {cpus}. Jalankan lagi untuk memperbarui.",
+  },
+  {
+    name: "the exit codes",
+    at: (d) => d.home.nums[1]!.hint,
+    en: "0 to {lastExit}, one meaning each, the same in every 1.x release",
+    id: "0 sampai {lastExit}, satu arti masing-masing, sama di setiap rilis 1.x",
+  },
+  {
+    name: "the uploads",
+    at: (d) => d.home.nums[2]!.hint,
+    en: "by the document, image, file and security commands",
+    id: "oleh perintah document, image, file, dan security",
+  },
+  {
+    name: "the price",
+    at: (d) => d.home.faq[1]!.a,
+    en: "The command line is free and open source under {license}. A paid plan is coming soon; the command line stays free.",
+    id: "Command line gratis dan open source dengan {license}. Paket berbayar segera hadir; command line tetap gratis.",
+  },
+  {
+    name: "a command run twice",
+    at: (d) => d.home.faq[3]!.a,
+    en: "The second run stops with exit 8 and prints the command that would replace the result. Add `--overwrite` only when you mean it. An input file is never replaced.",
+    id: "Jalan kedua berhenti dengan exit 8 dan mencetak perintah untuk mengganti hasilnya. Tambahkan `--overwrite` hanya jika memang ingin. File masukan tidak pernah diganti.",
+  },
+  {
+    name: "the price later",
+    at: (d) => d.pricing.faq[0]!.a,
+    en: "Yes. The command line is free and open source, and it stays that way. The paid plan adds apps and a hosted service around it.",
+    id: "Ya. Command line gratis dan open source, dan akan tetap begitu. Paket berbayar menambahkan aplikasi dan layanan yang di-host di sekitarnya.",
+  },
+  {
+    name: "the rules table's network cell",
+    at: (d) => d.home.mxCells.host,
+    en: "No, it uses the network",
+    id: "Tidak, memakai jaringan",
+  },
 ];
 
 describe("the sentences the claims stand in", () => {
@@ -231,6 +279,25 @@ describe("the claims of the sentences", () => {
     [en.docsPages.cmd.outputText, /`ok`, `command`, `data`, `error` \(`code`, `message`, `hint`\) and `meta`/, readme],
     [en.docsPages.cmd.tiers.confirm, /You add `--yes` only after the human agreed \(`CONFIRM_REQUIRED`, exit 6\)/, skill],
     [en.docs.flags[3]!.text, /add `--yes` only after the human agreed/, skill],
+    [en.footer.tag, /Your files stay on your machine\.\*\* `document`, `image`, `video`, `audio`, `file`, `data`, `security`, `text`, `time` and `number` commands never use the network/, readme],
+    [en.footer.tag, /nothing is sent anywhere/, readme],
+    [en.home.nums[2]!.hint, /document, image, file, data, security and text commands work on local files only and never use the network/, help],
+    [en.home.installLead, /One file to install\*\*, with no account and no sign-up/, readme],
+    [en.home.installLead, /`install\.sh` installs a release only when its `checksums\.txt` is signed with the Toolips release key/, readme],
+    [en.home.nums[1]!.hint, /each code has one exit code/, readme],
+    [en.home.nums[1]!.hint, /lists stays the same in every 1\.x release/, readme],
+    [en.home.nums[1]!.hint, /the exit codes 0 to 8 keep their meaning/, readme],
+    [en.home.faq[3]!.a, /An existing output stops with exit 8 unless you add `--overwrite`; an input is never replaced, also with `--overwrite`/, readme],
+    // The README proves the licence of today. That it stays free is the product's own promise, which no release can prove.
+    [en.home.faq[1]!.a, /License: AGPL-3\.0/, readme],
+    [en.pricing.faq[0]!.a, /License: AGPL-3\.0/, readme],
+    ...[en.home.localLead, en.home.faq[0]!.a].flatMap((sentence): [string, RegExp, string][] => [
+      [sentence, /`network` and `web` commands connect to the host you name: `network http show` follows redirects to other hosts/, readme],
+      [sentence, /`network dns check` also asks the domain's own name servers/, readme],
+      [sentence, /`network domain list` asks crt\.sh, a public certificate log service/, readme],
+      [sentence, /`network ip list` knocks on the addresses of a local range/, readme],
+      [sentence, /`web` commands fetch only the page or the host you name/, readme],
+    ]),
     [en.compare.rows[7]!.toolips[1]!, /to PDF, DOCX, ODT or RTF, the format of the `--to` extension, through LibreOffice \|/, readme],
   ];
 

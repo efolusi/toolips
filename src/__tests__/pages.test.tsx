@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { experimentalSince } from "~/components/CatalogSection";
-import { HAND_LINES, INSTALL_LINE, SCOOP_LINES, TLS_RUN_DATE } from "~/lib/cli";
+import { COMMANDS, HAND_LINES, INSTALL_LINE, SCOOP_LINES, TLS_RUN_DATE } from "~/lib/cli";
 import { GUIDES } from "~/lib/docs/guides";
 import { AVAILABLE_TOOLS, say } from "~/lib/facts";
 import { dictionaries, LOCALES, type Locale } from "~/lib/i18n";
@@ -27,6 +27,28 @@ const hrefs = (markup: string) => [...markup.matchAll(/<a\b[^>]*\shref="([^"]*)"
 /** Every link outside the site that a page may hold: the source of the command line and its release files, and the
     company's two mailboxes the legal text names. */
 const OUTSIDE = /^(?:https:\/\/github\.com\/sgnd\/toolips(?:[/#].*)?|mailto:(?:hi|security)@efolusi\.com)$/;
+
+/** What each network and web command reaches, read from the release's README; null reads a file only. */
+const HOST = { en: "The host you name", id: "Host yang Anda sebut" };
+const RESOLVER = { en: "Your DNS resolver, or --server", id: "Resolver DNS Anda, atau --server" };
+const REACHED: Record<string, Record<Locale, string> | null> = {
+  "network tls check": HOST,
+  "network http show": { en: "The host you name, and its redirects", id: "Host yang Anda sebut, dan redirect-nya" },
+  "network dns show": RESOLVER,
+  "network dns check": { en: "and the domain's name servers", id: "dan name server milik domain itu" },
+  "network domain check": RESOLVER,
+  "network domain list": { en: "crt.sh, a public certificate log", id: "crt.sh, log sertifikat publik" },
+  "network email check": RESOLVER,
+  "network email read": null,
+  "network email test": HOST,
+  "network ip list": { en: "Your local network, or the local range you name", id: "Jaringan lokal Anda, atau rentang lokal yang Anda sebut" },
+  "network port list": HOST,
+  "network route show": HOST,
+  "web page read": HOST,
+  "web page extract": HOST,
+  "web page check": HOST,
+  "web site list": HOST,
+};
 
 describe("the list of pages", () => {
   it("is every page under src/app/[lang]", () => {
@@ -103,6 +125,16 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
     const home = readable(await page("/", lang));
     expect(home).toContain(say(lang, dictionaries[lang].home.tlsHost));
     expect(home).toContain(TLS_RUN_DATE);
+  });
+
+  it("the tools page names what each network and web command reaches, and says None only for a command that never connects", async () => {
+    const markup = await page("/tools", lang);
+    const row = (path: string) => readable(markup.split("<tr").find((tr) => tr.includes(`<code>toolips ${path}</code>`))!.split("</tr>")[0]!).trim();
+    const none = lang === "en" ? "None" : "Tidak ada";
+    const connects = COMMANDS.filter((c) => c.type === "network" || c.type === "web").map((c) => c.path);
+    expect(Object.keys(REACHED).sort()).toEqual([...connects].sort());
+    for (const [path, reached] of Object.entries(REACHED)) expect(row(path).endsWith(reached?.[lang] ?? none), `${path}: ${row(path)}`).toBe(true);
+    expect(row("document pdf merge").endsWith(none)).toBe(true);
   });
 
   it("the catalog says what Experimental means where it shows the badge", async () => {

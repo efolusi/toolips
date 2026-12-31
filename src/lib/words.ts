@@ -101,8 +101,8 @@ export const WORDS = {
     ),
     localH: w("Your files stay where they are", "File tetap di tempatnya"),
     localLead: w(
-      "The document, image, video, audio, file, data, security, text, time and number commands never use the network. `engine install` downloads only the engine you name, after you say yes. The network and web commands reach only what they name: the host you type, your DNS resolver, or crt.sh for certificate logs.",
-      "Perintah document, image, video, audio, file, data, security, text, time, dan number tidak pernah memakai jaringan. `engine install` hanya mengunduh engine yang Anda sebut, setelah Anda setuju. Perintah network dan web hanya menghubungi yang disebutnya: host yang Anda ketik, resolver DNS Anda, atau crt.sh untuk log sertifikat.",
+      "The document, image, video, audio, file, data, security, text, time and number commands never use the network. `engine install` downloads only the engine you name, after you say yes. The web commands fetch only from the host you name. The network commands connect to the host you name or to your local network, or ask your DNS resolver. Three of them go further: `network http show` follows redirects to other hosts, `network dns check` also asks the domain's own name servers, and `network domain list` asks crt.sh, a public certificate log.",
+      "Perintah document, image, video, audio, file, data, security, text, time, dan number tidak pernah memakai jaringan. `engine install` hanya mengunduh engine yang Anda sebut, setelah Anda setuju. Perintah web hanya mengambil dari host yang Anda sebut. Perintah network terhubung ke host yang Anda sebut atau ke jaringan lokal Anda, atau bertanya ke resolver DNS Anda. Tiga di antaranya menjangkau lebih jauh: `network http show` mengikuti pengalihan ke host lain, `network dns check` juga bertanya ke name server milik domain itu, dan `network domain list` bertanya ke crt.sh, log sertifikat publik.",
     ),
     localPoints: w(
       [
@@ -183,7 +183,7 @@ export const WORDS = {
     ),
     mxCells: {
       yes: w("Yes", "Ya"),
-      host: w("Only what the command names", "Hanya yang disebut perintahnya"),
+      host: w("No, it uses the network", "Tidak, memakai jaringan"),
       read: w("Reads only, writes nothing", "Hanya membaca, tidak menulis"),
       bak: w("Keeps the old skill as .bak", "Menyimpan skill lama sebagai .bak"),
     },
@@ -197,14 +197,14 @@ export const WORDS = {
     faqMore: w("The docs answer the rest, command by command.", "Dokumentasi menjawab sisanya, perintah demi perintah."),
     faq: w(
       [
-        { q: "Does anything go over the network?", a: "Only three things. The installer downloads the release from GitHub and checks it, `engine install` downloads only the engine you name and checks its size and SHA-256, and the `network` commands reach the host you name, your DNS resolver, or crt.sh for certificate logs. The `document`, `image`, `file` and `security` commands work on local files only." },
+        { q: "Does anything go over the network?", a: "Only three things. The installer downloads the release from GitHub and checks it, `engine install` downloads only the engine you name and checks its size and SHA-256, and the `network` and `web` commands connect when you run them. The `web` commands fetch only from the host you name. The `network` commands reach the host you name, your local network or your DNS resolver, and three go further: `network http show` follows redirects to other hosts, `network dns check` also asks the domain's own name servers, and `network domain list` asks crt.sh, a public certificate log. The `document`, `image`, `file` and `security` commands work on local files only." },
         { q: "What does it cost?", a: "The command line is free and open source under {license}. A paid plan is coming soon; the command line stays free." },
         { q: "Can my AI agent use it?", a: "Yes. Run `toolips agent skill install` once in your own terminal, not through the agent, and restart the agent. {agents} read the skill; any other agent can add `-o json`." },
         { q: "What happens if I run a command twice?", a: "The second run stops with exit 8 and prints the command that would replace the result. Add `--overwrite` only when you mean it. An input file is never replaced." },
         { q: "How do I remove it?", a: "Delete the one binary, the two skill folders and the folder of the snippets and settings you saved. The download page has the three lines, and the Scoop line for Windows. That folder also holds the engines you installed and the logs of long runs." },
       ],
       [
-        { q: "Apa saja yang lewat jaringan?", a: "Hanya tiga hal. Pemasang mengunduh rilis dari GitHub lalu memeriksanya, `engine install` hanya mengunduh engine yang Anda sebut lalu memeriksa ukuran dan SHA-256-nya, dan perintah `network` menghubungi host yang Anda sebut, resolver DNS Anda, atau crt.sh untuk log sertifikat. Perintah `document`, `image`, `file`, dan `security` hanya bekerja pada file lokal." },
+        { q: "Apa saja yang lewat jaringan?", a: "Hanya tiga hal. Pemasang mengunduh rilis dari GitHub lalu memeriksanya, `engine install` hanya mengunduh engine yang Anda sebut lalu memeriksa ukuran dan SHA-256-nya, dan perintah `network` dan `web` terhubung saat Anda menjalankannya. Perintah `web` hanya mengambil dari host yang Anda sebut. Perintah `network` menghubungi host yang Anda sebut, jaringan lokal Anda, atau resolver DNS Anda, dan tiga di antaranya menjangkau lebih jauh: `network http show` mengikuti pengalihan ke host lain, `network dns check` juga bertanya ke name server milik domain itu, dan `network domain list` bertanya ke crt.sh, log sertifikat publik. Perintah `document`, `image`, `file`, dan `security` hanya bekerja pada file lokal." },
         { q: "Berapa biayanya?", a: "Command line gratis dan open source dengan {license}. Paket berbayar segera hadir; command line tetap gratis." },
         { q: "Bisakah agen AI saya memakainya?", a: "Bisa. Jalankan `toolips agent skill install` sekali di terminal Anda sendiri, bukan lewat agen, lalu mulai ulang agen. {agents} membaca skill itu; agen lain dapat menambahkan `-o json`." },
         { q: "Apa yang terjadi bila perintah dijalankan dua kali?", a: "Jalan kedua berhenti dengan exit 8 dan mencetak perintah untuk mengganti hasilnya. Tambahkan `--overwrite` hanya jika memang ingin. File masukan tidak pernah diganti." },
@@ -265,7 +265,9 @@ export const WORDS = {
       host: w("The host you name", "Host yang Anda sebut"),
       redirects: w("The host you name, and its redirects", "Host yang Anda sebut, dan redirect-nya"),
       resolver: w("Your DNS resolver, or --server", "Resolver DNS Anda, atau --server"),
+      nameservers: w("Your DNS resolver, or --server, and the domain's name servers", "Resolver DNS Anda, atau --server, dan name server milik domain itu"),
       ctlog: w("crt.sh, a public certificate log", "crt.sh, log sertifikat publik"),
+      local: w("Your local network, or the local range you name", "Jaringan lokal Anda, atau rentang lokal yang Anda sebut"),
     },
   },
 
