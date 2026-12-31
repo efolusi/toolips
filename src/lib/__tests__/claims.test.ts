@@ -88,6 +88,12 @@ describe("the install by hand", () => {
   });
 });
 
+/** The last paragraph of the network guide. */
+function proxyLine(lang: Locale): string {
+  const last = GUIDES["network-checks"][lang].sections.at(-1)!.blocks.at(-1)!;
+  return "p" in last ? last.p : "";
+}
+
 // The whole text of every sentence a claim stands in, in both languages. A proof below finds only the phrase it names in
 // the README, so a clause added beside that phrase would pass it. A changed sentence is read against the
 // README again, then written here.
@@ -254,6 +260,12 @@ const SENTENCES: { name: string; at: (d: Dictionary, lang: Locale) => string; en
     en: "The `network` commands connect to the host you name or to your local network, and the DNS commands ask your own DNS resolver. Three go further: `network http show` follows redirects to other hosts, `network dns check` also asks the domain's own name servers, and `network domain list` asks crt.sh, a public certificate log.",
     id: "Perintah `network` terhubung ke host yang Anda sebut atau ke jaringan lokal Anda, dan perintah DNS bertanya ke resolver DNS Anda sendiri. Tiga di antaranya menjangkau lebih jauh: `network http show` mengikuti pengalihan ke host lain, `network dns check` juga bertanya ke name server milik domain itu, dan `network domain list` bertanya ke crt.sh, log sertifikat publik.",
   },
+  {
+    name: "the network guide's proxy line",
+    at: (_d, lang) => proxyLine(lang),
+    en: "When `HTTP_PROXY` or `HTTPS_PROXY` is set, `network http show` and `network domain list` go through that proxy.",
+    id: "Jika `HTTP_PROXY` atau `HTTPS_PROXY` diatur, `network http show` dan `network domain list` lewat proxy itu.",
+  },
 ];
 
 describe("the sentences the claims stand in", () => {
@@ -304,6 +316,7 @@ describe("the claims of the sentences", () => {
       [sentence, /`network ip list` knocks on the addresses of a local range/, readme],
     ]),
     ...[en.home.localLead, en.home.faq[0]!.a].map((sentence): [string, RegExp, string] => [sentence, /`web` commands fetch only the page or the host you name/, readme]),
+    [proxyLine("en"), /`network http show` and `network domain list` use `HTTP_PROXY` or `HTTPS_PROXY` when set/, readme],
     [en.compare.rows[7]!.toolips[1]!, /to PDF, DOCX, ODT or RTF, the format of the `--to` extension, through LibreOffice \|/, readme],
   ];
 

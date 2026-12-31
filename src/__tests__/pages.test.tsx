@@ -35,7 +35,7 @@ const REACHED: Record<string, Record<Locale, string> | null> = {
   "network tls check": HOST,
   "network http show": { en: "The host you name, and its redirects", id: "Host yang Anda sebut, dan redirect-nya" },
   "network dns show": RESOLVER,
-  "network dns check": { en: "and the domain's name servers", id: "dan name server milik domain itu" },
+  "network dns check": { en: "Your DNS resolver, or --server, and the domain's name servers", id: "Resolver DNS Anda, atau --server, dan name server milik domain itu" },
   "network domain check": RESOLVER,
   "network domain list": { en: "crt.sh, a public certificate log", id: "crt.sh, log sertifikat publik" },
   "network email check": RESOLVER,
@@ -137,12 +137,13 @@ describe.each(LOCALES)("what the pages show (%s)", (lang) => {
 
   it("the tools page names what each network and web command reaches, and says None only for a command that never connects", async () => {
     const markup = await page("/tools", lang);
-    const row = (path: string) => readable(markup.split("<tr").find((tr) => tr.includes(`<code>toolips ${path}</code>`))!.split("</tr>")[0]!).trim();
+    // The last cell of the command's row, whole.
+    const cell = (path: string) => readable(`<td${markup.split("<tr").find((tr) => tr.includes(`<code>toolips ${path}</code>`))!.split("</tr>")[0]!.split("<td").at(-1)!}`).trim();
     const none = lang === "en" ? "None" : "Tidak ada";
     const connects = COMMANDS.filter((c) => c.type === "network" || c.type === "web").map((c) => c.path);
     expect(Object.keys(REACHED).sort()).toEqual([...connects].sort());
-    for (const [path, reached] of Object.entries(REACHED)) expect(row(path).endsWith(reached?.[lang] ?? none), `${path}: ${row(path)}`).toBe(true);
-    expect(row("document pdf merge").endsWith(none)).toBe(true);
+    for (const [path, reached] of Object.entries(REACHED)) expect(cell(path), path).toBe(reached?.[lang] ?? none);
+    expect(cell("document pdf merge")).toBe(none);
   });
 
   it("the catalog says what Experimental means where it shows the badge", async () => {
