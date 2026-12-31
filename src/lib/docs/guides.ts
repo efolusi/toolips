@@ -11,7 +11,7 @@
 // Both languages have the same sections, in the same order, with the same ids and the same commands and outputs.
 
 import samples from "../cli-fixtures/samples.json";
-import { TLS_RUN_DATE, UNINSTALL_LINES } from "../cli";
+import { RUNS, TLS_RUN_DATE, UNINSTALL_LINES } from "../cli";
 import type { Locale } from "../i18n";
 import { WORDS } from "../words";
 import type { GUIDE_SLUGS } from "./slugs.mjs";
@@ -44,7 +44,7 @@ const HASH_OUT = "82947ef18b53f526baecde04ea7881650c29a7ac04539a47a3665b197b9fbc
 const CHECK = "toolips file check toolips_darwin_arm64.tar.gz --sum-file checksums.txt";
 const CHECK_OUT = "ok        toolips_darwin_arm64.tar.gz\n1 ok, 0 failed";
 const TLS = "toolips network tls check toolips.efolusi.com";
-const TLS_OUT = "toolips.efolusi.com:443  OK  TLS1.3  expires 2027-02-18T08:07:36Z (57 days)  CN=efolusi.com";
+const TLS_OUT = RUNS.tls[1][1];
 const SKILL_DRY = "toolips agent skill install --dry-run";
 const SKILL_OUT = "Dry run: nothing was changed\nThe real run needs: a person\ncreated  /Users/you/.claude/skills/toolips/SKILL.md\ncreated  /Users/you/.agents/skills/toolips/SKILL.md";
 
