@@ -177,6 +177,12 @@ const SENTENCES: { name: string; at: (d: Dictionary, lang: Locale) => string; en
     id: "Dengan engine LibreOffice",
   },
   {
+    name: "the --pretty flag",
+    at: (d) => d.docs.flags[1]!.text,
+    en: "Indent JSON in a pipe or a file; JSON at a terminal is indented already",
+    id: "Merapikan JSON di pipe atau file; JSON di terminal sudah rapi",
+  },
+  {
     name: "the --yes flag",
     at: (d) => d.docs.flags[3]!.text,
     en: "Answers yes to the question Toolips asks before some steps, such as a download or a scan. Toolips cannot tell who added it",
