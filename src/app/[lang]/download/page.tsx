@@ -37,7 +37,7 @@ export default async function DownloadPage(props: LangParams) {
   ];
   return (
     <Page lang={lang} path="/download">
-      <Section tone="band-strong" className="hero-band page-band install-band">
+      <Section tone="band-strong" className="hero-band page-band">
         <Hero
           align="start"
           title={say(lang, t.h1)}

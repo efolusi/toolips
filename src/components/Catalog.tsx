@@ -19,11 +19,10 @@ import { icon } from "~/components/icons/names";
 import { KINDS, type CatalogKind } from "~/lib/catalog";
 import type { Locale } from "~/lib/locales";
 
-const TONES = ["cocoa", "copper", "sand", "olive"] as const;
+/** The four kinds on a tone, by kind and not by place, so a new order of the kinds moves no colour to another card. */
+const TONES: Record<string, "cocoa" | "copper" | "sand" | "olive"> = { documents: "cocoa", images: "copper", qr: "sand", checksums: "olive" };
 /** How many available tools a kind shows on a phone before its "Show all" button; its Coming soon rows always show. */
 const PHONE_SHOWN = 4;
-/** A kind with more tools than this is long: its card takes more of the grid while the whole catalog shows (site.css). */
-const LONG = 20;
 
 export type CatalogWords = {
   find: string;
@@ -65,8 +64,6 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
     const tools = k.tools.map((tool, i) => (filter === "all" || tool.status === filter) && (!q || texts[i]!.includes(q)));
     return { k, tools, shown: tools.some(Boolean) && (!kind || k.id === kind) };
   });
-  // A filter that leaves short lists: every card takes one column, as tall as what it still shows.
-  const narrowed = Boolean(q) || Boolean(kind) || filter === "soon";
   const anyShown = visible.some((v) => v.shown);
   const availableShown = visible.reduce((n, v) => (v.shown ? n + v.k.tools.filter((t, i) => v.tools[i] && t.status === "available").length : n), 0);
 
@@ -147,8 +144,8 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
           ))}
         </div>
       </div>
-      <FeatureGrid className={`cat-grid${narrowed ? " is-narrowed" : ""}${q ? " is-searching" : ""}`}>
-        {visible.map(({ k, tools, shown }, n) => {
+      <FeatureGrid className={q ? "cat-grid is-searching" : "cat-grid"}>
+        {visible.map(({ k, tools, shown }) => {
           const available = k.tools.filter((t) => t.status === "available").length;
           const listId = `${id}-${k.id}-list`;
           return (
@@ -156,7 +153,6 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
               key={k.id}
               className="cat-cell"
               data-kind={k.id}
-              data-long={k.tools.length > LONG ? "" : undefined}
               data-open={open[k.id] ? "" : undefined}
               hidden={!shown}
               ref={(node: HTMLElement | null) => {
@@ -165,7 +161,7 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
               }}
             >
               <FeatureCard
-                tone={n < TONES.length ? TONES[n] : undefined}
+                tone={TONES[k.id]}
                 icon={icon(k.icon)}
                 title={k.name[lang]}
                 body={k.line[lang]}
@@ -206,7 +202,9 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
                     ),
                   )}
                 </ul>
-                {available > PHONE_SHOWN ? (
+                {/* The button counts the available tools it brings in, so it stands only where it brings some: not while
+                    only Coming soon rows show, nor during a search, which already shows every match. */}
+                {available > PHONE_SHOWN && filter !== "soon" && !q ? (
                   <button
                     type="button"
                     className="cat-more-btn"

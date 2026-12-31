@@ -1,5 +1,5 @@
 {
- "_about": "The Toolips catalog: the pages read it, so a tool joins without a redesign. Nine kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or plan: a row of 'Coming soon' in docs/plan.md of sgnd/toolips. No tool name is invented: a soon row names what that plan names, and a kind the plan adds nothing to has none. The kinds stand in an order that puts lists of like length in one row of the grid (src/app/site.css, .cat-grid). `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
+ "_about": "The Toolips catalog: the pages read it, so a tool joins without a redesign. Nine kinds of file. status: available (exactly the commands of the release the site names, from `toolips schema`; src/lib/__tests__/catalog.test.ts checks it) or soon (shown as Coming soon / Segera hadir). source: the release, or plan: a row of 'Coming soon' in docs/plan.md of sgnd/toolips. No tool name is invented: a soon row names what that plan names, and a kind the plan adds nothing to has none. The kinds stand in an order that lets the columns of the catalog end close together (src/app/site.css, .cat-grid): documents, security and QR codes; images, archives, files and media; data and network. scripts/walk/look-details-check.mjs measures it. `agent skill install` is a command of the release too; the AI agent section shows it, not a kind of file.",
  "kinds": [
   {
    "id": "documents",
@@ -412,6 +412,134 @@
    ]
   },
   {
+   "id": "security",
+   "icon": "key-round",
+   "name": {
+    "en": "Security",
+    "id": "Keamanan"
+   },
+   "line": {
+    "en": "Read a token or a certificate, check a password, or make a UUID or a strong secret, without sending anything anywhere.",
+    "id": "Baca token atau sertifikat, periksa kata sandi, atau buat UUID atau secret yang kuat, tanpa mengirim apa pun ke mana pun."
+   },
+   "tools": [
+    {
+     "id": "jwt-show",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "security jwt show",
+     "name": {
+      "en": "Read a JWT",
+      "id": "Baca JWT"
+     }
+    },
+    {
+     "id": "uuid-create",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "security uuid create",
+     "name": {
+      "en": "Make UUIDs",
+      "id": "Buat UUID"
+     }
+    },
+    {
+     "id": "secret-create",
+     "status": "available",
+     "source": "v1.1.1",
+     "cmd": "security secret create",
+     "name": {
+      "en": "Make a strong secret",
+      "id": "Buat secret yang kuat"
+     }
+    },
+    {
+     "id": "password-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security password check",
+     "name": {
+      "en": "How strong is a password",
+      "id": "Seberapa kuat kata sandi"
+     }
+    },
+    {
+     "id": "password-hash",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security password hash",
+     "name": {
+      "en": "Hash a password",
+      "id": "Buat hash kata sandi"
+     }
+    },
+    {
+     "id": "cert-show",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security certificate show",
+     "name": {
+      "en": "Read a certificate file",
+      "id": "Baca file sertifikat"
+     }
+    },
+    {
+     "id": "cert-check",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security certificate check",
+     "name": {
+      "en": "Check a certificate file",
+      "id": "Periksa file sertifikat"
+     }
+    },
+    {
+     "id": "cert-convert",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "security certificate convert",
+     "name": {
+      "en": "PEM, DER and PKCS#12",
+      "id": "PEM, DER, dan PKCS#12"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qr",
+   "icon": "qr-code",
+   "name": {
+    "en": "QR codes",
+    "id": "Kode QR"
+   },
+   "line": {
+    "en": "Make a code from a link or a line of text.",
+    "id": "Buat kode dari tautan atau sebaris teks."
+   },
+   "tools": [
+    {
+     "id": "qr-create",
+     "status": "available",
+     "source": "v1.0.0",
+     "cmd": "image qr create",
+     "name": {
+      "en": "Make a QR code",
+      "id": "Buat kode QR"
+     }
+    },
+    {
+     "id": "qr-read",
+     "status": "available",
+     "source": "v1.3.0",
+     "cmd": "image qr read",
+     "name": {
+      "en": "Read a QR code",
+      "id": "Baca kode QR"
+     }
+    }
+   ]
+  },
+  {
    "id": "images",
    "icon": "image",
    "name": {
@@ -611,6 +739,79 @@
    ]
   },
   {
+   "id": "archives",
+   "icon": "archive",
+   "name": {
+    "en": "Archives",
+    "id": "Arsip"
+   },
+   "line": {
+    "en": "Pack, check and unpack zip, tar and tar.gz, never outside the folder.",
+    "id": "Kemas, periksa, dan bongkar zip, tar, dan tar.gz, tidak pernah di luar foldernya."
+   },
+   "tools": [
+    {
+     "id": "archive-create",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive create",
+     "name": {
+      "en": "Pack files into a zip or tar",
+      "id": "Kemas file ke zip atau tar"
+     }
+    },
+    {
+     "id": "archive-list",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive list",
+     "name": {
+      "en": "List what an archive holds",
+      "id": "Daftar isi arsip"
+     }
+    },
+    {
+     "id": "archive-check",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive check",
+     "name": {
+      "en": "Check an archive is whole and safe",
+      "id": "Periksa arsip utuh dan aman"
+     }
+    },
+    {
+     "id": "archive-extract",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive extract",
+     "name": {
+      "en": "Unpack into a folder",
+      "id": "Bongkar ke sebuah folder"
+     }
+    },
+    {
+     "id": "archive-convert",
+     "status": "available",
+     "source": "v1.4.0",
+     "cmd": "archive convert",
+     "name": {
+      "en": "Turn one archive format into another",
+      "id": "Ubah satu format arsip ke format lain"
+     }
+    },
+    {
+     "id": "archive-zstd",
+     "status": "soon",
+     "source": "plan",
+     "name": {
+      "en": "Zstandard archives (.zst, .tar.zst)",
+      "id": "Arsip Zstandard (.zst, .tar.zst)"
+     }
+    }
+   ]
+  },
+  {
    "id": "checksums",
    "icon": "file-check",
    "name": {
@@ -710,100 +911,6 @@
      "name": {
       "en": "Checksum of a text",
       "id": "Checksum sebuah teks"
-     }
-    }
-   ]
-  },
-  {
-   "id": "security",
-   "icon": "key-round",
-   "name": {
-    "en": "Security",
-    "id": "Keamanan"
-   },
-   "line": {
-    "en": "Read a token or a certificate, check a password, or make a UUID or a strong secret, without sending anything anywhere.",
-    "id": "Baca token atau sertifikat, periksa kata sandi, atau buat UUID atau secret yang kuat, tanpa mengirim apa pun ke mana pun."
-   },
-   "tools": [
-    {
-     "id": "jwt-show",
-     "status": "available",
-     "source": "v1.0.0",
-     "cmd": "security jwt show",
-     "name": {
-      "en": "Read a JWT",
-      "id": "Baca JWT"
-     }
-    },
-    {
-     "id": "uuid-create",
-     "status": "available",
-     "source": "v1.1.1",
-     "cmd": "security uuid create",
-     "name": {
-      "en": "Make UUIDs",
-      "id": "Buat UUID"
-     }
-    },
-    {
-     "id": "secret-create",
-     "status": "available",
-     "source": "v1.1.1",
-     "cmd": "security secret create",
-     "name": {
-      "en": "Make a strong secret",
-      "id": "Buat secret yang kuat"
-     }
-    },
-    {
-     "id": "password-check",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "security password check",
-     "name": {
-      "en": "How strong is a password",
-      "id": "Seberapa kuat kata sandi"
-     }
-    },
-    {
-     "id": "password-hash",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "security password hash",
-     "name": {
-      "en": "Hash a password",
-      "id": "Buat hash kata sandi"
-     }
-    },
-    {
-     "id": "cert-show",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "security certificate show",
-     "name": {
-      "en": "Read a certificate file",
-      "id": "Baca file sertifikat"
-     }
-    },
-    {
-     "id": "cert-check",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "security certificate check",
-     "name": {
-      "en": "Check a certificate file",
-      "id": "Periksa file sertifikat"
-     }
-    },
-    {
-     "id": "cert-convert",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "security certificate convert",
-     "name": {
-      "en": "PEM, DER and PKCS#12",
-      "id": "PEM, DER, dan PKCS#12"
      }
     }
    ]
@@ -1539,113 +1646,6 @@
      "name": {
       "en": "CAA records of a domain",
       "id": "Catatan CAA sebuah domain"
-     }
-    }
-   ]
-  },
-  {
-   "id": "qr",
-   "icon": "qr-code",
-   "name": {
-    "en": "QR codes",
-    "id": "Kode QR"
-   },
-   "line": {
-    "en": "Make a code from a link or a line of text.",
-    "id": "Buat kode dari tautan atau sebaris teks."
-   },
-   "tools": [
-    {
-     "id": "qr-create",
-     "status": "available",
-     "source": "v1.0.0",
-     "cmd": "image qr create",
-     "name": {
-      "en": "Make a QR code",
-      "id": "Buat kode QR"
-     }
-    },
-    {
-     "id": "qr-read",
-     "status": "available",
-     "source": "v1.3.0",
-     "cmd": "image qr read",
-     "name": {
-      "en": "Read a QR code",
-      "id": "Baca kode QR"
-     }
-    }
-   ]
-  },
-  {
-   "id": "archives",
-   "icon": "archive",
-   "name": {
-    "en": "Archives",
-    "id": "Arsip"
-   },
-   "line": {
-    "en": "Pack, check and unpack zip, tar and tar.gz, never outside the folder.",
-    "id": "Kemas, periksa, dan bongkar zip, tar, dan tar.gz, tidak pernah di luar foldernya."
-   },
-   "tools": [
-    {
-     "id": "archive-create",
-     "status": "available",
-     "source": "v1.4.0",
-     "cmd": "archive create",
-     "name": {
-      "en": "Pack files into a zip or tar",
-      "id": "Kemas file ke zip atau tar"
-     }
-    },
-    {
-     "id": "archive-list",
-     "status": "available",
-     "source": "v1.4.0",
-     "cmd": "archive list",
-     "name": {
-      "en": "List what an archive holds",
-      "id": "Daftar isi arsip"
-     }
-    },
-    {
-     "id": "archive-check",
-     "status": "available",
-     "source": "v1.4.0",
-     "cmd": "archive check",
-     "name": {
-      "en": "Check an archive is whole and safe",
-      "id": "Periksa arsip utuh dan aman"
-     }
-    },
-    {
-     "id": "archive-extract",
-     "status": "available",
-     "source": "v1.4.0",
-     "cmd": "archive extract",
-     "name": {
-      "en": "Unpack into a folder",
-      "id": "Bongkar ke sebuah folder"
-     }
-    },
-    {
-     "id": "archive-convert",
-     "status": "available",
-     "source": "v1.4.0",
-     "cmd": "archive convert",
-     "name": {
-      "en": "Turn one archive format into another",
-      "id": "Ubah satu format arsip ke format lain"
-     }
-    },
-    {
-     "id": "archive-zstd",
-     "status": "soon",
-     "source": "plan",
-     "name": {
-      "en": "Zstandard archives (.zst, .tar.zst)",
-      "id": "Arsip Zstandard (.zst, .tar.zst)"
      }
     }
    ]

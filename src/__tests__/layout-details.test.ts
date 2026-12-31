@@ -47,9 +47,9 @@ describe("the joins between sections", () => {
 });
 
 describe("a row of the catalog", () => {
-  it("holds its tag in the hover ground, 16 px (--space-4) below the command", () => {
+  it("holds its tag in the hover ground, at the end of the row beside the name and the command, never under them", () => {
     expect(css).toMatch(/\.cat-item a,\.cat-row\{[^}]*padding:var\(--space-2\)/);
-    expect(css).toContain(".cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}");
+    expect(css).toContain(".cat-item a .cat-flag{grid-column:3;grid-row:1 / span 2;align-self:center;margin-inline-start:var(--space-1)}");
     expect(css).toMatch(/@media \(hover:hover\)\{\.cat-item a:hover\{background:/);
   });
 });
@@ -89,25 +89,26 @@ describe("a field with an input inside", () => {
 describe("a group of cards", () => {
   it("draws a lone card as a box as wide as a card of a full group, never the full row", () => {
     // the catalog's columns are fixed counts, so a card left alone by a filter keeps one column's width
-    expect(css).toContain(".cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));");
-    expect(css).toContain("@media (max-width:1100px){.cat-grid.ef-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}");
-    // a long card spans two columns only in the three-column grid, and only while no filter narrows the catalog
-    const spans = [...css.matchAll(/([^{}]+)\{grid-column:span \d+\}/g)].map((m) => m[1]!.trim());
-    expect(spans).toEqual([".cat-grid:not(.is-narrowed) .cat-cell[data-long]"]);
-    expect(css).toMatch(/@media \(min-width:1101px\)\{\s*\.cat-grid:not\(\.is-narrowed\) \.cat-cell\[data-long\]\{grid-column:span 2\}/);
+    expect(css).toContain("@media (min-width:761px){.cat-grid.ef-feature-grid{column-count:2}}");
+    expect(css).toContain("@media (min-width:1101px){.cat-grid.ef-feature-grid{column-count:3}}");
+    // no card of the catalog takes more than its one column or row
+    expect(css).not.toMatch(/\.cat-cell[^{}]*\{[^}]*(?:grid-(?:column|row)|column-span):/);
   });
 
-  it("makes each card as tall as its content: none stretches to the tallest of its row", () => {
-    // A Coming soon row: the name wraps, the badge stays at the end of its row and never drops under the icon.
-    expect(css).toMatch(/\.cat-soon\{display:grid;grid-template-columns:minmax\(0,1fr\) auto;/);
-    expect(css).toMatch(/\.cat-grid\.ef-feature-grid\{[^}]*align-items:start\}/);
+  it("packs the catalog's columns: a card is as tall as its content, stays whole, and brings the gap below it", () => {
+    expect(css).toContain(".cat-grid.ef-feature-grid{display:block;column-gap:var(--space-6)}");
+    expect(css).toContain(".cat-cell{display:grid;min-width:0;padding-block-end:var(--space-6);break-inside:avoid}");
     expect(css).not.toMatch(/\.cat-cell[^{}]*\{[^}]*height:100%/);
   });
 
-  it.each(LOCALES)("marks the two long kinds, and only those, in the page (%s)", async (lang) => {
-    const cells = [...(await renderPage("", lang)).matchAll(/<div\b[^>]*\bclass="cat-cell"[^>]*>/g)].map((m) => m[0]);
-    expect(cells.length).toBeGreaterThan(2);
-    expect(cells.filter((tag) => /\sdata-long=/.test(tag)).map((tag) => /data-kind="([a-z]+)"/.exec(tag)?.[1])).toEqual(["documents", "data"]);
+  it("keeps a Coming soon badge at the end of its row: the name wraps, and the badge never drops under the icon", () => {
+    expect(css).toMatch(/\.cat-soon\{display:grid;grid-template-columns:minmax\(0,1fr\) auto;/);
+  });
+
+  it.each(LOCALES)("keeps each tone on its kind, whatever the order of the kinds (%s)", async (lang) => {
+    const cells = (await renderPage("", lang)).split(/(?=<div\b[^>]*\bclass="cat-cell")/).slice(1);
+    const tones = cells.map((cell) => [/data-kind="([a-z]+)"/.exec(cell)?.[1], /<div\b[^>]*\bdata-slot="feature-card"[^>]*>/.exec(cell)?.[0].match(/data-tone="([a-z]+)"/)?.[1]]).filter(([, tone]) => tone);
+    expect(Object.fromEntries(tones)).toEqual({ documents: "cocoa", images: "copper", qr: "sand", checksums: "olive" });
   });
 });
 
@@ -125,8 +126,10 @@ describe("a command to copy", () => {
     expect(css).toMatch(/\n\.ef-copyfield__value\{[^}]*white-space:normal;overflow-wrap:anywhere\}/);
   });
 
-  it("stands under the text and the picture of the download page from 1024 px, on a row wide enough for one line", () => {
-    expect(css).toContain(".install-band .ef-copyfield{max-width:46rem}");
-    expect(css).toMatch(/@media \(min-width:1024px\)\{\.install-band [^@]*\.ef-hero__proof\{grid-column:1 \/ -1;/);
+  it("stays in the text column of the hero, right under the lead: no rule places it elsewhere", () => {
+    expect(css).toContain(".install-block .ef-copyfield,.ef-hero .ef-copyfield{width:100%;max-width:100%;min-width:0}");
+    // the docs home places its hero's parts itself; it has no copy field
+    const placed = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /\.ef-hero__(?:inner|proof|visual)/.test(m[1]!) && /grid-(?:row|column|template)/.test(m[2]!)).map((m) => m[1]!.trim());
+    expect(placed.filter((selector) => !selector.startsWith(".docs-hero "))).toEqual([]);
   });
 });

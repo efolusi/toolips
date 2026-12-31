@@ -16,7 +16,7 @@ const pairs = [
   { name: "section lede -> button", control: ".faq-split > div > .ef-btn", text: { scope: "div", sel: ".ef-section-head__lede" }, want: 16, kind: "below" },
   { name: "section lede -> close actions", control: ".close-actions", text: { scope: "div, .ef-section__inner", sel: ".ef-section-head__lede" }, want: 16, kind: "below" },
   { name: "plan list -> button", control: ".plans2 .ef-feature-card > .ef-btn", text: { scope: ".ef-feature-card", sel: ".plan-list li:last-child span" }, want: 16, kind: "below" },
-  { name: "catalog row -> experimental badge", control: ".cat-item a .ef-badge", text: { scope: ".cat-item a", sel: "code" }, want: 16, kind: "below" },
+  { name: "catalog row -> experimental badge (when under it)", control: ".cat-item a .ef-badge", text: { scope: ".cat-item a", sel: ".cat-name" }, want: 16, kind: "below" },
   { name: "catalog soon name -> soon badge (when wrapped)", control: ".cat-soon > .ef-badge", text: { scope: ".cat-soon", sel: ".cat-name" }, want: 16, kind: "below" },
   { name: "docs lead -> experimental line", control: ".docs-exp .ef-badge", text: { scope: ".docs-article", sel: ".docs-lead" }, want: 16, kind: "below" },
   { name: "card badge -> card heading", control: ".ef-feature-card__head .ef-badge", text: { scope: ".ef-feature-card", sel: ".ef-feature-card__title" }, want: 12, kind: "above" },
@@ -36,7 +36,7 @@ const measure = `(() => {
     if (!r) return null;
     const lh = parseFloat(getComputedStyle(node.parentElement).lineHeight);
     const lead = Number.isFinite(lh) && lh > r.height ? (lh - r.height) / 2 : 0;
-    return { top: r.top - lead, bottom: r.bottom + lead };
+    return { top: r.top - lead, bottom: r.bottom + lead, right: Math.max(...rects.map((x) => x.right)) };
   };
   const out = [];
   for (const p of pairs) {
@@ -48,6 +48,8 @@ const measure = `(() => {
       const box = c.getBoundingClientRect();
       const line = lineBox(t, p.kind === "below");
       if (!line) return;
+      // A control that starts after the end of the text's longest line stands beside it, however many lines the text has.
+      if (p.kind === "below" && box.left >= line.right) { out.push({ name: p.name, i, inline: true }); return; }
       const gap = p.kind === "below" ? box.top - line.bottom : line.top - box.bottom;
       // A control above its text (Meridian Hero on a phone: title, visual, actions, lead) is measured from its bottom to the
       // text's first line box, with the same minimum.

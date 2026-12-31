@@ -231,29 +231,24 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
 @media (hover:hover){.cat-chip[aria-pressed="true"]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-contrast)}}
 @media (max-width:760px){.cat-bar{grid-template-columns:minmax(0,1fr)}.cat-chip{min-height:var(--tap-min)}.cat-kinds{flex-wrap:nowrap;overflow-x:auto;padding:var(--space-1) var(--space-1) var(--space-2);margin:calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0;scroll-snap-type:x proximity}.cat-kinds .cat-chip{flex:none;scroll-snap-align:start}}
-/* Three columns, and every card as tall as its content: cards align to the start of their row and never stretch to the
-   tallest. Rows stay close to even because the kinds of like length stand together (src/lib/catalog.json) and a long
-   kind (Catalog.tsx, LONG) takes more of the grid while the whole catalog shows: two of three columns with its list in
-   two, or, where the grid has two columns, one column beside the three shorter cards next to it. Under a filter that
-   leaves short lists every card takes one column, so a lone card is as wide as every other, never the full row. */
-.cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
-@media (min-width:1101px){
-  .cat-grid:not(.is-narrowed) .cat-cell[data-long]{grid-column:span 2}
-  .cat-grid:not(.is-narrowed) .cat-cell[data-long] .cat-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-6)}
-}
-@media (min-width:761px) and (max-width:1100px){.cat-grid:not(.is-narrowed) .cat-cell[data-long]{grid-row:span 3}}
-@media (max-width:1100px){.cat-grid.ef-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.cat-grid.ef-feature-grid{grid-template-columns:minmax(0,1fr)}}
-.cat-cell{display:grid;min-width:0}
+/* Columns that pack: three from 1101 px, two from 761 px, one below. Every card is one column wide and as tall as its
+   content, and the next card of the column follows it at the grid's gap, so a short card leaves no hole beside a long
+   one. Reading and focus order run down each column, the order of the DOM. The kinds stand in the order that lets the
+   columns end close together (src/lib/catalog.json). The gap is padding of the cell, not a margin: a margin is dropped
+   where a column ends, so it would count in the last column only. */
+.cat-grid.ef-feature-grid{display:block;column-gap:var(--space-6)}
+@media (min-width:761px){.cat-grid.ef-feature-grid{column-count:2}}
+@media (min-width:1101px){.cat-grid.ef-feature-grid{column-count:3}}
+.cat-cell{display:grid;min-width:0;padding-block-end:var(--space-6);break-inside:avoid}
 .cat-cell[hidden]{display:none}
 .cat-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
 .cat-item[hidden]{display:none}
 .cat-item a,.cat-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--space-2);align-items:center;padding:var(--space-2);margin-inline:calc(-1 * var(--space-2));border-radius:var(--radius-sm);color:inherit;text-decoration:none;min-height:var(--tap-min)}
 .cat-item a code{grid-column:2;font-family:var(--font-mono);font-size:var(--text-sm);color:inherit;opacity:.82;background:none;border:0;padding:0}
 @media (hover:hover){.cat-item a:hover{background:color-mix(in oklab,currentColor 8%,transparent);color:inherit}}
-/* the Experimental tag sits inside the row, under its command, so the hover ground holds the title, the command and the
-   tag; a badge after running text stands --space-4 (16 px) below it */
-.cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}
+/* the Experimental tag stands at the end of its row, beside the name and the command, as the Coming soon badge does: the
+   name wraps in its own column, so the tag never comes between two rows, and the hover ground holds all three */
+.cat-item a .cat-flag{grid-column:3;grid-row:1 / span 2;align-self:center;margin-inline-start:var(--space-1)}
 .cat-name{font-weight:var(--weight-semibold);font-size:var(--text-md)}
 /* The name wraps and its badge keeps its place at the end of the row, in every row alike. */
 .cat-soon{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-3)}
@@ -261,7 +256,8 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-soon .cat-name{font-weight:var(--weight-medium);opacity:.85}
 .cat-ok{color:var(--status-success-text)}
 .ef-feature-card[data-tone] .cat-ok{color:currentColor}
-.cat-note{margin-top:var(--space-6);color:var(--text-secondary)}
+/* the last card of each column brings the space above the note */
+.cat-note{margin-top:0;color:var(--text-secondary)}
 .cat-empty{display:grid;justify-items:start;gap:var(--space-4);padding:var(--space-8);border:1px dashed var(--border-strong);border-radius:var(--radius-lg);color:var(--text-secondary)}
 .cat-empty[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){.cat-cell.flip{transition:transform 250ms var(--ease-enter)}}
@@ -375,14 +371,10 @@ td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
 .install-block .ef-copyfield,.ef-hero .ef-copyfield{width:100%;max-width:100%;min-width:0}
 .os-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .os-chip{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-md);font-weight:var(--weight-medium);color:var(--text-secondary)}
-/* A command shows whole: where the field is narrower than the line, the line wraps, at its spaces first, and the field
-   grows (Meridian's CopyField cuts it off with an ellipsis) */
+/* A command shows whole: where the field is narrower than the line, the line wraps, at a space or after a slash of the
+   address, and the field grows (Meridian's CopyField cuts it off with an ellipsis) */
 .ef-copyfield__box{height:auto;min-height:var(--control-h-md)}
 .ef-copyfield__value{padding-block:var(--space-1);white-space:normal;overflow-wrap:anywhere}
-/* The top of the download page: beside the picture the column is narrower than the install line, so from 1024 px the
-   field stands under the text and the picture, as wide as on the home page, and the line stays on one row. */
-.install-band .ef-copyfield{max-width:46rem}
-@media (min-width:1024px){.install-band .ef-hero__inner{grid-template-rows:1fr auto auto 1fr auto}.install-band .ef-hero .ef-hero__visual{grid-row:1 / 5}.install-band .ef-hero .ef-hero__proof{grid-column:1 / -1;margin-top:var(--space-8)}}
 /* Meridian's CopyField copy button is 28 px; a phone gets 44 px */
 @media (max-width:760px){.ef-copyfield__box{height:auto;min-height:var(--tap-min)}.ef-copyfield .ef-iconbtn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 
