@@ -11,16 +11,16 @@ import { RELEASES_URL } from "./addresses";
 import schema from "./cli-fixtures/schema.json";
 
 /** The release whose README, `schema` and `--help` the site was checked against. */
-export const CHECKED_RELEASE = "v1.5.1";
+export const CHECKED_RELEASE = "v1.5.2";
 
 /**
  * The commit of that release in sgnd/toolips. CI checks the released binary by its checksum, and a test keeps this
  * in step with the commit named in ci.yml.
  */
-export const CHECKED_COMMIT = "865564a6a1beca20129e9a23e54b658c58acee53";
+export const CHECKED_COMMIT = "7104dc4aaa9d7a21e1d9779beb4314f08da35445";
 
 /** The SHA-256 of `toolips_linux_amd64.tar.gz` of that release, from its checksums.txt. CI checks it. */
-export const LINUX_ARCHIVE_SHA256 = "53c7559fa3307d27890e2855958f742a87e4e9692775b9cef5f406d32e8793ed";
+export const LINUX_ARCHIVE_SHA256 = "fde014ecb04546c14bf0399115817332b508fe763ac35f859176aa0a75fb437d";
 
 /** The licence of the command line (README and LICENSE of the checked release). */
 export const LICENSE_NAME = "AGPL-3.0";
@@ -111,12 +111,13 @@ export const TOOL_COMMANDS = COMMANDS.filter((c) => !(BUILT_INS as readonly stri
 export type RunLine = readonly ["c" | "o" | "s" | "d" | "i", string];
 
 /**
- * The day the run `tls` below was made (the design's evidence). `network tls check` counts the days left from the
- * day it runs, so the site names this day beside that run: the count stays true however late it is read.
+ * The day the run `tls` below was made with the release the site names (CHECKED_RELEASE). `network tls check` counts
+ * the days left from the day it runs, so the site names this day beside that run: the count stays true however late
+ * it is read.
  */
-export const TLS_RUN_DATE = "2026-12-23";
+export const TLS_RUN_DATE = "2026-12-31";
 
-/** The runs the site shows, each as the checked release printed it (samples.json, or the design's evidence, run 2026-12-23). */
+/** The runs the site shows, each as the checked release printed it (samples.json; `tls` on TLS_RUN_DATE). */
 export const RUNS = {
   merge: [
     ["c", "toolips document pdf merge a.pdf b.pdf --to out.pdf"],
@@ -138,7 +139,7 @@ export const RUNS = {
   ],
   tls: [
     ["c", "toolips network tls check toolips.efolusi.com"],
-    ["s", "toolips.efolusi.com:443  OK  TLS1.3  expires 2027-02-18T08:07:36Z (57 days)  CN=efolusi.com"],
+    ["s", "toolips.efolusi.com:443  OK  TLS1.3  expires 2027-02-18T08:07:36Z (48 days)  CN=efolusi.com"],
   ],
   strip: [
     ["c", "toolips image strip photo.jpg --to clean.jpg"],
@@ -160,7 +161,7 @@ export const RUNS = {
     ["o", "  },"],
     ["o", '  "meta": {'],
     ["o", '    "contract": 2,'],
-    ["o", '    "version": "v1.5.1"'],
+    ["o", '    "version": "v1.5.2"'],
     ["o", "  }"],
     ["o", "}"],
   ],
@@ -195,8 +196,8 @@ export const HERO_CALLS = [
   { summary: "image strip photo.jpg --to clean.jpg", result: "ok      photo.jpg  clean.jpg  (removed exif)" },
 ] as const;
 
-/** The day of the run whose `document pdf show` the hero shows. */
-export const PDF_SHOW_RUN_DATE = "2026-12-30";
+/** The day of the run whose `document pdf show` the hero shows, made with CHECKED_RELEASE. */
+export const PDF_SHOW_RUN_DATE = "2026-12-31";
 
 /**
  * What `toolips document pdf show out.pdf` printed for the merged file in one run of the samples (scripts/cli-fixtures.mjs)
@@ -204,7 +205,7 @@ export const PDF_SHOW_RUN_DATE = "2026-12-30";
  * differ on every run; a test holds the two together.
  */
 export const PDF_SHOW =
-  "out.pdf  PDF 1.7, 2 pages, 232x232, 5518 bytes\n  producer  pdfcpu v0.16.4\n  created   2026-12-30T21:25:44+07:00\n  modified  2026-12-30T21:25:44+07:00\n  encrypted false, form false, signatures false";
+  "out.pdf  PDF 1.7, 2 pages, 232x232, 5514 bytes\n  producer  pdfcpu v0.16.4\n  created   2026-12-31T23:53:27+07:00\n  modified  2026-12-31T23:53:27+07:00\n  encrypted false, form false, signatures false";
 
 /** Lines the README shows rather than runs: a GitHub attestation check and a build from source. */
 export const README_LINES = {
