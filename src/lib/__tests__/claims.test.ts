@@ -110,6 +110,7 @@ describe("the claims of the sentences", () => {
     [en.home.localLead, /`engine install` downloads only the engine you name, over https from the address pinned in Toolips, after you say yes/, readme],
     [en.docsPages.cmd.outputText, /`ok`, `command`, `data`, `error` \(`code`, `message`, `hint`\) and `meta`/, readme],
     [en.docsPages.cmd.tiers.confirm, /You add `--yes` only after the human agreed \(`CONFIRM_REQUIRED`, exit 6\)/, skill],
+    [en.docs.flags[1]!.text, /indent JSON when piped \(-o json\); JSON at a terminal is indented already/, help],
     [en.docs.flags[3]!.text, /add `--yes` only after the human agreed/, skill],
     [en.compare.rows[7]!.toolips[1]!, /to PDF, DOCX, ODT or RTF, the format of the `--to` extension, through LibreOffice \|/, readme],
   ];
