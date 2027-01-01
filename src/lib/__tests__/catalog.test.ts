@@ -59,7 +59,7 @@ describe("the catalog", () => {
 
   it("gives no Coming soon row to a kind the public plan adds nothing to", () => {
     const without = KINDS.filter((kind) => kind.tools.every((tool) => tool.status === "available")).map((kind) => kind.id);
-    expect(without).toEqual(["checksums", "security", "qr"]);
+    expect(without.sort()).toEqual(["checksums", "qr", "security"]);
   });
 
   it("names the release a command came in, not the patch the site was checked against", () => {
