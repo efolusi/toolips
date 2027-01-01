@@ -222,7 +222,7 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:var(--text-lg);color:var(--text-primary);outline:none;appearance:none}
 .cat-field input:focus-visible,.docs-search__field input:focus-visible{box-shadow:none;outline:none}
 .cat-field input::-webkit-search-cancel-button{appearance:none}
-.cat-field input::placeholder{color:var(--text-muted)}
+.cat-field input::placeholder,.docs-search__field input::placeholder{color:var(--text-muted)}
 .cat-chips,.cat-kinds{display:flex;flex-wrap:wrap;gap:var(--space-2)}
 .cat-kinds{grid-column:1 / -1;position:relative}
 .cat-chip{display:inline-flex;align-items:center;min-height:var(--control-h-md);padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-secondary);font:inherit;font-size:var(--text-md);font-weight:var(--weight-semibold);transition-property:background-color,border-color,color,scale;transition-duration:var(--dur-fast);transition-timing-function:var(--ease-enter)}

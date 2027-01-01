@@ -68,13 +68,17 @@ describe("a terminal in a page card", () => {
 });
 
 describe("a field with an input inside", () => {
-  it("draws one focus ring, on the field: the input inside shows none", () => {
+  it("draws one focus ring, on the field, and its placeholder in the muted text colour", () => {
     const fields = [...css.matchAll(/([.\w-]+):focus-within\{[^}]*--focus-ring/g)].map((m) => m[1]!);
     expect(fields.sort()).toEqual([".cat-field", ".docs-search__field"]);
     const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ selectors: m[1]!.split(",").map((x) => x.trim()), body: m[2]! }));
     for (const field of fields) {
       expect(rules.some((r) => r.selectors.includes(`${field} input:focus-visible`) && r.body === "box-shadow:none;outline:none"), field).toBe(true);
       expect(rules.some((r) => r.selectors.includes(`${field} input`) && /outline:none/.test(r.body)), field).toBe(true);
+    }
+    // the browser's own placeholder grey is 3.49:1 on the dark card; the muted text is 6.09:1 there, 6.03:1 in light
+    for (const field of fields) {
+      expect(rules.some((r) => r.selectors.includes(`${field} input::placeholder`) && r.body === "color:var(--text-muted)"), field).toBe(true);
     }
     // one line, as on Meridian's own fields (2.20.1): the border takes the ring colour and a flush 1px ring sits on it
     for (const field of fields) {
