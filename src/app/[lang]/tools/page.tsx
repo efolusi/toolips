@@ -15,7 +15,7 @@ import { Page } from "~/components/Page";
 import { rich } from "~/components/Text";
 import { BUILT_INS, COMMANDS } from "~/lib/cli";
 import { AVAILABLE_TOOLS, say } from "~/lib/facts";
-import { dictionaries } from "~/lib/i18n";
+import { dictionaries, type Dictionary } from "~/lib/i18n";
 import { localizedPath } from "~/lib/locale-routing";
 import { pageMetadata } from "~/lib/metadata";
 import { pageLang, type LangParams } from "~/lib/page-lang";
@@ -25,14 +25,25 @@ export async function generateMetadata(props: LangParams): Promise<Metadata> {
   return pageMetadata(lang, "/tools", dictionaries[lang].tools);
 }
 
-/** What each network command reaches (README of the release, "Network"). */
-const REACH = {
+/** What each command that uses the network reaches (README of the release, "Your files stay on your machine"). A
+    command that is not here never connects; src/__tests__/pages.test.tsx holds the list to the release's commands. */
+const REACH: Record<string, keyof Dictionary["tools"]["reach"]> = {
   "network tls check": "host",
   "network http show": "redirects",
   "network dns show": "resolver",
+  "network dns check": "nameservers",
+  "network domain check": "resolver",
   "network email check": "resolver",
+  "network email test": "host",
   "network domain list": "ctlog",
-} as const;
+  "network ip list": "local",
+  "network port list": "host",
+  "network route show": "host",
+  "web page read": "host",
+  "web page extract": "host",
+  "web page check": "host",
+  "web site list": "host",
+};
 
 /** What a command does, in the page's language: `toolips schema` says it in English; the Indonesian page takes the
     catalog's Indonesian name of the same command. */
@@ -123,10 +134,10 @@ export default async function ToolsPage(props: LangParams) {
                     )}
                   </TableCell>
                   <TableCell data-h={t.cols[4]}>
-                    {c.type === "network" ? (
+                    {REACH[c.path] ? (
                       <>
                         <Icon name="globe" size={16} />
-                        {t.reach[REACH[c.path as keyof typeof REACH]]}
+                        {t.reach[REACH[c.path]!]}
                       </>
                     ) : (
                       <>
