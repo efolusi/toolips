@@ -231,35 +231,33 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
 @media (hover:hover){.cat-chip[aria-pressed="true"]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-contrast)}}
 @media (max-width:760px){.cat-bar{grid-template-columns:minmax(0,1fr)}.cat-chip{min-height:var(--tap-min)}.cat-kinds{flex-wrap:nowrap;overflow-x:auto;padding:var(--space-1) var(--space-1) var(--space-2);margin:calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0;scroll-snap-type:x proximity}.cat-kinds .cat-chip{flex:none;scroll-snap-align:start}}
-/* three columns; documents, the longest kind, spans two with its list in two columns, so rows stay even */
-.cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
-.cat-cell>.ef-feature-card{height:100%}
-/* The documents card takes two of the three columns only beside other cards: alone (filtered to documents), or where
-   the grid has two columns, it is a box as wide as every other card, never the full row. */
-@media (min-width:1101px){
-  .cat-cell[data-kind="documents"]:has(~.cat-cell:not([hidden])){grid-column:span 2}
-  .cat-cell[data-kind="documents"]:has(~.cat-cell:not([hidden])) .cat-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-6)}
-}
-@media (max-width:1100px){.cat-grid.ef-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.cat-grid.ef-feature-grid{grid-template-columns:minmax(0,1fr)}}
-.cat-cell{display:grid;min-width:0}
+/* Columns that pack: three from 1101 px, two from 761 px, one below. Every card is one column wide and as tall as its
+   content, and the next card of the column follows it at the grid's gap, so a short card leaves no hole beside a long
+   one. Reading and focus order run down each column, the order of the DOM. The kinds stand in the order that lets the
+   columns end close together (src/lib/catalog.json). The gap is padding of the cell, not a margin: a margin is dropped
+   where a column ends, so it would count in the last column only. */
+.cat-grid.ef-feature-grid{display:block;column-gap:var(--space-6)}
+@media (min-width:761px){.cat-grid.ef-feature-grid{column-count:2}}
+@media (min-width:1101px){.cat-grid.ef-feature-grid{column-count:3}}
+.cat-cell{display:grid;min-width:0;padding-block-end:var(--space-6);break-inside:avoid}
 .cat-cell[hidden]{display:none}
 .cat-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
 .cat-item[hidden]{display:none}
 .cat-item a,.cat-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--space-2);align-items:center;padding:var(--space-2);margin-inline:calc(-1 * var(--space-2));border-radius:var(--radius-sm);color:inherit;text-decoration:none;min-height:var(--tap-min)}
 .cat-item a code{grid-column:2;font-family:var(--font-mono);font-size:var(--text-sm);color:inherit;opacity:.82;background:none;border:0;padding:0}
 @media (hover:hover){.cat-item a:hover{background:color-mix(in oklab,currentColor 8%,transparent);color:inherit}}
-/* the Experimental tag sits inside the row, under its command, so the hover ground holds the title, the command and the
-   tag; a badge after running text stands --space-4 (16 px) below it */
-.cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}
+/* the Experimental tag stands at the end of its row, beside the name and the command, as the Coming soon badge does: the
+   name wraps in its own column, so the tag never comes between two rows, and the hover ground holds all three */
+.cat-item a .cat-flag{grid-column:3;grid-row:1 / span 2;align-self:center;margin-inline-start:var(--space-1)}
 .cat-name{font-weight:var(--weight-semibold);font-size:var(--text-md)}
-/* A soon badge that wraps stands at least 16px under its name (Meridian DESIGN.md, meridian#579): 4px row padding + 12px. */
-.cat-soon{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-2);flex-wrap:wrap}
+/* The name wraps and its badge keeps its place at the end of the row, in every row alike. */
+.cat-soon{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-3)}
 .cat-soon .cat-row{padding-block:var(--space-1)}
 .cat-soon .cat-name{font-weight:var(--weight-medium);opacity:.85}
 .cat-ok{color:var(--status-success-text)}
 .ef-feature-card[data-tone] .cat-ok{color:currentColor}
-.cat-note{margin-top:var(--space-6);color:var(--text-secondary)}
+/* the last card of each column brings the space above the note */
+.cat-note{margin-top:0;color:var(--text-secondary)}
 .cat-empty{display:grid;justify-items:start;gap:var(--space-4);padding:var(--space-8);border:1px dashed var(--border-strong);border-radius:var(--radius-lg);color:var(--text-secondary)}
 .cat-empty[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){.cat-cell.flip{transition:transform 250ms var(--ease-enter)}}
@@ -291,7 +289,7 @@ html:not(.mo-js) .cat-bar{display:none}
 .ef-card--composed[data-size="page"]:has(>.ef-term),.ef-card--composed[data-size="page"] .ef-card__content:has(>.ef-term){gap:var(--card-spacing)}
 .ef-card--composed[data-size="page"] .ef-term{border-radius:var(--radius-sm)}
 @media (max-width:760px){.stage-local{padding:var(--space-4)}.stage-term{margin-top:var(--space-4)}}
-@media (prefers-reduced-motion:no-preference){.mo-js .stage-local .stage-term{opacity:0;translate:var(--space-8) 0;transition:opacity 500ms var(--ease-enter),translate 500ms var(--ease-enter)}.mo-js .seen .stage-local .stage-term{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference){.mo-js .stage-local .stage-term{translate:0 var(--space-4);transition:translate 500ms var(--ease-enter)}.mo-js .seen .stage-local .stage-term{translate:0 0}}
 .points{display:grid;gap:var(--space-6);margin:0;padding:0;list-style:none}
 .points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-1) var(--space-4)}
 .points li .disc{grid-row:span 2}
@@ -315,7 +313,10 @@ html:not(.mo-js) .cat-bar{display:none}
 @media (min-width:1024px){.safe-steps .ef-postcard{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--space-8);align-items:start}.safe-steps .ef-postcard>*{grid-column:1}.safe-steps .ef-postcard>.ef-term{grid-column:2;grid-row:2 / span 2}}
 .safe-steps>li{display:grid;min-width:0}
 .safe-steps .ef-postcard{height:100%}
-@media (prefers-reduced-motion:no-preference){.mo-js .safe-steps .ef-term__line{opacity:0;transition:opacity 260ms var(--ease-enter)}.mo-js .safe-steps.seen .ef-term__line{opacity:1}.mo-js .safe-steps.seen>li:nth-child(2) .ef-term__line{transition-delay:500ms}.mo-js .safe-steps.seen>li:nth-child(3) .ef-term__line{transition-delay:1000ms}}
+/* A terminal shows its text from the first frame, with or without a script: its motion only passes a light ground over
+   lines that already show, run by run. */
+@media (prefers-reduced-motion:no-preference){.safe-steps.seen .ef-term__line{animation:line-read 900ms var(--ease-enter)}.safe-steps.seen>li:nth-child(2) .ef-term__line{animation-delay:500ms}.safe-steps.seen>li:nth-child(3) .ef-term__line{animation-delay:1000ms}}
+@keyframes line-read{from{background-color:color-mix(in oklab,currentColor 8%,transparent)}}
 
 /* two readers of one command */
 .readers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--space-4);align-items:center;margin-top:var(--space-10)}
@@ -326,8 +327,7 @@ html:not(.mo-js) .cat-bar{display:none}
 @media (prefers-reduced-motion:no-preference){
   .mo-js .readers .same>span{scale:.6;opacity:0;transition:scale 400ms var(--ease-emphasised),opacity 300ms var(--ease-enter)}
   .mo-js .readers.seen .same>span{scale:1;opacity:1}
-  .mo-js .readers .json-term .ef-term__line{opacity:0;transition:opacity 180ms linear}
-  .mo-js .readers.seen .json-term .ef-term__line{opacity:1}
+  .readers.seen .json-term .ef-term__line{animation:line-read 900ms var(--ease-enter)}
 }
 .skill-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-8);align-items:center;margin-top:var(--space-16)}
 @media (max-width:1023px){.skill-split{grid-template-columns:minmax(0,1fr)}}
@@ -371,6 +371,10 @@ td.nw code,th.nw code{white-space:nowrap;overflow-wrap:normal}
 .install-block .ef-copyfield,.ef-hero .ef-copyfield{width:100%;max-width:100%;min-width:0}
 .os-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .os-chip{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-md);font-weight:var(--weight-medium);color:var(--text-secondary)}
+/* A command shows whole: where the field is narrower than the line, the line wraps, at a space or after a slash of the
+   address, and the field grows (Meridian's CopyField cuts it off with an ellipsis) */
+.ef-copyfield__box{height:auto;min-height:var(--control-h-md)}
+.ef-copyfield__value{padding-block:var(--space-1);white-space:normal;overflow-wrap:anywhere}
 /* Meridian's CopyField copy button is 28 px; a phone gets 44 px */
 @media (max-width:760px){.ef-copyfield__box{height:auto;min-height:var(--tap-min)}.ef-copyfield .ef-iconbtn{min-width:var(--tap-min);min-height:var(--tap-min)}}
 

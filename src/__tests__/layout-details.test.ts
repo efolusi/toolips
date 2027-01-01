@@ -7,7 +7,7 @@ import { dictionaries, LOCALES } from "~/lib/i18n";
 
 import { renderPage } from "./site-pages";
 
-// Five details of the page's layout, each with its rule in measurable words. The rendered side of each rule (boxes,
+// Details of the page's layout, each with its rule in measurable words. The rendered side of each rule (boxes,
 // gaps, focus rings) is measured in a browser by work/business/efolusi/toolips/tools/owner-look-check.mjs.
 const css = readFileSync(fileURLToPath(new URL("../app/site.css", import.meta.url)), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
@@ -47,9 +47,9 @@ describe("the joins between sections", () => {
 });
 
 describe("a row of the catalog", () => {
-  it("holds its tag in the hover ground, 16 px (--space-4) below the command", () => {
+  it("holds its tag in the hover ground, at the end of the row beside the name and the command, never under them", () => {
     expect(css).toMatch(/\.cat-item a,\.cat-row\{[^}]*padding:var\(--space-2\)/);
-    expect(css).toContain(".cat-item a .cat-flag{grid-column:2;justify-self:start;margin-block-start:var(--space-4)}");
+    expect(css).toContain(".cat-item a .cat-flag{grid-column:3;grid-row:1 / span 2;align-self:center;margin-inline-start:var(--space-1)}");
     expect(css).toMatch(/@media \(hover:hover\)\{\.cat-item a:hover\{background:/);
   });
 });
@@ -89,11 +89,47 @@ describe("a field with an input inside", () => {
 describe("a group of cards", () => {
   it("draws a lone card as a box as wide as a card of a full group, never the full row", () => {
     // the catalog's columns are fixed counts, so a card left alone by a filter keeps one column's width
-    expect(css).toContain(".cat-grid.ef-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));");
-    expect(css).toContain("@media (max-width:1100px){.cat-grid.ef-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}");
-    // the one wide card spans two columns only in the three-column grid and only beside a shown card
-    const spans = [...css.matchAll(/([^{}]+)\{grid-column:span \d+\}/g)].map((m) => m[1]!.trim());
-    expect(spans).toEqual(['.cat-cell[data-kind="documents"]:has(~.cat-cell:not([hidden]))']);
-    expect(css).toMatch(/@media \(min-width:1101px\)\{\s*\.cat-cell\[data-kind="documents"\]:has\(~\.cat-cell:not\(\[hidden\]\)\)\{grid-column:span 2\}/);
+    expect(css).toContain("@media (min-width:761px){.cat-grid.ef-feature-grid{column-count:2}}");
+    expect(css).toContain("@media (min-width:1101px){.cat-grid.ef-feature-grid{column-count:3}}");
+    // no card of the catalog takes more than its one column or row
+    expect(css).not.toMatch(/\.cat-cell[^{}]*\{[^}]*(?:grid-(?:column|row)|column-span):/);
+  });
+
+  it("packs the catalog's columns: a card is as tall as its content, stays whole, and brings the gap below it", () => {
+    expect(css).toContain(".cat-grid.ef-feature-grid{display:block;column-gap:var(--space-6)}");
+    expect(css).toContain(".cat-cell{display:grid;min-width:0;padding-block-end:var(--space-6);break-inside:avoid}");
+    expect(css).not.toMatch(/\.cat-cell[^{}]*\{[^}]*height:100%/);
+  });
+
+  it("keeps a Coming soon badge at the end of its row: the name wraps, and the badge never drops under the icon", () => {
+    expect(css).toMatch(/\.cat-soon\{display:grid;grid-template-columns:minmax\(0,1fr\) auto;/);
+  });
+
+  it.each(LOCALES)("keeps each tone on its kind, whatever the order of the kinds (%s)", async (lang) => {
+    const cells = (await renderPage("", lang)).split(/(?=<div\b[^>]*\bclass="cat-cell")/).slice(1);
+    const tones = cells.map((cell) => [/data-kind="([a-z]+)"/.exec(cell)?.[1], /<div\b[^>]*\bdata-slot="feature-card"[^>]*>/.exec(cell)?.[0].match(/data-tone="([a-z]+)"/)?.[1]]).filter(([, tone]) => tone);
+    expect(Object.fromEntries(tones)).toEqual({ documents: "cocoa", images: "copper", qr: "sand", checksums: "olive" });
+  });
+});
+
+describe("a terminal", () => {
+  it("shows its text before any motion or script: no rule hides a terminal or its lines", () => {
+    const hidden = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /ef-term|stage-term|json-term|safe-steps/.test(m[1]!) && /(?:^|;)(?:opacity:0|visibility:hidden|display:none)/.test(m[2]!));
+    expect(hidden.map((m) => m[1]!.trim())).toEqual([]);
+    expect(/@keyframes line-read\{([^@]*?)\}\}/.exec(css)?.[1]).not.toMatch(/opacity/);
+  });
+});
+
+describe("a command to copy", () => {
+  it("shows whole: it wraps where the field is narrower than the line, and the field grows", () => {
+    expect(css).toMatch(/\n\.ef-copyfield__box\{height:auto;min-height:var\(--control-h-md\)\}/);
+    expect(css).toMatch(/\n\.ef-copyfield__value\{[^}]*white-space:normal;overflow-wrap:anywhere\}/);
+  });
+
+  it("stays in the text column of the hero, right under the lead: no rule places it elsewhere", () => {
+    expect(css).toContain(".install-block .ef-copyfield,.ef-hero .ef-copyfield{width:100%;max-width:100%;min-width:0}");
+    // the docs home places its hero's parts itself; it has no copy field
+    const placed = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /\.ef-hero__(?:inner|proof|visual)/.test(m[1]!) && /grid-(?:row|column|template)/.test(m[2]!)).map((m) => m[1]!.trim());
+    expect(placed.filter((selector) => !selector.startsWith(".docs-hero "))).toEqual([]);
   });
 });

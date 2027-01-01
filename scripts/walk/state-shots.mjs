@@ -1,10 +1,10 @@
 // state-shots.mjs: full-size pictures of the site in the states a person showed (at rest, hover, focus, menu open).
 // Usage: node state-shots.mjs <base url> <devtools port of the Chrome that chrome.mjs starts> <out folder>
 // Each shot: a path, a width, a colour scheme, and an optional action before the picture. `clip` takes only the
-// first element that matches its selector, so a part of a long page stays readable; `rows` takes only the table rows
-// whose command starts with its text.
+// first element that matches its selector, or the box around several, so a part of a long page stays readable; `rows`
+// takes only the table rows whose command starts with its text.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { navigate, settled } from "./wait.mjs";
+import { navigate, settled, until } from "./wait.mjs";
 const [base, port, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
@@ -20,7 +20,24 @@ await send("Page.enable");
 // Centre of the first element matching a selector, scrolled into view; null when none.
 const centre = (sel) => evaluate(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; e.scrollIntoView({block:'center'}); const r = e.getBoundingClientRect(); return {x: r.x + r.width/2, y: r.y + r.height/2}; })()`);
 
+// Every card of the catalog has come in: the page's script runs, and no card is still see-through.
+const CARDS_SHOWN = `document.querySelectorAll(".cat-cell").length > 0 && [...document.querySelectorAll(".cat-cell")].every((c) => c.dataset.reveal === "shown")`;
+// How parts fit their content, each place in both languages, widths and themes: the catalog's cards, its Coming soon
+// rows, the install line at the top of the download page, and that page's three ways to check a download. The search
+// for "image" on the Indonesian page leaves one long card and two short ones. A picture of a filter holds the filter bar,
+// so it shows which filter is on.
+const each = (place, shot, langs = ["en", "id"]) => langs.flatMap((lang) => [390, 1440].flatMap((w) => ["light", "dark"].map((scheme) => (
+  { ...shot, name: `card-fit-${place}-${lang}-${w}-${scheme}`, path: `/${lang}${shot.path}`, w, scheme }))));
+const cardFit = [
+  ...each("cards", { path: "", ready: CARDS_SHOWN, clip: ".cat-grid" }),
+  ...each("soon", { path: "", ready: CARDS_SHOWN, click: ".cat-chips .cat-chip:nth-child(3)", clip: [".cat-bar", ".cat-grid"] }),
+  ...each("install", { path: "/download", clip: ".hero-band" }),
+  ...each("check", { path: "/download", clip: "section:has(.safe-steps)" }),
+  ...each("one-long", { path: "", ready: CARDS_SHOWN, type: ["#home-find", "image"], clip: [".cat-bar", ".cat-grid"] }, ["id"]),
+];
+
 const shots = [
+  ...cardFit,
   // The home page where the ticker was: the hero band and the catalog that now meet.
   { name: "home-no-ticker-id-1440-light", path: "/id", w: 1440, scheme: "light", full: true },
   { name: "home-no-ticker-en-390-dark", path: "/en", w: 390, scheme: "dark", full: true },
@@ -51,8 +68,9 @@ const shots = [
   { name: "tools-web-rows-id-1440-light", path: "/id/tools", w: 1440, scheme: "light", rows: "toolips web " },
 ];
 
-// The box of the first element matching a selector, in page coordinates, after scrolling it to the top; null when none.
-const box = (sel) => evaluate(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; e.scrollIntoView({block:'start'}); const r = e.getBoundingClientRect(); return {x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height, scale: 1}; })()`);
+// The box around the first element of each selector (one, or a list), in page coordinates, after scrolling the first one
+// to the top; null when one is missing.
+const box = (sel) => evaluate(`(() => { const all = ${JSON.stringify([sel].flat())}.map((s) => document.querySelector(s)); if (all.includes(null)) return null; all[0].scrollIntoView({block:'start'}); const r = all.map((e) => e.getBoundingClientRect()); const x = Math.min(...r.map((b) => b.left)), y = Math.min(...r.map((b) => b.top)); return {x: x + scrollX, y: y + scrollY, width: Math.max(...r.map((b) => b.right)) - x, height: Math.max(...r.map((b) => b.bottom)) - y, scale: 1}; })()`);
 
 // The box around the table rows whose command starts with a text (`toolips schema` lists a type's commands together),
 // in page coordinates, after scrolling the first to the top; null when none.
@@ -62,6 +80,7 @@ for (const s of shots) {
   await send("Emulation.setDeviceMetricsOverride", { width: s.w, height: 900, deviceScaleFactor: 2, mobile: s.w < 600 });
   await send("Emulation.setEmulatedMedia", { features: [{ name: "hover", value: "hover" }, { name: "pointer", value: "fine" }, { name: "prefers-color-scheme", value: s.scheme }] });
   await navigate(send, base + s.path);
+  if (s.ready) { await until(send, s.ready, `${s.name} being ready`); await settled(send); }
   let note = "at rest";
   if (s.hover) {
     const c = await centre(s.hover);
@@ -81,14 +100,21 @@ for (const s of shots) {
   }
   if (s.click) {
     const c = await centre(s.click);
-    if (c) { for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: c.x, y: c.y, button: "left", clickCount: 1 }); await settled(send); note = "menu open"; } else note = "menu button not found";
+    if (c) { for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: c.x, y: c.y, button: "left", clickCount: 1 }); await settled(send); note = "clicked"; } else note = "click target not found";
+  }
+  if (s.type) {
+    const [field, text] = s.type;
+    await evaluate(`document.querySelector(${JSON.stringify(field)})?.focus()`);
+    await send("Input.insertText", { text });
+    await settled(send);
+    note = `typed ${text}`;
   }
   let clip;
   if (s.clip || s.rows) {
     clip = await (s.clip ? box(s.clip) : rowsBox(s.rows));
     await settled(send);
     const part = s.clip ? "section" : "rows";
-    note = clip ? `${part} only` : `${part} not found, whole view`;
+    note = `${note}, ${clip ? `${part} only` : `${part} not found, whole view`}`;
   }
   const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!s.full || !!clip, ...(clip ? { clip } : {}) });
   writeFileSync(`${out}/${s.name}.png`, Buffer.from(shot.data, "base64"));

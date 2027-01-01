@@ -28,7 +28,7 @@ export function InView({
   className: string;
   children: ReactNode;
   threshold?: number;
-  /** Prints the lines of a terminal inside one by one: the first after `start` ms, then every `step` ms. */
+  /** Marks the lines of a terminal inside one by one: the first after `start` ms, then every `step` ms. The text always shows. */
   lineDelay?: { selector: string; start: number; step: number };
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -36,7 +36,7 @@ export function InView({
     const node = ref.current;
     if (!node) return undefined;
     if (lineDelay) {
-      node.querySelectorAll<HTMLElement>(lineDelay.selector).forEach((line, k) => line.style.setProperty("transition-delay", `${lineDelay.start + k * lineDelay.step}ms`));
+      node.querySelectorAll<HTMLElement>(lineDelay.selector).forEach((line, k) => line.style.setProperty("animation-delay", `${lineDelay.start + k * lineDelay.step}ms`));
     }
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       node.classList.add("seen");

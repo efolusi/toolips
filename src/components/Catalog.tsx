@@ -19,7 +19,8 @@ import { icon } from "~/components/icons/names";
 import { KINDS, type CatalogKind } from "~/lib/catalog";
 import type { Locale } from "~/lib/locales";
 
-const TONES = ["cocoa", "copper", "sand", "olive"] as const;
+/** The four kinds on a tone, by kind and not by place, so a new order of the kinds moves no colour to another card. */
+const TONES: Record<string, "cocoa" | "copper" | "sand" | "olive"> = { documents: "cocoa", images: "copper", qr: "sand", checksums: "olive" };
 /** How many available tools a kind shows on a phone before its "Show all" button; its Coming soon rows always show. */
 const PHONE_SHOWN = 4;
 
@@ -144,7 +145,7 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
         </div>
       </div>
       <FeatureGrid className={q ? "cat-grid is-searching" : "cat-grid"}>
-        {visible.map(({ k, tools, shown }, n) => {
+        {visible.map(({ k, tools, shown }) => {
           const available = k.tools.filter((t) => t.status === "available").length;
           const listId = `${id}-${k.id}-list`;
           return (
@@ -160,7 +161,7 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
               }}
             >
               <FeatureCard
-                tone={n < TONES.length ? TONES[n] : undefined}
+                tone={TONES[k.id]}
                 icon={icon(k.icon)}
                 title={k.name[lang]}
                 body={k.line[lang]}
@@ -193,7 +194,7 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
                     ) : (
                       <li key={tool.id} className="cat-item cat-soon" data-state="soon" hidden={!tools[i]}>
                         <span className="cat-row">
-                          <Icon name={tool.more ? "plus" : "clock"} size={16} />
+                          <Icon name="clock" size={16} />
                           <span className="cat-name">{tool.name[lang]}</span>
                         </span>
                         <Badge variant="soon" size="page" lang={lang} />
@@ -201,7 +202,9 @@ export function Catalog({ id, lang, docsHref, words, experimental }: { id: strin
                     ),
                   )}
                 </ul>
-                {available > PHONE_SHOWN ? (
+                {/* The button counts the available tools it brings in, so it stands only where it brings some: not while
+                    only Coming soon rows show, nor during a search, which already shows every match. */}
+                {available > PHONE_SHOWN && filter !== "soon" && !q ? (
                   <button
                     type="button"
                     className="cat-more-btn"

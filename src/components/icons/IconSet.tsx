@@ -42,7 +42,6 @@ import { lockGlyph } from "@efolusi/meridian/icons/lock.js";
 import { menuGlyph } from "@efolusi/meridian/icons/menu.js";
 import { moonGlyph } from "@efolusi/meridian/icons/moon.js";
 import { playGlyph } from "@efolusi/meridian/icons/play.js";
-import { plusGlyph } from "@efolusi/meridian/icons/plus.js";
 import { qrCodeGlyph } from "@efolusi/meridian/icons/qr-code.js";
 import { searchGlyph } from "@efolusi/meridian/icons/search.js";
 import { shieldGlyph } from "@efolusi/meridian/icons/shield.js";
@@ -63,7 +62,7 @@ export const ICONS: Record<string, string> = {
     [
       archiveGlyph, arrowDownRightGlyph, arrowRightGlyph, arrowUpRightGlyph, badgeCheckGlyph, bookOpenGlyph, botGlyph, checkGlyph,
       chevronDownGlyph, chevronRightGlyph, circleCheckGlyph, clockGlyph, codeGlyph, copyGlyph, downloadGlyph, eyeGlyph, fileTextGlyph, filesGlyph, githubGlyph, globeGlyph,
-      hardDriveGlyph, imageGlyph, keyRoundGlyph, laptopGlyph, layersGlyph, lockGlyph, menuGlyph, moonGlyph, playGlyph, plusGlyph,
+      hardDriveGlyph, imageGlyph, keyRoundGlyph, laptopGlyph, layersGlyph, lockGlyph, menuGlyph, moonGlyph, playGlyph,
       qrCodeGlyph, searchGlyph, shieldGlyph, shieldCheckGlyph, sunGlyph, tableGlyph, terminalGlyph, uploadGlyph, videoGlyph, xGlyph,
     ].map((glyph) => [glyph.name, glyph.svg]),
   ),
