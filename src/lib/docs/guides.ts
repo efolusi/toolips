@@ -463,7 +463,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
     en: {
       title: "Check a website or a domain",
       description: "Check when a TLS certificate expires, see the DNS records of a domain, test its mail setup and follow the redirects of a URL.",
-      lead: "The `network` commands connect only to the host you name. The DNS commands ask your own DNS resolver.",
+      lead: "The `network` commands connect to the host you name or to your local network, and the DNS commands ask your own DNS resolver. Three go further: `network http show` follows redirects to other hosts, `network dns check` also asks the domain's own name servers, and `network domain list` asks crt.sh, a public certificate log.",
       sections: [
         {
           id: "tls",
@@ -487,6 +487,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
               ],
             },
             { p: "A host that does not answer in time fails with `HOST_TIMEOUT` (exit 7). On the TLS, DNS, mail and certificate log checks, `--timeout` gives it longer." },
+            { p: "When `HTTP_PROXY` or `HTTPS_PROXY` is set, `network http show` and `network domain list` go through that proxy." },
           ],
         },
       ],
@@ -494,7 +495,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
     id: {
       title: "Memeriksa situs web atau domain",
       description: "Periksa kapan sertifikat TLS kedaluwarsa, lihat catatan DNS sebuah domain, uji pengaturan emailnya, dan ikuti pengalihan sebuah URL.",
-      lead: "Perintah `network` hanya terhubung ke host yang Anda sebut. Perintah DNS bertanya ke resolver DNS Anda sendiri.",
+      lead: "Perintah `network` terhubung ke host yang Anda sebut atau ke jaringan lokal Anda, dan perintah DNS bertanya ke resolver DNS Anda sendiri. Tiga di antaranya menjangkau lebih jauh: `network http show` mengikuti pengalihan ke host lain, `network dns check` juga bertanya ke name server milik domain itu, dan `network domain list` bertanya ke crt.sh, log sertifikat publik.",
       sections: [
         {
           id: "tls",
@@ -518,6 +519,7 @@ export const GUIDES: Record<GuideSlug, Record<Locale, GuideText>> = {
               ],
             },
             { p: "Host yang tidak menjawab tepat waktu gagal dengan `HOST_TIMEOUT` (exit 7). Pada pemeriksaan TLS, DNS, email, dan log sertifikat, `--timeout` memberinya waktu lebih lama." },
+            { p: "Jika `HTTP_PROXY` atau `HTTPS_PROXY` diatur, `network http show` dan `network domain list` lewat proxy itu." },
           ],
         },
       ],

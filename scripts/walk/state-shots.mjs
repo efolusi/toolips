@@ -1,7 +1,8 @@
 // state-shots.mjs: full-size pictures of the site in the states a person showed (at rest, hover, focus, menu open).
 // Usage: node state-shots.mjs <base url> <devtools port of the Chrome that chrome.mjs starts> <out folder>
 // Each shot: a path, a width, a colour scheme, and an optional action before the picture. `clip` takes only the
-// first element that matches its selector, or the box around several, so a part of a long page stays readable.
+// first element that matches its selector, or the box around several, so a part of a long page stays readable; `rows`
+// takes only the table rows whose command starts with its text.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { navigate, settled, until } from "./wait.mjs";
 const [base, port, out] = process.argv.slice(2);
@@ -60,11 +61,20 @@ const shots = [
   { name: "dated-run-http-show-id-1440-light", path: "/id/docs/network-http-show", w: 1440, scheme: "light", clip: 'section[aria-labelledby="run"]' },
   { name: "dated-run-page-read-en-390-dark", path: "/en/docs/web-page-read", w: 390, scheme: "dark", clip: 'section[aria-labelledby="run"]' },
   { name: "dated-run-page-read-id-1440-light", path: "/id/docs/web-page-read", w: 1440, scheme: "light", clip: 'section[aria-labelledby="run"]' },
+  // The Network column of the tools page: what each network and web command reaches.
+  { name: "tools-network-rows-en-390-dark", path: "/en/tools", w: 390, scheme: "dark", rows: "toolips network " },
+  { name: "tools-network-rows-id-1440-light", path: "/id/tools", w: 1440, scheme: "light", rows: "toolips network " },
+  { name: "tools-web-rows-en-390-dark", path: "/en/tools", w: 390, scheme: "dark", rows: "toolips web " },
+  { name: "tools-web-rows-id-1440-light", path: "/id/tools", w: 1440, scheme: "light", rows: "toolips web " },
 ];
 
 // The box around the first element of each selector (one, or a list), in page coordinates, after scrolling the first one
 // to the top; null when one is missing.
 const box = (sel) => evaluate(`(() => { const all = ${JSON.stringify([sel].flat())}.map((s) => document.querySelector(s)); if (all.includes(null)) return null; all[0].scrollIntoView({block:'start'}); const r = all.map((e) => e.getBoundingClientRect()); const x = Math.min(...r.map((b) => b.left)), y = Math.min(...r.map((b) => b.top)); return {x: x + scrollX, y: y + scrollY, width: Math.max(...r.map((b) => b.right)) - x, height: Math.max(...r.map((b) => b.bottom)) - y, scale: 1}; })()`);
+
+// The box around the table rows whose command starts with a text (`toolips schema` lists a type's commands together),
+// in page coordinates, after scrolling the first to the top; null when none.
+const rowsBox = (start) => evaluate(`(() => { const rows = [...document.querySelectorAll("tbody tr")].filter((r) => r.querySelector("code")?.textContent.startsWith(${JSON.stringify(start)})); if (!rows.length) return null; rows[0].scrollIntoView({block:'start'}); const a = rows[0].getBoundingClientRect(); const b = rows.at(-1).getBoundingClientRect(); return {x: a.left + scrollX, y: a.top + scrollY, width: a.width, height: b.bottom - a.top, scale: 1}; })()`);
 
 for (const s of shots) {
   await send("Emulation.setDeviceMetricsOverride", { width: s.w, height: 900, deviceScaleFactor: 2, mobile: s.w < 600 });
@@ -100,10 +110,11 @@ for (const s of shots) {
     note = `typed ${text}`;
   }
   let clip;
-  if (s.clip) {
-    clip = await box(s.clip);
+  if (s.clip || s.rows) {
+    clip = await (s.clip ? box(s.clip) : rowsBox(s.rows));
     await settled(send);
-    note = `${note}, ${clip ? "section only" : "section not found, whole view"}`;
+    const part = s.clip ? "section" : "rows";
+    note = `${note}, ${clip ? `${part} only` : `${part} not found, whole view`}`;
   }
   const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!s.full || !!clip, ...(clip ? { clip } : {}) });
   writeFileSync(`${out}/${s.name}.png`, Buffer.from(shot.data, "base64"));
