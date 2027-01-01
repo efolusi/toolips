@@ -222,7 +222,7 @@ html:not(.mo-js) .cat-bar{display:none}
 .cat-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:var(--text-lg);color:var(--text-primary);outline:none;appearance:none}
 .cat-field input:focus-visible,.docs-search__field input:focus-visible{box-shadow:none;outline:none}
 .cat-field input::-webkit-search-cancel-button{appearance:none}
-.cat-field input::placeholder{color:var(--text-muted)}
+.cat-field input::placeholder,.docs-search__field input::placeholder{color:var(--text-muted)}
 .cat-chips,.cat-kinds{display:flex;flex-wrap:wrap;gap:var(--space-2)}
 .cat-kinds{grid-column:1 / -1;position:relative}
 .cat-chip{display:inline-flex;align-items:center;min-height:var(--control-h-md);padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-secondary);font:inherit;font-size:var(--text-md);font-weight:var(--weight-semibold);transition-property:background-color,border-color,color,scale;transition-duration:var(--dur-fast);transition-timing-function:var(--ease-enter)}
@@ -420,7 +420,10 @@ html:not(.mo-js) .faq .ef-acc__content[hidden]{display:block}
 .grammar span{padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);background:var(--surface-card);border:1px solid var(--border-strong)}
 .grammar span.acc{background:var(--accent-subtle);border-color:var(--accent-subtle-border);color:var(--accent-subtle-fg)}
 .grammar span.opt{border-style:dashed}
-.cmd-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none;font-family:var(--font-mono);font-size:var(--text-sm)}
+/* Each command link is a 24 px target (WCAG 2.2, 2.5.8): the link is the row's full height, and the 4 px gap goes into
+   that height, so the rows keep the same pitch as before (a 19.5 px line plus 4 px). */
+.cmd-list{display:grid;gap:0;margin:0;padding:0;list-style:none;font-family:var(--font-mono);font-size:var(--text-sm)}
+.cmd-list a{display:inline-flex;align-items:center;min-height:var(--space-6)}
 .ef-feature-card[id]{scroll-margin-top:var(--space-24)}
 
 /* download */
@@ -523,8 +526,9 @@ html:not(.mo-js) .docs-copy{display:none}
 .docs-copy__note{flex-basis:100%;margin:0;padding:0 var(--space-4) var(--space-3);color:var(--code-ink-bright)}
 .docs-table{margin:0 0 var(--space-4);overflow-x:auto}
 /* A link on the dark card of the docs home takes the card's own text colour: the teal link is 1.78:1 there in the
-   light theme and 3.41:1 in the dark one; the card text is 10.47:1 and 6.01:1. */
-.ef-feature-card[data-tone="cocoa"] a{color:var(--tone-cocoa-on-fill)} .ef-feature-card[data-tone="copper"] a{color:var(--tone-copper-on-fill)} .ef-feature-card[data-tone="olive"] a{color:var(--tone-olive-on-fill)}
+   light theme and 3.41:1 in the dark one; the card text is 10.47:1 and 6.01:1. A button keeps its own ink: the card
+   colour on the dark theme's teal fill of a primary button is 1.76:1 (the pricing card's download button). */
+.ef-feature-card[data-tone="cocoa"] a:not(.ef-btn){color:var(--tone-cocoa-on-fill)} .ef-feature-card[data-tone="copper"] a:not(.ef-btn){color:var(--tone-copper-on-fill)} .ef-feature-card[data-tone="olive"] a:not(.ef-btn){color:var(--tone-olive-on-fill)}
 .docs-type{display:block;margin-block-start:var(--space-1)}
 .docs-codes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3)}
 .docs-source{margin-block:var(--space-8) 0}
@@ -570,6 +574,11 @@ html:not(.mo-js) .docs-copy{display:none}
 .docs-search__field:focus-within{border-color:var(--focus-ring-color);box-shadow:var(--focus-ring-field)}
 .docs-search__field input{flex:1;min-width:0;min-height:var(--tap-min);border:0;background:none;color:var(--text-primary);font:inherit;outline:none}
 .docs-search__hint{margin:var(--space-2) 0 0}
+/* The search sits on the strong band of the docs hero, where the page's muted text is too faint (Meridian's hero proof
+   row is muted): the label takes the band's text colour and the hint and the empty line its muted colour, 10.97:1 and
+   6.79:1 in light, 6.05:1 and 4.76:1 in dark. */
+.hero-band .docs-search__label{color:var(--tone-band-strong-on-fill)}
+.hero-band .docs-search__hint,.hero-band .docs-search__none{color:var(--tone-band-strong-muted)}
 .docs-search__list{position:absolute;inset-inline:0;z-index:5;margin:var(--space-1) 0 0;padding:var(--space-1);list-style:none;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--surface-card);box-shadow:var(--shadow-lg)}
 .docs-search__opt{display:grid;gap:2px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);color:var(--text-primary);cursor:pointer}
 .docs-search__opt[aria-selected="true"]{background:var(--accent-subtle)}

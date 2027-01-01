@@ -78,3 +78,37 @@ jobs:
           name: walk-results
           path: walk-results/
           retention-days: 14
+
+  accessibility:
+    # axe-core on every page (scripts/walk/accessibility-check.mjs), one part per theme and width, at the same time.
+    # All parts in one job needed about 17 minutes of reading on a slow runner; the check stops itself at 13.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [light, dark]
+        width: [390, 1280]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26.13.1
+      - run: npm install -g pnpm@11.24.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec opennextjs-cloudflare build
+      - run: node scripts/csp-hashes.mjs
+      - run: google-chrome --version
+      - run: pnpm walk --only accessibility-check
+        env:
+          WALK_THEME: ${{ matrix.theme }}
+          WALK_WIDTH: ${{ matrix.width }}
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: accessibility-${{ matrix.theme }}-${{ matrix.width }}
+          path: walk-results/
+          retention-days: 14

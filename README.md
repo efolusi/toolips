@@ -88,7 +88,16 @@ pnpm walk                                                              # preview
 
 It needs Google Chrome or Chromium (`CHROME_PATH` picks one). Each check is a file in `scripts/walk/` that exits 1 on a
 fault; `pnpm walk` writes one log per check and light and dark pictures to `walk-results/`, and exits 1 when any
-check fails. `pnpm walk --base <url>` walks a site that already runs.
+check fails. `pnpm walk --base <url>` walks a site that already runs, and `pnpm walk --only <check>` runs one check.
+
+The accessibility check is not part of `pnpm walk`, because it is long. It runs axe-core's WCAG A and AA rules on every
+page of `sitemap.xml` and on the 404 page, in light and dark, at 390 and 1280 px, and fails on a serious or critical
+violation, a page it cannot read and a page missing from either list. CI runs it in the job `accessibility`, one part
+per theme and width:
+
+```bash
+WALK_THEME=dark WALK_WIDTH=390 pnpm walk --only accessibility-check   # one part; without the two names, all four
+```
 
 ## Moving the site to a newer release of the command line
 
