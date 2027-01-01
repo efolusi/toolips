@@ -48,6 +48,9 @@ describe("security headers on a page", () => {
     expect(headers["X-Frame-Options"]).toBe("DENY");
     expect(headers["X-Content-Type-Options"]).toBe("nosniff");
     expect(headers["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
-    expect(headers["Strict-Transport-Security"]).toMatch(/^max-age=63072000/);
+  });
+
+  it("sends the HTTPS rule of the zone, word for word: one year, every subdomain, no preload", async () => {
+    expect((await configHeaders())["Strict-Transport-Security"]).toBe("max-age=31536000; includeSubDomains");
   });
 });
