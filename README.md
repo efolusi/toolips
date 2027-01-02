@@ -26,6 +26,11 @@ names no price or date. `src/__tests__/production-words.test.tsx` keeps every ro
 - `src/lib/cli-fixtures/`: `toolips schema`, `toolips --help`, the README and `samples.json` (the output of the runs the
   site shows) of that release, with `public/samples/toolips-qr.png`, the QR code one of those runs wrote, and
   `network-runs.json`: dated runs of network and web commands for their docs pages, made by `scripts/network-runs.mjs`.
+- `scripts/recorded-runs.mjs`: runs the commands that need ffmpeg, LibreOffice or a local network once, for their docs
+  pages. Only the workflow `Recorded runs` runs it: a person starts it by hand in Actions, on `main`. It fetches the
+  release `src/lib/cli.ts` names, takes the engines from Ubuntu's packages, makes a closed test network inside the
+  runner and keeps `recorded-runs.json` as an artifact. `network ip list` needs a person's yes, so it runs only when
+  the person who starts the workflow ticks `sweep`.
 - `src/lib/structured-data.ts`: the JSON-LD of every page, in the shape every Efolusi site shares. The home page names
   the site (published by the company) and the command line (made and published by its holder); every other page a
   breadcrumb; the 404 none. `pnpm build` checks with `scripts/json-ld.mjs` that every page carries one valid block. It

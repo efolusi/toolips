@@ -1,0 +1,58 @@
+name: Recorded runs
+
+# Runs the commands that need an engine (ffmpeg, LibreOffice) or a local network once, for their docs pages
+# (scripts/recorded-runs.mjs), and keeps the JSON file as an artifact. Started by hand only; it changes nothing in
+# this repository.
+on:
+  workflow_dispatch:
+    inputs:
+      sweep:
+        description: "Approve one sweep (network ip list --yes) of the test network made inside this run"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolips-recorded-runs
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+      # The tag, the commit and the checksum come from src/lib/cli.ts, which a test holds ci.yml to as well.
+      - run: node scripts/recorded-runs.mjs release >> "$GITHUB_ENV"
+      - name: Fetch the released command line
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/toolips"
+          mkdir -p "$dir"
+          test "$(git ls-remote https://github.com/sgnd/toolips "refs/tags/$TOOLIPS_TAG^{}" | cut -f1)" = "$TOOLIPS_COMMIT"
+          curl -fsSL -o "$dir/release.tar.gz" "https://github.com/sgnd/toolips/releases/download/$TOOLIPS_TAG/toolips_linux_amd64.tar.gz"
+          echo "$TOOLIPS_SHA256  $dir/release.tar.gz" | sha256sum -c -
+          tar -xzf "$dir/release.tar.gz" -C "$dir"
+      - name: Install ffmpeg and LibreOffice from Ubuntu's packages
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ffmpeg libreoffice
+      - name: Record the runs
+        env:
+          SWEEP: ${{ inputs.sweep }}
+        run: node scripts/recorded-runs.mjs record "$RUNNER_TEMP/toolips/toolips" "$RUNNER_TEMP/recorded-runs.json"
+      # Also after a run that failed: the file then holds the other runs.
+      - name: Keep the recorded file
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: recorded-runs
+          path: ${{ runner.temp }}/recorded-runs.json
+          if-no-files-found: error
+          retention-days: 14

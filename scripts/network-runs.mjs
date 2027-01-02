@@ -8,7 +8,8 @@
 // run. The answers change over time (addresses, times, sizes, days left), so the page shows the real values with
 // that day.
 // Only the site host and public names that answer the same for anyone are asked. A command that scans a network
-// or a host, that shows the network of the computer it runs on, or that asks for --yes is not run here, nor is
+// or a host, that shows the network of the computer it runs on, or that asks for --yes is not run here
+// (recorded-runs.mjs has those, on a network made for them), nor is
 // `network dns check`: it asks every address of each name server, and on a computer without IPv6 it reports the IPv6
 // ones as not answering, a fault of that computer that the page would show as one of the domain. Nor is
 // `network domain list`: no public domain of ours has a small, stable list of certificates, and the docs name no
@@ -47,8 +48,26 @@ export const RUNS = [
 ];
 
 /** Today in UTC, as YYYY-MM-DD: the same day on every computer, and the day the tests compare with. */
-function today() {
+export function today() {
   return new Date().toISOString().slice(0, 10);
+}
+
+/** The release a binary names itself. */
+export function releaseOf(bin) {
+  return JSON.parse(execFileSync(resolve(bin), ["version", "-o", "json"], { encoding: "utf8" })).data.version;
+}
+
+/**
+ * Run `bin args` once at a terminal, in the folder `cwd` with the environment `env`. `via` is a command line to put in
+ * front (recorded-runs.mjs enters its test network with it). Returns the exit code and the text as the docs keep it.
+ * @param {string} bin
+ * @param {string[]} args
+ * @param {{ cwd: string, env: Record<string, string | undefined>, via?: string[] }} where
+ */
+export function runAtTerminal(bin, args, { cwd, env, via = [] }) {
+  const [program, ...rest] = [...via, "python3", "-c", AT_A_TERMINAL, resolve(bin), ...args];
+  const result = spawnSync(program, rest, { cwd, encoding: "utf8", env, timeout: 120_000 });
+  return { status: result.status, output: printed(result.stdout ?? "") };
 }
 
 function main() {
@@ -58,16 +77,11 @@ function main() {
     process.exit(2);
   }
   const work = mkdtempSync(join(tmpdir(), "toolips-network-runs-"));
-  const tag = JSON.parse(execFileSync(resolve(bin), ["version", "-o", "json"], { encoding: "utf8" })).data.version;
+  const tag = releaseOf(bin);
   const runs = existsSync(NETWORK_RUNS) ? JSON.parse(readFileSync(NETWORK_RUNS, "utf8")) : {};
   try {
     for (const [path, args] of RUNS) {
-      const result = spawnSync("python3", ["-c", AT_A_TERMINAL, resolve(bin), ...args], {
-        cwd: work,
-        encoding: "utf8",
-        env: { ...process.env, NO_COLOR: "1", TERM: "dumb", HOME: work },
-        timeout: 120_000,
-      });
+      const result = runAtTerminal(bin, args, { cwd: work, env: { ...process.env, NO_COLOR: "1", TERM: "dumb", HOME: work } });
       const command = `toolips ${args.join(" ")}`;
       if (result.status !== 0) {
         // A kept run of another command line (its target changed) would show what this one no longer asks.
@@ -75,7 +89,7 @@ function main() {
         console.log(`${path}: exit ${result.status}, not written (kept: ${runs[path]?.date ?? "no run"})`);
         continue;
       }
-      runs[path] = { command, tag, date: today(), output: printed(result.stdout) };
+      runs[path] = { command, tag, date: today(), output: result.output };
       console.log(`${path}: ok`);
     }
   } finally {
